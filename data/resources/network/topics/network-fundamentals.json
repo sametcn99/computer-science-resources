@@ -52,7 +52,7 @@
     },
     {
       "name": "Connected Dots Online",
-      "url": "https://learncomputernetworking.com/",
+      "url": "https://www.connecteddots.online/",
       "addedAt": "2026-05-17T00:29:53Z",
       "addedBy": "csbuddy",
       "description": "Interactive browser-based network device simulators for subnetting, VLANs, routing, OSPF, and DHCP with hands-on labs.",
@@ -64,9 +64,13 @@
       "url": "https://onl.kmi.open.ac.uk/",
       "addedAt": "2026-05-17T00:29:53Z",
       "addedBy": "csbuddy",
-      "description": "Free browser-based network simulator from the Open University for designing, configuring, and testing virtual networks.",
+      "description": "Read the Open University’s project archive about teaching networking through a browser-based simulator.",
       "summary": "The Open University’s Open Networking Lab was a browser simulation for building a virtual network, configuring devices and testing connectivity. Its archived page explains the educational project and the role of practical experiments in networking courses. The original interactive lab may no longer run.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "OSI Model Simulator",
@@ -156,7 +160,11 @@
       "addedBy": "csbuddy",
       "description": "Learn how network topologies, devices, protocols and addressing fit together.",
       "summary": "Trace the roles of network devices and compare the ways computers can be connected. Short units introduce standards, TCP/IP and DNS before a knowledge check. This module provides a starting point for learners moving into cloud administration or application development.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "NSRC – BGP for All",

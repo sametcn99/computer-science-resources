@@ -51,7 +51,11 @@
       "description": "Free open-source curriculum for full-stack web development.",
       "summary": "The Odin Project guides learners through full-stack web development using written lessons, external references, and practical projects. Its path moves from web foundations into JavaScript based frontend and backend work, with projects that require independent problem solving. It suits motivated beginners comfortable learning from documentation and building a portfolio as they progress.",
       "price": "free",
-      "searchTitle": "The Odin Project – Full-Stack Web Development Curriculum"
+      "searchTitle": "The Odin Project – Full-Stack Web Development Curriculum",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Khan Academy",
@@ -124,7 +128,11 @@
       "addedBy": "csbuddy",
       "description": "Learn Python and JavaScript through game-based courses.",
       "summary": "CodeCombat teaches programming through game missions where students write code to move characters and solve puzzles. Its courses introduce Python, JavaScript, and web concepts while letting learners see the result of each instruction in the game world. It is especially suited to younger beginners and classrooms seeking an engaging way to practice coding.",
-      "price": "freemium"
+      "price": "freemium",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Microsoft Learn",
@@ -149,18 +157,13 @@
       "url": "https://cloud.google.com/training",
       "addedAt": "2026-05-16T21:47:34Z",
       "addedBy": "csbuddy",
-      "description": "Free cloud computing courses from Google.",
+      "description": "Google Cloud courses and hands-on labs with a monthly allowance of free credits.",
       "summary": "Google Cloud Training points learners to Google Skills for courses and hands on activities across cloud services. Follow a guided task to configure a resource or explore an AI and data workflow, then continue into a learning path. It suits developers and administrators who want practical, vendor specific experience with Google Cloud.",
-      "price": "free"
-    },
-    {
-      "name": "Linux Academy",
-      "url": "https://linuxacademy.com/",
-      "addedAt": "2026-05-16T21:47:34Z",
-      "addedBy": "csbuddy",
-      "description": "Cloud and Linux training courses.",
-      "summary": "Linux Academy offered Linux administration and cloud certification training through video lessons and practice environments. Its original learning platform was folded into A Cloud Guru. Learners looking for a particular course may find it under a different name or provider.",
-      "price": "paid"
+      "price": "freemium",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "O'Reilly Learning",
@@ -242,7 +245,11 @@
       "description": "Improve coding skills by solving community-created katas ranked by difficulty in many languages.",
       "summary": "Codewars organizes short programming problems into kata. Solve a kata, pass its tests and compare your approach with solutions from the community. A JavaScript learner might practice array transformations, while an experienced developer can study how other programmers solve the same problem in fewer steps.",
       "price": "freemium",
-      "searchTitle": "Codewars – Coding Kata & Programming Challenges"
+      "searchTitle": "Codewars – Coding Kata & Programming Challenges",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "CodeSignal",
@@ -258,7 +265,7 @@
       "url": "https://coderbyte.com/",
       "addedAt": "2026-06-18T16:22:28Z",
       "addedBy": "csbuddy",
-      "description": "Coding challenges and interview prep kits for developers with 400+ problems and video solutions.",
+      "description": "Practice coding challenges and prepare for technical interviews with topic-based study kits.",
       "summary": "Coderbyte offers coding challenges and interview preparation alongside tools for hiring teams. The practice material asks developers to implement solutions and test them against examples. Interview kits group related questions so candidates can focus on a particular skill before taking a timed assessment.",
       "price": "freemium"
     },
@@ -309,12 +316,16 @@
     },
     {
       "name": "General Assembly",
-      "url": "https://ga.co/",
+      "url": "https://generalassemb.ly/",
       "addedAt": "2026-06-18T16:22:28Z",
       "addedBy": "csbuddy",
       "description": "Bootcamps and short courses in software engineering, UX, and data with global campus locations.",
       "summary": "General Assembly offers training in coding, AI, data, and UX through courses and programs for individuals and organizations. Learners practice through structured instruction and applied work, with options varying by subject and delivery format. It serves career changers and professionals building technical skills, though its current consumer course offering is evolving.",
-      "price": "paid"
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "FutureLearn",
@@ -395,7 +406,11 @@
       "addedBy": "csbuddy",
       "description": "Networking, cybersecurity, and data science training with certification paths and hands-on labs.",
       "summary": "INE delivers training and hands-on labs in networking, cybersecurity, cloud, and data science, with paths aligned to professional certifications. Learners can study course material and practice technical procedures in lab environments. It is aimed at IT practitioners and certification candidates building specialized skills in infrastructure and security.",
-      "price": "paid"
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Linux Foundation Training",
@@ -565,8 +580,12 @@
       "addedAt": "2026-12-09T23:25:24Z",
       "addedBy": "csbuddy",
       "description": "Free guided curriculum and hands-on projects for building modern data pipelines.",
-      "summary": "The Data Engineering Cookbook organizes study into foundations, advanced skills, hands-on courses, case studies, and cloud best practices. Its project material walks learners through building data pipelines with services such as Lambda, Glue, Redshift, Kinesis, and DynamoDB. The free reference suits Python programmers who want practical exposure to data engineering architectures.",
-      "price": "free"
+      "summary": "The Data Engineering Cookbook organizes study into foundations, advanced skills, hands-on courses, case studies, and cloud operations. Its project material walks learners through building data pipelines with services such as Lambda, Glue, Redshift, Kinesis, and DynamoDB. The free reference suits Python programmers who want practical exposure to data engineering architectures.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Snowflake Data Engineering Workshop",
@@ -602,7 +621,11 @@
       "addedBy": "csbuddy",
       "description": "Learn to build mobile and desktop apps with .NET MAUI.",
       "summary": "This sequence of Microsoft Learn modules covers creating a MAUI application, building interfaces, working with data, and using platform features. It helps C# developers explore a shared codebase for Android, iOS, Windows, and macOS apps through guided exercises.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Build web apps with Blazor",
@@ -611,7 +634,11 @@
       "addedBy": "csbuddy",
       "description": "A learning path for building interactive web apps with Blazor.",
       "summary": "The modules introduce Blazor components, routing, forms, and data handling through practical coding tasks. It is suited to C# developers who want to build browser-based interfaces using .NET and practice each concept in a structured sequence.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Unity Junior Programmer pathway",
@@ -1095,9 +1122,13 @@
       "url": "https://google-developer-training.github.io/android-developer-fundamentals-course-concepts-v2/index.html",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Structured lessons and practice for Android Developer Fundamentals (Version 2) — Concepts.",
-      "summary": "Android Developer Fundamentals (Version 2) — Concepts is a self-paced resource for Android study. Use the exercises alongside the lessons to check whether you can apply each concept.",
-      "price": "free"
+      "description": "Study the Android Developer Fundamentals concepts course using Java and Android Studio.",
+      "summary": "The second edition of this course follows an Android app from its first screen to navigation, background work and data storage. Read the explanation of an activity or a RecyclerView before trying it in a project. Check the Android documentation for changes to older APIs.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Generative AI for beginners with JavaScript",
@@ -1356,18 +1387,26 @@
       "url": "https://www.codecademy.com/learn/learn-css",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Structured lessons and practice for Learn CSS.",
-      "summary": "Codecademy – Learn CSS provides a public course outline and self-paced material. Use the exercises alongside the lessons to check whether you can apply each concept.",
-      "price": "freemium"
+      "description": "Style HTML using CSS selectors, visual rules and the box model.",
+      "summary": "Choose elements by class or position, then adjust size, spacing and color. Compare the space occupied by an element before and after changing its padding and border.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Learn HTML",
       "url": "https://www.codecademy.com/learn/learn-html",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Structured lessons and practice for Learn HTML.",
-      "summary": "Codecademy – Learn HTML provides a public course outline and self-paced material. Use the exercises alongside the lessons to check whether you can apply each concept.",
-      "price": "freemium"
+      "description": "Organize web content with HTML elements, links, forms and tables.",
+      "summary": "Build the structure of a small page and identify which content belongs in headings, lists or tables. Check how the markup groups related information and labels the controls.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Learn HTML and CSS",
@@ -1397,13 +1436,17 @@
       "price": "free"
     },
     {
-      "name": "Codecademy – Intro To Java",
+      "name": "Codecademy – Intro to Java",
       "url": "https://www.codecademy.com/learn/java-introduction",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Structured lessons and practice for Intro To Java.",
-      "summary": "Codecademy – Intro To Java provides a public course outline and self-paced material. Use the exercises alongside the lessons to check whether you can apply each concept.",
-      "price": "freemium"
+      "description": "Write a first Java program and practice declaring variables.",
+      "summary": "Follow the flow from a class definition to a statement inside the main method. Change a variable’s value and type, then check which expressions compile and what the program prints.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Java Programming",
@@ -1419,9 +1462,13 @@
       "url": "https://www.codecademy.com/learn/learn-java",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Structured lessons and practice for Learn Java.",
-      "summary": "Codecademy – Learn Java provides a public course outline and self-paced material. Use the exercises alongside the lessons to check whether you can apply each concept.",
-      "price": "freemium"
+      "description": "Build Java programs with classes, conditionals and loops.",
+      "summary": "Use variables to represent state, add methods that update it and create several instances of a class. Test whether changes to one object leave the others unaffected.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Object-Oriented programming with Java, part I",
@@ -1482,18 +1529,26 @@
       "url": "https://www.codecademy.com/learn/learn-typescript",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Structured lessons and practice for Learn TypeScript.",
-      "summary": "Codecademy – Learn TypeScript provides a public course outline and self-paced material. Use the exercises alongside the lessons to check whether you can apply each concept.",
-      "price": "freemium"
+      "description": "Use TypeScript types to define the inputs and outputs of JavaScript functions.",
+      "summary": "Add annotations to an existing function and pass in values of different shapes. Examine the compiler’s feedback and refine the function signature to describe the intended calls.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Learn Kotlin",
       "url": "https://www.codecademy.com/learn/learn-kotlin",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Structured lessons and practice for Learn Kotlin.",
-      "summary": "Codecademy – Learn Kotlin provides a public course outline and self-paced material. Use the exercises alongside the lessons to check whether you can apply each concept.",
-      "price": "freemium"
+      "description": "Practice Kotlin data types, variables and control flow.",
+      "summary": "Declare values that can change and values that stay fixed, then use them in expressions and branches. Compare the types Kotlin infers with the ones you specify explicitly.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Teach Computer Science with Kotlin",
@@ -1509,18 +1564,26 @@
       "url": "https://www.codecademy.com/learn/learn-lua",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Structured lessons and practice for Learn Lua.",
-      "summary": "Codecademy – Learn Lua provides a public course outline and self-paced material. Use the exercises alongside the lessons to check whether you can apply each concept.",
-      "price": "freemium"
+      "description": "Write Lua scripts with variables, conditions and tables.",
+      "summary": "Use expressions and loops to update a collection of values. Experiment with a table that contains both numbered entries and named fields and inspect how you access each one.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Build a Machine Learning Pipeline",
       "url": "https://www.codecademy.com/learn/build-ml-pipelines-course",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Structured lessons and practice for Build a Machine Learning Pipeline.",
-      "summary": "Codecademy – Build a Machine Learning Pipeline provides a public course outline and self-paced material. Use the exercises alongside the lessons to check whether you can apply each concept.",
-      "price": "freemium"
+      "description": "Combine preprocessing and model fitting into a repeatable machine learning pipeline.",
+      "summary": "Arrange the steps that prepare training data before fitting a model. Run a new batch through the same sequence and check whether its features have the layout the model expects.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Cognitive Class – Deep Learning Fundamentals",
@@ -1599,9 +1662,13 @@
       "url": "https://www.codecademy.com/learn/getting-started-with-python-for-data-science",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Structured lessons and practice for Getting Started with Python for Data Science.",
-      "summary": "Codecademy – Getting Started with Python for Data Science provides a public course outline and self-paced material. Use the exercises alongside the lessons to check whether you can apply each concept.",
-      "price": "freemium"
+      "description": "Explore, sort and filter datasets using Python.",
+      "summary": "Inspect the columns and sample rows of a table, then narrow it down with a condition. Compare the selected records before and after sorting to check what changed.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Google's Python Course",
@@ -1613,13 +1680,17 @@
       "price": "free"
     },
     {
-      "name": "Codecademy – Learn to program in Python",
+      "name": "Codecademy – Learn Python 2",
       "url": "https://www.codecademy.com/learn/learn-python",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Structured lessons and practice for Learn to program in Python.",
-      "summary": "Codecademy – Learn to program in Python provides a public course outline and self-paced material. Use the exercises alongside the lessons to check whether you can apply each concept.",
-      "price": "freemium"
+      "description": "Read and write Python 2 programs with the syntax of the older interpreter.",
+      "summary": "The course targets Python 2 and introduces strings, console output and branching. Pay particular attention to print statements when comparing an example with code written for Python 3.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Practical Python: An Immersive Python Course",
@@ -2022,162 +2093,234 @@
       "url": "https://www.codecademy.com/learn/paths/full-stack-engineer-career-path",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Full-Stack Engineer in a structured Codecademy course.",
-      "summary": "Study Full-Stack Engineer in a structured Codecademy course. The syllabus includes Overview of Web Development, Fundamentals of HTML, Fundamentals of CSS. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Connect a web interface to backend services in a full-stack engineering program.",
+      "summary": "Start with HTML and browser behavior, then follow a request through a server and a database. Use a project to test how a change to an API affects data rendered on the page.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Build a Website with HTML, CSS, and GitHub Pages",
       "url": "https://www.codecademy.com/learn/paths/learn-how-to-build-websites",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Build a Website with HTML, CSS, and GitHub Pages in a structured Codecademy course.",
-      "summary": "Study Build a Website with HTML, CSS, and GitHub Pages in a structured Codecademy course. The syllabus includes Beginner HTML, How to Build Websites on Your Own Computer, Intermediate CSS: Colors and Typography. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Build and publish a static site with HTML, CSS and GitHub Pages.",
+      "summary": "Set up page structure, add responsive styling and keep the source in a repository. Publish a revision and check that links and assets still resolve under the deployed site path.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Analyze Data with SQL",
       "url": "https://www.codecademy.com/learn/paths/analyze-data-with-sql",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Analyze Data with SQL in a structured Codecademy course.",
-      "summary": "Study Analyze Data with SQL in a structured Codecademy course. The syllabus includes Learn How to Use AI for SQL, Analyze Real Data with SQL, SQL Execution Order Explained: How Queries Run Step-by-Step. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Explore data with SQL queries, aggregates and joins.",
+      "summary": "Build an analysis from a question about a dataset. Filter the relevant records, summarize groups and inspect how combining tables affects the totals in a report.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Data and Programming Foundations for AI",
       "url": "https://www.codecademy.com/learn/paths/machine-learning-ai-engineering-foundations",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Data and Programming Foundations for AI in a structured Codecademy course.",
-      "summary": "Study Data and Programming Foundations for AI in a structured Codecademy course. The syllabus includes Welcome to Machine Learning/AI Engineering Foundations, Python Fundamentals for ML/AI Engineers (Part I), Python Fundamentals for ML/AI Engineers (Part II). Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Build programming, data analysis and math foundations for machine learning.",
+      "summary": "Practice Python on a dataset, summarize its variables and connect those observations to the mathematical ideas behind a model. Focus on interpreting the inputs before choosing an algorithm.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Learn Python 3",
       "url": "https://www.codecademy.com/learn/learn-python-3",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Learn Python 3 in a structured Codecademy course.",
-      "summary": "Study Learn Python 3 in a structured Codecademy course. The syllabus includes Python: Code Challenges (Optional), What is Python 3?, What is Python 3 used for?. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Learn Python 3 syntax, control flow, functions and collections.",
+      "summary": "Write a short script, then move repeated work into functions. Use lists and dictionaries to represent structured input and test how your code behaves when an expected value is missing.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Learn JavaScript: Fundamentals",
       "url": "https://www.codecademy.com/learn/learn-javascript-fundamentals",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Learn JavaScript: Fundamentals in a structured Codecademy course.",
-      "summary": "Study Learn JavaScript: Fundamentals in a structured Codecademy course. The syllabus includes Why JavaScript Is Essential, Why learn JavaScript foundations?, What is JavaScript?. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Practice expressions, variables and conditionals in JavaScript.",
+      "summary": "Build a small decision rule, evaluate it with different values and compare the branches that run. Try changing an operator to see how it affects the final result.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Python for Programmers",
       "url": "https://www.codecademy.com/learn/python-for-programmers",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Python for Programmers in a structured Codecademy course.",
-      "summary": "Study Python for Programmers in a structured Codecademy course. The syllabus includes Basic Syntax with Python, Control Flow in Python, Object-Oriented Programming in Python. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Transfer existing programming knowledge to Python syntax and conventions.",
+      "summary": "Translate a familiar loop or function into Python. Compare variable binding, collection operations and indentation with the language you already use to identify where the behavior differs.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Intro to SQL",
       "url": "https://www.codecademy.com/learn/intro-to-sql",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Intro to SQL in a structured Codecademy course.",
-      "summary": "Study Intro to SQL in a structured Codecademy course. The syllabus includes What is a Relational Database (RDBMS)?, A Beginner's Guide to the SQL UPDATE Statement, Analyze Data with SQL. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Learn how SQL tables store records and how SELECT retrieves them.",
+      "summary": "Inspect columns in a relational database, then write a query to return only the fields and rows you need. Compare the result with the full table to check your filter.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Learn HTML: Fundamentals",
       "url": "https://www.codecademy.com/learn/learn-html-fundamentals",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Learn HTML: Fundamentals in a structured Codecademy course.",
-      "summary": "Study Learn HTML: Fundamentals in a structured Codecademy course. The syllabus includes HTML Glossary, Create and View a Web Page on Your Computer, Create Your First Local HTML/CSS Project. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Learn how HTML elements and attributes structure a web page.",
+      "summary": "Organize headings, paragraphs and lists into a small document. Nest elements and add attributes, then check how their placement affects links and images in the browser.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Learn HTML: Tables",
       "url": "https://www.codecademy.com/learn/learn-html-tables",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Learn HTML: Tables in a structured Codecademy course.",
-      "summary": "Study Learn HTML: Tables in a structured Codecademy course. The syllabus includes HTML Glossary, What is a Relational Database (RDBMS)?, Learn SQL: Multiple Tables. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Represent rows, columns and headers with HTML tables.",
+      "summary": "Turn a set of related values into a table with descriptive headers. Experiment with cells that span rows or columns and check whether the resulting structure still makes sense.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Learn Intermediate Python 3",
       "url": "https://www.codecademy.com/learn/learn-intermediate-python-3",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Learn Intermediate Python 3 in a structured Codecademy course.",
-      "summary": "Study Learn Intermediate Python 3 in a structured Codecademy course. The syllabus includes Welcome to Intermediate Python!, Function Arguments, Functions Deep Dive. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Explore Python arguments, scope and intermediate language features.",
+      "summary": "Pass positional and named arguments to a function and inspect which names it can access. Use the examples to reason about how a small module shares state between calls.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Learn React",
       "url": "https://www.codecademy.com/learn/react-101",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Learn React in a structured Codecademy course.",
-      "summary": "Study Learn React in a structured Codecademy course. The syllabus includes React Components, React Programming Patterns, What is React?. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Build React interfaces with JSX and reusable components.",
+      "summary": "Divide a page into components and give each one a clear set of inputs. Change a value through an interaction and trace how state and props determine the next render.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Learn CSS: Introduction",
       "url": "https://www.codecademy.com/learn/learn-css-introduction",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Learn CSS: Introduction in a structured Codecademy course.",
-      "summary": "Study Learn CSS: Introduction in a structured Codecademy course. The syllabus includes Inline Styles in HTML, Build a Website with HTML, CSS, and GitHub Pages, Learn Intermediate CSS. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Write CSS rules and target page elements with selectors.",
+      "summary": "Choose a small group of elements and change their appearance with a stylesheet. Experiment with overlapping selectors to identify which rules control the final style.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Build Connect Four Using Python",
       "url": "https://www.codecademy.com/learn/connect-four",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Build Connect Four Using Python in a structured Codecademy course.",
-      "summary": "Study Build Connect Four Using Python in a structured Codecademy course. The syllabus includes Design a Custom Game with Generative AI, What is Python?, Using Docker and Kubernetes Together. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Model a Connect Four game in Python.",
+      "summary": "Represent the board and implement a move that places a piece in a column. Check a full column and positions where a winning line runs horizontally, vertically or diagonally.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Learn Java: Object-Oriented Programming",
       "url": "https://www.codecademy.com/learn/learn-java-object-oriented-programming",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Learn Java: Object-Oriented Programming in a structured Codecademy course.",
-      "summary": "Study Learn Java: Object-Oriented Programming in a structured Codecademy course. The syllabus includes Java and the Command Line, Java Program Structure, Why Object-Oriented Programming?. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Model objects in Java using classes, fields and methods.",
+      "summary": "Define a class and initialize an object using a constructor. Add a method that reads or changes its fields, then compare that interface with a class supplied by Java.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Intro to Generative AI",
       "url": "https://www.codecademy.com/learn/intro-to-generative-ai",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Intro to Generative AI in a structured Codecademy course.",
-      "summary": "Study Intro to Generative AI in a structured Codecademy course. The syllabus includes Intro to Generative AI, What is generative AI?, How does generative AI work?. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Explore how generative AI systems use prompts to produce content.",
+      "summary": "Compare outputs from a model when you change the wording and context of a request. Identify which parts of a response need independent verification before you use them.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Intro to Language Models in Python",
       "url": "https://www.codecademy.com/learn/intro-to-language-models-in-python",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Intro to Language Models in Python in a structured Codecademy course.",
-      "summary": "Study Intro to Language Models in Python in a structured Codecademy course. The syllabus includes Welcome to Language Models with Python, The Machine Learning Process: Look What Taylor Swift Made Me Do, Scikit-Learn Tutorial: Python Machine Learning Model Building. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Build introductory language models in Python using text features.",
+      "summary": "Turn a collection of sentences into a bag-of-words representation. Compare sentences that contain the same words in different orders and note what the representation leaves out.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Learn Advanced Python 3",
       "url": "https://www.codecademy.com/learn/learn-advanced-python",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Learn Advanced Python 3 in a structured Codecademy course.",
-      "summary": "Study Learn Advanced Python 3 in a structured Codecademy course. The syllabus includes Welcome to Advanced Python, Functional Programming, Database Operations. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Study advanced Python 3 techniques for managing larger programs.",
+      "summary": "Start with logging and examine how a program communicates what happened during execution. Apply the techniques to a script with several functions and trace a failure across calls.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "edX – IBM: Mastering Generative AI for Software Development",
@@ -2212,7 +2355,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study LVx: Introduction to Python and Programming for Data Science and Machine Learning in a structured edX course.",
-      "summary": "Study LVx: Introduction to Python and Programming for Data Science and Machine Learning in a structured edX course. Its syllabus organizes the material around programming languages. Use the assignments or practical examples in the curriculum to check the concepts you study.",
+      "summary": "Study LVx: Introduction to Python and Programming for Data Science and Machine Learning in a structured edX course. Its syllabus organizes the material around programming languages.",
       "price": "freemium"
     },
     {
@@ -2221,7 +2364,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study AWS: Improve your Java code using Amazon CodeGuru in a structured edX course.",
-      "summary": "Study AWS: Improve your Java code using Amazon CodeGuru in a structured edX course. Its syllabus organizes the material around programming languages. Use the assignments or practical examples in the curriculum to check the concepts you study.",
+      "summary": "Study AWS: Improve your Java code using Amazon CodeGuru in a structured edX course. Its syllabus organizes the material around programming languages.",
       "price": "freemium"
     },
     {
@@ -2230,7 +2373,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study EC-Council: Network Defense Essentials (NDE) in a structured edX course.",
-      "summary": "Study EC-Council: Network Defense Essentials (NDE) in a structured edX course. Its syllabus organizes the material around computer networks. Use the assignments or practical examples in the curriculum to check the concepts you study.",
+      "summary": "Study EC-Council: Network Defense Essentials (NDE) in a structured edX course. Its syllabus organizes the material around computer networks.",
       "price": "freemium"
     },
     {
@@ -2239,7 +2382,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study Quantum Computer Systems Design I: Intro to Quantum Computation and Programming in a structured edX course.",
-      "summary": "Study Quantum Computer Systems Design I: Intro to Quantum Computation and Programming in a structured edX course. Its syllabus organizes the material around programming languages. Use the assignments or practical examples in the curriculum to check the concepts you study.",
+      "summary": "Study Quantum Computer Systems Design I: Intro to Quantum Computation and Programming in a structured edX course. Its syllabus organizes the material around programming languages.",
       "price": "freemium"
     },
     {
@@ -2284,7 +2427,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study Introduction to Quantum Circuits in a structured edX course.",
-      "summary": "Study Introduction to Quantum Circuits in a structured edX course. Its syllabus organizes the material around containers and cloud infrastructure. Use the assignments or practical examples in the curriculum to check the concepts you study.",
+      "summary": "Study Introduction to Quantum Circuits in a structured edX course. Its syllabus organizes the material around containers and cloud infrastructure.",
       "price": "freemium"
     },
     {
@@ -2374,7 +2517,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study GTx: Computing in Python I: Fundamentals and Procedural Programming in a structured edX course.",
-      "summary": "Study GTx: Computing in Python I: Fundamentals and Procedural Programming in a structured edX course. Its syllabus organizes the material around programming languages. Use the assignments or practical examples in the curriculum to check the concepts you study.",
+      "summary": "Study GTx: Computing in Python I: Fundamentals and Procedural Programming in a structured edX course. Its syllabus organizes the material around programming languages.",
       "price": "freemium"
     },
     {
@@ -2383,7 +2526,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study GTx: Introduction to Object-Oriented Programming with Java I: Foundations and Syntax Basics in a structured edX course.",
-      "summary": "Study GTx: Introduction to Object-Oriented Programming with Java I: Foundations and Syntax Basics in a structured edX course. Its syllabus organizes the material around programming languages. Use the assignments or practical examples in the curriculum to check the concepts you study.",
+      "summary": "Study GTx: Introduction to Object-Oriented Programming with Java I: Foundations and Syntax Basics in a structured edX course. Its syllabus organizes the material around programming languages.",
       "price": "freemium"
     },
     {
@@ -2392,7 +2535,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study GTx: Computing in Python II: Control Structures in a structured edX course.",
-      "summary": "Study GTx: Computing in Python II: Control Structures in a structured edX course. Its syllabus organizes the material around programming languages. Use the assignments or practical examples in the curriculum to check the concepts you study.",
+      "summary": "Study GTx: Computing in Python II: Control Structures in a structured edX course. Its syllabus organizes the material around programming languages.",
       "price": "freemium"
     },
     {
@@ -2401,7 +2544,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study GTx: Computing in Python III: Data Structures in a structured edX course.",
-      "summary": "Study GTx: Computing in Python III: Data Structures in a structured edX course. Its syllabus organizes the material around programming languages. Use the assignments or practical examples in the curriculum to check the concepts you study.",
+      "summary": "Study GTx: Computing in Python III: Data Structures in a structured edX course. Its syllabus organizes the material around programming languages.",
       "price": "freemium"
     },
     {
@@ -2410,7 +2553,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study GTx: Computing in Python IV: Objects & Algorithms in a structured edX course.",
-      "summary": "Study GTx: Computing in Python IV: Objects & Algorithms in a structured edX course. Its syllabus organizes the material around programming languages. Use the assignments or practical examples in the curriculum to check the concepts you study.",
+      "summary": "Study GTx: Computing in Python IV: Objects & Algorithms in a structured edX course. Its syllabus organizes the material around programming languages.",
       "price": "freemium"
     },
     {
@@ -2419,7 +2562,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study GTx: Introduction to Object-Oriented Programming with Java II: Object-Oriented Programming and Algorithms in a structured edX course.",
-      "summary": "Study GTx: Introduction to Object-Oriented Programming with Java II: Object-Oriented Programming and Algorithms in a structured edX course. Its syllabus organizes the material around programming languages. Use the assignments or practical examples in the curriculum to check the concepts you study.",
+      "summary": "Study GTx: Introduction to Object-Oriented Programming with Java II: Object-Oriented Programming and Algorithms in a structured edX course. Its syllabus organizes the material around programming languages.",
       "price": "freemium"
     },
     {
@@ -2428,7 +2571,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study GTx: Introduction to Object-Oriented Programming with Java III: Exceptions, Data Structures, Recursion, and GUIs in a structured edX course.",
-      "summary": "Study GTx: Introduction to Object-Oriented Programming with Java III: Exceptions, Data Structures, Recursion, and GUIs in a structured edX course. Its syllabus organizes the material around programming languages. Use the assignments or practical examples in the curriculum to check the concepts you study.",
+      "summary": "Study GTx: Introduction to Object-Oriented Programming with Java III: Exceptions, Data Structures, Recursion, and GUIs in a structured edX course. Its syllabus organizes the material around programming languages.",
       "price": "freemium"
     },
     {
@@ -2437,7 +2580,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study GTx: Generative AI Coding Readiness Check (Java) in a structured edX course.",
-      "summary": "Study GTx: Generative AI Coding Readiness Check (Java) in a structured edX course. Its syllabus organizes the material around programming languages. Use the assignments or practical examples in the curriculum to check the concepts you study.",
+      "summary": "Study GTx: Generative AI Coding Readiness Check (Java) in a structured edX course. Its syllabus organizes the material around programming languages.",
       "price": "freemium"
     },
     {
@@ -2446,7 +2589,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study GTx: Human-Computer Interaction IV: Evaluation, Agile Methods & Beyond in a structured edX course.",
-      "summary": "Study GTx: Human-Computer Interaction IV: Evaluation, Agile Methods & Beyond in a structured edX course. Its syllabus organizes the material around programming languages. Use the assignments or practical examples in the curriculum to check the concepts you study.",
+      "summary": "Study GTx: Human-Computer Interaction IV: Evaluation, Agile Methods & Beyond in a structured edX course. Its syllabus organizes the material around programming languages.",
       "price": "freemium"
     },
     {
@@ -2509,7 +2652,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study Introduction to DevSecOps for Managers in a structured edX course.",
-      "summary": "Study Introduction to DevSecOps for Managers in a structured edX course. Its syllabus organizes the material around containers and cloud infrastructure. Use the assignments or practical examples in the curriculum to check the concepts you study.",
+      "summary": "Study Introduction to DevSecOps for Managers in a structured edX course. Its syllabus organizes the material around containers and cloud infrastructure.",
       "price": "freemium"
     },
     {
@@ -2518,7 +2661,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study Introduction to Cloud Foundry in a structured edX course.",
-      "summary": "Study Introduction to Cloud Foundry in a structured edX course. Its syllabus organizes the material around containers and cloud infrastructure. Use the assignments or practical examples in the curriculum to check the concepts you study.",
+      "summary": "Study Introduction to Cloud Foundry in a structured edX course. Its syllabus organizes the material around containers and cloud infrastructure.",
       "price": "freemium"
     },
     {
@@ -2527,7 +2670,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study Besu Essentials: Creating a Private Blockchain Network in a structured edX course.",
-      "summary": "Study Besu Essentials: Creating a Private Blockchain Network in a structured edX course. Its syllabus organizes the material around computer networks. Use the assignments or practical examples in the curriculum to check the concepts you study.",
+      "summary": "Study Besu Essentials: Creating a Private Blockchain Network in a structured edX course. Its syllabus organizes the material around computer networks.",
       "price": "freemium"
     },
     {
@@ -2554,7 +2697,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study RISC-V Toolchain and Compiler Optimization Techniques in a structured edX course.",
-      "summary": "Study RISC-V Toolchain and Compiler Optimization Techniques in a structured edX course. Its syllabus organizes the material around computing systems. Use the assignments or practical examples in the curriculum to check the concepts you study.",
+      "summary": "Study RISC-V Toolchain and Compiler Optimization Techniques in a structured edX course. Its syllabus organizes the material around computing systems.",
       "price": "freemium"
     },
     {
@@ -2563,7 +2706,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study Getting Started with Self-Sovereign Identity in a structured edX course.",
-      "summary": "Study Getting Started with Self-Sovereign Identity in a structured edX course. Its syllabus organizes the material around containers and cloud infrastructure. Use the assignments or practical examples in the curriculum to check the concepts you study.",
+      "summary": "Study Getting Started with Self-Sovereign Identity in a structured edX course. Its syllabus organizes the material around containers and cloud infrastructure.",
       "price": "freemium"
     },
     {
@@ -2572,7 +2715,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study Business Considerations for Edge Computing in a structured edX course.",
-      "summary": "Study Business Considerations for Edge Computing in a structured edX course. Its syllabus organizes the material around containers and cloud infrastructure. Use the assignments or practical examples in the curriculum to check the concepts you study.",
+      "summary": "Study Business Considerations for Edge Computing in a structured edX course. Its syllabus organizes the material around containers and cloud infrastructure.",
       "price": "freemium"
     },
     {
@@ -2581,7 +2724,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study Securing Your Software Supply Chain with Sigstore in a structured edX course.",
-      "summary": "Study Securing Your Software Supply Chain with Sigstore in a structured edX course. Its syllabus organizes the material around containers and cloud infrastructure. Use the assignments or practical examples in the curriculum to check the concepts you study.",
+      "summary": "Study Securing Your Software Supply Chain with Sigstore in a structured edX course. Its syllabus organizes the material around containers and cloud infrastructure.",
       "price": "freemium"
     },
     {
@@ -2590,7 +2733,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study Introduction to Cloud Foundry and Cloud Native Software Architecture in a structured edX course.",
-      "summary": "Study Introduction to Cloud Foundry and Cloud Native Software Architecture in a structured edX course. Its syllabus organizes the material around containers and cloud infrastructure. Use the assignments or practical examples in the curriculum to check the concepts you study.",
+      "summary": "Study Introduction to Cloud Foundry and Cloud Native Software Architecture in a structured edX course. Its syllabus organizes the material around containers and cloud infrastructure.",
       "price": "freemium"
     },
     {
@@ -2599,7 +2742,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study PyTorch and Deep Learning for Decision Makers in a structured edX course.",
-      "summary": "Study PyTorch and Deep Learning for Decision Makers in a structured edX course. Its syllabus organizes the material around containers and cloud infrastructure. Use the assignments or practical examples in the curriculum to check the concepts you study.",
+      "summary": "Study PyTorch and Deep Learning for Decision Makers in a structured edX course. Its syllabus organizes the material around containers and cloud infrastructure.",
       "price": "freemium"
     },
     {
@@ -2608,7 +2751,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study Building Microservice Platforms with TARS in a structured edX course.",
-      "summary": "Study Building Microservice Platforms with TARS in a structured edX course. Its syllabus organizes the material around containers and cloud infrastructure. Use the assignments or practical examples in the curriculum to check the concepts you study.",
+      "summary": "Study Building Microservice Platforms with TARS in a structured edX course. Its syllabus organizes the material around containers and cloud infrastructure.",
       "price": "freemium"
     },
     {
@@ -2617,7 +2760,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study Introduction to ONAP: Complete Network Automation in a structured edX course.",
-      "summary": "Study Introduction to ONAP: Complete Network Automation in a structured edX course. Its syllabus organizes the material around computer networks. Use the assignments or practical examples in the curriculum to check the concepts you study.",
+      "summary": "Study Introduction to ONAP: Complete Network Automation in a structured edX course. Its syllabus organizes the material around computer networks.",
       "price": "freemium"
     },
     {
@@ -2626,7 +2769,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study GitHub Supply Chain Security Using GitGat in a structured edX course.",
-      "summary": "Study GitHub Supply Chain Security Using GitGat in a structured edX course. Its syllabus organizes the material around containers and cloud infrastructure. Use the assignments or practical examples in the curriculum to check the concepts you study.",
+      "summary": "Study GitHub Supply Chain Security Using GitGat in a structured edX course. Its syllabus organizes the material around containers and cloud infrastructure.",
       "price": "freemium"
     },
     {
@@ -2635,7 +2778,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study NFV Acceleration: Introduction to Anuket in a structured edX course.",
-      "summary": "Study NFV Acceleration: Introduction to Anuket in a structured edX course. Its syllabus organizes the material around containers and cloud infrastructure. Use the assignments or practical examples in the curriculum to check the concepts you study.",
+      "summary": "Study NFV Acceleration: Introduction to Anuket in a structured edX course. Its syllabus organizes the material around containers and cloud infrastructure.",
       "price": "freemium"
     },
     {
@@ -2644,7 +2787,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study Probability and Statistics in Data Science using Python in a structured edX course.",
-      "summary": "Study Probability and Statistics in Data Science using Python in a structured edX course. Its syllabus organizes the material around programming languages. Use the assignments or practical examples in the curriculum to check the concepts you study.",
+      "summary": "Study Probability and Statistics in Data Science using Python in a structured edX course. Its syllabus organizes the material around programming languages.",
       "price": "freemium"
     },
     {
@@ -2688,441 +2831,637 @@
       "url": "https://www.codecademy.com/learn/learn-data-structures-and-algorithms-with-python",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Learn Data Structures and Algorithms with Python in a structured Codecademy course.",
-      "summary": "Study Learn Data Structures and Algorithms with Python in a structured Codecademy course. The syllabus includes Introduction to Data Structures and Algorithms, Depth-First Search (DFS) Algorithm Explained, Breadth-First Search (BFS) Algorithm Explained. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Implement common data structures and algorithms in Python.",
+      "summary": "Begin with nodes and links, then use them to represent collections. Compare the operations required to find, insert or remove an item in different structures.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Learn Python for Data Science",
       "url": "https://www.codecademy.com/learn/paths/learn-python-for-data-science",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Learn Python for Data Science in a structured Codecademy course.",
-      "summary": "Study Learn Python for Data Science in a structured Codecademy course. The syllabus includes Welcome to the Learn Python for Data Science Skill Path, Intro to Python for Data Science, Python for Data Science: Working with Data. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Practice Python programming and data analysis in a guided sequence.",
+      "summary": "Move from Python expressions and collections to operations on tables. Choose a question about a dataset, prepare the relevant columns and inspect the result of an analysis.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Python for Data Science: Working with Data",
       "url": "https://www.codecademy.com/learn/python-for-data-science-working-with-data",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Python for Data Science: Working with Data in a structured Codecademy course.",
-      "summary": "Study Python for Data Science: Working with Data in a structured Codecademy course. The syllabus includes Analyze an A/B Test with Python, Analyzing High-Speed Railways with Python, Analyze Internet Use with Python. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Combine Python datasets and aggregate observations by group.",
+      "summary": "Merge tables on a shared key, then calculate summaries for each group. Check how duplicate keys and missing matches affect the number of records and the totals.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Intro to PyTorch and Neural Networks",
       "url": "https://www.codecademy.com/learn/intro-to-py-torch-and-neural-networks",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Intro to PyTorch and Neural Networks in a structured Codecademy course.",
-      "summary": "Study Intro to PyTorch and Neural Networks in a structured Codecademy course. The syllabus includes Intro to PyTorch and Neural Networks, What are PyTorch and neural networks?, Building a Neural Network using PyTorch. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Explore tensors and introductory neural network operations in PyTorch.",
+      "summary": "Represent a small batch as a tensor and trace the shape of each transformation. Compare model predictions with target values to understand the purpose of a training loss.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Learn Advanced Python 3: Concurrency",
       "url": "https://www.codecademy.com/learn/learn-advanced-python-3-concurrency",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Learn Advanced Python 3: Concurrency in a structured Codecademy course.",
-      "summary": "Study Learn Advanced Python 3: Concurrency in a structured Codecademy course. The syllabus includes Concurrent Programming, Understanding the Global Interpreter Lock (GIL) in Python. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Compare ways to schedule concurrent work in Python 3.",
+      "summary": "Break a program into tasks that can make progress independently. Test how the order of completion affects the combined result, especially when tasks share mutable state.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Exploratory Data Analysis in Python",
       "url": "https://www.codecademy.com/learn/eda-exploratory-data-analysis-python",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Exploratory Data Analysis in Python in a structured Codecademy course.",
-      "summary": "Study Exploratory Data Analysis in Python in a structured Codecademy course. The syllabus includes Advanced Data Visualization, EDA for Machine Learning Models, Data Science Foundations. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Inspect, clean and summarize data during exploratory analysis in Python.",
+      "summary": "Review column types and missing values before calculating distributions. Compare summaries across groups and choose a visualization to investigate a surprising observation.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Learn Python with AI",
       "url": "https://www.codecademy.com/learn/paths/learn-python-with-ai",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Learn Python with AI in a structured Codecademy course.",
-      "summary": "Study Learn Python with AI in a structured Codecademy course. The syllabus includes Python Development with AI, AI-Assisted Python Testing, Python Best Practices with AI. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Use coding assistants to write, review and test Python programs.",
+      "summary": "Work through a Python task with an assistant, then inspect the proposed changes before running them. Use a failing test to check whether the next suggestion actually fixes the behavior.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Machine Learning: Random Forests & Decision Trees",
       "url": "https://www.codecademy.com/learn/machine-learning-random-forests-decision-trees",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Machine Learning: Random Forests & Decision Trees in a structured Codecademy course.",
-      "summary": "Study Machine Learning: Random Forests & Decision Trees in a structured Codecademy course. The syllabus includes A Guide to Python Data Structures, Ensemble Methods in Machine Learning, Build a Machine Learning Model. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Explore how decision trees and random forests make predictions.",
+      "summary": "Follow one observation through the successive splits in a tree. Compare that prediction with the result of combining trees and examine which inputs influence the decision.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Linear Data Structures",
       "url": "https://www.codecademy.com/learn/linear-data-structures",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Linear Data Structures in a structured Codecademy course.",
-      "summary": "Study Linear Data Structures in a structured Codecademy course. The syllabus includes A Guide to Python Data Structures, Understanding Nodes in Data Structures, Why Data Structures?. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Implement nodes, linked lists and other linear data structures.",
+      "summary": "Build a list by connecting nodes, then trace how links change after insertion and removal. Compare traversal with the order in which a stack or queue returns elements.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Learn Statistics with Python",
       "url": "https://www.codecademy.com/learn/learn-statistics-with-python",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Learn Statistics with Python in a structured Codecademy course.",
-      "summary": "Study Learn Statistics with Python in a structured Codecademy course. The syllabus includes Hands-on Statistics with NumPy in Python, The Machine Learning Process. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Use Python to describe the center and spread of a dataset.",
+      "summary": "Calculate the mean, median, variance and standard deviation for a collection of values. Add an outlier and compare which measures change enough to alter your interpretation.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Technical Interview Practice with Python",
       "url": "https://www.codecademy.com/learn/technical-interview-practice-python",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Technical Interview Practice with Python in a structured Codecademy course.",
-      "summary": "Study Technical Interview Practice with Python in a structured Codecademy course. The syllabus includes Technical Interview Techniques: Dynamic Programming, Technical Interview Practice with Java, Technical Interview Practice with JavaScript. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Practice Python interview questions on lists, linked lists and other structures.",
+      "summary": "Rehearse how to explain an approach before coding it. Trace changes to a collection by hand, then run a Python solution against small inputs that expose mistakes at the boundaries.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Intro to Data Visualization with Python",
       "url": "https://www.codecademy.com/learn/intro-to-data-visualization-with-python",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Intro to Data Visualization with Python in a structured Codecademy course.",
-      "summary": "Study Intro to Data Visualization with Python in a structured Codecademy course. The syllabus includes What is Python?, Visualize Data with Python, Analyze Data with Python. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Create and label charts with Matplotlib in Python.",
+      "summary": "Map a dataset to axes and choose a chart that fits the comparison. Adjust labels, ranges and styling, then check whether a reader can interpret the result without seeing the source data.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Learn Python Developer Tools with VS Code",
       "url": "https://www.codecademy.com/learn/learn-python-developer-tools-with-vs-code",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Learn Python Developer Tools with VS Code in a structured Codecademy course.",
-      "summary": "Study Learn Python Developer Tools with VS Code in a structured Codecademy course. The syllabus includes Python IDE Setup, Python Debugging, Python Unit Testing. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Set up Python development and debugging in Visual Studio Code.",
+      "summary": "Select an interpreter, open a project and step through a script with the debugger. Inspect local variables at a breakpoint to locate the first unexpected value.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Build Chatbots with Python",
       "url": "https://www.codecademy.com/learn/paths/build-chatbots-with-python",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Build Chatbots with Python in a structured Codecademy course.",
-      "summary": "Study Build Chatbots with Python in a structured Codecademy course. The syllabus includes Introduction to Python and Chatbots, Python Data Structures and Loops, Language Models in Python: Basic Chatbots. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Build rule-based and generative chatbots in Python.",
+      "summary": "Start with a small set of response rules and test several ways of phrasing a request. Compare the response selection process with a model that generates its replies.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Analyze Traffic Safety Data with Python Case Study",
       "url": "https://www.codecademy.com/learn/case-study-analyze-traffic-safety",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Analyze Traffic Safety Data with Python Case Study in a structured Codecademy course.",
-      "summary": "Study Analyze Traffic Safety Data with Python Case Study in a structured Codecademy course. The syllabus includes Analyze Traffic Safety Data with Python, What is Python?, Visualizing Time Series Data With Python. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Explore traffic safety records in a Python data analysis case study.",
+      "summary": "Inspect the available fields, group observations and compare patterns across categories. Check whether a change in the number of observations affects how you interpret a comparison.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Machine Learning: Introduction with Regression",
       "url": "https://www.codecademy.com/learn/machine-learning-introduction-with-regression",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Machine Learning: Introduction with Regression in a structured Codecademy course.",
-      "summary": "Study Machine Learning: Introduction with Regression in a structured Codecademy course. The syllabus includes Introduction to Machine Learning, Linear Regression in Python. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Use regression to connect input features with numerical predictions.",
+      "summary": "Fit a simple model to a dataset and compare its predictions with the observed values. Plot the errors to look for patterns a straight line cannot capture.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Machine Learning: Clustering with K-Means",
       "url": "https://www.codecademy.com/learn/machine-learning-clustering-with-k-means",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Machine Learning: Clustering with K-Means in a structured Codecademy course.",
-      "summary": "Study Machine Learning: Clustering with K-Means in a structured Codecademy course. The syllabus includes Scikit-Learn Tutorial: Python Machine Learning Model Building, Build a Machine Learning Model, Machine Learning/AI Engineer. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Group observations by similarity with the K-means algorithm.",
+      "summary": "Trace how points are assigned to centroids and how those centroids move after each assignment. Repeat the analysis with a different number of clusters and compare the groupings.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Analyze NFL Stats with Python Case Study",
       "url": "https://www.codecademy.com/learn/case-study-analyze-nfl-stats",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Analyze NFL Stats with Python Case Study in a structured Codecademy course.",
-      "summary": "Study Analyze NFL Stats with Python Case Study in a structured Codecademy course. The syllabus includes Analyze NFL Stats with Python, Using Docker and Kubernetes Together, Design a Custom Game with Generative AI. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Use Python to analyze a dataset of professional football statistics.",
+      "summary": "Choose a performance measure, compare it across groups and check how the result depends on the number of observations. Present the comparison using a table or plot.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Getting Started Off-Platform for Data Science",
       "url": "https://www.codecademy.com/learn/getting-started-off-platform-for-data-science",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Getting Started Off-Platform for Data Science in a structured Codecademy course.",
-      "summary": "Study Getting Started Off-Platform for Data Science in a structured Codecademy course. The syllabus includes What is data science?, What can you do with data science?, What kind of jobs use data science?. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Set up a local data science workflow with a terminal and Jupyter notebooks.",
+      "summary": "Navigate a project directory from the command line and open a notebook. Run cells that read data from a file, then restart the session to check that the analysis is reproducible.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Pass the Technical Interview with Python",
       "url": "https://www.codecademy.com/learn/paths/pass-the-technical-interview-with-python",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Pass the Technical Interview with Python in a structured Codecademy course.",
-      "summary": "Study Pass the Technical Interview with Python in a structured Codecademy course. The syllabus includes Welcome to Interview Prep in Python, Linear Data Structures, Nonlinear Data Structures. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Prepare for a technical interview by implementing data structures and algorithms in Python.",
+      "summary": "Connect each Python implementation to a problem it can solve. Explain the cost of an operation, then test whether changing the underlying representation improves the solution.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Build Python Web Apps with Django",
       "url": "https://www.codecademy.com/learn/paths/build-python-web-apps-with-django",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Build Python Web Apps with Django in a structured Codecademy course.",
-      "summary": "Study Build Python Web Apps with Django in a structured Codecademy course. The syllabus includes What is Python?, Learning Django Using Generative AI Help. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Build a web application with Python and Django.",
+      "summary": "Connect a URL pattern to a view, render data through a template and inspect the resulting page. Trace a request through the project to find where a new feature belongs.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Learn Recursion with Python",
       "url": "https://www.codecademy.com/learn/learn-recursion-python",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Learn Recursion with Python in a structured Codecademy course.",
-      "summary": "Study Learn Recursion with Python in a structured Codecademy course. The syllabus includes Recursion: Python, Functional Programming in Python, Java: Algorithms. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Write recursive Python functions and trace the calls they make.",
+      "summary": "Define a stopping condition and reduce the input at each step. Follow the stack for a small example and check how each return value contributes to the final answer.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Learn Intermediate Python 3: Functions, Namespaces, and Scope",
       "url": "https://www.codecademy.com/learn/learn-intermediate-python-3-functions-namespaces-and-scope",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Learn Intermediate Python 3: Functions, Namespaces, and Scope in a structured Codecademy course.",
-      "summary": "Study Learn Intermediate Python 3: Functions, Namespaces, and Scope in a structured Codecademy course. The syllabus includes Function Arguments, Functions Deep Dive, Python Lambda Functions Explained (With Examples). Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Work with function arguments, namespaces and scope in Python 3.",
+      "summary": "Experiment with a local name that also appears in an enclosing scope. Compare what the function reads and changes when a value is passed explicitly or captured from outside.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Engineer Neural Networks with PyTorch and Transformers",
       "url": "https://www.codecademy.com/learn/paths/engineer-neural-networks-with-py-torch-and-transformers",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Engineer Neural Networks with PyTorch and Transformers in a structured Codecademy course.",
-      "summary": "Study Engineer Neural Networks with PyTorch and Transformers in a structured Codecademy course. The syllabus includes Welcome to the Engineer Neural Networks Skill Path, Neural Network Architectures, Engineer Neural Networks Skill Path Next Steps. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Build neural networks with PyTorch and explore transformer models.",
+      "summary": "Trace a batch through a model, inspect its output and connect the loss to a training step. Compare a network you assemble with a transformer you adapt to a task.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Learn Advanced Python 3: Functional Programming",
       "url": "https://www.codecademy.com/learn/learn-advanced-python-3-functional-programming",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Learn Advanced Python 3: Functional Programming in a structured Codecademy course.",
-      "summary": "Study Learn Advanced Python 3: Functional Programming in a structured Codecademy course. The syllabus includes Functional Programming, Create Your Own Higher-Order Functions, Functional Programming in Python. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Apply functional programming techniques to Python 3 code.",
+      "summary": "Pass a function as an argument and compose operations over a collection. Compare the flow of data with a loop that updates a variable during each iteration.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Fundamental Math for Data Science",
       "url": "https://www.codecademy.com/learn/paths/fundamental-math-for-data-science",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Fundamental Math for Data Science in a structured Codecademy course.",
-      "summary": "Study Fundamental Math for Data Science in a structured Codecademy course. The syllabus includes Welcome to Fundamental Math for Data Science, Master Statistics with Python, Data and Programming Foundations for AI. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Use mathematical tools to understand data science methods.",
+      "summary": "Begin with descriptive statistics, then connect the behavior of a calculation to the data it represents. Check a small example by hand before scaling it to a dataset.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Build a Machine Learning Model",
       "url": "https://www.codecademy.com/learn/paths/machine-learning",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Build a Machine Learning Model in a structured Codecademy course.",
-      "summary": "Study Build a Machine Learning Model in a structured Codecademy course. The syllabus includes Introduction to Machine Learning, Supervised Machine Learning Cumulative Project, Scikit-Learn Tutorial: Python Machine Learning Model Building. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Build and evaluate a machine learning model.",
+      "summary": "Start with a prediction target and choose the features available at prediction time. Train a model on one part of a dataset and inspect the mistakes it makes on held-out observations.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Learn Intermediate Python 3: Object-Oriented Programming",
       "url": "https://www.codecademy.com/learn/learn-intermediate-python-3-object-oriented-programming",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Learn Intermediate Python 3: Object-Oriented Programming in a structured Codecademy course.",
-      "summary": "Study Learn Intermediate Python 3: Object-Oriented Programming in a structured Codecademy course. The syllabus includes Object-Oriented Programming, Why Object-Oriented Programming?, What is Python?. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Model related objects with Python classes and methods.",
+      "summary": "Define a class that maintains state across method calls. Create several instances and check which attributes they share and which values belong to only one object.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Analyze Data with Python",
       "url": "https://www.codecademy.com/learn/paths/analyze-data-with-python",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Analyze Data with Python in a structured Codecademy course.",
-      "summary": "Study Analyze Data with Python in a structured Codecademy course. The syllabus includes Welcome to the Analyze Data with Python Skill Path, NumPy: A Python Library for Statistics, Data Visualization with Matplotlib. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Analyze numerical and tabular data with Python.",
+      "summary": "Work through array operations in NumPy and use those skills to examine a dataset. Summarize a group of observations and present the result in a chart that answers a specific question.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Learn Advanced Python 3: Database Operations",
       "url": "https://www.codecademy.com/learn/learn-advanced-python-3-database-operations",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Learn Advanced Python 3: Database Operations in a structured Codecademy course.",
-      "summary": "Study Learn Advanced Python 3: Database Operations in a structured Codecademy course. The syllabus includes Database Operations, Analyzing Hotel Databases With Python, What is a Database? Complete Guide. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Connect Python code to a database and work with stored records.",
+      "summary": "Open a database connection, run a query and inspect the returned rows. Make a controlled update to a sample table and check when the change becomes visible in a later query.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Machine Learning: Artificial Intelligence Decision Making with Minimax",
       "url": "https://www.codecademy.com/learn/learn-the-basics-of-artificial-intelligence-with-minimax",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Machine Learning: Artificial Intelligence Decision Making with Minimax in a structured Codecademy course.",
-      "summary": "Study Machine Learning: Artificial Intelligence Decision Making with Minimax in a structured Codecademy course. The syllabus includes What are Neural Networks?, Building a Neural Network using PyTorch, Understanding Neural Networks and Their Components. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Use minimax to evaluate choices in a two-player game.",
+      "summary": "Draw a small game tree and assign scores to its final states. Propagate those scores through alternating turns to see how a strong opposing move changes the initial choice.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Learn Hardware Programming with CircuitPython",
       "url": "https://www.codecademy.com/learn/learn-circuitpython",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Learn Hardware Programming with CircuitPython in a structured Codecademy course.",
-      "summary": "Study Learn Hardware Programming with CircuitPython in a structured Codecademy course. Its syllabus organizes the material around programming languages. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Program electronic devices with CircuitPython.",
+      "summary": "Use the Circuit Playground examples to connect Python statements to physical inputs and outputs. Check the hardware requirements before trying a program that responds to a sensor.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Machine Learning: Perceptrons",
       "url": "https://www.codecademy.com/learn/machine-learning-perceptrons",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Machine Learning: Perceptrons in a structured Codecademy course.",
-      "summary": "Study Machine Learning: Perceptrons in a structured Codecademy course. The syllabus includes What are Neural Networks?, Understanding Neural Networks and Their Components, Long Short Term Memory Networks. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Study how a perceptron learns a decision boundary.",
+      "summary": "Compute a prediction from weighted inputs and compare it with a label. Trace a weight update after an incorrect prediction and examine the effect on the next example.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Analyze Taylor Swift Lyrics with Python Case Study",
       "url": "https://www.codecademy.com/learn/case-study-analyze-taylor-swift-lyrics",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Analyze Taylor Swift Lyrics with Python Case Study in a structured Codecademy course.",
-      "summary": "Study Analyze Taylor Swift Lyrics with Python Case Study in a structured Codecademy course. The syllabus includes Analyze Taylor Swift Lyrics, Analyze Taylor Swift Lyrics with Python, The Machine Learning Process: Look What Taylor Swift Made Me Do. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Analyze song lyrics as text data in a Python case study.",
+      "summary": "Prepare the text for analysis, count terms and compare patterns across groups of songs. Examine how normalization and differences in sample length affect the interpretation.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Master Statistics with Python",
       "url": "https://www.codecademy.com/learn/paths/master-statistics-with-python",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Master Statistics with Python in a structured Codecademy course.",
-      "summary": "Study Master Statistics with Python in a structured Codecademy course. The syllabus includes Fundamental Math for Data Science, Learn the Basics of Programming with Codecademy. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Choose statistical summaries and tests for different kinds of data.",
+      "summary": "Classify variables, inspect distributions and compare group summaries. Work through the assumptions behind a test and explain what its result says about the observations.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – OpenAI API Coding with Python",
       "url": "https://www.codecademy.com/learn/open-ai-api-coding-with-python",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study OpenAI API Coding with Python in a structured Codecademy course.",
-      "summary": "Study OpenAI API Coding with Python in a structured Codecademy course. The syllabus includes OpenAI API Coding in Python, OpenAI Python API: Recipe Blog, Why should I learn to use OpenAI API coding with Python?. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Use Python to send requests to the OpenAI API and read model responses.",
+      "summary": "Study the structure of a request and how the Python client represents a response. Separate the returned content from the accompanying metadata before using it in an application.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Learn Advanced Algorithms with Python: Hamiltonian Algorithms",
       "url": "https://www.codecademy.com/learn/learn-advanced-algorithms-with-python-hamiltonian-algorithms",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Learn Advanced Algorithms with Python: Hamiltonian Algorithms in a structured Codecademy course.",
-      "summary": "Study Learn Advanced Algorithms with Python: Hamiltonian Algorithms in a structured Codecademy course. The syllabus includes Hamiltonian Algorithms, Ridesharing Algorithms: Optimization and Iteration, What is DSA? Understanding Data Structures and Algorithms. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Implement searches for Hamiltonian paths and cycles in Python.",
+      "summary": "Track which vertices have been visited while extending a candidate route. Compare a path that reaches every vertex once with one that also has an edge back to its start.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Language Models in Python: Generative Chatbots",
       "url": "https://www.codecademy.com/learn/language-models-in-python-generative-chatbots",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Language Models in Python: Generative Chatbots in a structured Codecademy course.",
-      "summary": "Study Language Models in Python: Generative Chatbots in a structured Codecademy course. The syllabus includes Generative AI Chatbots in Python, Build Chatbots with Python, Language Models in Python: Basic Chatbots. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Build a generative chatbot with a Python language model workflow.",
+      "summary": "Represent a conversation as a sequence of messages and prepare the context for a response. Try a follow-up question and inspect how the previous exchange affects the reply.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Linear Regression in Python",
       "url": "https://www.codecademy.com/learn/linear-regression-mssp",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Linear Regression in Python in a structured Codecademy course.",
-      "summary": "Study Linear Regression in Python in a structured Codecademy course. Its syllabus organizes the material around programming languages. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Fit and interpret simple and multiple linear regression models in Python.",
+      "summary": "Compare a model using one explanatory variable with a model using several. Inspect coefficients and residuals to see how the added features change the predictions.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – How to Clean Data with Python",
       "url": "https://www.codecademy.com/learn/practical-data-cleaning",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study How to Clean Data with Python in a structured Codecademy course.",
-      "summary": "Study How to Clean Data with Python in a structured Codecademy course. The syllabus includes How to Clean Data with Python, Data Science Foundations. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Clean and reshape a dataset using Python.",
+      "summary": "Identify inconsistent column formats, duplicates and missing entries. Record how many observations each cleaning step changes so the final table can be checked against the input.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Learn Neural Network Architectures",
       "url": "https://www.codecademy.com/learn/learn-neural-network-architectures",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Learn Neural Network Architectures in a structured Codecademy course.",
-      "summary": "Study Learn Neural Network Architectures in a structured Codecademy course. The syllabus includes Introduction to Neural Network Architectures, Advanced Neural Network Architectures, What neural network architectures will I learn to build?. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Compare neural network architectures and how their layers process data.",
+      "summary": "Follow the dimensions of an example input through the layers of a network. Relate the structure of each layer to the patterns the model is designed to capture.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Learn Intermediate Python 3: Exceptions and Unit Testing",
       "url": "https://www.codecademy.com/learn/learn-intermediate-python-3-exceptions-and-unit-testing",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Learn Intermediate Python 3: Exceptions and Unit Testing in a structured Codecademy course.",
-      "summary": "Study Learn Intermediate Python 3: Exceptions and Unit Testing in a structured Codecademy course. The syllabus includes Learn Intermediate Python 3, Unit Test Development with Generative AI, Unit Testing with Generative AI Case Study. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Test Python 3 functions and handle exceptions.",
+      "summary": "Write a unit test for a normal result and another for an invalid argument. Check the exception raised by the function and how a caller can recover from that condition.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Learn Flask: Databases",
       "url": "https://www.codecademy.com/learn/learn-flask-databases",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Learn Flask: Databases in a structured Codecademy course.",
-      "summary": "Study Learn Flask: Databases in a structured Codecademy course. The syllabus includes Databases in Flask, Deploying a Simple Python Script With Flask, What is a Database? Complete Guide. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Use a database to persist information in a Flask application.",
+      "summary": "Connect a Flask route to a data model and query it to build a response. Create a record through the application and confirm that it remains available on the next request.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Data Visualization with Python: Seaborn",
       "url": "https://www.codecademy.com/learn/data-visualization-with-python-seaborn",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Data Visualization with Python: Seaborn in a structured Codecademy course.",
-      "summary": "Study Data Visualization with Python: Seaborn in a structured Codecademy course. The syllabus includes Visualize Data with Python, Intro to Data Visualization with Python. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Compare distributions and relationships using Seaborn in Python.",
+      "summary": "Map variables from a table to axes, colors and groups. Draw two views of the same data and decide which chart makes the comparison between groups easier to read.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Learn Advanced Python 3: Logging",
       "url": "https://www.codecademy.com/learn/learn-advanced-python-3-logging",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Learn Advanced Python 3: Logging in a structured Codecademy course.",
-      "summary": "Study Learn Advanced Python 3: Logging in a structured Codecademy course. The syllabus includes Exception & Error Handling in Python, What is Python?, Python Syntax Guide for Beginners. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Record and organize diagnostic messages with Python logging.",
+      "summary": "Choose severity levels for events in a script and configure where the records go. Test a change in the logging threshold to see which messages remain visible.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Build Python Web Apps with Flask",
       "url": "https://www.codecademy.com/learn/paths/build-python-web-apps-flask",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Build Python Web Apps with Flask in a structured Codecademy course.",
-      "summary": "Study Build Python Web Apps with Flask in a structured Codecademy course. The syllabus includes Introduction to Python, Introduction to Python Data Structures and Loops, Introduction to SQL and Databases for Back-End Web Apps. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Build a Python web application with Flask.",
+      "summary": "Map incoming requests to routes and assemble responses with templates. Add a form, handle submitted values and trace how data moves from a request to the resulting page.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Learn Advanced Algorithms and Data Structures with Python",
       "url": "https://www.codecademy.com/learn/learn-advanced-algorithms-and-data-structures",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Learn Advanced Algorithms and Data Structures with Python in a structured Codecademy course.",
-      "summary": "Study Learn Advanced Algorithms and Data Structures with Python in a structured Codecademy course. The syllabus includes String Searching Algorithms, Hamiltonian Algorithms, Rabin-Karp Algorithm Project. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Explore advanced data structures and algorithms in Python.",
+      "summary": "Start with a double-ended queue and compare the cost of adding or removing elements at either end. Apply the same reasoning to select a structure for a larger algorithm.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Pass the Technical Interview with JavaScript",
       "url": "https://www.codecademy.com/learn/paths/pass-the-technical-interview-with-javascript",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Pass the Technical Interview with JavaScript in a structured Codecademy course.",
-      "summary": "Study Pass the Technical Interview with JavaScript in a structured Codecademy course. The syllabus includes JavaScript Linear Data Structures, Nonlinear Data Structures, Sorting Algorithms. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "freemium"
+      "description": "Practice implementing and explaining interview algorithms in JavaScript.",
+      "summary": "Use JavaScript to model a data structure, trace its operations and discuss their running time. Rehearse how to walk an interviewer through an example and a boundary case.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Learn Intermediate Swift",
       "url": "https://www.codecademy.com/learn/learn-intermediate-swift",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Learn Intermediate Swift in a structured Codecademy course.",
-      "summary": "Study Learn Intermediate Swift in a structured Codecademy course. The syllabus includes Numero Uno Software Store, School Database, What is a Tuple in Swift? A Complete Guide. Work through the available projects and quizzes to apply the methods introduced in each section.",
-      "price": "free"
+      "description": "Explore optionals, enumerations and intermediate Swift features.",
+      "summary": "Represent related states with an enumeration and handle a value that may be absent. Use pattern matching to make each outcome explicit and test the missing-value branch.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "AI School",
@@ -3247,7 +3586,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study IBM AI Engineering Professional Certificate through the course materials published on Coursera.",
-      "summary": "Study IBM AI Engineering Professional Certificate through the course materials published on Coursera. The syllabus lists Machine Learning with Python: Build Real-World ML Models, What you'll learn, Skills you'll gain. Use the course materials and available assessment activities to apply the ideas covered in each section.",
+      "summary": "Work through machine learning and neural network courses before applying them in a capstone. Compare models using a common dataset and document the reasoning behind the selected approach.",
       "price": "freemium"
     },
     {
@@ -3292,7 +3631,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study Blockchain Specialization through the course materials published on Coursera.",
-      "summary": "Study Blockchain Specialization through the course materials published on Coursera. The sequence includes Blockchain Basics, What you'll learn. Follow the listed courses in order to build on the skills introduced in earlier modules.",
+      "summary": "Begin with how a blockchain records transactions, then examine what a smart contract can do. Follow an application across the contract and its user interface to see which state the network maintains.",
       "price": "freemium"
     },
     {
@@ -3320,7 +3659,11 @@
       "addedBy": "csbuddy",
       "description": "Study or practice Introduction to C++.",
       "summary": "Introduction to C++ provides short exercises or coding questions. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Building AI-Powered Material Generation for Omniverse With DGX Cloud",
@@ -3341,13 +3684,17 @@
       "price": "free"
     },
     {
-      "name": "Cypress Official Course - Best Documentation",
+      "name": "Real World Testing with Cypress",
       "url": "https://learn.cypress.io/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study or practice Cypress Official Course - Best Documentation.",
-      "summary": "Cypress Official Course - Best Documentation provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
-      "price": "free"
+      "description": "Learn end-to-end testing through Cypress lessons and application examples.",
+      "summary": "Start with a test for a web application, then check form behavior and navigation across pages. The course introduces custom commands and patterns for organizing longer user journeys. Follow the examples locally to see how a failing assertion describes a change in the application.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Accelerate Data Science Workflows with Zero Code Changes",
@@ -3382,7 +3729,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study IBM Data Science Professional Certificate through the course materials published on Coursera.",
-      "summary": "Study IBM Data Science Professional Certificate through the course materials published on Coursera. The syllabus lists What you'll learn, Skills you'll gain, Essential Tools for Data Scientists: Git, Jupyter & More. Use the course materials and available assessment activities to apply the ideas covered in each section.",
+      "summary": "Use Python, SQL and notebooks to gather and examine data, then fit a predictive model. The final project brings the analysis and its explanation together in a single case study.",
       "price": "freemium"
     },
     {
@@ -3395,12 +3742,12 @@
       "price": "free"
     },
     {
-      "name": "Coursera – Learn SQL Basic for Data Science Specialisation",
+      "name": "Coursera – Learn SQL Basics for Data Science Specialization",
       "url": "https://www.coursera.org/specializations/learn-sql-basics-data-science#about",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Learn SQL Basic for Data Science Specialisation through the course materials published on Coursera.",
-      "summary": "Study Learn SQL Basic for Data Science Specialisation through the course materials published on Coursera. The sequence includes SQL for Data Science, What you'll learn. Follow the listed courses in order to build on the skills introduced in earlier modules.",
+      "description": "Practice data analysis with SQL queries, grouped results and a capstone project.",
+      "summary": "Work through SQL queries that retrieve and summarize data. Use the results to investigate a question, compare groups and explain the assumptions behind a data analysis.",
       "price": "freemium"
     },
     {
@@ -3409,7 +3756,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study Deep Learning Specialization through the course materials published on Coursera.",
-      "summary": "Study Deep Learning Specialization through the course materials published on Coursera. The sequence includes Neural Networks and Deep Learning, What you'll learn. Follow the listed courses in order to build on the skills introduced in earlier modules.",
+      "summary": "Start with neural network fundamentals and explore how training choices affect the results. Compare architectures designed for images with models that process sequences.",
       "price": "freemium"
     },
     {
@@ -3525,18 +3872,26 @@
       "url": "https://www.codecademy.com/learn/learn-angularjs",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study or practice Learn AngularJS 1.X.",
-      "summary": "Codecademy – Learn AngularJS 1.X provides short exercises or coding questions. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
-      "price": "freemium"
+      "description": "Build a small application in the AngularJS 1.x framework.",
+      "summary": "Use directives and data binding to connect a view to application state. The examples target the original AngularJS framework and are useful when maintaining an existing 1.x codebase.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codecademy – Learn D3",
       "url": "https://www.codecademy.com/learn/learn-d3",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study or practice Learn D3.",
-      "summary": "Codecademy – Learn D3 provides short exercises or coding questions. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
-      "price": "freemium"
+      "description": "Create data-driven web graphics with D3 and JavaScript.",
+      "summary": "Bind an input dataset to elements in a document and map numerical values to visual properties. Change the data and inspect which elements need to be created, updated or removed.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Introduction to JQuery",
@@ -3643,7 +3998,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study Machine Learning Specialization through the course materials published on Coursera.",
-      "summary": "Study Machine Learning Specialization through the course materials published on Coursera. The sequence includes Supervised Machine Learning: Regression and Classification, What you'll learn. Follow the listed courses in order to build on the skills introduced in earlier modules.",
+      "summary": "Begin with regression and classification, then examine neural networks and unsupervised learning. Practice choosing evaluation methods that fit each prediction task.",
       "price": "freemium"
     },
     {
@@ -3787,7 +4142,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study Introduction to Scripting in Python Specialization through the course materials published on Coursera.",
-      "summary": "Study Introduction to Scripting in Python Specialization through the course materials published on Coursera. The sequence includes Python Programming Essentials, What you'll learn. Follow the listed courses in order to build on the skills introduced in earlier modules.",
+      "summary": "Build up a Python script from expressions, functions and collections. Use strings and file operations to turn a text input into records you can inspect and summarize.",
       "price": "freemium"
     },
     {
@@ -3966,9 +4321,13 @@
       "url": "https://www.codecademy.com/learn/create-a-professional-website-with-velo-by-wix",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study or practice Create a Professional Website with Velo by Wix.",
-      "summary": "Codecademy – Create a Professional Website with Velo by Wix provides short exercises or coding questions. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
-      "price": "freemium"
+      "description": "Add interactive behavior to a Wix site with Velo.",
+      "summary": "Connect JavaScript to a page element and handle an interaction. Use the site preview to check whether a change in application data is reflected in the visible page.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Full Stack Foundations",
@@ -3994,7 +4353,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study Building Data Visualization Tools through the course materials published on Coursera.",
-      "summary": "Study Building Data Visualization Tools through the course materials published on Coursera. The syllabus lists Welcome to Building Data Visualization Tools, What's included, Plotting with ggplot2. Use the course materials and available assessment activities to apply the ideas covered in each section.",
+      "summary": "Study Building Data Visualization Tools through the course materials published on Coursera. The syllabus lists Welcome to Building Data Visualization Tools, Plotting with ggplot2.",
       "price": "freemium"
     },
     {
@@ -4003,7 +4362,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study Business Data Visualization through the course materials published on Coursera.",
-      "summary": "Study Business Data Visualization through the course materials published on Coursera. The syllabus lists Data visualization, What's included, Interpreting data visualizations. Use the course materials and available assessment activities to apply the ideas covered in each section.",
+      "summary": "Study Business Data Visualization through the course materials published on Coursera. The syllabus lists Data visualization, Interpreting data visualizations.",
       "price": "freemium"
     },
     {
@@ -4012,7 +4371,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study Data Visualization Best Practices through the course materials published on Coursera.",
-      "summary": "Study Data Visualization Best Practices through the course materials published on Coursera. The syllabus lists Visualization Fundamentals, What's included, Design Principles for Effective Visualizations. Use the course materials and available assessment activities to apply the ideas covered in each section.",
+      "summary": "Study Data Visualization Best Practices through the course materials published on Coursera. The syllabus lists Visualization Fundamentals, Design Principles for Effective Visualizations.",
       "price": "freemium"
     },
     {
@@ -4021,7 +4380,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study Impactful Data Visualization through the course materials published on Coursera.",
-      "summary": "Study Impactful Data Visualization through the course materials published on Coursera. The syllabus lists Introduction, What's included, Representing Quantities Truthfully. Use the course materials and available assessment activities to apply the ideas covered in each section.",
+      "summary": "Study Impactful Data Visualization through the course materials published on Coursera. The syllabus lists Introduction, Representing Quantities Truthfully.",
       "price": "freemium"
     },
     {
@@ -4029,18 +4388,18 @@
       "url": "https://www.coursera.org/learn/learn-python-1",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Learn Python: 1 through the course materials published on Coursera.",
-      "summary": "Study Learn Python: 1 through the course materials published on Coursera. The syllabus lists Learn Python, Part 01, What's included, Learn Python: 3. Use the course materials and available assessment activities to apply the ideas covered in each section.",
-      "price": "free"
+      "description": "Practice Python variables, data types, string operations and simple calculations.",
+      "summary": "Start with the values a Python program can store and how basic operators combine them. Change the type of one input and inspect the difference between text concatenation and numeric addition.",
+      "price": "freemium"
     },
     {
       "name": "Coursera – Learn Python: 2",
       "url": "https://www.coursera.org/learn/learn-python-2",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Learn Python: 2 through the course materials published on Coursera.",
-      "summary": "Study Learn Python: 2 through the course materials published on Coursera. The syllabus lists Learn Python, Part 02, What's included, Learn Python: 3. Use the course materials and available assessment activities to apply the ideas covered in each section.",
-      "price": "free"
+      "description": "Combine Python functions, conditional statements and loops.",
+      "summary": "Define a function that receives arguments and returns a result. Use a condition inside a loop and trace how the output changes as each value passes through the function.",
+      "price": "freemium"
     },
     {
       "name": "Coursera – Deep Learning for AI Part 2",
@@ -4048,7 +4407,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study Deep Learning for AI Part 2 through the course materials published on Coursera.",
-      "summary": "Study Deep Learning for AI Part 2 through the course materials published on Coursera. The syllabus lists Autoregressive Models, What's included, Diffusion Models. Use the course materials and available assessment activities to apply the ideas covered in each section.",
+      "summary": "Study Deep Learning for AI Part 2 through the course materials published on Coursera. The syllabus lists Autoregressive Models, Diffusion Models.",
       "price": "freemium"
     },
     {
@@ -4057,7 +4416,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study C++: Algorithms through the course materials published on Coursera.",
-      "summary": "Study C++: Algorithms through the course materials published on Coursera. The syllabus lists Introduction to Algorithms and Complexity Analysis, What's included, Algorithm Design Techniques. Use the course materials and available assessment activities to apply the ideas covered in each section.",
+      "summary": "Study C++: Algorithms through the course materials published on Coursera. The syllabus lists Introduction to Algorithms and Complexity Analysis, Algorithm Design Techniques.",
       "price": "freemium"
     },
     {
@@ -4066,7 +4425,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study Java: Algorithms through the course materials published on Coursera.",
-      "summary": "Study Java: Algorithms through the course materials published on Coursera. The syllabus lists Introduction to Algorithms and Complexity Analysis, What's included, Algorithm Design Techniques. Use the course materials and available assessment activities to apply the ideas covered in each section.",
+      "summary": "Study Java: Algorithms through the course materials published on Coursera. The syllabus lists Introduction to Algorithms and Complexity Analysis, Algorithm Design Techniques.",
       "price": "freemium"
     }
   ]

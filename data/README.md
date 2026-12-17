@@ -11,6 +11,8 @@ Follow the [editorial workflow](../docs/editorial-workflow.md) to review a candi
 - [Resource moves](resource-moves.json) keep detail redirects, saved links and announcement history consistent.
 - [Catalog settings](catalog-settings/) control [editorial priority](catalog-settings/editorial-priority.json), the preferred publication category, shared ranking hosts, brand names, preview rules, video platforms, study guides, [publisher reading links](catalog-settings/reading.json) and learning formats. Rebuild the affected web or worker image after editing these files.
 
+[Resource attributes](catalog-settings/resource-facts.json) are keyed by the exact catalog URL. Account requirements need a dated access check with status `reviewed` in each listing. Use the [editorial guide](../docs/editorial-workflow.md#maintain-search-attributes) for levels, setup, access and other filters.
+
 ## Edit a resource
 
 [Personal Blogs](resources/articles-research/topics/personal-blogs/) is a topic group. Its [index](resources/articles-research/topics/personal-blogs/index.json) follows the [group schema](schemas/topic-group.json). The other JSON files are subtopics, each with its own resources. Use the [subject guide](../docs/editorial-workflow.md#classify-a-personal-blog) to place a blog in one file and preserve its URL and original timestamp when moving it.

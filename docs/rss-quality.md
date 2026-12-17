@@ -6,6 +6,8 @@ For a change that also affects a course, lab, video, topic or saved resource, fo
 
 For copyright, byline or distribution requests, [contact the maintainer privately](https://csbuddy.dev/copyright). See the [publisher guide](https://csbuddy.dev/publishers) and [operator workflow](publisher-requests.md). Keep private correspondence out of issues.
 
+If an article appears in **All** with filters cleared and disappears only in Following or Saved posts, [report a profile problem](https://github.com/sametcn99/computer-science-resources/issues/new?template=profile.yml). For OPML transfers, [report a backup problem](https://github.com/sametcn99/computer-science-resources/issues/new?template=backup.yml) without attaching the subscription list.
+
 ## Choose a report
 
 | What you noticed | GitHub issue form |
@@ -75,3 +77,7 @@ bun run check:rss
 ```
 
 Link the issue in the pull request. Include the rule you changed, before and after results for both examples, and any other sources affected. Identify local results separately from live observations. After rollout, recheck the public reader following a successful refresh. If a useful post disappears, narrow or revert the rule and repeat the checks. See [worker operations](maintenance.md#rss-reader) for reload and deployment behavior.
+
+## Checking followed publishers
+
+Open Profile → Following. Compare the last successful fetch, if available, with the latest visible article. A quiet blog may be healthy. Check whether a publisher is snoozed, then select **Load earlier posts** to look farther back. A match may be outside the current feed window. Check Settings for title mutes and language preferences, then compare with the unfiltered RSS feed. Following preferences do not affect worker ingestion or delivery.

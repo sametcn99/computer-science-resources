@@ -7,6 +7,7 @@ body:
   - type: markdown
     attributes:
       value: |
+        If the public article is correct and only **Following** or **Saved posts** is affected, use the [profile form](https://github.com/sametcn99/computer-science-resources/issues/new?template=profile.yml). Never attach personal feed lists or backups.
         Use this form for individual articles. For a course description or catalog preview, [correct the listing](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml).
         Keep tokens, signed links, personal feeds and webhook URLs private. [Report harmful destinations privately](https://github.com/sametcn99/computer-science-resources/security/advisories/new).
   - type: input
@@ -27,6 +28,7 @@ body:
         - The publication date is incorrect
         - The article link is broken or points to the wrong page
         - The title or summary is missing, garbled or contains markup
+        - Incorrect author or byline
         - A tag or discussion link is missing or incorrect
         - Other article detail
     validations:
@@ -42,7 +44,7 @@ body:
     id: observed
     attributes:
       label: What does CSBuddy show?
-      description: Quote only the short fragment needed to show the problem. For dates, include the timezone if known.
+      description: Some publishers limit excerpts. Say where the text was visible and quote only the short fragment needed. For dates, include the timezone if known.
     validations:
       required: true
   - type: textarea

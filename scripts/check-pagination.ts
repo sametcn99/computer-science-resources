@@ -1,5 +1,7 @@
 import { expect } from 'bun:test'
-import { all, legacyPages, pages } from '../web/app/catalog'
+import { facets } from '../shared/catalog-facets'
+import { validFacets } from '../shared/resource-facets'
+import { all, legacyPages, pages, summaries } from '../web/app/catalog'
 import { pageSize, type Entry } from '../web/app/shared'
 import { maxPageRows, sourcePage, sourceRuns } from '../shared/source-runs'
 import type { Post } from '../shared/rss/posts'
@@ -53,8 +55,31 @@ for (const [path, { collection, page }] of pages) {
   const data = await get(catalog + new URLSearchParams({ collection: path, page: '2' }))
   const offset = collection.rows.length > pageSize ? pageSize : 0
   expect(data.total).toBe(collection.rows.length)
-  expect(data.rows).toEqual(collection.rows.slice(offset, offset + pageSize))
+  expect(data.rows).toEqual(
+    collection.rows.slice(offset, offset + pageSize).map((r) => ({
+      ...r,
+      labels: facets(r, summaries.get(r.url))
+    }))
+  )
 }
+const available: string[] = await get(catalog + 'mode=facets')
+expect(available.length).toBe(new Set(available).size)
+expect(available.every((tag) => validFacets.has(tag))).toBeTrue()
+expect(available).toContain('Browser')
+const scopedTags: string[] = await get(
+  catalog +
+    new URLSearchParams({ mode: 'facets', collection: '/resources/interactive/sql-practice' })
+)
+expect(scopedTags.toSorted()).toEqual(
+  [
+    ...new Set(
+      pages
+        .get('/resources/interactive/sql-practice')!
+        .collection.rows.flatMap((row) => facets(row, summaries.get(row.url)))
+    )
+  ].sort()
+)
+await get(catalog + 'tag=unknown', 400)
 // Virtual runs remain whole. Numbered stacks use page-local run lengths.
 for (const scope of [
   '/resources/interactive/coding-exercises',

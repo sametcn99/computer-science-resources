@@ -2,10 +2,11 @@
 
 Run the commands defined in [package.json](../package.json) from the repository root. Choose checks according to the data or service involved.
 
-Batch imports check that all listings of a URL agree on the original contributor, issue and optional `productRelated` and `productRelatedFeed` values. For batch imports, target an existing topic file or subtopic file by its full path key. See [importing resources](../docs/maintenance.md#import-several-resources) for examples.
+Batch imports check that all listings of a URL agree on the price, access check, original contributor, issue and optional `productRelated` and `productRelatedFeed` values. For batch imports, target an existing topic file or subtopic file by its full path key. See [importing resources](../docs/maintenance.md#import-several-resources) for examples.
 
 | Task | Command | Setup |
 | --- | --- | --- |
+| Check GitHub issue forms, prefilled links and backup choices | `bun run check:forms` | [Local forms](../.github/ISSUE_TEMPLATE/) |
 | Validate editorial data, RSS settings and generated schemas | `bun run validate` | Local [catalog](../data/README.md) |
 | Regenerate RSS editor schemas | `bun run schemas:rss` | [RSS format definitions](../data/rss/README.md) |
 | Assess cached crawler rules offline | `bun run audit:crawler` | [Inventory](crawler-impact.ts) |

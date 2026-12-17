@@ -10,18 +10,26 @@
       "url": "https://interviewing.io/",
       "addedAt": "2026-05-16T21:47:34Z",
       "addedBy": "csbuddy",
-      "description": "Free anonymous technical interview practice with real engineers.",
-      "summary": "Interviewing.io offers anonymous mock technical interviews with engineers. Candidates explain their approach, write code and respond to follow-up questions in a live session. The interviewer’s feedback helps candidates identify where their reasoning became hard to follow or their implementation fell short.",
-      "price": "free"
+      "description": "Rehearse an anonymous, paid technical interview with a software engineer.",
+      "summary": "Interviewing.io offers live mock interviews with engineers for a fee. Candidates explain an approach, write code and respond to follow-up questions while remaining anonymous to their interviewer. Review the feedback to see where a solution or explanation broke down. Automated practice is a separate option.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Pramp",
       "url": "https://www.pramp.com/",
       "addedAt": "2026-05-16T21:47:34Z",
       "addedBy": "csbuddy",
-      "description": "Free peer-to-peer mock interviews for technical questions.",
-      "summary": "Pramp pairs candidates for practice interviews in algorithms, system design, frontend, product, data science, and behavioral topics. Participants alternate between interviewer and candidate, working through a prompt in a shared video session. This peer format is a good fit for job seekers who want realistic practice and are willing to coach a partner in return.",
-      "price": "free"
+      "description": "Practice technical interviews with peers on Aced, which now hosts Pramp sessions.",
+      "summary": "Pramp directs new sessions to Aced Practice. Partners take turns as candidate and interviewer, working through a coding or system design prompt before exchanging feedback. Free accounts receive a monthly allowance of practice credits. A paid membership removes the limit on peer interviews.",
+      "price": "freemium",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "HackerRank Interview Prep",
@@ -87,7 +95,7 @@
       "price": "free",
       "accessCheck": {
         "status": "unconfirmed",
-        "date": "2026-12-12"
+        "date": "2026-12-17"
       }
     },
     {
@@ -161,8 +169,12 @@
       "addedAt": "2026-06-18T16:22:28Z",
       "addedBy": "csbuddy",
       "description": "Complete multi-month study plan to become a software engineer at a major tech company.",
-      "summary": "Coding Interview University is a long-form study checklist for aspiring software engineers, linking courses, readings, videos, exercises, and projects across computer science. Learners work through subjects such as data structures, algorithms, and systems over several months. It is best for self-directed candidates who want broad foundations and are ready to sustain a substantial plan.",
-      "price": "free"
+      "summary": "Coding Interview University is a long-form study checklist for aspiring software engineers, linking courses, readings, videos, exercises, and projects across computer science. Learners work through subjects such as data structures, algorithms, and systems over several months. Choose a topic, check your understanding with the linked exercises and adjust the schedule to fit your preparation time.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Front End Interview Handbook",
@@ -216,7 +228,11 @@
       "addedBy": "csbuddy",
       "description": "Free LeetCode solutions NeetCode 150 list and a structured roadmap for interview prep.",
       "summary": "NeetCode presents interview practice as curated problems, courses, assessments, and head-to-head challenges. Topic-based tracks help learners study patterns in sequence, while the wider question collection supports continued review. Software engineering applicants can use it to build a consistent routine instead of selecting unrelated questions one by one.",
-      "price": "freemium"
+      "price": "freemium",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Structy",
@@ -229,7 +245,7 @@
     },
     {
       "name": "Byte by Byte",
-      "url": "http://www.byte-by-byte.com/",
+      "url": "https://www.byte-by-byte.com/",
       "addedAt": "2026-06-18T16:22:28Z",
       "addedBy": "csbuddy",
       "description": "Coding interview prep strategies and practice problems by a former Google engineer.",
@@ -756,7 +772,11 @@
       "addedBy": "csbuddy",
       "description": "Rehearse technical interview questions with coding exercises organized for assessment preparation.",
       "summary": "Codility Coding Challenges Practice provides learning material on coding exercises organized for assessment preparation. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "unconfirmed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "NumPy Interview Preparation",
@@ -1466,8 +1486,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with Interview Questions Categories.",
-      "summary": "Prepare for technical interviews with Interview Questions Categories. Work through the 228 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with Interview Questions Categories. Work through the 228 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SkillVeris – Database Interview Questions",
@@ -1475,8 +1499,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with Database Interview Questions.",
-      "summary": "Prepare for technical interviews with Database Interview Questions. Work through the 228 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with Database Interview Questions. Work through the 228 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SkillVeris – Data Structures & Algorithms Interview Questions",
@@ -1484,8 +1512,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with Data Structures & Algorithms Interview Questions.",
-      "summary": "Prepare for technical interviews with Data Structures & Algorithms Interview Questions. Work through the 234 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with Data Structures & Algorithms Interview Questions. Work through the 234 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SkillVeris – Object Oriented Programming Interview Questions",
@@ -1493,8 +1525,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with Object Oriented Programming Interview Questions.",
-      "summary": "Prepare for technical interviews with Object Oriented Programming Interview Questions. Work through the 226 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with Object Oriented Programming Interview Questions. Work through the 226 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SkillVeris – Aptitude Interview Questions",
@@ -1502,8 +1538,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with Aptitude Interview Questions.",
-      "summary": "Prepare for technical interviews with Aptitude Interview Questions. Work through the 225 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with Aptitude Interview Questions. Work through the 225 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SkillVeris – Operating Systems Interview Questions",
@@ -1511,8 +1551,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with Operating Systems Interview Questions.",
-      "summary": "Prepare for technical interviews with Operating Systems Interview Questions. Work through the 234 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with Operating Systems Interview Questions. Work through the 234 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SkillVeris – Computer Networks Interview Questions",
@@ -1520,8 +1564,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with Computer Networks Interview Questions.",
-      "summary": "Prepare for technical interviews with Computer Networks Interview Questions. Work through the 234 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with Computer Networks Interview Questions. Work through the 234 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SkillVeris – System Design Interview Questions",
@@ -1529,8 +1577,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with System Design Interview Questions.",
-      "summary": "Prepare for technical interviews with System Design Interview Questions. Work through the 231 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with System Design Interview Questions. Work through the 231 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SkillVeris – Web Development Interview Questions",
@@ -1538,8 +1590,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with Web Development Interview Questions.",
-      "summary": "Prepare for technical interviews with Web Development Interview Questions. Work through the 224 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with Web Development Interview Questions. Work through the 224 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SkillVeris – DevOps Interview Questions",
@@ -1547,8 +1603,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with DevOps Interview Questions.",
-      "summary": "Prepare for technical interviews with DevOps Interview Questions. Work through the 232 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with DevOps Interview Questions. Work through the 232 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SkillVeris – React Interview Questions",
@@ -1556,8 +1616,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with React Interview Questions.",
-      "summary": "Prepare for technical interviews with React Interview Questions. Work through the 74 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with React Interview Questions. Work through the 74 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SkillVeris – JavaScript Interview Questions",
@@ -1565,8 +1629,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with JavaScript Interview Questions.",
-      "summary": "Prepare for technical interviews with JavaScript Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with JavaScript Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SkillVeris – Python Interview Questions",
@@ -1574,8 +1642,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with Python Interview Questions.",
-      "summary": "Prepare for technical interviews with Python Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with Python Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SkillVeris – Java Interview Questions",
@@ -1583,8 +1655,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with Java Interview Questions.",
-      "summary": "Prepare for technical interviews with Java Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with Java Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SkillVeris – Node.js Interview Questions",
@@ -1592,8 +1668,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with Node.js Interview Questions.",
-      "summary": "Prepare for technical interviews with Node.js Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with Node.js Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SkillVeris – TypeScript Interview Questions",
@@ -1601,8 +1681,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with TypeScript Interview Questions.",
-      "summary": "Prepare for technical interviews with TypeScript Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with TypeScript Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SkillVeris – SQL Interview Questions",
@@ -1610,8 +1694,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with SQL Interview Questions.",
-      "summary": "Prepare for technical interviews with SQL Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with SQL Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SkillVeris – Machine Learning Interview Questions",
@@ -1619,8 +1707,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with Machine Learning Interview Questions.",
-      "summary": "Prepare for technical interviews with Machine Learning Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with Machine Learning Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SkillVeris – AWS Interview Questions",
@@ -1628,8 +1720,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with AWS Interview Questions.",
-      "summary": "Prepare for technical interviews with AWS Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with AWS Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SkillVeris – HTML & CSS Interview Questions",
@@ -1637,8 +1733,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with HTML & CSS Interview Questions.",
-      "summary": "Prepare for technical interviews with HTML & CSS Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with HTML & CSS Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SkillVeris – Docker Interview Questions",
@@ -1646,8 +1746,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with Docker Interview Questions.",
-      "summary": "Prepare for technical interviews with Docker Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with Docker Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SkillVeris – Kubernetes Interview Questions",
@@ -1655,8 +1759,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with Kubernetes Interview Questions.",
-      "summary": "Prepare for technical interviews with Kubernetes Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with Kubernetes Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SkillVeris – Git Interview Questions",
@@ -1664,8 +1772,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with Git Interview Questions.",
-      "summary": "Prepare for technical interviews with Git Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with Git Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SkillVeris – MongoDB Interview Questions",
@@ -1673,8 +1785,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with MongoDB Interview Questions.",
-      "summary": "Prepare for technical interviews with MongoDB Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with MongoDB Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SkillVeris – GraphQL Interview Questions",
@@ -1682,8 +1798,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with GraphQL Interview Questions.",
-      "summary": "Prepare for technical interviews with GraphQL Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with GraphQL Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SkillVeris – Angular Interview Questions",
@@ -1691,8 +1811,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with Angular Interview Questions.",
-      "summary": "Prepare for technical interviews with Angular Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with Angular Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SkillVeris – Go (Golang) Interview Questions",
@@ -1700,8 +1824,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with Go (Golang) Interview Questions.",
-      "summary": "Prepare for technical interviews with Go (Golang) Interview Questions. Work through the 73 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with Go (Golang) Interview Questions. Work through the 73 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SkillVeris – C# Interview Questions",
@@ -1709,8 +1837,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with C# Interview Questions.",
-      "summary": "Prepare for technical interviews with C# Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with C# Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SkillVeris – Spring Boot Interview Questions",
@@ -1718,8 +1850,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with Spring Boot Interview Questions.",
-      "summary": "Prepare for technical interviews with Spring Boot Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with Spring Boot Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SkillVeris – Rust Interview Questions",
@@ -1727,8 +1863,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with Rust Interview Questions.",
-      "summary": "Prepare for technical interviews with Rust Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with Rust Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SkillVeris – Vue.js Interview Questions",
@@ -1736,8 +1876,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with Vue.js Interview Questions.",
-      "summary": "Prepare for technical interviews with Vue.js Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with Vue.js Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SkillVeris – Linux Interview Questions",
@@ -1745,8 +1889,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with Linux Interview Questions.",
-      "summary": "Prepare for technical interviews with Linux Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
-      "price": "free"
+      "summary": "Prepare for technical interviews with Linux Interview Questions. Work through the 61 written questions and compare your reasoning with the available explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SQL Interview Questions",
@@ -1844,7 +1992,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with FRONTEND MACHINE CODING DECODED.",
-      "summary": "Prepare for technical interviews with FRONTEND MACHINE CODING DECODED. Work through the 107 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
+      "summary": "Prepare for technical interviews with FRONTEND MACHINE CODING DECODED. Work through the 107 written questions and compare your reasoning with the available explanations.",
       "price": "free"
     },
     {
@@ -1889,7 +2037,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with JAVASCRIPT CODING DECODED.",
-      "summary": "Prepare for technical interviews with JAVASCRIPT CODING DECODED. Work through the 154 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
+      "summary": "Prepare for technical interviews with JAVASCRIPT CODING DECODED. Work through the 154 written questions and compare your reasoning with the available explanations.",
       "price": "free"
     },
     {
@@ -2141,7 +2289,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with Top 30 JavaScript Interview Questions for 2025: Ace Your Interviews with Practical Skills.",
-      "summary": "Prepare for technical interviews with Top 30 JavaScript Interview Questions for 2025: Ace Your Interviews with Practical Skills. Work through the 30 written questions and compare your reasoning with the available explanations. Use the examples to identify concepts you need to revisit.",
+      "summary": "Prepare for technical interviews with Top 30 JavaScript Interview Questions for 2025: Ace Your Interviews with Practical Skills. Work through the 30 written questions and compare your reasoning with the available explanations.",
       "price": "free"
     },
     {
@@ -2176,9 +2324,13 @@
       "url": "https://techbeamers.com/latest-php-interview-questions-answers/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Prepare for technical interviews with Latest PHP Interview Questions for Quick Preparation.",
-      "summary": "Prepare for technical interviews with Latest PHP Interview Questions for Quick Preparation. Topics in the written questions include PHP, web. Answer the prompts aloud or in code and use the material to check the reasoning you would share with an interviewer.",
-      "price": "free"
+      "description": "Review PHP interview questions and explanations from TechBeamers.",
+      "summary": "Read a PHP question, write down how you expect a short example to behave and compare your answer with the explanation. The article begins with introductory concepts and can help you identify gaps to revisit before an interview.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Python Interview Questions: Mastering Technical Interviews",

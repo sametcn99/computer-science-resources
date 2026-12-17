@@ -1,6 +1,18 @@
+import { validFacets } from '../../../shared/resource-facets'
 import { maxQuery, queryHint } from '../../../shared/search'
 import { maxSources, maxTopics } from '../rss/filters'
-import { rssTopic, array, choice, integer, object, ref, text, nullableText, url } from './models'
+import {
+  rssTopic,
+  array,
+  choice,
+  integer,
+  object,
+  ref,
+  text,
+  nullableText,
+  nullableInt,
+  url
+} from './models'
 import {
   bad,
   content,
@@ -230,6 +242,77 @@ export const dataPaths = {
       }
     )
   },
+  '/profile/index.json': {
+    get: operation(
+      'RSS reader',
+      'listProfilePublishers',
+      'Read the public publisher directory and refresh status',
+      array(
+        object(
+          {
+            name: text,
+            url,
+            topic: text,
+            feed: url,
+            latest: text,
+            checked: nullableInt,
+            success: nullableInt,
+            failures: nullableInt
+          },
+          ['name', 'url', 'topic']
+        )
+      ),
+      [],
+      { description: 'Publisher metadata only. The browser matches the local list of follows.' }
+    )
+  },
+  '/profile/library.json': {
+    get: operation(
+      'Archive views',
+      'listCollectionResources',
+      'Browse the public resource directory for collections',
+      array(object({ name: text, url, slug: text, price: text, topic: text, labels: array(text) })),
+      [],
+      {
+        description:
+          'The same catalog is returned to every reader. No personal collection contents are available.'
+      }
+    )
+  },
+  '/profile/posts.json': {
+    get: operation(
+      'RSS reader',
+      'getProfilePostWindow',
+      'Read a chronological window of public posts',
+      object({
+        version: text,
+        updated: text,
+        next: nullableInt,
+        rows: {
+          ...array({
+            allOf: [
+              ref('Post'),
+              object({ tags: array(text), language: text, domain: text, key: text })
+            ]
+          }),
+          maxItems: 72
+        }
+      }),
+      [
+        parameter('version', text, 'Publication version from the previous window.'),
+        parameter(
+          'after',
+          { ...integer, minimum: 0 },
+          'Copy the next cursor from the previous response.'
+        )
+      ],
+      {
+        errors: { ...bad, ...stale },
+        description:
+          'Follows and reading preferences are applied locally. Restart on status 409. An empty slice can have a continuation cursor.'
+      }
+    )
+  },
   '/collection-search.json': {
     get: operation(
       'Archive views',
@@ -238,6 +321,7 @@ export const dataPaths = {
       {
         anyOf: [
           ref('CatalogRows'),
+          array(choice(...validFacets)),
           object({ version: nullableText }),
           object({ rows: array(ref('Entry')) }),
           listOfPairs(integer, url),
@@ -247,6 +331,11 @@ export const dataPaths = {
       [
         collection,
         query,
+        parameter(
+          'tag',
+          { ...array(choice(...validFacets)), maxItems: 16 },
+          'Repeat to require all selected learning attributes.'
+        ),
         parameter('price', choice('all', 'free', 'freemium', 'paid'), 'Access price filter.'),
         parameter(
           'sort',
@@ -256,8 +345,8 @@ export const dataPaths = {
         page,
         parameter(
           'mode',
-          choice('ranking', 'stacked', 'keys', 'runs'),
-          'Omit for a flat page. stacked returns up to 24 positions and 96 resources per page. Use pageCount for navigation, slots for total group count and stacks for collapsed groups. ranking returns the current ranking version, keys returns ID/URL pairs and runs gives the start index and length of each source group.'
+          choice('ranking', 'stacked', 'keys', 'runs', 'facets'),
+          'Omit for a flat page. facets lists available tags for the collection. stacked returns up to 24 positions and 96 resources per page. Use pageCount for navigation, slots for total group count and stacks for collapsed groups. ranking returns the current ranking version, keys returns ID/URL pairs and runs gives the start index and length of each source group.'
         ),
         parameter(
           'rank',
@@ -306,7 +395,7 @@ export const dataPaths = {
         parameter(
           'resources',
           choice('1'),
-          'Include groups of resource URLs with active posts. The first URL is the RSS source filter, followed by aliases sharing its feed.'
+          'Include groups of resource URLs with active posts. The first URL is the RSS source filter, followed by aliases sharing its feed. The followable array lists catalog URLs with a pinned or successfully fetched feed, even without recent posts.'
         )
       ],
       { description: 'An empty feed has count 0, version "empty" and an empty updated timestamp.' }

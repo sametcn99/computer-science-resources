@@ -13,7 +13,11 @@
       "description": "Interactive SQL tutorials and exercises.",
       "summary": "SQLZoo’s tutorial starts with simple SELECT questions, then uses tables such as World and movie data to introduce filtering, joins, and aggregation. Type a query, compare its result with the exercise target, and move on when it works. The sequence gives SQL beginners a hands-on path through common query patterns.",
       "price": "free",
-      "exercise": "Before running a JOIN, predict the row count. Find a key that occurs more than once and explain how it changes your prediction."
+      "exercise": "Before running a JOIN, predict the row count. Find a key that occurs more than once and explain how it changes your prediction.",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Select Star SQL",
@@ -23,7 +27,11 @@
       "description": "Free SQL tutorial based on real datasets.",
       "summary": "Select Star SQL teaches analysis through an interactive book built around real datasets. Each project starts with a question readers investigate by writing queries. Beginners can see how changing a filter or grouping the results differently changes the conclusion they draw from the data.",
       "price": "free",
-      "exercise": "Turn a question about the dataset into a count. Add one condition at a time and explain which rows disappear."
+      "exercise": "Turn a question about the dataset into a count. Add one condition at a time and explain which rows disappear.",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "HackerRank - SQL",
@@ -54,16 +62,24 @@
       "summary": "SQLBolt pairs concise explanations with an editor where each lesson’s query can be tried immediately. Early exercises cover SELECT, conditions, and sorting before moving into joins and other operations. This short-step format helps a first-time SQL learner connect a new clause with the rows it returns.",
       "price": "free",
       "searchTitle": "SQLBolt SQL Lessons and Interactive JOIN Exercises",
-      "exercise": "Start with the movies table. Return only the titles, then add a year filter and explain why each remaining movie qualifies. Already know SELECT? Try lessons 6 and 7. Predict which rows disappear when you switch from an outer join to an inner join."
+      "exercise": "Start with the movies table. Return only the titles, then add a year filter and explain why each remaining movie qualifies. Already know SELECT? Try lessons 6 and 7. Predict which rows disappear when you switch from an outer join to an inner join.",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Mode SQL Tutorial",
-      "url": "https://mode.com/sql-tutorial/",
+      "url": "https://www.thoughtspot.com/sql-tutorial",
       "addedAt": "2026-05-16T21:47:34Z",
       "addedBy": "csbuddy",
       "description": "Learn SQL on ThoughtSpot by filtering records, joining tables and using aggregate functions to answer data analysis questions.",
       "summary": "The Mode SQL tutorial now lives on ThoughtSpot. It introduces SQL through data analysis questions, moving from selecting and filtering records to aggregations and joins. Later lessons show how to use more advanced queries to investigate patterns in a dataset and explain a result.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "W3Schools SQL",
@@ -92,7 +108,11 @@
       "description": "PostgreSQL exercises from basic to advanced with a real database schema.",
       "summary": "pgExercises organizes practice around a sample PostgreSQL database, beginning with simple queries and extending through joins, subqueries, updates, aggregates, date functions, and recursion. Each task asks for a concrete result, so learners can test a technique as soon as they read about it. It suits anyone building practical PostgreSQL fluency.",
       "price": "free",
-      "exercise": "Use the club bookings to calculate a total per member. Repeat with a window function and explain why individual bookings remain visible."
+      "exercise": "Use the club bookings to calculate a total per member. Repeat with a window function and explain why individual bookings remain visible.",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SQL Practice",
@@ -174,9 +194,13 @@
       "url": "https://learn-sql-practice.vercel.app/",
       "addedAt": "2026-06-18T16:22:28Z",
       "addedBy": "csbuddy",
-      "description": "Practice SQL queries against in-browser SQLite databases with 74 exercises across real schemas.",
+      "description": "Write SQL queries against sample databases in a browser-based SQLite environment.",
       "summary": "SQL Query Lab pairs a browser-based SQLite environment with exercises built around sample database schemas. Run a query and compare the returned rows and columns with the expected output. A mismatch gives you a concrete place to investigate a join, filter or aggregation.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "CodeChef SQL Practice",
@@ -219,9 +243,13 @@
       "url": "https://www.sqlpractice.in/",
       "addedAt": "2026-06-18T16:22:28Z",
       "addedBy": "csbuddy",
-      "description": "Free online SQL compiler with real-world interview questions from top tech companies.",
+      "description": "Write and run SQL against sample employee and hospital databases in the browser.",
       "summary": "SQLPractice.in combines an online compiler with sample databases such as employee and hospital records. Learners choose a question, run a query, and work through a growing set of practice prompts in the browser. The real-world table themes make it useful for students rehearsing interview and placement-style SQL questions.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Scaler SQL Topics",
@@ -237,8 +265,8 @@
       "url": "https://hackr.io/tutorials/learn-sql",
       "addedAt": "2026-06-18T16:22:28Z",
       "addedBy": "csbuddy",
-      "description": "Community-curated directory of the best SQL tutorials and courses for learning SQL.",
-      "summary": "Hackr.io is a community-curated directory that gathers recommended SQL courses and tutorials rather than teaching SQL in a single environment. Learners can compare resources by format and level, including video and written instruction, then choose a course. It is useful for people who want help finding a learning path.",
+      "description": "Browse SQL courses and tutorials recommended by the Hackr.io community.",
+      "summary": "Compare SQL courses by format and experience level. Check whether a listing offers a video walkthrough, written lessons or opportunities to write queries, then follow the publisher link for enrollment terms.",
       "price": "free"
     },
     {
@@ -257,7 +285,11 @@
       "addedBy": "csbuddy",
       "description": "Use SQL to investigate a fictional crime in a browser-based database puzzle.",
       "summary": "Start with the date and location of a crime and search the police reports for the matching record. Use each clue to decide which table to query next and how to join records from different sources. A guided walkthrough is available for learners who are still new to SQL.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SpeedQL",
@@ -266,7 +298,11 @@
       "addedBy": "csbuddy",
       "description": "Practice SQL through short query challenges in English, French or German.",
       "summary": "Choose English on the opening screen and use the requested result to work out a query. SpeedQL runs statements against SQLite or PostgreSQL, so you can test which rows a filter includes and revise the statement immediately. The game is free and requires no registration.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SQLMaxx",
@@ -275,7 +311,11 @@
       "addedBy": "csbuddy",
       "description": "Work through a free SQL curriculum and reinforce each topic with interactive games.",
       "summary": "Start with basic queries and progress through filtering, joining and summarizing data. SQLMaxx pairs its lesson library with games where you can apply the same concepts in a different setting. The lessons are available without an account, so you can try a topic before saving progress.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SQLClash",
@@ -302,7 +342,11 @@
       "addedBy": "csbuddy",
       "description": "Solve automatically graded PostgreSQL exercises covering joins, window functions and normalization.",
       "summary": "Run a sample SELECT query on the homepage, then sign in to work through the full exercise library. PostgreSQL runs in the browser and the grader checks the results. A saved notebook of mistakes helps learners revisit difficult questions after studying a new topic.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Data Carpentry – Data Management with SQL for Ecologists",
@@ -346,8 +390,12 @@
       "addedAt": "2026-12-10T00:02:53Z",
       "addedBy": "csbuddy",
       "description": "Interactive PostgreSQL questions span SELECT, joins, aggregates, subqueries, windows, indexes and normalization.",
-      "summary": "Learners can choose a topic or random set, write queries against PostgreSQL exercises and check results with immediate feedback. The collection ranges from basic retrieval to advanced analytics and schema design, making it useful for structured practice after introductory lessons.",
-      "price": "freemium"
+      "summary": "Browse PostgreSQL problems by subject or generate a random practice set. Guest access covers a subset of the exercises. Sign in for free to run and grade the full collection and keep a notebook of past mistakes.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "DBSchema Learn SQL",
@@ -356,7 +404,11 @@
       "addedBy": "csbuddy",
       "description": "A browser-based SQL course pairs concise lessons with runnable examples and checked exercises.",
       "summary": "Learners work through SQL concepts in short slides, run each example and complete exercises that the page evaluates. It is suited to beginners who want guided practice and to PostgreSQL users who want to run the examples against a local database.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Postgres Lab",
@@ -364,8 +416,12 @@
       "addedAt": "2026-12-10T00:02:53Z",
       "addedBy": "csbuddy",
       "description": "An interactive PostgreSQL course with editable examples, exercises and a browser playground.",
-      "summary": "Learners run editable SQL against a real PostgreSQL 16 database and receive database output and error messages while solving exercises. Its 27 lessons move from fundamentals into practical querying, and the free course needs no account or local installation.",
-      "price": "free"
+      "summary": "Run queries against a PostgreSQL database in the browser and read the returned rows or error messages. Start with simple selections, then test joins and aggregations on the sample tables. The lessons and playground are free and require no account or installation.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "KillSQL",
@@ -373,7 +429,7 @@
       "addedAt": "2026-12-10T00:02:53Z",
       "addedBy": "csbuddy",
       "description": "A browser-based SQL practice library with tracks, interview problems and instant query checks.",
-      "summary": "Learners select from hundreds of SQL problems, write queries against provided tables and compare results with expected output. Hints help when they get stuck. Topic tracks cover joins, window functions and other common query patterns for self-study and interview preparation.",
+      "summary": "Choose a SQL problem, inspect the tables and write a query in the browser. Compare the returned records with the expected output and use the hints to revise the joins, filters or window functions.",
       "price": "free"
     },
     {
@@ -392,7 +448,11 @@
       "addedBy": "csbuddy",
       "description": "Interactive SQL drills use curated business datasets and provide hints and reference solutions.",
       "summary": "Learners query employee, retail and finance datasets in a browser, then check their answers against curated exercises with hints and solutions. The practice page also supports free exploration and uploaded data, making it useful for analysts learning query patterns on business-like tables.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "QueryU SQL Challenges",
@@ -401,7 +461,11 @@
       "addedBy": "csbuddy",
       "description": "An interactive SQL learning site offers a graduated set of real-world query challenges.",
       "summary": "Learners solve SQL challenges in a browser, beginning with free introductory questions and progressing into more involved data tasks. The site targets aspiring analysts who want structured practice on realistic datasets rather than only syntax drills.",
-      "price": "freemium"
+      "price": "freemium",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SQLQuokka",
@@ -437,7 +501,11 @@
       "addedBy": "csbuddy",
       "description": "A free practice area offers interactive SQL exercises on realistic schemas with instant grading.",
       "summary": "Learners write SQL against realistic schemas and submit queries for immediate grading, using exercises that range from basic statements to interview-oriented problems. It suits beginners and analysts who want hands-on practice in a browser without setting up a database.",
-      "price": "freemium"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SQLSimplified Practice",
@@ -561,8 +629,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/write-advanced-sql-code/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Write advanced T-SQL code.",
-      "summary": "Microsoft Learn – Write advanced T-SQL code is a 146-minute intermediate module. Study its steps, then use the exercise to work with JSON functions and attempt the knowledge check.",
+      "description": "Write advanced T-SQL code — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Write advanced T-SQL code” covers “Organize queries with common table expressions” and includes the exercise “Work with JSON functions”.",
       "price": "free"
     },
     {
@@ -570,62 +638,86 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/sort-filter-queries/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Sort and filter results in T-SQL.",
-      "summary": "Microsoft Learn – Sort and filter results in T-SQL is a 57-minute beginner module. Study its steps, then use the exercise to sort and filter query results and attempt the knowledge check.",
-      "price": "free"
+      "description": "Sort and filter results in T-SQL — beginner Microsoft Learn module.",
+      "summary": "The beginner Microsoft Learn module “Sort and filter results in T-SQL” covers “Sort your results” and includes the exercise “Sort and filter query results”.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Microsoft Learn – Combine multiple tables with JOINs in T-SQL",
       "url": "https://learn.microsoft.com/en-us/training/modules/query-multiple-tables-with-joins/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Combine multiple tables with JOINs in T-SQL.",
-      "summary": "Microsoft Learn – Combine multiple tables with JOINs in T-SQL is a 62-minute beginner module. Study its steps, then use the exercise to query multiple tables with joins and attempt the knowledge check.",
-      "price": "free"
+      "description": "Combine multiple tables with JOINs in T-SQL — beginner Microsoft Learn module.",
+      "summary": "The beginner Microsoft Learn module “Combine multiple tables with JOINs in T-SQL” covers “Understand joins concepts and syntax” and includes the exercise “Query multiple tables with joins”.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Microsoft Learn – Get started with Transact-SQL programming",
       "url": "https://learn.microsoft.com/en-us/training/modules/get-started-transact-sql-programming/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Get started with Transact-SQL programming.",
-      "summary": "Microsoft Learn – Get started with Transact-SQL programming is a 58-minute advanced module. Study its steps, then use the exercise to program with Transact-SQL and attempt the knowledge check.",
-      "price": "free"
+      "description": "Get started with Transact-SQL programming — advanced Microsoft Learn module.",
+      "summary": "The advanced Microsoft Learn module “Get started with Transact-SQL programming” covers “Describe T-SQL for programming” and includes the exercise “Program with Transact-SQL”.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Microsoft Learn – Introduction to Transact-SQL",
       "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-transact-sql/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Introduction to Transact-SQL.",
-      "summary": "Microsoft Learn – Introduction to Transact-SQL is a 61-minute beginner module. Study its steps, then use the exercise to work with SELECT statements and attempt the knowledge check.",
-      "price": "free"
+      "description": "Introduction to Transact-SQL — beginner Microsoft Learn module.",
+      "summary": "The beginner Microsoft Learn module “Introduction to Transact-SQL” covers “Work with schemas” and includes the exercise “Work with SELECT statements”.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Microsoft Learn – Use built-in functions and GROUP BY in Transact-SQL",
       "url": "https://learn.microsoft.com/en-us/training/modules/use-built-functions-transact-sql/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Use built-in functions and GROUP BY in Transact-SQL.",
-      "summary": "Microsoft Learn – Use built-in functions and GROUP BY in Transact-SQL is a 59-minute beginner module. Study its steps, then use the exercise to use built-in functions and attempt the knowledge check.",
-      "price": "free"
+      "description": "Use built-in functions and GROUP BY in Transact-SQL — beginner Microsoft Learn module.",
+      "summary": "The beginner Microsoft Learn module “Use built-in functions and GROUP BY in Transact-SQL” covers “Categorize built-in functions” and includes the exercise “Use built-in functions”.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Microsoft Learn – Write Subqueries in T-SQL",
       "url": "https://learn.microsoft.com/en-us/training/modules/write-subqueries/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Write Subqueries in T-SQL.",
-      "summary": "Microsoft Learn – Write Subqueries in T-SQL is a 50-minute beginner module. Study its steps, then use the exercise to use subqueries and attempt the knowledge check.",
-      "price": "free"
+      "description": "Write Subqueries in T-SQL — beginner Microsoft Learn module.",
+      "summary": "The beginner Microsoft Learn module “Write Subqueries in T-SQL” covers “Understand subqueries” and includes the exercise “Use subqueries”.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Microsoft Learn – Understand PostgreSQL query processing",
       "url": "https://learn.microsoft.com/en-us/training/modules/understand-postgresql-query-process/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Understand PostgreSQL query processing.",
-      "summary": "Microsoft Learn – Understand PostgreSQL query processing is a 20-minute intermediate module. Study its steps, then use the exercise to execute the EXPLAIN statement and attempt the knowledge check.",
+      "description": "Understand PostgreSQL query processing — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Understand PostgreSQL query processing” covers “Identify the query processing components” and includes the exercise “Execute the EXPLAIN statement”.",
       "price": "free"
     },
     {
@@ -633,27 +725,39 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/implement-error-handling-transact-sql/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Implement error handling with Transact-SQL.",
-      "summary": "Microsoft Learn – Implement error handling with Transact-SQL is a 45-minute advanced module. Study its steps, then use the exercise to implement error handling with Transact-SQL and attempt the knowledge check.",
-      "price": "free"
+      "description": "Implement error handling with Transact-SQL — advanced Microsoft Learn module.",
+      "summary": "The advanced Microsoft Learn module “Implement error handling with Transact-SQL” covers “Implement T-SQL error handling” and includes the exercise “Implement error handling with Transact-SQL”.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Microsoft Learn – Modify data with T-SQL",
       "url": "https://learn.microsoft.com/en-us/training/modules/modify-data-with-transact-sql/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Modify data with T-SQL.",
-      "summary": "Microsoft Learn – Modify data with T-SQL is a 56-minute beginner module. Study its steps, then use the exercise to modify data and attempt the knowledge check.",
-      "price": "free"
+      "description": "Modify data with T-SQL — beginner Microsoft Learn module.",
+      "summary": "The beginner Microsoft Learn module “Modify data with T-SQL” covers “Insert data” and includes the exercise “Modify data”.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Microsoft Learn – Implement transactions with Transact-SQL",
       "url": "https://learn.microsoft.com/en-us/training/modules/implement-transactions-transact-sql/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Implement transactions with Transact-SQL.",
-      "summary": "Microsoft Learn – Implement transactions with Transact-SQL is a 55-minute advanced module. Study its steps, then use the exercise to implement transactions with Transact-SQL and attempt the knowledge check.",
-      "price": "free"
+      "description": "Implement transactions with Transact-SQL — advanced Microsoft Learn module.",
+      "summary": "The advanced Microsoft Learn module “Implement transactions with Transact-SQL” covers “Describe transactions” and includes the exercise “Implement transactions with Transact-SQL”.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MySQL Tutorial",
@@ -665,13 +769,17 @@
       "price": "free"
     },
     {
-      "name": "SQL at Codecademy",
+      "name": "Codecademy – Learn SQL",
       "url": "https://www.codecademy.com/learn/learn-sql",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Practice SQL with SQL at Codecademy.",
-      "summary": "SQL at Codecademy is a practice resource for SQL. Translate the practice prompts into queries and inspect the rows to check that the result answers the original question.",
-      "price": "freemium"
+      "description": "Write SQL to update tables, filter rows and calculate aggregates.",
+      "summary": "Start with a table of records and change individual values. Move on to grouping rows and joining tables, checking how each change affects the number of records returned.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SQL Terminal Simulator",
@@ -768,45 +876,65 @@
       "url": "https://www.freecodecamp.org/learn/relational-databases-v9/lab-celestial-bodies-database/lab-celestial-bodies-database",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Practical freeCodeCamp exercise. Build a Celestial Bodies Database.",
-      "summary": "Build a Celestial Bodies Database uses a relational database and the behavior of the required queries. Use a SQL client in the training environment to reproduce the schema and compare your output with the stated requirements.",
-      "price": "free"
+      "description": "Build a Celestial Bodies Database in the freeCodeCamp Relational Databases curriculum.",
+      "summary": "“Build a Celestial Bodies Database” is a practice lab in freeCodeCamp’s Relational Databases curriculum. Sketch relationships between planets, stars and moons, then check the corresponding foreign keys.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Build a World Cup Database",
       "url": "https://www.freecodecamp.org/learn/relational-databases-v9/lab-world-cup-database/lab-world-cup-database",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Practical freeCodeCamp exercise. Build a World Cup Database.",
-      "summary": "Build a World Cup Database uses a relational database and the behavior of the required queries. Use a SQL client in the training environment to reproduce the schema and compare your output with the stated requirements.",
-      "price": "free"
+      "description": "Build a World Cup Database in the freeCodeCamp Relational Databases curriculum.",
+      "summary": "“Build a World Cup Database” is a practice lab in freeCodeCamp’s Relational Databases curriculum. Compare a match record with its team references and verify a tournament aggregate on sample rows.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Build a Salon Appointment Scheduler",
       "url": "https://www.freecodecamp.org/learn/relational-databases-v9/lab-salon-appointment-scheduler/lab-salon-appointment-scheduler",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Practical freeCodeCamp exercise. Build a Salon Appointment Scheduler.",
-      "summary": "Build a Salon Appointment Scheduler uses a relational database and the behavior of the required queries. Use a SQL client in the training environment to reproduce the schema and compare your output with the stated requirements.",
-      "price": "free"
+      "description": "Build a Salon Appointment Scheduler in the freeCodeCamp Relational Databases curriculum.",
+      "summary": "“Build a Salon Appointment Scheduler” is a practice lab in freeCodeCamp’s Relational Databases curriculum. Use fictional customers to trace a service selection through the shell prompts to a stored appointment.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Build a Periodic Table Database",
       "url": "https://www.freecodecamp.org/learn/relational-databases-v9/lab-periodic-table-database/lab-periodic-table-database",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Practical freeCodeCamp exercise. Build a Periodic Table Database.",
-      "summary": "Build a Periodic Table Database uses a relational database and the behavior of the required queries. Use a SQL client in the training environment to reproduce the schema and compare your output with the stated requirements.",
-      "price": "free"
+      "description": "Build a Periodic Table Database in the freeCodeCamp Relational Databases curriculum.",
+      "summary": "“Build a Periodic Table Database” is a practice lab in freeCodeCamp’s Relational Databases curriculum. Query the same element by several identifiers and check how the program handles an unknown entry.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Build a Number Guessing Game",
       "url": "https://www.freecodecamp.org/learn/relational-databases-v9/lab-number-guessing-game/lab-number-guessing-game",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Practical freeCodeCamp exercise. Build a Number Guessing Game.",
-      "summary": "Build a Number Guessing Game uses a relational database and the behavior of the required queries. Use a SQL client in the training environment to reproduce the schema and compare your output with the stated requirements.",
-      "price": "free"
+      "description": "Build a Number Guessing Game in the freeCodeCamp Relational Databases curriculum.",
+      "summary": "“Build a Number Guessing Game” is a practice lab in freeCodeCamp’s Relational Databases curriculum. Play twice under a fictional name and compare the saved history with the guesses in each round.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Google Codelabs – Build a Fraud Detection model on Cloud AI Platform with TensorFlow Enterprise and BigQuery",
@@ -1016,453 +1144,383 @@
       "price": "free"
     },
     {
-      "name": "w3resource – SQL Exercises, Practice, Solution",
+      "name": "w3resource – SQL Exercises",
       "url": "https://www.w3resource.com/sql-exercises/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice SQL Exercises, Practice, Solution with written SQL exercises and example data.",
-      "summary": "Practice SQL Exercises, Practice, Solution with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "description": "Choose SQL practice sets by clause, database system or example schema.",
+      "summary": "Learn how a clause affects a result set by solving related problems against the same tables. Start with basic retrieval and move on to joins, aggregates or subqueries when you can predict the row count.",
       "price": "free"
     },
     {
-      "name": "w3resource – HTML CSS Exercise, Practice and Solution",
-      "url": "https://www.w3resource.com/html-css-exercise/index.php",
-      "addedAt": "2026-12-10T05:33:03Z",
-      "addedBy": "csbuddy",
-      "description": "Practice HTML CSS Exercise, Practice and Solution with written SQL exercises and example data.",
-      "summary": "Practice HTML CSS Exercise, Practice and Solution with written SQL exercises and example data. HTML Basic Exercises [HTML Tags and their Attributes, Hundreds of exercises]",
-      "price": "free"
-    },
-    {
-      "name": "w3resource – JavaScript - Exercises, Practice, Solution",
-      "url": "https://www.w3resource.com/javascript-exercises/",
-      "addedAt": "2026-12-10T05:33:03Z",
-      "addedBy": "csbuddy",
-      "description": "Practice JavaScript - Exercises, Practice, Solution with written SQL exercises and example data.",
-      "summary": "Practice JavaScript - Exercises, Practice, Solution with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
-      "price": "free"
-    },
-    {
-      "name": "w3resource – jQuery Exercises, Practice, Solution",
-      "url": "https://www.w3resource.com/jquery-exercises/",
-      "addedAt": "2026-12-10T05:33:03Z",
-      "addedBy": "csbuddy",
-      "description": "Practice jQuery Exercises, Practice, Solution with written SQL exercises and example data.",
-      "summary": "Practice jQuery Exercises, Practice, Solution with written SQL exercises and example data. Sections include What is jQuery?.",
-      "price": "free"
-    },
-    {
-      "name": "w3resource – jQuery-UI : Exercises, Practice, Solution",
-      "url": "https://www.w3resource.com/jquery-ui-exercises/",
-      "addedAt": "2026-12-10T05:33:03Z",
-      "addedBy": "csbuddy",
-      "description": "Practice jQuery-UI : Exercises, Practice, Solution with written SQL exercises and example data.",
-      "summary": "Practice jQuery-UI : Exercises, Practice, Solution with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
-      "price": "free"
-    },
-    {
-      "name": "w3resource – CoffeeScript Exercises, Practice, Solution",
-      "url": "https://www.w3resource.com/coffeescript-exercises/",
-      "addedAt": "2026-12-10T05:33:03Z",
-      "addedBy": "csbuddy",
-      "description": "Practice CoffeeScript Exercises, Practice, Solution with written SQL exercises and example data.",
-      "summary": "Practice CoffeeScript Exercises, Practice, Solution with written SQL exercises and example data. Sections include CoffeeScript Exercises [20 exercises with solution].",
-      "price": "free"
-    },
-    {
-      "name": "w3resource – PHP Exercises, Practice, Solution",
-      "url": "https://www.w3resource.com/php-exercises/",
-      "addedAt": "2026-12-10T05:33:03Z",
-      "addedBy": "csbuddy",
-      "description": "Practice PHP Exercises, Practice, Solution with written SQL exercises and example data.",
-      "summary": "Practice PHP Exercises, Practice, Solution with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
-      "price": "free"
-    },
-    {
-      "name": "w3resource – Python Exercises, Practice, Solution",
-      "url": "https://www.w3resource.com/python-exercises/",
-      "addedAt": "2026-12-10T05:33:03Z",
-      "addedBy": "csbuddy",
-      "description": "Practice Python Exercises, Practice, Solution with written SQL exercises and example data.",
-      "summary": "Practice Python Exercises, Practice, Solution with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
-      "price": "free"
-    },
-    {
-      "name": "w3resource – C Programming Exercises, Practice, Solution",
-      "url": "https://www.w3resource.com/c-programming-exercises/",
-      "addedAt": "2026-12-10T05:33:03Z",
-      "addedBy": "csbuddy",
-      "description": "Practice C Programming Exercises, Practice, Solution with written SQL exercises and example data.",
-      "summary": "Practice C Programming Exercises, Practice, Solution with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
-      "price": "free"
-    },
-    {
-      "name": "w3resource – C# Sharp Programming Exercises, Practice, Solution",
-      "url": "https://www.w3resource.com/csharp-exercises/",
-      "addedAt": "2026-12-10T05:33:03Z",
-      "addedBy": "csbuddy",
-      "description": "Practice C# Sharp Programming Exercises, Practice, Solution with written SQL exercises and example data.",
-      "summary": "Practice C# Sharp Programming Exercises, Practice, Solution with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
-      "price": "free"
-    },
-    {
-      "name": "w3resource – Java Programming Exercises, Practice, Solution",
-      "url": "https://www.w3resource.com/java-exercises/",
-      "addedAt": "2026-12-10T05:33:03Z",
-      "addedBy": "csbuddy",
-      "description": "Practice Java Programming Exercises, Practice, Solution with written SQL exercises and example data.",
-      "summary": "Practice Java Programming Exercises, Practice, Solution with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
-      "price": "free"
-    },
-    {
-      "name": "w3resource – Oracle Exercises, Practice, Solution",
+      "name": "w3resource – Oracle SQL Exercises",
       "url": "https://www.w3resource.com/oracle-exercises/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice Oracle Exercises, Practice, Solution with written SQL exercises and example data.",
-      "summary": "Practice Oracle Exercises, Practice, Solution with written SQL exercises and example data. Sections include What is Oracle database?.",
-      "price": "free"
+      "description": "Practice Oracle SQL operators, filters and queries.",
+      "summary": "The exercises use sample tables to demonstrate how Oracle SQL evaluates expressions and conditions. Write a query and inspect which rows survive each predicate before checking the worked answer.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
-      "name": "w3resource – MySQL Exercises, Practice, Solution",
+      "name": "w3resource – MySQL Exercises",
       "url": "https://www.w3resource.com/mysql-exercises/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice MySQL Exercises, Practice, Solution with written SQL exercises and example data.",
-      "summary": "Practice MySQL Exercises, Practice, Solution with written SQL exercises and example data. Sections include Structure of 'northwind' database:.",
-      "price": "free"
+      "description": "Query sample MySQL tables with filters, joins and aggregate functions.",
+      "summary": "Start with a projection over a single table and add conditions or grouping to answer a more specific question. Compare the result with the sample solution and identify any MySQL functions it uses.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
-      "name": "w3resource – SQLite Exercises, Practice, Solution",
+      "name": "w3resource – SQLite Exercises",
       "url": "https://www.w3resource.com/sqlite-exercises/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice SQLite Exercises, Practice, Solution with written SQL exercises and example data.",
-      "summary": "Practice SQLite Exercises, Practice, Solution with written SQL exercises and example data. Sections include What is SQLite?.",
-      "price": "free"
+      "description": "Use SQLite to retrieve, filter and sort records.",
+      "summary": "Write a SELECT statement for one of the sample tables, then restrict the result and order it by the requested columns. Check the output and review how the supplied SQLite query expresses the same conditions.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
-      "name": "w3resource – PostgreSQL Exercises, Practice, Solution",
+      "name": "w3resource – PostgreSQL Exercises",
       "url": "https://www.w3resource.com/postgresql-exercises/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice PostgreSQL Exercises, Practice, Solution with written SQL exercises and example data.",
-      "summary": "Practice PostgreSQL Exercises, Practice, Solution with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
-      "price": "free"
+      "description": "Write PostgreSQL queries against example tables.",
+      "summary": "Work from simple column selection to filtering, grouping and joining data. For each prompt, compare the rows returned by your PostgreSQL expression with the result shown in the example.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
-      "name": "w3resource – SQL Hospital Database - Exercises, Practice, Solution",
+      "name": "w3resource – Hospital Database Queries",
       "url": "https://www.w3resource.com/sql-exercises/hospital-database-exercise/sql-exercise-on-hospital-database.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice SQL Hospital Database - Exercises, Practice, Solution with written SQL exercises and example data.",
-      "summary": "Practice SQL Hospital Database - Exercises, Practice, Solution with written SQL exercises and example data. Do not submit any solution of the above exercises at here, if you want to contribute go to the appropriate exercise page.",
+      "description": "Practice SQL on a schema that links patients, appointments and medical staff.",
+      "summary": "Read the hospital schema and identify the keys connecting staff and patient records. Use those relationships to answer questions about visits and check whether each row represents a person or an appointment.",
       "price": "free"
     },
     {
-      "name": "w3resource – SQL Exercises, Practice, Solution - exercises on AdventureWorks Database",
+      "name": "w3resource – AdventureWorks SQL Exercises",
       "url": "https://www.w3resource.com/sql-exercises/adventureworks/index.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice SQL Exercises, Practice, Solution - exercises on AdventureWorks Database with written SQL exercises and example data.",
-      "summary": "Practice SQL Exercises, Practice, Solution - exercises on AdventureWorks Database with written SQL exercises and example data. Follow the examples in order and use the included material to check your understanding of the topic.",
+      "description": "Query the AdventureWorks sample database using realistic business records.",
+      "summary": "Find the tables needed for a question about customers, products or sales. Follow their keys through the schema and check that your query returns the correct unit of detail before aggregating the records.",
       "price": "free"
     },
     {
-      "name": "w3resource – Database Design and Normalization Exercises with Solutions",
+      "name": "w3resource – Database Design and Normalization",
       "url": "https://www.w3resource.com/sql-exercises/sql-database-design-and-normalization_index.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice Database Design and Normalization Exercises with Solutions with written SQL exercises and example data.",
-      "summary": "Practice Database Design and Normalization Exercises with Solutions with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "description": "Practice organizing relational data into tables with suitable keys.",
+      "summary": "Identify repeating values and dependencies in a sample relation. Split the information into tables and test whether their keys let you reconstruct the original records without introducing duplicates.",
       "price": "free"
     },
     {
-      "name": "w3resource – SQL Data Definition Language (DDL) Exercises with Solutions",
+      "name": "w3resource – SQL Data Definition",
       "url": "https://www.w3resource.com/sql-exercises/sql-data-definition-language-exercises_index.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice SQL Data Definition Language (DDL) Exercises with Solutions with written SQL exercises and example data.",
-      "summary": "Practice SQL Data Definition Language (DDL) Exercises with Solutions with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "description": "Define relational tables and modify their structure using SQL.",
+      "summary": "Turn a set of requirements into column definitions, keys and constraints. Test a proposed schema with a few records to see whether the database enforces the relationships you intended.",
       "price": "free"
     },
     {
-      "name": "w3resource – SQL Data Manipulation Language (DML) Exercises with Solutions and Explanations",
+      "name": "w3resource – SQL Data Manipulation",
       "url": "https://www.w3resource.com/sql-exercises/sql-data-manipulation-language-exercises_index.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice SQL Data Manipulation Language (DML) Exercises with Solutions and Explanations with written SQL exercises and example data.",
-      "summary": "Practice SQL Data Manipulation Language (DML) Exercises with Solutions and Explanations with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "description": "Practice inserting, changing and removing records in sample tables.",
+      "summary": "Translate each request into a data manipulation statement in a practice database. Select the affected rows before and after the change to check the scope of the operation.",
       "price": "free"
     },
     {
-      "name": "w3resource – SQL Exercises, Practice, Solution - Retrieve data from tables",
+      "name": "w3resource – Retrieving SQL Data",
       "url": "https://www.w3resource.com/sql-exercises/sql-retrieve-from-table.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice SQL Exercises, Practice, Solution - Retrieve data from tables with written SQL exercises and example data.",
-      "summary": "Practice SQL Exercises, Practice, Solution - Retrieve data from tables with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
-      "price": "free"
+      "description": "Select columns and records from a single SQL table.",
+      "summary": "Start with the columns available in a sample table and choose the ones needed for a specific result. Compare a projection of selected fields with the complete records to see what the query omits.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
-      "name": "w3resource – SQL Exercises, Practice, Solution - Query on Multiple Tables",
+      "name": "w3resource – Queries across Multiple Tables",
       "url": "https://www.w3resource.com/sql-exercises/sql-exercises-quering-on-multiple-table.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice SQL Exercises, Practice, Solution - Query on Multiple Tables with written SQL exercises and example data.",
-      "summary": "Practice SQL Exercises, Practice, Solution - Query on Multiple Tables with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "description": "Connect rows across related tables to answer SQL questions.",
+      "summary": "Determine which table contains each requested value and match the relevant keys. Inspect the intermediate row set for duplicate records before adding the remaining conditions.",
       "price": "free"
     },
     {
-      "name": "w3resource – SQL Exercises, Practice, Solution - Using Boolean and Relational operators",
+      "name": "w3resource – SQL Boolean Operators",
       "url": "https://www.w3resource.com/sql-exercises/sql-boolean-operators.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice SQL Exercises, Practice, Solution - Using Boolean and Relational operators with written SQL exercises and example data.",
-      "summary": "Practice SQL Exercises, Practice, Solution - Using Boolean and Relational operators with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "description": "Combine conditions with AND, OR and NOT in SQL queries.",
+      "summary": "Write a predicate for each part of the prompt and combine them into one WHERE clause. Try changing the parentheses and look for a record that explains why the result changes.",
       "price": "free"
     },
     {
-      "name": "w3resource – SQL Exercises, Practice, Solution - Wildcard and Special operators",
+      "name": "w3resource – SQL Patterns and Special Operators",
       "url": "https://www.w3resource.com/sql-exercises/sql-wildcard-special-operators.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice SQL Exercises, Practice, Solution - Wildcard and Special operators with written SQL exercises and example data.",
-      "summary": "Practice SQL Exercises, Practice, Solution - Wildcard and Special operators with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "description": "Match strings and ranges in SQL conditions.",
+      "summary": "Use the example values to decide when a pattern, a list or a range expresses the requested filter. Check how wildcards and boundary values affect which rows are returned.",
       "price": "free"
     },
     {
-      "name": "w3resource – SQL Functions and Group by - Exercises, Practice, Solution",
+      "name": "w3resource – SQL Aggregate Functions",
       "url": "https://www.w3resource.com/sql-exercises/sql-aggregate-functions.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice SQL Functions and Group by - Exercises, Practice, Solution with written SQL exercises and example data.",
-      "summary": "Practice SQL Functions and Group by - Exercises, Practice, Solution with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "description": "Calculate totals, counts and averages over groups of records.",
+      "summary": "First determine what each output row should represent. Choose the grouping columns and aggregate function, then verify one group by hand against the original table.",
       "price": "free"
     },
     {
-      "name": "w3resource – Formatting Output - Exercises, Practice, Solution",
+      "name": "w3resource – Formatting SQL Output",
       "url": "https://www.w3resource.com/sql-exercises/sql-fromatting-output-exercises.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice Formatting Output - Exercises, Practice, Solution with written SQL exercises and example data.",
-      "summary": "Practice Formatting Output - Exercises, Practice, Solution with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "description": "Shape SQL query results for a requested display format.",
+      "summary": "Inspect the example output for column labels, order and text formatting. Write a projection that produces that layout while preserving the meaning of the source values.",
       "price": "free"
     },
     {
-      "name": "w3resource – SQL Exercises, Practice, Solution - JOINS",
+      "name": "w3resource – SQL Join Exercises",
       "url": "https://www.w3resource.com/sql-exercises/sql-joins-exercises.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice SQL Exercises, Practice, Solution - JOINS with written SQL exercises and example data.",
-      "summary": "Practice SQL Exercises, Practice, Solution - JOINS with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "description": "Choose join conditions for tables with related or missing records.",
+      "summary": "Trace one key through the example tables before writing a join. Check whether unmatched records belong in the answer and whether a repeated key accounts for extra rows.",
       "price": "free"
     },
     {
-      "name": "w3resource – SQL Exercises, Practice, Solution - SUBQUERIES",
+      "name": "w3resource – SQL Subqueries",
       "url": "https://www.w3resource.com/sql-exercises/subqueries/index.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice SQL Exercises, Practice, Solution - SUBQUERIES with written SQL exercises and example data.",
-      "summary": "Practice SQL Exercises, Practice, Solution - SUBQUERIES with written SQL exercises and example data. You may read our SQL Subqueries tutorial before solving the following exercises.",
+      "description": "Use nested queries to filter rows or compute comparison values.",
+      "summary": "Run the inner query separately and check whether it produces a single value or a set. Use that result in the outer condition and compare the matching records with the example.",
       "price": "free"
     },
     {
-      "name": "w3resource – SQL Exercises, Practice, Solution - UNION",
+      "name": "w3resource – SQL UNION Exercises",
       "url": "https://www.w3resource.com/sql-exercises/union/sql-union.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice SQL Exercises, Practice, Solution - UNION with written SQL exercises and example data.",
-      "summary": "Practice SQL Exercises, Practice, Solution - UNION with written SQL exercises and example data. Do not submit any solution of the above exercises at here, if you want to contribute go to the appropriate exercise page.",
+      "description": "Combine the output of several SELECT statements.",
+      "summary": "Match the columns in each query by position and type before combining the results. Compare UNION with UNION ALL on overlapping rows and explain the difference in the final count.",
       "price": "free"
     },
     {
-      "name": "w3resource – SQL Exercises with Solution - VIEW",
+      "name": "w3resource – SQL Views",
       "url": "https://www.w3resource.com/sql-exercises/view/sql-view.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice SQL Exercises with Solution - VIEW with written SQL exercises and example data.",
-      "summary": "Practice SQL Exercises with Solution - VIEW with written SQL exercises and example data. Do not submit any solution of the above exercises at here, if you want to contribute go to the appropriate exercise page.",
+      "description": "Create reusable views over sample database tables.",
+      "summary": "Write a query that exposes only the requested fields and save it as a view. Query the view from another statement and compare its results with those of the underlying selection.",
       "price": "free"
     },
     {
-      "name": "w3resource – HR Database - SORT FILTER: Exercises, Practice, Solution",
+      "name": "w3resource – Sorting and Filtering HR Data",
       "url": "https://www.w3resource.com/sql-exercises/sorting-and-filtering-hr/index.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice HR Database - SORT FILTER: Exercises, Practice, Solution with written SQL exercises and example data.",
-      "summary": "Practice HR Database - SORT FILTER: Exercises, Practice, Solution with written SQL exercises and example data. Follow the examples in order and use the included material to check your understanding of the topic.",
+      "description": "Select and order employee records in a human resources database.",
+      "summary": "Turn a request about employees into a set of filter conditions and sort keys. Test a case where two rows tie on the first key and check whether the requested ordering needs another column.",
       "price": "free"
     },
     {
-      "name": "w3resource – SQL Exercises, Practice, Solution - JOINS on HR Database",
+      "name": "w3resource – Joining HR Tables",
       "url": "https://www.w3resource.com/sql-exercises/joins-hr/index.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice SQL Exercises, Practice, Solution - JOINS on HR Database with written SQL exercises and example data.",
-      "summary": "Practice SQL Exercises, Practice, Solution - JOINS on HR Database with written SQL exercises and example data. Sections include Practice Online.",
+      "description": "Connect employee, job and department records with SQL joins.",
+      "summary": "Identify the employee and department identifiers in the sample schema. Use them to attach job or location details to each person, then check how the query treats missing associations.",
       "price": "free"
     },
     {
-      "name": "w3resource – Optimize SQL Performance with Query Tuning Exercises with Solutions",
+      "name": "w3resource – SQL Query Tuning",
       "url": "https://www.w3resource.com/sql-exercises/sql-performance-tuning-and-optimization-exercises_index.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice Optimize SQL Performance with Query Tuning Exercises with Solutions with written SQL exercises and example data.",
-      "summary": "Practice Optimize SQL Performance with Query Tuning Exercises with Solutions with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "description": "Practice improving database queries while preserving their results.",
+      "summary": "Compare different ways of retrieving the same records and inspect how the database executes them. Look for unnecessary work and check the result set again after each change.",
       "price": "free"
     },
     {
-      "name": "w3resource – SQL Transactions and Concurrency Control with Practical Exercises",
+      "name": "w3resource – SQL Transactions and Concurrency",
       "url": "https://www.w3resource.com/sql-exercises/sql-transactions-and-concurrency-control_index.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice SQL Transactions and Concurrency Control with Practical Exercises with written SQL exercises and example data.",
-      "summary": "Practice SQL Transactions and Concurrency Control with Practical Exercises with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "description": "Reason about changes made by overlapping database transactions.",
+      "summary": "Trace a sequence of reads, writes and commits in two sessions. Predict what each session can observe and use the result to compare transaction isolation choices.",
       "price": "free"
     },
     {
-      "name": "w3resource – SQL - Practical Security and Access Control Exercises",
+      "name": "w3resource – SQL Access Control",
       "url": "https://www.w3resource.com/sql-exercises/sql-security-and-access-control_index.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice SQL - Practical Security and Access Control Exercises with written SQL exercises and example data.",
-      "summary": "Practice SQL - Practical Security and Access Control Exercises with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "description": "Practice assigning database privileges to roles in an example schema.",
+      "summary": "Translate a user’s responsibilities into the operations they need on each table. Review the final grants from the perspective of separate roles and check whether each role can perform its intended work.",
       "price": "free"
     },
     {
-      "name": "w3resource – Practical SQL Exercises for Database Backup and Recovery",
+      "name": "w3resource – Database Backup and Recovery",
       "url": "https://www.w3resource.com/sql-exercises/sql-database-backup-and-recovery-temporal-tables-and-versioning_index.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice Practical SQL Exercises for Database Backup and Recovery with written SQL exercises and example data.",
-      "summary": "Practice Practical SQL Exercises for Database Backup and Recovery with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "description": "Practice selecting backup and restore steps for a sample database.",
+      "summary": "Consider which changes have to survive a failure and choose a recovery point. Describe how to check a restored copy for the expected records before relying on the recovery procedure.",
       "price": "free"
     },
     {
-      "name": "w3resource – Mastering Temporal Tables and Versioning Through Practical SQL Exercises",
+      "name": "w3resource – Temporal Tables and Versioning",
       "url": "https://www.w3resource.com/sql-exercises/sql-temporal-tables-and-versioning_index.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice Mastering Temporal Tables and Versioning Through Practical SQL Exercises with written SQL exercises and example data.",
-      "summary": "Practice Mastering Temporal Tables and Versioning Through Practical SQL Exercises with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "description": "Query historical versions of rows in a relational database.",
+      "summary": "Follow a record through a sequence of changes and identify its validity intervals. Compare the present state with a query for a point in the past to see which version belongs in each result.",
       "price": "free"
     },
     {
-      "name": "w3resource – Stored Procedures and Functions Exercises, Solutions with Explanations",
+      "name": "w3resource – SQL Procedures and Functions",
       "url": "https://www.w3resource.com/sql-exercises/sql-stored-procedures-and-functions-exercises_index.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice Stored Procedures and Functions Exercises, Solutions with Explanations with written SQL exercises and example data.",
-      "summary": "Practice Stored Procedures and Functions Exercises, Solutions with Explanations with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "description": "Write database routines with parameters and return values.",
+      "summary": "Identify the inputs and expected output of a routine before implementing its logic. Call it with several sets of values and compare a scalar function with a procedure that changes database state.",
       "price": "free"
     },
     {
-      "name": "w3resource – SQL Error Handling and Debugging with Practical Exercises",
+      "name": "w3resource – SQL Error Handling and Debugging",
       "url": "https://www.w3resource.com/sql-exercises/sql-error-handling-and-debugging_index.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice SQL Error Handling and Debugging with Practical Exercises with written SQL exercises and example data.",
-      "summary": "Practice SQL Error Handling and Debugging with Practical Exercises with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "description": "Diagnose failing SQL statements and handle exceptions.",
+      "summary": "Separate a syntax error from a failure caused by the data or a constraint. Reproduce the problem on a small example and check that the revised statement also works for valid inputs.",
       "price": "free"
     },
     {
-      "name": "w3resource – Practical Exercises for writing SQL Queries Across Multiple Databases",
+      "name": "w3resource – SQL across Database Systems",
       "url": "https://www.w3resource.com/sql-exercises/cross-platform-sql-exercises_index.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice Practical Exercises for writing SQL Queries Across Multiple Databases with written SQL exercises and example data.",
-      "summary": "Practice Practical Exercises for writing SQL Queries Across Multiple Databases with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "description": "Compare the syntax of equivalent queries in different SQL dialects.",
+      "summary": "Choose an operation and identify which parts of the query depend on the database engine. Translate those expressions and verify that the results still agree on the same input rows.",
       "price": "free"
     },
     {
-      "name": "w3resource – Master Advanced SQL with Practical Exercises and Solutions",
+      "name": "w3resource – Advanced SQL Features",
       "url": "https://www.w3resource.com/sql-exercises/sql-advanced-SQL-features-exercises_index.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice Master Advanced SQL with Practical Exercises and Solutions with written SQL exercises and example data.",
-      "summary": "Practice Master Advanced SQL with Practical Exercises and Solutions with written SQL exercises and example data. This resource focuses on applying the concepts through the material supplied with the lesson.",
+      "description": "Apply advanced SQL expressions to multi-step data questions.",
+      "summary": "Break a reporting problem into intermediate results and decide how to combine them in one statement. Check the final rows against a smaller example and compare your approach with the worked query.",
       "price": "free"
     },
     {
-      "name": "w3resource – SQL Exercises, Practice, Solution - BASIC exercises on movie Database",
+      "name": "w3resource – Movie Database Basics",
       "url": "https://www.w3resource.com/sql-exercises/movie-database-exercise/basic-exercises-on-movie-database.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice SQL Exercises, Practice, Solution - BASIC exercises on movie Database with written SQL exercises and example data.",
-      "summary": "Practice SQL Exercises, Practice, Solution - BASIC exercises on movie Database with written SQL exercises and example data. Do not submit any solution of the above exercises at here, if you want to contribute go to the appropriate exercise page.",
+      "description": "Retrieve films, people and ratings from a movie database.",
+      "summary": "Explore the columns in the movie schema and write simple queries for film titles, release dates or ratings. Check whether each prompt calls for a complete row or a particular set of fields.",
       "price": "free"
     },
     {
-      "name": "w3resource – SQL Exercises, Practice, Solution - SUBQUERIES exercises on movie Database",
+      "name": "w3resource – Movie Database Subqueries",
       "url": "https://www.w3resource.com/sql-exercises/movie-database-exercise/subqueries-exercises-on-movie-database.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice SQL Exercises, Practice, Solution - SUBQUERIES exercises on movie Database with written SQL exercises and example data.",
-      "summary": "Practice SQL Exercises, Practice, Solution - SUBQUERIES exercises on movie Database with written SQL exercises and example data. You may read our SQL Subqueries tutorial before solving the following exercises.",
+      "description": "Find movies and people using nested SQL queries.",
+      "summary": "Use the inner query to identify a set of film or person identifiers. Refer to that set in an outer query and verify the returned titles against the relationships in the movie schema.",
       "price": "free"
     },
     {
-      "name": "w3resource – SQL Exercises, Practice, Solution - JOINS exercises on movie Database",
+      "name": "w3resource – Movie Database Joins",
       "url": "https://www.w3resource.com/sql-exercises/movie-database-exercise/joins-exercises-on-movie-database.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice SQL Exercises, Practice, Solution - JOINS exercises on movie Database with written SQL exercises and example data.",
-      "summary": "Practice SQL Exercises, Practice, Solution - JOINS exercises on movie Database with written SQL exercises and example data. You may read our SQL Joins , SQL Left Join , SQL Right Join tutorial before solving the following exercises.",
+      "description": "Connect movies with actors, directors and reviewers.",
+      "summary": "Follow a film identifier through tables that represent the cast, crew or ratings. Check how many records each relationship contributes before selecting the requested names and titles.",
       "price": "free"
     },
     {
-      "name": "w3resource – SQL exercises on soccer Database: Basic - Exercises, Practice, Solution",
+      "name": "w3resource – Soccer Database Basics",
       "url": "https://www.w3resource.com/sql-exercises/soccer-database-exercise/basic-exercises-on-soccer-database.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice SQL exercises on soccer Database: Basic - Exercises, Practice, Solution with written SQL exercises and example data.",
-      "summary": "Practice SQL exercises on soccer Database: Basic - Exercises, Practice, Solution with written SQL exercises and example data. Follow the examples in order and use the included material to check your understanding of the topic.",
+      "description": "Practice retrieving teams, players and matches from soccer tables.",
+      "summary": "Read the sample data to distinguish team records from individual matches. Select the fields needed to answer each question and verify the result against the tournament records.",
       "price": "free"
     },
     {
-      "name": "w3resource – Soccer Database - Subquery: Exercises, Practice, Solution",
+      "name": "w3resource – Soccer Database Subqueries",
       "url": "https://www.w3resource.com/sql-exercises/soccer-database-exercise/subqueries-exercises-on-soccer-database.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice Soccer Database - Subquery: Exercises, Practice, Solution with written SQL exercises and example data.",
-      "summary": "Practice Soccer Database - Subquery: Exercises, Practice, Solution with written SQL exercises and example data. Follow the examples in order and use the included material to check your understanding of the topic.",
+      "description": "Answer tournament questions with nested queries over soccer records.",
+      "summary": "Compute a comparison value or a set of team identifiers in a separate query. Use it to select the relevant match or player records and check the treatment of tied results.",
       "price": "free"
     },
     {
-      "name": "w3resource – SQL Join Exercises, Practice, Solution - JOINS exercises on soccer Database",
+      "name": "w3resource – Soccer Database Joins",
       "url": "https://www.w3resource.com/sql-exercises/soccer-database-exercise/joins-exercises-on-soccer-database.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice SQL Join Exercises, Practice, Solution - JOINS exercises on soccer Database with written SQL exercises and example data.",
-      "summary": "Practice SQL Join Exercises, Practice, Solution - JOINS exercises on soccer Database with written SQL exercises and example data. You may read our SQL Joins , SQL Left Join , SQL Right Join tutorial before solving the following exercises.",
+      "description": "Join player, team and match records in a soccer database.",
+      "summary": "Use the tournament schema to connect individual events with the relevant teams and matches. Check whether repeated events require a count, a grouping or a list of distinct players.",
       "price": "free"
     },
     {
-      "name": "w3resource – SQL Exercises, Practice, Solution - exercises on employee Database",
+      "name": "w3resource – Employee Database Basics",
       "url": "https://www.w3resource.com/sql-exercises/employee-database-exercise/index.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice SQL Exercises, Practice, Solution - exercises on employee Database with written SQL exercises and example data.",
-      "summary": "Practice SQL Exercises, Practice, Solution - exercises on employee Database with written SQL exercises and example data. Follow the examples in order and use the included material to check your understanding of the topic.",
+      "description": "Practice SQL selection and filtering on employee records.",
+      "summary": "Examine the available fields for jobs, pay and reporting relationships. Translate each prompt into a query over the employee table and verify the answer against several individual records.",
       "price": "free"
     },
     {
-      "name": "w3resource – SQL Subqueries - Exercises, Practice, Solution",
+      "name": "w3resource – Employee Database Subqueries",
       "url": "https://www.w3resource.com/sql-exercises/employee-database-exercise/subqueries-exercises-on-employee-database.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice SQL Subqueries - Exercises, Practice, Solution with written SQL exercises and example data.",
-      "summary": "Practice SQL Subqueries - Exercises, Practice, Solution with written SQL exercises and example data. You may read our SQL Subqueries tutorial before solving the following exercises.",
+      "description": "Use nested SQL statements to compare employee records.",
+      "summary": "Find a salary, department or group of employees in an inner query. Use that result to filter the remaining records and consider what happens when more than one employee meets the condition.",
       "price": "free"
     },
     {
-      "name": "w3resource – SQL Challenges-1: Exercises, Practice, Solution",
+      "name": "w3resource – SQL Challenges",
       "url": "https://www.w3resource.com/sql-exercises/challenges-1/index.php",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice SQL Challenges-1: Exercises, Practice, Solution with written SQL exercises and example data.",
-      "summary": "Practice SQL Challenges-1: Exercises, Practice, Solution with written SQL exercises and example data. 30. Students achieved 100 percent marks in every subject for all the year",
+      "description": "Solve SQL problems that combine several query techniques.",
+      "summary": "Study the sample records and determine what a single row of the expected answer means. Work backwards to choose the filters, calculations and groups needed to produce that result.",
       "price": "free"
     },
     {
@@ -1497,9 +1555,13 @@
       "url": "https://learnsql.com/blog/sql-command-practice/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice 22 Exercises to Practice SQL Commands with written SQL exercises and example data.",
-      "summary": "Practice 22 Exercises to Practice SQL Commands with written SQL exercises and example data. Sections include Working with One Table: SELECT, WHERE, ORDER BY, GROUP BY, Exercise #1: Selecting Columns and Filtering Numeric Data, Exercise #2: Selecting All Columns and Filtering Text Data.",
-      "price": "free"
+      "description": "Practice SQL commands on example tables in a worked LearnSQL article.",
+      "summary": "Start by selecting columns and filtering individual records from one table. Move on to sorting and grouping, and compare your SQL with the explanations to see why each query returns a particular set of rows.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "BoringSQL Labs",
@@ -1578,8 +1640,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/tune-queries-azure-database-for-postgresql/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical Microsoft Learn module. Tune queries in Azure Database for PostgreSQL.",
-      "summary": "Microsoft Learn – Tune queries in Azure Database for PostgreSQL includes a guided practical exercise. Use the unit on assess query performance using Query Store. Use the exercise to write and validate query results against the sample data.",
+      "description": "Tune queries in Azure Database for PostgreSQL — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Tune queries in Azure Database for PostgreSQL” covers “Understand statistics” and includes the exercise “Assess query performance using Query Store”.",
       "price": "freemium"
     },
     {
@@ -1587,8 +1649,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/fabric-transform-data-tsql/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical Microsoft Learn module. Transform data using T-SQL in Microsoft Fabric.",
-      "summary": "Microsoft Learn – Transform data using T-SQL in Microsoft Fabric includes a guided practical exercise. Use the unit on transform data with T-SQL. Use the exercise to write and validate query results against the sample data.",
+      "description": "Transform data using T-SQL in Microsoft Fabric — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Transform data using T-SQL in Microsoft Fabric” covers “Transform data with T-SQL queries” and includes the exercise “Transform data with T-SQL”.",
       "price": "free"
     },
     {
@@ -1596,8 +1658,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/combine-query-results-set-operators/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical Microsoft Learn module. Combine query results with set operators.",
-      "summary": "Microsoft Learn – Combine query results with set operators includes a guided practical exercise. Use the unit on use the UNION operator. Use the exercise to write and validate query results against the sample data.",
+      "description": "Combine query results with set operators — advanced Microsoft Learn module.",
+      "summary": "The advanced Microsoft Learn module “Combine query results with set operators” covers “Use the UNION operator” and includes the exercise “Combine query results with set operators”.",
       "price": "free"
     },
     {
@@ -1605,8 +1667,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/query-data-warehouse-microsoft-fabric/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical Microsoft Learn module. Query a data warehouse in Microsoft Fabric.",
-      "summary": "Microsoft Learn – Query a data warehouse in Microsoft Fabric includes a guided practical exercise. Use the unit on query data. Use the exercise to write and validate query results against the sample data.",
+      "description": "Query a data warehouse in Microsoft Fabric — beginner Microsoft Learn module.",
+      "summary": "The beginner Microsoft Learn module “Query a data warehouse in Microsoft Fabric” covers “Query data” and includes the exercise “Query a data warehouse in Microsoft Fabric”.",
       "price": "free"
     },
     {
@@ -1614,17 +1676,21 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/query-manipulate-data-azure-documentdb/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical Microsoft Learn module. Query and manipulate data in Azure DocumentDB.",
-      "summary": "Microsoft Learn – Query and manipulate data in Azure DocumentDB includes a guided practical exercise. Use the unit on query and manipulate e-commerce data. Use the exercise to write and validate query results against the sample data.",
-      "price": "freemium"
+      "description": "Query and manipulate data in Azure DocumentDB — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Query and manipulate data in Azure DocumentDB” covers “Insert and create documents” and includes the exercise “Query and manipulate e-commerce data”. The practical work requires an Azure subscription and an Azure DocumentDB cluster.",
+      "price": "freemium",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Microsoft Learn – Analyze and tune query and operation performance in Azure Cosmos DB",
       "url": "https://learn.microsoft.com/en-us/training/modules/analyze-tune-query-performance-azure-cosmos-db-nosql/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical Microsoft Learn module. Analyze and tune query and operation performance in Azure Cosmos DB.",
-      "summary": "Microsoft Learn – Analyze and tune query and operation performance in Azure Cosmos DB includes a guided practical exercise. Use the unit on tune a high-cost query. Use the exercise to write and validate query results against the sample data.",
+      "description": "Analyze and tune query and operation performance in Azure Cosmos DB — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Analyze and tune query and operation performance in Azure Cosmos DB” covers “Evaluate request unit consumption and high-cost queries” and includes the exercise “Tune a high-cost query”.",
       "price": "freemium"
     },
     {
@@ -1841,7 +1907,11 @@
       "addedBy": "csbuddy",
       "description": "Practice SQL SELECT with interactive beginner exercises on choosing columns, aliases, DISTINCT, and retrieving data from tables.",
       "summary": "Practice SQL SELECT with interactive beginner exercises on choosing columns, aliases, DISTINCT, and retrieving data from tables. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "siteql: WHERE SQL practice exercises",
@@ -1850,7 +1920,11 @@
       "addedBy": "csbuddy",
       "description": "Practice SQL WHERE clauses with interactive exercises on comparison operators, AND, OR, IN, BETWEEN, and real-world filtering.",
       "summary": "Practice SQL WHERE clauses with interactive exercises on comparison operators, AND, OR, IN, BETWEEN, and real-world filtering. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "siteql: ORDER BY SQL practice exercises",
@@ -1859,7 +1933,11 @@
       "addedBy": "csbuddy",
       "description": "Practice SQL ORDER BY with exercises on ascending and descending sorting, multiple columns, and deterministic result ordering.",
       "summary": "Practice SQL ORDER BY with exercises on ascending and descending sorting, multiple columns, and deterministic result ordering. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "siteql: LIMIT SQL practice exercises",
@@ -1868,7 +1946,11 @@
       "addedBy": "csbuddy",
       "description": "Practice SQL LIMIT with exercises for top-N queries, pagination basics, rankings, and returning only the rows you need.",
       "summary": "Practice SQL LIMIT with exercises for top-N queries, pagination basics, rankings, and returning only the rows you need. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "siteql: JOIN SQL practice exercises",
@@ -1877,7 +1959,11 @@
       "addedBy": "csbuddy",
       "description": "Practice SQL JOINs with interactive exercises using INNER JOIN, LEFT JOIN, foreign keys, and realistic multi-table data.",
       "summary": "Practice SQL JOINs with interactive exercises using INNER JOIN, LEFT JOIN, foreign keys, and realistic multi-table data. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "siteql: AGGREGATE SQL practice exercises",
@@ -1886,7 +1972,11 @@
       "addedBy": "csbuddy",
       "description": "Practice SQL aggregate functions with COUNT, SUM, AVG, MIN, and MAX exercises using realistic business data.",
       "summary": "Practice SQL aggregate functions with COUNT, SUM, AVG, MIN, and MAX exercises using realistic business data. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "siteql: GROUP BY SQL practice exercises",
@@ -1895,7 +1985,11 @@
       "addedBy": "csbuddy",
       "description": "Practice SQL GROUP BY with interactive exercises on grouped reports, HAVING, category totals, and customer-level metrics.",
       "summary": "Practice SQL GROUP BY with interactive exercises on grouped reports, HAVING, category totals, and customer-level metrics. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "siteql: NULL SQL practice exercises",
@@ -1904,7 +1998,11 @@
       "addedBy": "csbuddy",
       "description": "Practice SQL NULL handling with IS NULL, IS NOT NULL, and COALESCE exercises for missing and optional data.",
       "summary": "Practice SQL NULL handling with IS NULL, IS NOT NULL, and COALESCE exercises for missing and optional data. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "siteql: CASE SQL practice exercises",
@@ -1913,7 +2011,11 @@
       "addedBy": "csbuddy",
       "description": "Practice SQL CASE expressions by creating conditional labels, categories, and business rules inside queries.",
       "summary": "Practice SQL CASE expressions by creating conditional labels, categories, and business rules inside queries. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "siteql: SUBQUERY SQL practice exercises",
@@ -1922,7 +2024,11 @@
       "addedBy": "csbuddy",
       "description": "Practice SQL subqueries with interactive exercises on scalar queries, IN, EXISTS, comparisons, and nested SELECT statements.",
       "summary": "Practice SQL subqueries with interactive exercises on scalar queries, IN, EXISTS, comparisons, and nested SELECT statements. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "siteql: CTE SQL practice exercises",
@@ -1931,7 +2037,11 @@
       "addedBy": "csbuddy",
       "description": "Practice common table expressions, recursive queries, and EXISTS.",
       "summary": "Practice common table expressions, recursive queries, and EXISTS. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "siteql: DATE SQL practice exercises",
@@ -1940,7 +2050,11 @@
       "addedBy": "csbuddy",
       "description": "Practice SQL date queries with filtering, date ranges, daily and monthly aggregation, and common reporting patterns.",
       "summary": "Practice SQL date queries with filtering, date ranges, daily and monthly aggregation, and common reporting patterns. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "siteql: TEXT SQL practice exercises",
@@ -1949,7 +2063,11 @@
       "addedBy": "csbuddy",
       "description": "Practice SQL string queries with LIKE, pattern matching, concatenation, and text cleanup using names, categories, and logs.",
       "summary": "Practice SQL string queries with LIKE, pattern matching, concatenation, and text cleanup using names, categories, and logs. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "siteql: WINDOW SQL practice exercises",
@@ -1958,7 +2076,11 @@
       "addedBy": "csbuddy",
       "description": "Practice SQL window functions with ROW_NUMBER, RANK, running totals, partitions, and previous-row comparisons.",
       "summary": "Practice SQL window functions with ROW_NUMBER, RANK, running totals, partitions, and previous-row comparisons. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "siteql: INDEX SQL practice exercises",
@@ -1967,7 +2089,11 @@
       "addedBy": "csbuddy",
       "description": "Practice SQL indexes with exercises on choosing indexed columns and improving WHERE, JOIN, and ORDER BY performance.",
       "summary": "Practice SQL indexes with exercises on choosing indexed columns and improving WHERE, JOIN, and ORDER BY performance. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "siteql: NORMALIZATION SQL practice exercises",
@@ -1976,7 +2102,11 @@
       "addedBy": "csbuddy",
       "description": "Practice database normalization with interactive 1NF, 2NF, and 3NF exercises on dependencies, keys, and table design.",
       "summary": "Practice database normalization with interactive 1NF, 2NF, and 3NF exercises on dependencies, keys, and table design. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "siteql: MISSION SQL practice exercises",
@@ -1985,7 +2115,11 @@
       "addedBy": "csbuddy",
       "description": "Solve realistic SQL challenges that combine joins, filters, aggregation, subqueries, dates, and window functions.",
       "summary": "Solve realistic SQL challenges that combine joins, filters, aggregation, subqueries, dates, and window functions. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "siteql: CASE STUDY SQL practice exercises",
@@ -1994,7 +2128,11 @@
       "addedBy": "csbuddy",
       "description": "Solve longer case studies that combine SQL reporting techniques.",
       "summary": "Solve longer case studies that combine SQL reporting techniques. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "siteql: INSERT SQL practice exercises",
@@ -2003,7 +2141,11 @@
       "addedBy": "csbuddy",
       "description": "Practice SQL INSERT statements with exercises on adding rows, column lists, values, and data types.",
       "summary": "Practice SQL INSERT statements with exercises on adding rows, column lists, values, and data types. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "siteql: DELETE SQL practice exercises",
@@ -2012,7 +2154,11 @@
       "addedBy": "csbuddy",
       "description": "Practice SQL DELETE statements safely with exercises on WHERE conditions and deleting only the intended rows.",
       "summary": "Practice SQL DELETE statements safely with exercises on WHERE conditions and deleting only the intended rows. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "siteql: CREATE SQL practice exercises",
@@ -2021,7 +2167,11 @@
       "addedBy": "csbuddy",
       "description": "Practice SQL CREATE TABLE with exercises on columns, data types, primary keys, NOT NULL constraints, and table design.",
       "summary": "Practice SQL CREATE TABLE with exercises on columns, data types, primary keys, NOT NULL constraints, and table design. Open the exercise set to read the table schema and compare the result of each query with the expected output.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "PostgreSQL Exercises: Simple SQL Queries",

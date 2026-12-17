@@ -1,4 +1,5 @@
 'use client'
+import { Follow } from '../profile/follow'
 import { Invite } from '../discord-preview'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
@@ -38,6 +39,8 @@ import { usePreferences } from '../store'
 import { gridPosts } from './grid-posts'
 import { groupedLength } from '../../../shared/source-runs'
 import { useReader } from './state'
+import { SourceStatus } from '../profile/subscriptions'
+import { Organize, articleReference } from '../profile/organize'
 import { ActiveFilters, FeedControls } from './filter-controls'
 import { defaults, filterParams, maxFilterLength, readFilters, tabs, type Filters } from './filters'
 
@@ -347,7 +350,7 @@ export default function Reader({
           [&_[data-read=false]_h2::before]:size-[7px]"
       >
         <div
-          className="heading flex items-center gap-[13px] [.profile_&]:wrap-anywhere [.profile_&]:min-w-0 [.identity_&]:flex-wrap
+          className="heading flex flex-wrap items-center gap-[13px] [.profile_&]:wrap-anywhere [.profile_&]:min-w-0 [.identity_&]:flex-wrap
             [.identity_&]:gap-[8px_14px] [.rss_&>svg]:text-(--accent) [.rss_&>svg]:size-[25px] max-700:[.rss_&]:gap-[9px]"
         >
           <Rss />
@@ -366,11 +369,17 @@ export default function Reader({
               matches.toLocaleString('en') + (matches === 1 ? ' post' : ' posts')
             )}
           </span>
+          <a
+            href="/profile#following"
+            className="ml-auto text-(--accent) text-[13px] hover:underline"
+          >
+            Following
+          </a>
         </div>
         <p className="collection-intro @container flex flex-wrap items-center gap-x-3 text-(--soft) max-w-[82ch] mt-[8px]">
           <span className="w-full min-h-6">
-            Browse the last 30 days of articles and research. Filter by topic or source and open the
-            original at the publisher.
+            Browse the last 30 days of articles and research. Filter by publisher topic or source
+            and open the original at the publisher.
           </span>
           <span>
             Articles &amp; Research
@@ -436,7 +445,7 @@ export default function Reader({
                   aria-pressed={tab === label}
                   onClick={() => apply({ tab: label })}
                 >
-                  {label}
+                  {label === 'Most Read' ? 'Most Opened' : label}
                 </button>
               ))}
             </div>
@@ -692,6 +701,7 @@ export default function Reader({
                         </span>
                       )}
                     </div>
+                    {!post.kind && <Follow compact url={source.url} name={source.name} />}
                     {active && view !== 'compact' && <ArticleDetails post={post} />}
                   </div>
                   <h2 className="min-w-0 items-center before:shrink-0 max-440:flex [.results[data-view=compact]_&]:flex">
@@ -759,6 +769,7 @@ export default function Reader({
                       >
                         <Bookmark />
                       </button>
+                      <Organize item={articleReference(post)} />
                       {active && <Share post={post} compact />}
                       <button
                         type="button"
@@ -780,6 +791,10 @@ export default function Reader({
             }}
           </FeedResults>
         )}
+        {selectedSources.length === 1 &&
+          tab !== 'Saved' &&
+          status === 'ready' &&
+          !filtered.length && <SourceStatus url={selectedSources[0]} />}
         {!filtered.length && status === 'ready' && (
           <div className={`empty ${emptyClasses}`}>
             <h2>

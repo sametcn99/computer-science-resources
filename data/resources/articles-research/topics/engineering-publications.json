@@ -2536,7 +2536,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Browse Discord Engineering Blog for written articles on mobile application development and programming and the tools used to build software.",
-      "summary": "Discord Engineering Blog collects written work on mobile application development and programming and the tools used to build software. Recurring subjects include react native, android app. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "summary": "Discord Engineering Blog collects written work on mobile application development and programming and the tools used to build software. Recurring subjects include react native, android app.",
       "price": "free"
     },
     {
@@ -2984,7 +2984,11 @@
       "addedBy": "csbuddy",
       "description": "Read engineering articles on messaging, search and web infrastructure.",
       "summary": "Find English-language articles about operating large consumer services. Compare the metrics used to assess frontend responsiveness and backend throughput.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Tailscale Blog",

@@ -30,7 +30,8 @@ Public catalog, RSS and project data are also available as JSON. The API referen
 | Search a topic | Press `Ctrl+K` or `⌘K` and try `free python`, `k8s` or a URL. **Search all resources** broadens the scope. Pin up to three searches or topics and return with the search field empty. |
 | Explore a publisher | Open a card for the summary, source preview when available, similar resources and recent posts. Choose **View in RSS** to continue in the reader. |
 | Follow a subject | Open [Personal Blogs](https://csbuddy.dev/resources/articles-research/personal-blogs), then [save a filtered RSS view](docs/reader.md#follow-a-subject). |
-| Catch up on popular posts | Open [Most Read](https://csbuddy.dev/rss?view=most-read&window=7d). Rankings use recorded opens, including repeat visits. Choose **Details** for related posts and learning resources. |
+| Manage your library | [My profile](https://csbuddy.dev/profile) keeps favorites, posts, follows, notes, comparisons, collections and [versioned backups](docs/reader.md#export-a-local-library) in this browser. |
+| Catch up on popular posts | Open [Most Opened](https://csbuddy.dev/rss?view=most-read&window=7d). Rankings use recorded opens, including repeat visits. Choose **Details** for related posts and learning resources. |
 | Move saved items | Use **All resources → Import & export**. [Back up bookmarks and saved posts](docs/reader.md#back-up-saved-items) before clearing site data. |
 
 Numbered pages show up to 24 cards or stacks in editorial order, with at most 96 resources. Open a stack to browse entries from one host. Follow the continuation link if a host spans pages. Select **Popularity** for the latest ranking or switch on **Infinite scroll** for continuous browsing. Resources and RSS share the **Stack by source** preference. See [keyboard controls and accessibility](ACCESSIBILITY.md).
@@ -123,7 +124,7 @@ Browse the [documentation homepage](https://csbuddy.dev/docs) or open `/docs` on
 
 | Guide | What it covers |
 | --- | --- |
-| [Reader guide](docs/reader.md) | Follow a subject, use Most Read and back up saved items |
+| [Reader guide](docs/reader.md) | Follow a subject, use Most Opened and back up saved items |
 | [Discord bot](docs/discord.md) | Subscribe a channel, tune filters and operate the bot |
 | [Official Telegram channel](docs/telegram.md) | Understand grouped articles, reports and the pinned index |
 | [Private Connections](docs/private-connections.md) | Set up a local sender, restore a vault and switch devices |
@@ -141,7 +142,7 @@ Browse the [documentation homepage](https://csbuddy.dev/docs) or open `/docs` on
 | [Security](SECURITY.md) | Private reports about vulnerabilities and harmful destinations |
 | [Code of conduct](CODE_OF_CONDUCT.md) | Community standards and reporting |
 
-[Report a documentation issue](https://github.com/sametcn99/computer-science-resources/issues/new?template=documentation.yml). For search, navigation or display issues, [report a site bug](https://github.com/sametcn99/computer-science-resources/issues/new?template=bug.yml).
+[Report a documentation issue](https://github.com/sametcn99/computer-science-resources/issues/new?template=documentation.yml). For problems with [search and filters](https://github.com/sametcn99/computer-science-resources/issues/new?template=search.yml), [Profile](https://github.com/sametcn99/computer-science-resources/issues/new?template=profile.yml) or [backup and recovery](https://github.com/sametcn99/computer-science-resources/issues/new?template=backup.yml), use a fictional example and keep your files private. For navigation or display issues, [report a site bug](https://github.com/sametcn99/computer-science-resources/issues/new?template=bug.yml).
 
 ## Sponsorship
 
@@ -154,6 +155,10 @@ CSBuddyBot checks [robots.txt rules](https://csbuddy.dev/bot#robots) before fetc
 [For publishers](https://csbuddy.dev/publishers) · [CSBuddyBot](https://csbuddy.dev/bot) · [Copyright and private removal requests](https://csbuddy.dev/copyright) · [Privacy](https://csbuddy.dev/privacy) · [Terms](https://csbuddy.dev/terms)
 
 Operators can [review requests and suppress RSS entries](docs/publisher-requests.md). For a preview, run `bun run rss:remove --publisher blog.example.org --dry-run` against a configured worker store.
+
+## Local reading tools
+
+Choose **Organize** on a resource or RSS post to add a note and file the link in one or more collections. The [reader guide](docs/reader.md#my-profile) covers comparisons, recent resources, keyboard navigation, offline access and recovery. Add an address manually in **Profile → Personal links**.
 
 ## License and attribution
 

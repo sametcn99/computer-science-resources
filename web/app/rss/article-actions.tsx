@@ -1,4 +1,6 @@
 'use client'
+import { Organize, articleReference } from '../profile/organize'
+import { Follow } from '../profile/follow'
 import { useEffect, useRef, useState } from 'react'
 import { Library, ArrowRight, Share2, Link2, Bookmark, ArrowUpRight } from 'lucide-react'
 import type { Post } from '../../../shared/rss/posts'
@@ -42,7 +44,7 @@ export function Share({
     onShared?.()
   }
   async function share() {
-    const url = origin + '/rss/post/' + post.articleId
+    const url = post.kind ? origin + '/rss/post/' + post.articleId : (post.publisherUrl ?? post.url)
     if (navigator.share) {
       try {
         await navigator.share({ title: post.title, url })
@@ -128,6 +130,7 @@ export function Actions({
         >
           Read original article <ArrowUpRight size={16} />
         </a>
+        {!post.kind && <Follow name={post.source.name} url={post.source.url} />}
         {resourceHref && (
           <a
             href={resourceHref}
@@ -150,6 +153,7 @@ export function Actions({
           <Bookmark size={16} fill={marked ? 'currentColor' : 'none'} />
           {marked ? 'Saved' : 'Save'}
         </button>
+        <Organize item={articleReference(post)} label />
         <Share post={post} onShared={() => increment('shares')} />
         <button
           type="button"

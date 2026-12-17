@@ -1,3 +1,4 @@
+import { Follow } from '../profile/follow'
 import { gridViewClasses, resultsClasses } from '../result-classes'
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { Post } from '../../../shared/rss/posts'
@@ -71,6 +72,9 @@ export function FeedResults({ posts, view, sponsor, stacked, children }: Props) 
         title={(post) => post.title}
         description={(post) => post.summary}
         noun="posts"
+        publisherControl={(post) =>
+          !post.kind && <Follow compact url={post.source.url} name={post.source.name} />
+        }
         offset={start}
         onExpand={hydrated ? expand : undefined}
       >

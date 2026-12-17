@@ -1,6 +1,9 @@
 'use client'
 
+import { FacetControls, MatchContext, Highlight } from './facet-controls'
+import { validFacets, queryParts } from '../../shared/resource-facets'
 import { ResourceSponsor } from './sponsor/resource-sponsor'
+import { reportLinks } from './issue-links'
 import { Pin } from './pins'
 import { Transfer } from './transfer'
 import { gridViewClasses, resultsClasses } from './result-classes'
@@ -46,7 +49,7 @@ import { ResultsSkeleton, Skeleton } from './skeleton'
 
 const srClasses =
   'absolute p-0 -m-px overflow-hidden [clip-path:inset(50%)] whitespace-nowrap [border:0] size-px'
-const emptyClasses = `text-center p-[80px_12px] [&_p]:m-[12px_0] [&_h2]:m-[12px_0] [&_a]:inline-flex [&_a]:text-(--accent)
+const emptyClasses = `text-center p-[38px_12px] max-700:p-[20px_8px] [&_p]:m-[12px_0] [&_h2]:m-[12px_0] [&_a]:inline-flex [&_a]:text-(--accent)
     [&_button]:text-(--accent) [&_button]:font-[550] [&_button]:text-[13px] [&_button]:min-h-[32px] [&_button]:inline-flex
     [&_button:hover]:[text-decoration:underline] [&>:is(a,button)]:m-[0_10px]`
 const sorts = ['Default', 'Name A–Z', 'Name Z–A', 'Popularity']
@@ -121,6 +124,7 @@ export default function Archive({
     usePreferences()
   const defaults = {
     query: '',
+    tags: [] as string[],
     price: c.price ?? 'all',
     sort: sorts[0],
     current: page,
@@ -156,7 +160,7 @@ export default function Archive({
   }>()
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
-  const { query, price, sort, current, savedOnly } = state
+  const { query, price, sort, current, savedOnly, tags } = state
   const archiveBase = c.base === '/' ? '/resources' : c.base
   const main = useRef<HTMLHeadingElement>(null)
   const pendingPage = useRef<number | null>(null)
@@ -173,15 +177,23 @@ export default function Archive({
       const sort = sorts[Number(params.get('sort'))] ?? sorts[0]
       const n = Number(params.get('page'))
       const savedOnly = c.base === '/' && params.get('saved') === '1'
+      const tags = [...new Set(params.getAll('tag').filter((tag) => validFacets.has(tag)))].slice(
+        0,
+        16
+      )
       const filtered =
-        query.trim() || sort !== sorts[0] || price !== (c.price ?? 'all') || savedOnly
+        tags.length ||
+        query.trim() ||
+        sort !== sorts[0] ||
+        price !== (c.price ?? 'all') ||
+        savedOnly
       const current =
         Number.isSafeInteger(n) && n > 0
           ? n
           : filtered || location.pathname === archiveBase
             ? 1
             : page
-      setState({ query, price, sort, current, savedOnly })
+      setState({ query, price, sort, current, savedOnly, tags })
       editing.current = false
     }
     restore()
@@ -194,7 +206,13 @@ export default function Archive({
     }
   }, [c, page, archiveBase])
   const term = query.trim()
-  const local = !!(savedOnly || term || price !== (c.price ?? 'all') || sort !== sorts[0])
+  const local = !!(
+    tags.length ||
+    savedOnly ||
+    term ||
+    price !== (c.price ?? 'all') ||
+    sort !== sorts[0]
+  )
   const savedUrls = savedOnly ? saved : undefined
   const params = new URLSearchParams({
     collection: c.base,
@@ -202,6 +220,7 @@ export default function Archive({
     price,
     sort: sort === 'Popularity' ? '0' : String(sorts.indexOf(sort))
   })
+  for (const tag of tags) params.append('tag', tag)
   if (version && local) params.set('rank', version)
   const key = params.toString()
   const grouped = stacked && !infinite
@@ -211,7 +230,7 @@ export default function Archive({
     [key, savedUrls, grouped, refreshRanking]
   )
   const snapshot =
-    mounted && savedOnly && saved.length === 1 && !term && price === 'all'
+    mounted && savedOnly && saved.length === 1 && !tags.length && !term && price === 'all'
       ? snapshots[saved[0]]
       : undefined
   const fresh =
@@ -294,6 +313,7 @@ export default function Archive({
         ? unfiltered
         : archiveBase
   const topicParams = new URLSearchParams()
+  for (const tag of tags) topicParams.append('tag', tag)
   if (term) topicParams.set('q', term)
   if (sort !== sorts[0]) topicParams.set('sort', String(sorts.indexOf(sort)))
   async function matchingRows(value: string) {
@@ -322,7 +342,7 @@ export default function Archive({
   const offset = (active - 1) * pageSize
   const results = displayed?.rows ?? initialRows
   const continuous = infinite && count > 1 && version !== undefined
-  const privateList = mounted ? !!(term || savedOnly) : variant === 'private'
+  const privateList = mounted ? !!(tags.length || term || savedOnly) : variant === 'private'
   const includeList = !local && !continuous && !flat && active === page && (mounted || !variant)
   const structured = useMemo(
     () =>
@@ -344,13 +364,17 @@ export default function Archive({
     [includeList, initialRows, schema]
   )
   const globalSearch =
-    '/resources?q=' + encodeURIComponent(term) + (price === 'all' ? '' : '&price=' + price)
+    '/resources?q=' +
+    encodeURIComponent(term) +
+    tags.map((t) => '&tag=' + encodeURIComponent(t)).join('') +
+    (price === 'all' ? '' : '&price=' + price)
   function update(patch: Partial<typeof state>, typing = false) {
     if (patch.current === undefined) pendingPage.current = null
     const next = { ...state, current: 1, ...patch }
     if (
       page > 1 &&
       !next.query.trim() &&
+      !next.tags.length &&
       next.price === defaults.price &&
       next.sort === sorts[0] &&
       !next.savedOnly &&
@@ -364,6 +388,8 @@ export default function Archive({
     url.pathname = archiveBase
     url.hash = ''
     const params = url.searchParams
+    params.delete('tag')
+    for (const tag of next.tags) params.append('tag', tag)
     for (const [key, value] of Object.entries({
       saved: next.savedOnly ? '1' : '',
       q: next.query.trim(),
@@ -396,8 +422,8 @@ export default function Archive({
       return
     }
     if (focusVirtual.current) return focusVirtual.current()
-    const first = document.querySelector<HTMLAnchorElement>(
-      '.results summary, .results .resource a'
+    const first = document.querySelector<HTMLElement>(
+      '.results .source-stack details:not([open]) > summary, .results .resource a'
     )
     const target = first ?? main.current
     target?.focus({ preventScroll: true })
@@ -417,6 +443,13 @@ export default function Archive({
       focusResults()
     }
   }, [waiting, version, focusResults])
+  const filteredView = privateList || !!tags.length
+  const promotion = (
+    <>
+      <ResourceSponsor />
+      {!!picks?.length && <Carousel key={JSON.stringify(picks.map((p) => p.url))} picks={picks} />}
+    </>
+  )
   return (
     <Shell
       collection={{ ...c, base: archiveBase }}
@@ -557,8 +590,14 @@ export default function Archive({
           )}
         </div>
       </div>
-      {mounted && !savedOnly && (term || c.topic) && (
-        <Pin label={(term || c.title) + (price === 'all' ? '' : ' · ' + label(price))} />
+      {mounted && !savedOnly && (term || c.topic || !!tags.length) && (
+        <Pin
+          label={(
+            (term || c.title) +
+            (tags.length ? ' · ' + tags.join(' · ') : '') +
+            (price === 'all' ? '' : ' · ' + label(price))
+          ).slice(0, 500)}
+        />
       )}
       {!local && active === 1 && c.base === '/' && (
         <p className="mt-2 text-(--soft)">
@@ -694,8 +733,7 @@ export default function Archive({
           ))}
         </nav>
       )}
-      <ResourceSponsor />
-      {!!picks?.length && <Carousel key={JSON.stringify(picks.map((p) => p.url))} picks={picks} />}
+      {!filteredView && promotion}
       {(!savedOnly || saved.length > 0) && (
         <div className="toolbar @container flex items-center gap-x-[14px] gap-y-2 m-[24px_0_21px] flex-wrap max-700:m-[12px_0]">
           <div className="flex flex-auto flex-wrap items-center gap-2 @max-[340px]:gap-1">
@@ -770,6 +808,15 @@ export default function Archive({
           <BrowsingSwitches infinite={infinite} setInfinite={setInfinite} />
         </div>
       )}
+      {(!savedOnly || !!saved.length) && (
+        <FacetControls
+          base={c.base}
+          tags={tags}
+          change={(tags) => update({ tags })}
+          price={price}
+          resetPrice={!c.topic ? () => update({ price: 'all' }) : undefined}
+        />
+      )}
       {snapshot && !fresh && (
         <p role="status">
           Saved {new Date(snapshot.at).toLocaleDateString()} ·{' '}
@@ -822,154 +869,168 @@ export default function Archive({
           <p>Enable JavaScript to filter by resources saved in this browser.</p>
         </noscript>
       )}
-      {waiting ? (
-        failed ? (
-          <div className={`empty ${emptyClasses}`} role="alert">
-            <p>Couldn’t load resources.</p>
-            {snapshot && (
-              <p>
-                Last saved {new Date(snapshot.at).toLocaleDateString()} ·{' '}
-                <SiteLink href={'/resource/' + snapshot.row.slug}>{snapshot.row.name}</SiteLink> ·
-                Price unconfirmed
-              </p>
-            )}
-            {searchPage && (
-              <details>
-                <summary>Previous results for {searchPage.description}</summary>
-                {searchPage.data.rows.map((row) => (
-                  <p key={row.url}>
-                    <SiteLink href={'/resource/' + row.slug}>{row.name}</SiteLink>
-                  </p>
-                ))}
-              </details>
-            )}
-            <button type="button" onClick={() => setAttempt(attempt + 1)}>
-              Retry
-            </button>
-          </div>
-        ) : (
-          <ResultsSkeleton view={view} />
-        )
-      ) : continuous ? (
-        <>
-          {offset > 0 && (
-            <button
-              type="button"
-              className="from-start text-[13px] text-(--soft) text-center mt-[24px] m-[0_0_16px] [text-decoration:underline]"
-              onClick={() => update({ current: 1 })}
-            >
-              Browse from the first result
-            </button>
-          )}
-          <VirtualResults
-            ref={focusVirtual}
-            key={JSON.stringify([key, active, view, savedUrls, stacked])}
-            rows={results}
-            total={resultCount}
-            load={load}
-            offset={offset}
-            sections={sections}
-            view={view}
-          />
-        </>
-      ) : results.length ? (
-        <ul
-          className={`${resultsClasses} ${view === 'grid' ? gridViewClasses : 'list'}`}
-          aria-busy={version === undefined || (remote && !quick)}
-        >
-          <SourceStacks
-            rows={results}
-            stacks={displayed ? displayed.stacks : initialWindow.stacks}
-            source={resourceSource}
-            label={resourceSource}
-            title={entryTitle}
-            description={(row) => row.description}
-            noun="resources"
-            compact={(row) => (
-              <li key={row.url} data-compact-member className="card p-4 wrap-anywhere">
-                <h2 className="resource">
-                  <SiteLink href={resourcePath(row)} className="text-(--accent)">
-                    {row.name}
-                  </SiteLink>
-                </h2>
-                <p>{row.description}</p>
-              </li>
-            )}
-          >
-            {(r) => (
-              <Card key={r.url} row={r} section={sections.find((s) => s.id === r.category)!} />
-            )}
-          </SourceStacks>
-        </ul>
-      ) : (
-        <div className={`empty ${emptyClasses}`}>
-          {savedOnly && !saved.length ? (
-            <>
-              <span className="inline-grid place-items-center size-14 rounded-2xl bg-(--mint-3) text-(--accent) [&_svg]:size-6">
-                <Bookmark aria-hidden="true" />
-              </span>
-              <h2>No saved resources yet</h2>
-              <p className="text-(--soft)">
-                Select the bookmark on a resource to keep it in this browser.
-              </p>
+      <MatchContext.Provider value={term}>
+        {waiting ? (
+          failed ? (
+            <div className={`empty ${emptyClasses}`} role="alert">
+              <p>Couldn’t load resources.</p>
+              {snapshot && (
+                <p>
+                  Last saved {new Date(snapshot.at).toLocaleDateString()} ·{' '}
+                  <SiteLink href={'/resource/' + snapshot.row.slug}>{snapshot.row.name}</SiteLink> ·
+                  Price unconfirmed
+                </p>
+              )}
+              {searchPage && (
+                <details>
+                  <summary>Previous results for {searchPage.description}</summary>
+                  {searchPage.data.rows.map((row) => (
+                    <p key={row.url}>
+                      <SiteLink href={'/resource/' + row.slug}>{row.name}</SiteLink>
+                    </p>
+                  ))}
+                </details>
+              )}
+              <button type="button" onClick={() => setAttempt(attempt + 1)}>
+                Retry
+              </button>
+            </div>
+          ) : (
+            <ResultsSkeleton view={view} />
+          )
+        ) : continuous ? (
+          <>
+            {offset > 0 && (
               <button
                 type="button"
-                className="gap-1"
-                onClick={() => update({ ...defaults, current: 1 })}
+                className="from-start text-[13px] text-(--soft) text-center mt-[24px] m-[0_0_16px] [text-decoration:underline]"
+                onClick={() => update({ current: 1 })}
               >
-                Browse all resources <ArrowRight aria-hidden="true" />
+                Browse from the first result
               </button>
-            </>
-          ) : (
-            <>
-              <Search />
-              <h2>No matching resources</h2>
-              {term.includes(' ') && (
-                <Recovery
-                  term={term}
-                  requestKey={key}
-                  saved={savedUrls}
-                  change={(query) => update({ query })}
-                />
+            )}
+            <VirtualResults
+              ref={focusVirtual}
+              key={JSON.stringify([key, active, view, savedUrls, stacked])}
+              rows={results}
+              total={resultCount}
+              load={load}
+              offset={offset}
+              sections={sections}
+              view={view}
+            />
+          </>
+        ) : results.length ? (
+          <ul
+            className={`${resultsClasses} ${view === 'grid' ? gridViewClasses : 'list'}`}
+            aria-busy={version === undefined || (remote && !quick)}
+          >
+            <SourceStacks
+              rows={results}
+              stacks={displayed ? displayed.stacks : initialWindow.stacks}
+              source={resourceSource}
+              label={resourceSource}
+              title={entryTitle}
+              description={(row) => row.description}
+              noun="resources"
+              compact={(row) => (
+                <li key={row.url} data-compact-member className="card p-4 wrap-anywhere">
+                  <h2 className="resource">
+                    <SiteLink href={resourcePath(row)} className="text-(--accent)">
+                      <Highlight text={row.name} />
+                    </SiteLink>
+                  </h2>
+                  <p>
+                    <Highlight text={row.description} />
+                  </p>
+                </li>
               )}
-              {suggestion ? (
-                <p>
-                  Did you mean{' '}
-                  <button type="button" onClick={() => update({ query: suggestion })}>
-                    {suggestion}
-                  </button>
-                  ?
-                </p>
-              ) : (
-                <p>
-                  {term ? 'Try fewer keywords or check the spelling.' : 'Try another price filter.'}
-                </p>
+            >
+              {(r) => (
+                <Card key={r.url} row={r} section={sections.find((s) => s.id === r.category)!} />
               )}
-              {price !== 'all' &&
-                (c.topic ? (
-                  <SiteLink href={unfiltered + (topicParams.size ? '?' + topicParams : '')}>
-                    Remove price filter
-                  </SiteLink>
-                ) : (
-                  <button type="button" onClick={() => update({ price: 'all' })}>
-                    Remove price filter
-                  </button>
-                ))}
-              {term && (
+            </SourceStacks>
+          </ul>
+        ) : (
+          <div className={`empty ${emptyClasses}`}>
+            {savedOnly && !saved.length ? (
+              <>
+                <span className="inline-grid place-items-center size-14 rounded-2xl bg-(--mint-3) text-(--accent) [&_svg]:size-6">
+                  <Bookmark aria-hidden="true" />
+                </span>
+                <h2>No saved resources yet</h2>
+                <p className="text-(--soft)">
+                  Select the bookmark on a resource to keep it in this browser.
+                </p>
                 <button
                   type="button"
-                  onClick={() => {
-                    update({ query: '' })
-                    document.querySelector<HTMLInputElement>('.search input')?.focus()
-                  }}
+                  className="gap-1"
+                  onClick={() => update({ ...defaults, current: 1 })}
                 >
-                  Reset search
+                  Browse all resources <ArrowRight aria-hidden="true" />
                 </button>
-              )}
-            </>
-          )}
-        </div>
-      )}
+              </>
+            ) : (
+              <>
+                <Search />
+                <h2>No matching resources</h2>
+                {term.includes(' ') && (
+                  <Recovery
+                    term={term}
+                    requestKey={key}
+                    saved={savedUrls}
+                    change={(query) => update({ query })}
+                  />
+                )}
+                {suggestion ? (
+                  <p>
+                    Did you mean{' '}
+                    <button type="button" onClick={() => update({ query: suggestion })}>
+                      {suggestion}
+                    </button>
+                    ?
+                  </p>
+                ) : (
+                  <p>
+                    {term
+                      ? 'Try fewer keywords or check the spelling.'
+                      : 'Try another price filter.'}
+                  </p>
+                )}
+                {price !== 'all' &&
+                  (c.topic ? (
+                    <SiteLink href={unfiltered + (topicParams.size ? '?' + topicParams : '')}>
+                      Remove price filter
+                    </SiteLink>
+                  ) : (
+                    <button type="button" onClick={() => update({ price: 'all' })}>
+                      Remove price filter
+                    </button>
+                  ))}
+                {term && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      update({ query: '' })
+                      document.querySelector<HTMLInputElement>('.search input')?.focus()
+                    }}
+                  >
+                    Reset search
+                  </button>
+                )}
+                <a
+                  className="text-xs text-(--accent) hover:underline"
+                  href={reportLinks.search}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Report a search problem ↗
+                </a>
+              </>
+            )}
+          </div>
+        )}
+      </MatchContext.Provider>
       {!waiting && !continuous && (
         <Pagination
           base={canonicalBase}
@@ -985,6 +1046,7 @@ export default function Archive({
           }}
         />
       )}
+      {filteredView && <div className="mt-8">{promotion}</div>}
     </Shell>
   )
 }
@@ -1000,13 +1062,21 @@ function Recovery({
   saved?: string[]
   change: (query: string) => void
 }) {
-  const words = term.split(/\s+/)
-  const shorter =
-    words.find((w) => /^(sql|go|rust|css|python|react|docker|java|javascript)$/i.test(w)) ??
-    words[0]
+  const words = queryParts(term)
+  const phrase = words.join(' ')
+  const keep = words.filter((w) =>
+    /^(no account|free|paid|freemium|beginner|advanced|intermediate|browser|in browser)$/i.test(w)
+  )
+  const focus =
+    words.find((w) =>
+      /^(sql|go|rust|css|python|react|docker|java|javascript|postgresql|typescript|kubernetes)$/i.test(
+        w
+      )
+    ) ?? words.find((w) => !keep.includes(w))
+  const shorter = [focus, ...keep].filter(Boolean).join(' ')
   const [match, setMatch] = useState<{ key: string; count: number }>()
   useEffect(() => {
-    if (saved || shorter === term) return
+    if (saved || !shorter || shorter === phrase) return
     const controller = new AbortController()
     const params = new URLSearchParams(requestKey)
     params.set('q', shorter)
@@ -1017,7 +1087,7 @@ function Recovery({
       })
       .catch(() => {})
     return () => controller.abort()
-  }, [requestKey, shorter, saved, term])
+  }, [requestKey, shorter, saved, phrase])
   return (
     <div>
       {match?.key === requestKey && (

@@ -84,8 +84,28 @@ try {
     expect(thickness[1]).toBeGreaterThan(thickness[2])
     expect(thickness[2]).toBe(1)
   }
+  // The final activity track ends at 8.81s. Sample each frame so a slow
+  // locator retry cannot miss the transition inside the ten-second budget.
+  const finalTrack = await illustration.locator('[data-part="activity"]').evaluate((el) => {
+    const track = el.getAnimations()[0]
+    return {
+      paused: track.playState === 'paused',
+      end: track.effect!.getComputedTiming().endTime,
+      rate: track.playbackRate
+    }
+  })
+  expect(finalTrack.paused).toBeTrue()
+  expect(finalTrack.end).toBeLessThanOrEqual(10000)
+  expect(finalTrack.rate).toBe(1)
   await button('Resume computer evolution').click()
-  await button('Replay computer evolution').waitFor({ timeout: 10000 })
+  await page.waitForFunction(
+    () =>
+      !!document.querySelector<HTMLButtonElement>('button[aria-label="Replay computer evolution"]')
+        ?.offsetWidth,
+    undefined,
+    { polling: 'raf', timeout: 10000 }
+  )
+  expect(await button('Replay computer evolution').isVisible()).toBeTrue()
   expect(await laptop.evaluate((el) => getComputedStyle(el).opacity)).toBe('1')
   const session = illustration.locator('[data-part="session"]')
   const graph = session.locator('polyline')
@@ -323,8 +343,12 @@ try {
   await page.setViewportSize({ width: 320, height: 780 })
   console.log('Verified mobile detail actions, Saved filtering, history, undo and JSON merge.')
   await page.goto('/resources?q=beginner+SQL+joins+lab&price=free')
-  await page.getByRole('button', { name: /Try “SQL”/ }).click()
+  const retry = page.getByRole('button', { name: /Try “SQL beginner”/ })
+  await retry.waitFor()
+  expect((await retry.boundingBox())!.y).toBeLessThan(730)
+  await retry.click()
   await first.waitFor()
+  expect(new URL(page.url()).searchParams.get('q')).toBe('SQL beginner')
   expect(new URL(page.url()).searchParams.get('price')).toBe('free')
   await page.context().grantPermissions(['clipboard-write', 'clipboard-read'])
   await button('Ask your AI agent').click()

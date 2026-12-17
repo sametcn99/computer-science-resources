@@ -71,14 +71,7 @@ export function compilePolicy(config: Policy) {
   return { apply, excluded, restricted }
 }
 
-// Keep reader-only excerpts out of exports and delivery queues.
-export function redistribute<T extends Post>(post: T): T {
-  if (!post.webOnly || post.kind === 'resource') return post
-  const copy = { ...post }
-  copy.summary = ''
-  delete copy.webOnly
-  return copy
-}
+export { redistribute } from './posts'
 
 // Each delivery service owns its private queue. A change of version invalidates
 // pre-rendered payloads even when no new article has arrived.

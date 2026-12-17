@@ -173,12 +173,16 @@
     },
     {
       "name": "Operating Systems Three Easy Pieces",
-      "url": "http://pages.cs.wisc.edu/~remzi/OSTEP/",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
       "addedAt": "2026-06-18T16:22:28Z",
       "addedBy": "csbuddy",
       "description": "Free online OS textbook covering virtualization, concurrency, and persistence.",
       "summary": "Operating Systems: Three Easy Pieces is a free textbook organized around virtualization, concurrency, and persistence, with chapters, projects, and exercises. Students connect operating system abstractions to mechanisms through reading and programming work. It is a thorough resource for computer science learners with coding experience who want to understand how operating systems manage processes, memory, and storage.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Princeton Algorithms",
@@ -209,12 +213,16 @@
     },
     {
       "name": "How to Design Programs",
-      "url": "http://www.htdp.org/",
+      "url": "https://htdp.org/",
       "addedAt": "2026-06-18T16:22:28Z",
       "addedBy": "csbuddy",
       "description": "Free online introductory programming textbook using a design-recipe approach.",
       "summary": "How to Design Programs is an online textbook that teaches programming through a systematic design-recipe approach. Learners practice analyzing a problem, defining data, writing functions, and testing programs in a deliberate sequence. It is well suited to beginners and introductory courses because it emphasizes problem-solving and program structure before complexity, while the site also preserves material from the first edition.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SICP",
@@ -259,7 +267,11 @@
       "addedBy": "csbuddy",
       "description": "Systems engineering assignments on operating systems, DNS, UNIX, and distributed design.",
       "summary": "Read case studies of real systems and use them to reason about naming, communication, storage and fault tolerance. Design assignments ask you to explain what can go wrong when components fail and defend your engineering choices in writing.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT 6.830 Database Systems",
@@ -268,7 +280,11 @@
       "addedBy": "csbuddy",
       "description": "Graduate database systems course with assignments, exams, and a final project.",
       "summary": "This graduate course covers relational models, schema design, query processing, indexing, buffer management, transactions, recovery, and distributed databases. Public assignments and a final project give learners practice implementing and reasoning about database components, so prior systems and programming knowledge is recommended.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT 6.837 Computer Graphics",
@@ -277,7 +293,11 @@
       "addedBy": "csbuddy",
       "description": "Computer graphics lectures, programming assignments, and prior year exams.",
       "summary": "Build up a graphics pipeline by working with geometry, transformations, lighting and rendering. Programming assignments let you compare the output of different techniques on visual scenes. Students should be comfortable reading code and working with vectors and matrices.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Stanford CS106B Programming Abstractions",
@@ -450,7 +470,11 @@
       "description": "Data structure projects, reinforcement exercises, notes, and schedule.",
       "summary": "Implement data structures in course projects, then use the reinforcement exercises to check how well you understand their behavior. The archived notes pair explanations with code examples, and published solutions let independent learners review their reasoning after an attempt.",
       "price": "free",
-      "searchTitle": "UC Irvine ICS 46 – Data Structure Implementation and Analysis"
+      "searchTitle": "UC Irvine ICS 46 – Data Structure Implementation and Analysis",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "University of Pennsylvania CIS 1210 Data Structures and Algorithms",
@@ -723,7 +747,11 @@
       "addedBy": "csbuddy",
       "description": "Princeton course on the mathematical and logical foundations of computation.",
       "summary": "COS 240 develops formal reasoning skills for computer science, including logic, proofs, and models of computation. The archived course site provides structured class resources for learners interested in the foundations behind algorithms and software correctness.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Brown CSCI 0300 Fundamentals of Computer Systems",
@@ -1443,7 +1471,11 @@
       "addedBy": "csbuddy",
       "description": "MIT course materials for Advanced Algorithms.",
       "summary": "MIT – Advanced Algorithms covers algorithm design. Use the published lecture notes or slides, assignments, and project or lab work to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Carnegie Mellon – Algorithms",
@@ -1731,7 +1763,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Software Construction.",
       "summary": "MIT OpenCourseWare – Software Construction provides assignments, exams, and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Signals, Systems and Inference",
@@ -1740,7 +1776,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Signals, Systems and Inference.",
       "summary": "MIT OpenCourseWare – Signals, Systems and Inference covers signal representations, signal analysis, and system behavior. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Computer Language Engineering",
@@ -1749,7 +1789,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Computer Language Engineering.",
       "summary": "MIT OpenCourseWare – Computer Language Engineering covers language constructs, program behavior, and implementation. Use the published lecture notes or slides and exams to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Automata, Computability, and Complexity",
@@ -1758,7 +1802,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Automata, Computability, and Complexity.",
       "summary": "MIT OpenCourseWare – Automata, Computability, and Complexity provides lecture notes or slides and assignments for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Introduction to Electric Power Systems",
@@ -1767,7 +1815,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Introduction to Electric Power Systems.",
       "summary": "MIT OpenCourseWare – Introduction to Electric Power Systems covers system organization and engineering trade-offs. Use the published assignments and exams to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Introduction to Electronics, Signals, and Measurement",
@@ -1776,7 +1828,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Introduction to Electronics, Signals, and Measurement.",
       "summary": "MIT OpenCourseWare – Introduction to Electronics, Signals, and Measurement covers signal representations, signal analysis, and system behavior. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Introduction to Convex Optimization",
@@ -1785,7 +1841,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Introduction to Convex Optimization.",
       "summary": "MIT OpenCourseWare – Introduction to Convex Optimization provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Great Ideas in Theoretical Computer Science",
@@ -1794,7 +1854,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Great Ideas in Theoretical Computer Science.",
       "summary": "MIT OpenCourseWare – Great Ideas in Theoretical Computer Science provides lecture notes or slides and assignments for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Practical Programming in C",
@@ -1803,7 +1867,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Practical Programming in C.",
       "summary": "MIT OpenCourseWare – Practical Programming in C provides lecture notes or slides, assignments, and project or lab work for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Building Programming Experience: A Lead-In to 6.001",
@@ -1812,7 +1880,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Building Programming Experience: A Lead-In to 6.001.",
       "summary": "MIT OpenCourseWare – Building Programming Experience: A Lead-In to 6.001 provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Introduction to Programming in Java",
@@ -1821,7 +1893,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Introduction to Programming in Java.",
       "summary": "MIT OpenCourseWare – Introduction to Programming in Java provides lecture notes or slides, assignments, and project or lab work for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Introductory Digital Systems Laboratory",
@@ -1830,7 +1906,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Introductory Digital Systems Laboratory.",
       "summary": "MIT OpenCourseWare – Introductory Digital Systems Laboratory covers system organization and engineering trade-offs. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Software Studio",
@@ -1839,7 +1919,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Software Studio.",
       "summary": "MIT OpenCourseWare – Software Studio provides lecture notes or slides for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Software Engineering for Web Applications",
@@ -1848,7 +1932,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Software Engineering for Web Applications.",
       "summary": "MIT OpenCourseWare – Software Engineering for Web Applications provides assignments and exams for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Mobile Autonomous Systems Laboratory",
@@ -1857,7 +1945,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Mobile Autonomous Systems Laboratory.",
       "summary": "MIT OpenCourseWare – Mobile Autonomous Systems Laboratory covers system organization and engineering trade-offs. Use the published lecture notes or slides, assignments, and project or lab work to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – A Gentle Introduction to Programming Using Python",
@@ -1866,7 +1958,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for A Gentle Introduction to Programming Using Python.",
       "summary": "MIT OpenCourseWare – A Gentle Introduction to Programming Using Python provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Dynamic Programming and Stochastic Control",
@@ -1875,7 +1971,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Dynamic Programming and Stochastic Control.",
       "summary": "MIT OpenCourseWare – Dynamic Programming and Stochastic Control provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Dynamic Systems and Control",
@@ -1884,7 +1984,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Dynamic Systems and Control.",
       "summary": "MIT OpenCourseWare – Dynamic Systems and Control covers system organization and engineering trade-offs. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Dynamics of Nonlinear Systems",
@@ -1893,7 +1997,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Dynamics of Nonlinear Systems.",
       "summary": "MIT OpenCourseWare – Dynamics of Nonlinear Systems covers system organization and engineering trade-offs. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Multivariable Control Systems",
@@ -1902,7 +2010,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Multivariable Control Systems.",
       "summary": "MIT OpenCourseWare – Multivariable Control Systems covers system organization and engineering trade-offs. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Introduction to Mathematical Programming",
@@ -1911,7 +2023,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Introduction to Mathematical Programming.",
       "summary": "MIT OpenCourseWare – Introduction to Mathematical Programming provides lecture notes or slides and assignments for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Nonlinear Programming",
@@ -1920,7 +2036,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Nonlinear Programming.",
       "summary": "MIT OpenCourseWare – Nonlinear Programming provides lecture notes or slides and assignments for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Convex Analysis and Optimization",
@@ -1929,7 +2049,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Convex Analysis and Optimization.",
       "summary": "MIT OpenCourseWare – Convex Analysis and Optimization provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Data Communication Networks",
@@ -1938,7 +2062,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Data Communication Networks.",
       "summary": "MIT OpenCourseWare – Data Communication Networks covers communication protocols and network design. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Autonomous Robot Design Competition",
@@ -1947,7 +2075,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Autonomous Robot Design Competition.",
       "summary": "MIT OpenCourseWare – Autonomous Robot Design Competition covers control and robotic decision-making. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Feedback Systems",
@@ -1956,7 +2088,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Feedback Systems.",
       "summary": "MIT OpenCourseWare – Feedback Systems covers system organization and engineering trade-offs. Use the published assignments, exams, and project or lab work to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Discrete-Time Signal Processing",
@@ -1965,7 +2101,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Discrete-Time Signal Processing.",
       "summary": "MIT OpenCourseWare – Discrete-Time Signal Processing covers signal representations, signal analysis, and system behavior. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Analysis and Design of Digital Integrated Circuits",
@@ -1974,7 +2114,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Analysis and Design of Digital Integrated Circuits.",
       "summary": "MIT OpenCourseWare – Analysis and Design of Digital Integrated Circuits provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Stochastic Processes, Detection, and Estimation",
@@ -1983,7 +2127,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Stochastic Processes, Detection, and Estimation.",
       "summary": "MIT OpenCourseWare – Stochastic Processes, Detection, and Estimation provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – System Identification",
@@ -1992,7 +2140,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for System Identification.",
       "summary": "MIT OpenCourseWare – System Identification covers system organization, component behavior, and engineering trade-offs. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Algorithms for Inference",
@@ -2001,7 +2153,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Algorithms for Inference.",
       "summary": "MIT OpenCourseWare – Algorithms for Inference covers algorithm design. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Principles of Digital Communication I",
@@ -2010,7 +2166,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Principles of Digital Communication I.",
       "summary": "MIT OpenCourseWare – Principles of Digital Communication I provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Optical Signals, Devices, and Systems",
@@ -2019,7 +2179,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Optical Signals, Devices, and Systems.",
       "summary": "MIT OpenCourseWare – Optical Signals, Devices, and Systems covers signal representations, signal analysis, and system behavior. Use the published assignments to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Receivers, Antennas, and Signals",
@@ -2028,7 +2192,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Receivers, Antennas, and Signals.",
       "summary": "MIT OpenCourseWare – Receivers, Antennas, and Signals covers signal representations, signal analysis, and system behavior. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Seminar in Electric Power Systems",
@@ -2037,7 +2205,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Seminar in Electric Power Systems.",
       "summary": "MIT OpenCourseWare – Seminar in Electric Power Systems covers system organization, component behavior, and engineering trade-offs. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Machine Vision",
@@ -2046,7 +2218,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Machine Vision.",
       "summary": "MIT OpenCourseWare – Machine Vision provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – The Human Intelligence Enterprise",
@@ -2055,7 +2231,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for The Human Intelligence Enterprise.",
       "summary": "MIT OpenCourseWare – The Human Intelligence Enterprise provides assignments and readings for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Programming Languages",
@@ -2064,7 +2244,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Programming Languages.",
       "summary": "MIT OpenCourseWare – Programming Languages covers language constructs and program behavior. Use the published assignments, exams, and project or lab work to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Computer System Architecture",
@@ -2073,7 +2257,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Computer System Architecture.",
       "summary": "MIT OpenCourseWare – Computer System Architecture covers system organization and engineering trade-offs. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Distributed Computer Systems Engineering",
@@ -2082,7 +2270,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Distributed Computer Systems Engineering.",
       "summary": "MIT OpenCourseWare – Distributed Computer Systems Engineering covers system organization and engineering trade-offs. Use the published lecture notes or slides, exams, and project or lab work to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Techniques in Artificial Intelligence (SMA 5504)",
@@ -2091,7 +2283,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Techniques in Artificial Intelligence (SMA 5504).",
       "summary": "MIT OpenCourseWare – Techniques in Artificial Intelligence (SMA 5504) provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Principles of Computer Systems",
@@ -2100,7 +2296,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Principles of Computer Systems.",
       "summary": "MIT OpenCourseWare – Principles of Computer Systems covers system organization, component behavior, and engineering trade-offs. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Multithreaded Parallelism: Languages and Compilers",
@@ -2109,7 +2309,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Multithreaded Parallelism: Languages and Compilers.",
       "summary": "MIT OpenCourseWare – Multithreaded Parallelism: Languages and Compilers covers language constructs and program behavior. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Operating System Engineering",
@@ -2118,7 +2322,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Operating System Engineering.",
       "summary": "MIT OpenCourseWare – Operating System Engineering covers memory management. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Computer Networks",
@@ -2127,7 +2335,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Computer Networks.",
       "summary": "MIT OpenCourseWare – Computer Networks covers network design. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Computability Theory of and with Scheme",
@@ -2136,7 +2348,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Computability Theory of and with Scheme.",
       "summary": "MIT OpenCourseWare – Computability Theory of and with Scheme provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Distributed Algorithms",
@@ -2145,7 +2361,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Distributed Algorithms.",
       "summary": "MIT OpenCourseWare – Distributed Algorithms covers algorithm design. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Randomized Algorithms",
@@ -2154,7 +2374,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Randomized Algorithms.",
       "summary": "MIT OpenCourseWare – Randomized Algorithms covers algorithm design. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Network and Computer Security",
@@ -2163,7 +2387,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Network and Computer Security.",
       "summary": "MIT OpenCourseWare – Network and Computer Security covers network design. Use the published lecture notes or slides, assignments, and project or lab work to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Natural Language and the Computer Representation of Knowledge",
@@ -2172,7 +2400,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Natural Language and the Computer Representation of Knowledge.",
       "summary": "MIT OpenCourseWare – Natural Language and the Computer Representation of Knowledge covers language constructs. Use the published lecture notes or slides and project or lab work to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Advanced Natural Language Processing",
@@ -2181,7 +2413,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Advanced Natural Language Processing.",
       "summary": "MIT OpenCourseWare – Advanced Natural Language Processing covers language constructs. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Machine Learning",
@@ -2190,7 +2426,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Machine Learning.",
       "summary": "MIT OpenCourseWare – Machine Learning covers statistical modeling and learning algorithms. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Knowledge-Based Applications Systems",
@@ -2199,7 +2439,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Knowledge-Based Applications Systems.",
       "summary": "MIT OpenCourseWare – Knowledge-Based Applications Systems covers system organization and engineering trade-offs. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Cryptography and Cryptanalysis",
@@ -2208,7 +2452,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Cryptography and Cryptanalysis.",
       "summary": "MIT OpenCourseWare – Cryptography and Cryptanalysis covers formal security goals and cryptographic constructions. Use the published assignments to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Advanced Topics in Cryptography",
@@ -2217,7 +2465,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Advanced Topics in Cryptography.",
       "summary": "MIT OpenCourseWare – Advanced Topics in Cryptography covers formal security goals. Use the published lecture notes or slides to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Representation and Modeling for Image Analysis",
@@ -2226,7 +2478,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Representation and Modeling for Image Analysis.",
       "summary": "MIT OpenCourseWare – Representation and Modeling for Image Analysis provides lecture notes or slides for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Pervasive Human Centric Computing (SMA 5508)",
@@ -2235,7 +2491,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Pervasive Human Centric Computing (SMA 5508).",
       "summary": "MIT OpenCourseWare – Pervasive Human Centric Computing (SMA 5508) provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Complex Digital Systems",
@@ -2244,7 +2504,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Complex Digital Systems.",
       "summary": "MIT OpenCourseWare – Complex Digital Systems covers system organization and engineering trade-offs. Use the published lecture notes or slides, exams, and project or lab work to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Computational Models of Discourse",
@@ -2253,7 +2517,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Computational Models of Discourse.",
       "summary": "MIT OpenCourseWare – Computational Models of Discourse provides lecture notes or slides for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Theory of Parallel Systems (SMA 5509)",
@@ -2262,7 +2530,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Theory of Parallel Systems (SMA 5509).",
       "summary": "MIT OpenCourseWare – Theory of Parallel Systems (SMA 5509) covers system organization and engineering trade-offs. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Selected Topics in Cryptography",
@@ -2271,7 +2543,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Selected Topics in Cryptography.",
       "summary": "MIT OpenCourseWare – Selected Topics in Cryptography covers formal security goals and cryptographic constructions. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Adventures in Advanced Symbolic Programming",
@@ -2280,7 +2556,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Adventures in Advanced Symbolic Programming.",
       "summary": "MIT OpenCourseWare – Adventures in Advanced Symbolic Programming provides assignments and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Stanford University — CS110: Principles of Computer Systems",
@@ -2577,7 +2857,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Introduction to Computers and Engineering Problem Solving.",
       "summary": "MIT OpenCourseWare – Introduction to Computers and Engineering Problem Solving provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Information Technology and the Labor Market",
@@ -2586,7 +2870,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Information Technology and the Labor Market.",
       "summary": "MIT OpenCourseWare – Information Technology and the Labor Market provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Information and Communication Technologies in Community Development",
@@ -2595,7 +2883,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Information and Communication Technologies in Community Development.",
       "summary": "MIT OpenCourseWare – Information and Communication Technologies in Community Development provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Probability and Statistics in Engineering",
@@ -2604,7 +2896,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Probability and Statistics in Engineering.",
       "summary": "MIT OpenCourseWare – Probability and Statistics in Engineering provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – A Workshop on Geographic Information Systems",
@@ -2613,7 +2909,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on A Workshop on Geographic Information Systems.",
       "summary": "MIT OpenCourseWare – A Workshop on Geographic Information Systems provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Research Seminar on Urban Information Systems",
@@ -2622,7 +2922,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Research Seminar on Urban Information Systems.",
       "summary": "MIT OpenCourseWare – Research Seminar on Urban Information Systems provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Computational Methods of Scientific Programming",
@@ -2631,7 +2935,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Computational Methods of Scientific Programming.",
       "summary": "MIT OpenCourseWare – Computational Methods of Scientific Programming provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Computer Algorithms in Systems Engineering",
@@ -2640,7 +2948,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Computer Algorithms in Systems Engineering.",
       "summary": "MIT OpenCourseWare – Computer Algorithms in Systems Engineering provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Analytical Techniques for Studying Environmental and Geologic Samples",
@@ -2649,7 +2961,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Analytical Techniques for Studying Environmental and Geologic Samples.",
       "summary": "MIT OpenCourseWare – Analytical Techniques for Studying Environmental and Geologic Samples provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Parallel Programming for Multicore Machines Using OpenMP and MPI",
@@ -2658,7 +2974,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Parallel Programming for Multicore Machines Using OpenMP and MPI.",
       "summary": "MIT OpenCourseWare – Parallel Programming for Multicore Machines Using OpenMP and MPI provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Strategy and Information",
@@ -2667,7 +2987,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Strategy and Information.",
       "summary": "MIT OpenCourseWare – Strategy and Information provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Integer Programming and Combinatorial Optimization",
@@ -2676,7 +3000,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Integer Programming and Combinatorial Optimization.",
       "summary": "MIT OpenCourseWare – Integer Programming and Combinatorial Optimization provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Prediction: Machine Learning and Statistics",
@@ -2685,7 +3013,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Prediction: Machine Learning and Statistics.",
       "summary": "MIT OpenCourseWare – Prediction: Machine Learning and Statistics provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Information Technology Essentials",
@@ -2694,7 +3026,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Information Technology Essentials.",
       "summary": "MIT OpenCourseWare – Information Technology Essentials provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Practical Information Technology Management",
@@ -2703,7 +3039,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Practical Information Technology Management.",
       "summary": "MIT OpenCourseWare – Practical Information Technology Management provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Generating Business Value from Information Technology",
@@ -2712,7 +3052,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Generating Business Value from Information Technology.",
       "summary": "MIT OpenCourseWare – Generating Business Value from Information Technology provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Software Engineering Concepts",
@@ -2721,7 +3065,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Software Engineering Concepts.",
       "summary": "MIT OpenCourseWare – Software Engineering Concepts provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – New Global Agenda: Exploring 21st Century Challenges through Innovations in Information Technologies",
@@ -2730,7 +3078,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on New Global Agenda: Exploring 21st Century Challenges through Innovations in Information Technologies.",
       "summary": "MIT OpenCourseWare – New Global Agenda: Exploring 21st Century Challenges through Innovations in Information Technologies provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Undergraduate Seminar in Discrete Mathematics",
@@ -2739,7 +3091,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Undergraduate Seminar in Discrete Mathematics.",
       "summary": "MIT OpenCourseWare – Undergraduate Seminar in Discrete Mathematics provides assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Parallel Computing",
@@ -2748,7 +3104,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Parallel Computing.",
       "summary": "MIT OpenCourseWare – Parallel Computing provides assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Algorithmic Aspects of Machine Learning",
@@ -2757,7 +3117,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Algorithmic Aspects of Machine Learning.",
       "summary": "MIT OpenCourseWare – Algorithmic Aspects of Machine Learning provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Statistics for Applications",
@@ -2766,7 +3130,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Statistics for Applications.",
       "summary": "MIT OpenCourseWare – Statistics for Applications provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Topics in Statistics: Statistical Learning Theory",
@@ -2775,7 +3143,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Topics in Statistics: Statistical Learning Theory.",
       "summary": "MIT OpenCourseWare – Topics in Statistics: Statistical Learning Theory provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Mathematical Statistics",
@@ -2784,7 +3156,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Mathematical Statistics.",
       "summary": "MIT OpenCourseWare – Mathematical Statistics provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Mathematics of Machine Learning",
@@ -2793,7 +3169,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Mathematics of Machine Learning.",
       "summary": "MIT OpenCourseWare – Mathematics of Machine Learning provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Environmental Engineering Applications of Geographic Information Systems",
@@ -2802,7 +3182,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Environmental Engineering Applications of Geographic Information Systems.",
       "summary": "MIT OpenCourseWare – Environmental Engineering Applications of Geographic Information Systems provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Design of Electromechanical Robotic Systems",
@@ -2811,7 +3195,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Design of Electromechanical Robotic Systems.",
       "summary": "MIT OpenCourseWare – Design of Electromechanical Robotic Systems provides written teaching materials, assignments and course readings for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Numerical Computation for Mechanical Engineers",
@@ -2820,7 +3208,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Numerical Computation for Mechanical Engineers.",
       "summary": "MIT OpenCourseWare – Numerical Computation for Mechanical Engineers provides assignments and course readings for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Introduction to Robotics",
@@ -2829,7 +3221,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Introduction to Robotics.",
       "summary": "MIT OpenCourseWare – Introduction to Robotics provides written teaching materials, assignments and projects or labs for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Signal Processing: Continuous and Discrete",
@@ -2838,7 +3234,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Signal Processing: Continuous and Discrete.",
       "summary": "MIT OpenCourseWare – Signal Processing: Continuous and Discrete provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Logic I",
@@ -2847,7 +3247,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Logic I.",
       "summary": "MIT OpenCourseWare – Logic I provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Logic II",
@@ -2856,7 +3260,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Logic II.",
       "summary": "MIT OpenCourseWare – Logic II provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Modal Logic",
@@ -2865,7 +3273,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Modal Logic.",
       "summary": "MIT OpenCourseWare – Modal Logic provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Introduction to Design Computing",
@@ -2874,7 +3286,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Introduction to Design Computing.",
       "summary": "MIT OpenCourseWare – Introduction to Design Computing provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Introduction to C Memory Management and C++ Object-Oriented Programming",
@@ -2883,7 +3299,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Introduction to C Memory Management and C++ Object-Oriented Programming.",
       "summary": "MIT OpenCourseWare – Introduction to C Memory Management and C++ Object-Oriented Programming provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Information Theory",
@@ -2892,7 +3312,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Information Theory.",
       "summary": "MIT OpenCourseWare – Information Theory provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Theory of Parallel Hardware (SMA 5511)",
@@ -2901,7 +3325,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Theory of Parallel Hardware (SMA 5511).",
       "summary": "MIT OpenCourseWare – Theory of Parallel Hardware (SMA 5511) provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Algorithm Engineering",
@@ -2919,7 +3347,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Introduction to Probability and Statistics.",
       "summary": "MIT OpenCourseWare – Introduction to Probability and Statistics provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Topics in Theoretical Computer Science: Probabilistically Checkable Proofs",
@@ -2928,7 +3360,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Topics in Theoretical Computer Science: Probabilistically Checkable Proofs.",
       "summary": "MIT OpenCourseWare – Topics in Theoretical Computer Science: Probabilistically Checkable Proofs provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT OpenCourseWare – Introduction to Computer Science and Programming",
@@ -2946,7 +3382,11 @@
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Information and Entropy.",
       "summary": "MIT OpenCourseWare – Information and Entropy provides assignments and course readings for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     }
   ]
 }

@@ -6,6 +6,12 @@ README.md
 
 .github/ISSUE_TEMPLATE/bug.yml
 
+.github/ISSUE_TEMPLATE/backup.yml
+
+.github/ISSUE_TEMPLATE/profile.yml
+
+.github/ISSUE_TEMPLATE/search.yml
+
 .github/ISSUE_TEMPLATE/config.yml
 
 .github/ISSUE_TEMPLATE/correction.yml

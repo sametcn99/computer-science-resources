@@ -183,8 +183,12 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Practice networking in a browser simulator.",
-      "summary": "Use zNetLaB Network Simulator Labs to practice networking in a browser simulator. Use guided labs to connect devices, configure their addressing or routing, and inspect whether simulated traffic reaches its destination.",
-      "price": "free"
+      "summary": "Connect simulated devices, configure network addresses and inspect packets to find why two endpoints cannot communicate. A short guest lab and a selection of basic labs are free. The wider simulator library includes paid options.",
+      "price": "freemium",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Mininet-IPLab",
@@ -308,8 +312,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/configure-vnet-peering/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Configure Azure Virtual Network peering.",
-      "summary": "Microsoft Learn – Configure Azure Virtual Network peering is a 38-minute intermediate module. Study its steps, then use the exercise to implement Intersite Connectivity and attempt the knowledge check.",
+      "description": "Configure Azure Virtual Network peering — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Configure Azure Virtual Network peering” covers “Determine Azure Virtual Network peering uses” and includes the exercise “Implement Intersite Connectivity”.",
       "price": "free"
     },
     {
@@ -317,8 +321,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/troubleshoot-routing-traffic-control-load-balancing/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Troubleshoot routing, traffic control and load balancing in Microsoft Azure.",
-      "summary": "Microsoft Learn – Troubleshoot routing, traffic control and load balancing in Microsoft Azure is a 38-minute intermediate module. Study its steps, then use the exercise to troubleshoot routing, traffic control and load balancing issues and attempt the knowledge check.",
+      "description": "Troubleshoot routing, traffic control and load balancing in Microsoft Azure — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Troubleshoot routing, traffic control and load balancing in Microsoft Azure” covers “Set up troubleshooting environment” and includes the exercise “Troubleshoot routing, traffic control and load balancing issues”.",
       "price": "freemium"
     },
     {
@@ -326,8 +330,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/filter-network-traffic-network-security-group-using-azure-portal/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Filter network traffic with a network security group using the Azure portal.",
-      "summary": "Microsoft Learn – Filter network traffic with a network security group using the Azure portal is a 97-minute intermediate module. Study its steps, then use the exercise to create a virtual network infrastructure and attempt the knowledge check.",
+      "description": "Filter network traffic with a network security group using the Azure portal — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Filter network traffic with a network security group using the Azure portal” covers “Azure resource group” and includes the exercise “Create a virtual network infrastructure”.",
       "price": "freemium"
     },
     {
@@ -335,17 +339,21 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/host-domain-azure-dns/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Host your domain on Azure DNS.",
-      "summary": "Microsoft Learn – Host your domain on Azure DNS is a 43-minute beginner module. Apply the lesson to create a DNS zone and an A record by using Azure DNS in the guided exercise.",
-      "price": "freemium"
+      "description": "Host your domain on Azure DNS — beginner Microsoft Learn module.",
+      "summary": "The beginner Microsoft Learn module “Host your domain on Azure DNS” covers “What is Azure DNS?” and includes the exercise “Create a DNS zone and an A record by using Azure DNS”. Azure subscription required for practice. Usage charges may apply.",
+      "price": "freemium",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Microsoft Learn – Design and implement network monitoring",
       "url": "https://learn.microsoft.com/en-us/training/modules/design-implement-network-monitoring/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Design and implement network monitoring.",
-      "summary": "Microsoft Learn – Design and implement network monitoring is a 28-minute intermediate module. Apply the lesson to monitor a load balancer resource using Azure monitor in the guided exercise.",
+      "description": "Design and implement network monitoring — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Design and implement network monitoring” covers “Monitor your networks using Azure Monitor” and includes the exercise “Monitor a load balancer resource using Azure monitor”.",
       "price": "free"
     },
     {
@@ -353,8 +361,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/troubleshoot-vpn-gateways/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Troubleshoot VPN gateways in Microsoft Azure.",
-      "summary": "Microsoft Learn – Troubleshoot VPN gateways in Microsoft Azure is a 47-minute intermediate module. Study its steps, then use the exercise to troubleshoot site-to-site VPN gateway connectivity and attempt the knowledge check.",
+      "description": "Troubleshoot VPN gateways in Microsoft Azure — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Troubleshoot VPN gateways in Microsoft Azure” covers “Troubleshoot site-to-site VPN gateways” and includes the exercise “Troubleshoot site-to-site VPN gateway connectivity”.",
       "price": "freemium"
     },
     {
@@ -362,8 +370,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/troubleshoot-network-security-issues/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Troubleshoot network security issues with Microsoft Azure.",
-      "summary": "Microsoft Learn – Troubleshoot network security issues with Microsoft Azure is a 59-minute intermediate module. Study its steps, then use the exercise to troubleshoot issue connecting virtual machine scale set and attempt the knowledge check.",
+      "description": "Troubleshoot network security issues with Microsoft Azure — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Troubleshoot network security issues with Microsoft Azure” covers “Setup troubleshooting environment” and includes the exercise “Troubleshoot issue connecting virtual machine scale set”.",
       "price": "freemium"
     },
     {
@@ -371,8 +379,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/design-implement-network-security-monitoring/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Design and implement network security.",
-      "summary": "Microsoft Learn – Design and implement network security is a 59-minute intermediate module. Apply the lesson to configure DDoS Protection on a virtual network using the Azure portal in the guided exercise.",
+      "description": "Design and implement network security — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Design and implement network security” covers “Get network security recommendations with Microsoft Defender for Cloud” and includes the exercise “Configure DDoS Protection on a virtual network using the Azure portal”.",
       "price": "free"
     },
     {
@@ -560,8 +568,8 @@
       "url": "https://learn.microsoft.com/en-us/training/paths/design-implement-microsoft-azure-networking-solutions-az-700/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study AZ-700 Design and Implement Microsoft Azure Network Solutions with 8 connected modules on Microsoft Learn.",
-      "summary": "Study AZ-700 Design and Implement Microsoft Azure Network Solutions with 8 connected modules on Microsoft Learn. The learning path includes sections to introduction to Azure Virtual Networks, design and implement hybrid networking, design and implement Azure ExpressRoute. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "description": "AZ-700 Design and Implement Microsoft Azure Network Solutions — intermediate Microsoft Learn learning path.",
+      "summary": "This intermediate Microsoft Learn path groups 8 modules under “AZ-700 Design and Implement Microsoft Azure Network Solutions”. Topics include introduction to Azure Virtual Networks, design and implement hybrid networking, and design and implement Azure ExpressRoute.",
       "price": "free"
     },
     {
@@ -569,8 +577,8 @@
       "url": "https://learn.microsoft.com/en-us/training/paths/az-104-manage-virtual-networks/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study AZ-104: Configure and manage virtual networks for Azure administrators with 8 connected modules on Microsoft Learn.",
-      "summary": "Study AZ-104: Configure and manage virtual networks for Azure administrators with 8 connected modules on Microsoft Learn. The learning path includes sections to configure virtual networks, configure network security groups, host your domain on Azure DNS. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "description": "AZ-104: Configure and manage virtual networks for Azure administrators — beginner Microsoft Learn learning path.",
+      "summary": "This beginner Microsoft Learn path groups 8 modules under “AZ-104: Configure and manage virtual networks for Azure administrators”. The activities ask you to configure virtual networks, configure network security groups, and host your domain on Azure DNS.",
       "price": "free"
     },
     {
@@ -578,17 +586,21 @@
       "url": "https://learn.microsoft.com/en-us/training/paths/configure-secure-workloads-using-azure-virtual-networking/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Configure secure access to your workloads using Azure virtual networking with 7 connected modules on Microsoft Learn.",
-      "summary": "Study Configure secure access to your workloads using Azure virtual networking with 7 connected modules on Microsoft Learn. The learning path includes sections to configure virtual networks, configure Azure Virtual Network peering, manage and control traffic flow in your Azure deployment with routes. Use the practical units to apply the configurations or methods in an exercise environment.",
-      "price": "freemium"
+      "description": "Configure secure access to your workloads using Azure virtual networking — intermediate Microsoft Learn learning path.",
+      "summary": "This intermediate Microsoft Learn path groups 7 modules under “Configure secure access to your workloads using Azure virtual networking”. The activities ask you to configure virtual networks, configure Azure Virtual Network peering, and manage and control traffic flow in your Azure deployment with routes. Azure subscription required for practice. Usage charges may apply.",
+      "price": "freemium",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Microsoft Learn Path – Introduction to Azure network foundation services",
       "url": "https://learn.microsoft.com/en-us/training/paths/intro-to-azure-network-foundation-services/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Introduction to Azure network foundation services with 3 connected modules on Microsoft Learn.",
-      "summary": "Study Introduction to Azure network foundation services with 3 connected modules on Microsoft Learn. The learning path includes sections to introduction to Azure Virtual Networks, introduction to Azure DNS, introduction to Azure Network Watcher. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "description": "Introduction to Azure network foundation services — advanced Microsoft Learn learning path.",
+      "summary": "This advanced Microsoft Learn path groups 3 modules under “Introduction to Azure network foundation services”. Topics include introduction to Azure Virtual Networks, introduction to Azure DNS, and introduction to Azure Network Watcher.",
       "price": "free"
     },
     {
@@ -2442,7 +2454,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Use a step-by-step Google codelab to practice Regional Private Service Connect and Packet Analysis with Antigravity CLI.",
-      "summary": "Use a step-by-step Google codelab to practice Regional Private Service Connect and Packet Analysis with Antigravity CLI. The walkthrough has sections on Create lab workspace. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "summary": "Use a step-by-step Google codelab to practice Regional Private Service Connect and Packet Analysis with Antigravity CLI. The walkthrough has sections on Create lab workspace.",
       "price": "freemium"
     },
     {
@@ -2451,7 +2463,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Use a step-by-step Google codelab to practice Private Service Connect Interfaces with Stable IP.",
-      "summary": "Use a step-by-step Google codelab to practice Private Service Connect Interfaces with Stable IP. The walkthrough has sections on Configure environment variables, Create the consumer VPC and subnets, Create self-contained startup scripts for consumer HTTP servers. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "summary": "Use a step-by-step Google codelab to practice Private Service Connect Interfaces with Stable IP. The walkthrough has sections on Configure environment variables, Create the consumer VPC and subnets, Create self-contained startup scripts for consumer HTTP servers.",
       "price": "freemium"
     },
     {
@@ -2487,7 +2499,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Use a step-by-step Google codelab to practice IP addressing options IPv4 and IPv6.",
-      "summary": "Use a step-by-step Google codelab to practice IP addressing options IPv4 and IPv6. The walkthrough has sections on Create an instance group in private VPC, Create a stand alone IPv4 only instance in the private VPC, Create two static external IPs. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "summary": "Use a step-by-step Google codelab to practice IP addressing options IPv4 and IPv6. The walkthrough has sections on Create an instance group in private VPC, Create a stand alone IPv4 only instance in the private VPC, Create two static external IPs.",
       "price": "freemium"
     },
     {
@@ -2505,7 +2517,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Use a step-by-step Google codelab to practice Using IPv6 Static Routes next hop instance (untagged and tagged), next hop address and next hop gateway.",
-      "summary": "Use a step-by-step Google codelab to practice Using IPv6 Static Routes next hop instance (untagged and tagged), next hop address and next hop gateway. The walkthrough has sections on Create the Client VPC, Create the Client subnet, Add firewall rule to for client VPC traffic. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "summary": "Use a step-by-step Google codelab to practice Using IPv6 Static Routes next hop instance (untagged and tagged), next hop address and next hop gateway. The walkthrough has sections on Create the Client VPC, Create the Client subnet, Add firewall rule to for client VPC traffic.",
       "price": "freemium"
     },
     {
@@ -2514,7 +2526,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Connect to on-prem services over Hybrid Networking using Private Service Connect and Hybrid NEG TCP Proxy in a guided Google codelab.",
-      "summary": "Connect to on-prem services over Hybrid Networking using Private Service Connect and Hybrid NEG TCP Proxy in a guided Google codelab. The walkthrough has sections on Create the Producer VPC, Create the Producer subnets, Create the TCP Proxy subnets. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "summary": "Connect to on-prem services over Hybrid Networking using Private Service Connect and Hybrid NEG TCP Proxy in a guided Google codelab. The walkthrough has sections on Create the Producer VPC, Create the Producer subnets, Create the TCP Proxy subnets.",
       "price": "freemium"
     },
     {
@@ -2523,7 +2535,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Use a step-by-step Google codelab to practice How to create a Private Service Connect for AlloyDB.",
-      "summary": "Use a step-by-step Google codelab to practice How to create a Private Service Connect for AlloyDB. The walkthrough has sections on Create the Private Service Connect, Configure a DNS managed zone, Add a DNS record for the Private Service Connect. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "summary": "Use a step-by-step Google codelab to practice How to create a Private Service Connect for AlloyDB. The walkthrough has sections on Create the Private Service Connect, Configure a DNS managed zone, Add a DNS record for the Private Service Connect.",
       "price": "freemium"
     },
     {
@@ -2541,7 +2553,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Use a step-by-step Google codelab to practice Accessing multi-regional MongoDB Atlas with Private Service Connect.",
-      "summary": "Use a step-by-step Google codelab to practice Accessing multi-regional MongoDB Atlas with Private Service Connect. The walkthrough has sections on Create the consumer VPC, Create the consumer subnets, Create a new user to allow read/write access to any database. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "summary": "Use a step-by-step Google codelab to practice Accessing multi-regional MongoDB Atlas with Private Service Connect. The walkthrough has sections on Create the consumer VPC, Create the consumer subnets, Create a new user to allow read/write access to any database.",
       "price": "freemium"
     },
     {
@@ -2550,7 +2562,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Use a step-by-step Google codelab to practice Private Service Connect Interface Managed Services.",
-      "summary": "Use a step-by-step Google codelab to practice Private Service Connect Interface Managed Services. The walkthrough has sections on Create the Consumer VPC, Create the Private Service Connect Network Attachment subnet, Create the backend VPC. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "summary": "Use a step-by-step Google codelab to practice Private Service Connect Interface Managed Services. The walkthrough has sections on Create the Consumer VPC, Create the Private Service Connect Network Attachment subnet, Create the backend VPC.",
       "price": "freemium"
     },
     {
@@ -2559,7 +2571,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Use a step-by-step Google codelab to practice Private Service Connect Interface.",
-      "summary": "Use a step-by-step Google codelab to practice Private Service Connect Interface. The walkthrough has sections on Create the Consumer VPC, Create the consumer subnets, Create the Private Service Connect Network Attachment subnet. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "summary": "Use a step-by-step Google codelab to practice Private Service Connect Interface. The walkthrough has sections on Create the Consumer VPC, Create the consumer subnets, Create the Private Service Connect Network Attachment subnet.",
       "price": "freemium"
     },
     {
@@ -2568,7 +2580,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Use a step-by-step Google codelab to practice How to create a Private Service Connect for Cloud SQL.",
-      "summary": "Use a step-by-step Google codelab to practice How to create a Private Service Connect for Cloud SQL. The walkthrough has sections on Create the Private Service Connect, Configure a DNS managed zone, Add a DNS record for the Private Service Connect. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "summary": "Use a step-by-step Google codelab to practice How to create a Private Service Connect for Cloud SQL. The walkthrough has sections on Create the Private Service Connect, Configure a DNS managed zone, Add a DNS record for the Private Service Connect.",
       "price": "freemium"
     },
     {
@@ -2577,7 +2589,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Access Google APIs from on-premises hosts using IPv6 addresses in a guided Google codelab.",
-      "summary": "Access Google APIs from on-premises hosts using IPv6 addresses in a guided Google codelab. The walkthrough has sections on Create the transit VPC network, Create the on-premises VPC network, Create the subnet. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "summary": "Access Google APIs from on-premises hosts using IPv6 addresses in a guided Google codelab. The walkthrough has sections on Create the transit VPC network, Create the on-premises VPC network, Create the subnet.",
       "price": "freemium"
     },
     {
@@ -2585,8 +2597,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/design-implement-azure-expressroute/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical Microsoft Learn module. Design and implement Azure ExpressRoute.",
-      "summary": "Microsoft Learn – Design and implement Azure ExpressRoute includes a guided practical exercise. Use the unit on configure an ExpressRoute gateway. Apply the configuration and verify that the lab environment routes traffic as intended.",
+      "description": "Design and implement Azure ExpressRoute — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Design and implement Azure ExpressRoute” covers “Explore Azure ExpressRoute” and includes the exercise “Configure an ExpressRoute gateway”.",
       "price": "freemium"
     },
     {
@@ -2594,8 +2606,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/azure-vmware-solution/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical Microsoft Learn module. Secure outbound internet connectivity for Azure VMware Solution.",
-      "summary": "Microsoft Learn – Secure outbound internet connectivity for Azure VMware Solution includes a guided practical exercise. Use the unit on configure Azure VMware Solution. Apply the configuration and verify that the lab environment routes traffic as intended.",
+      "description": "Secure outbound internet connectivity for Azure VMware Solution — beginner Microsoft Learn module.",
+      "summary": "The beginner Microsoft Learn module “Secure outbound internet connectivity for Azure VMware Solution” covers “Default outbound internet connectivity for Azure VMware Solution” and includes the exercise “configure Azure VMware Solution”.",
       "price": "freemium"
     },
     {
@@ -2603,8 +2615,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/configure-virtual-networks/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical Microsoft Learn module. Configure virtual networks.",
-      "summary": "Microsoft Learn – Configure virtual networks includes a guided practical exercise. Use the unit on create and configure virtual networks. Apply the configuration and verify that the lab environment routes traffic as intended.",
+      "description": "Configure virtual networks — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Configure virtual networks” covers “Plan virtual networks” and includes the exercise “Create and configure virtual networks”.",
       "price": "free"
     },
     {
@@ -2612,8 +2624,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/load-balancing-https-traffic-azure/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical Microsoft Learn module. Load balance HTTP(S) traffic in Azure.",
-      "summary": "Microsoft Learn – Load balance HTTP(S) traffic in Azure includes a guided practical exercise. Use the unit on deploy Azure Application Gateway. Apply the configuration and verify that the lab environment routes traffic as intended.",
+      "description": "Load balance HTTP(S) traffic in Azure — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Load balance HTTP(S) traffic in Azure” covers “Design Azure Application Gateway” and includes the exercise “Deploy Azure Application Gateway”.",
       "price": "freemium"
     },
     {
@@ -2621,8 +2633,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/design-implement-hybrid-networking/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical Microsoft Learn module. Design and implement hybrid networking.",
-      "summary": "Microsoft Learn – Design and implement hybrid networking includes a guided practical exercise. Use the unit on create and configure a virtual network gateway. Apply the configuration and verify that the lab environment routes traffic as intended.",
+      "description": "Design and implement hybrid networking — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Design and implement hybrid networking” covers “Design and implement Azure VPN Gateway” and includes the exercise “Create and configure a virtual network gateway”.",
       "price": "free"
     },
     {
@@ -2630,8 +2642,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/cloud-hybrid-connectivity/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical Microsoft Learn module. Troubleshoot cloud and hybrid connectivity in Microsoft Azure.",
-      "summary": "Microsoft Learn – Troubleshoot cloud and hybrid connectivity in Microsoft Azure includes a guided practical exercise. Use the unit on troubleshoot cloud and hybrid connectivity. Apply the configuration and verify that the lab environment routes traffic as intended.",
+      "description": "Troubleshoot cloud and hybrid connectivity in Microsoft Azure — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Troubleshoot cloud and hybrid connectivity in Microsoft Azure” covers “Set up a troubleshooting environment” and includes the exercise “Troubleshoot cloud and hybrid connectivity”.",
       "price": "freemium"
     },
     {
@@ -2639,8 +2651,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/guided-project-configure-secure-access-workloads/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical Microsoft Learn module. Guided Project - Configure secure access to workloads with Azure virtual networking services.",
-      "summary": "Microsoft Learn – Guided Project - Configure secure access to workloads with Azure virtual networking services includes a guided practical exercise. Use the unit on create and configure virtual networks. Apply the configuration and verify that the lab environment routes traffic as intended.",
+      "description": "Guided Project - Configure secure access to workloads with Azure virtual networking services — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Guided Project - Configure secure access to workloads with Azure virtual networking services” includes the units “Create and configure virtual networks” and “Create and configure network security groups”.",
       "price": "freemium"
     },
     {
@@ -2648,8 +2660,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/configure-azure-key-vault-networking-settings/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical Microsoft Learn module. Configure Azure Key Vault networking settings.",
-      "summary": "Microsoft Learn – Configure Azure Key Vault networking settings includes a guided practical exercise. Use the unit on configure Key Vault networking settings. Apply the configuration and verify that the lab environment routes traffic as intended.",
+      "description": "Configure Azure Key Vault networking settings — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Configure Azure Key Vault networking settings” covers “Azure Key Vault basic concepts” and includes the exercise “Configure Key Vault networking settings”.",
       "price": "freemium"
     },
     {
@@ -2657,8 +2669,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/load-balancing-non-https-traffic-azure/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical Microsoft Learn module. Load balance non-HTTP(S) traffic in Azure.",
-      "summary": "Microsoft Learn – Load balance non-HTTP(S) traffic in Azure includes a guided practical exercise. Use the unit on create and configure an Azure load balancer. Apply the configuration and verify that the lab environment routes traffic as intended.",
+      "description": "Load balance non-HTTP(S) traffic in Azure — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Load balance non-HTTP(S) traffic in Azure” covers “Explore load balancing” and includes the exercise “Create and configure an Azure load balancer”.",
       "price": "freemium"
     },
     {

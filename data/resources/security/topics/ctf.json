@@ -46,9 +46,13 @@
       "url": "https://www.cyberseclabs.co.uk/",
       "addedAt": "2026-05-16T21:47:34Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on penetration testing labs.",
-      "summary": "CyberSecLabs was designed around hands-on security assessments in dedicated lab environments. Its intended audience was students moving from classroom concepts to practical exercises on systems set up for training. The linked site currently provides little information about which labs remain available.",
-      "price": "freemium"
+      "description": "A training platform for hands-on security assessments with uncertain lab availability.",
+      "summary": "CyberSecLabs offered dedicated environments for students learning to assess systems in a controlled setting. The publisher page does not establish which labs remain accessible or what a subscription includes.",
+      "price": "freemium",
+      "accessCheck": {
+        "status": "unconfirmed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "CTFtime",
@@ -87,7 +91,7 @@
       "price": "freemium",
       "accessCheck": {
         "status": "unconfirmed",
-        "date": "2026-12-12"
+        "date": "2026-12-17"
       }
     },
     {
@@ -109,7 +113,7 @@
       "price": "free",
       "accessCheck": {
         "status": "unconfirmed",
-        "date": "2026-12-12"
+        "date": "2026-12-17"
       }
     },
     {
@@ -185,7 +189,7 @@
       "price": "free",
       "accessCheck": {
         "status": "unconfirmed",
-        "date": "2026-12-12"
+        "date": "2026-12-17"
       }
     },
     {
@@ -239,7 +243,7 @@
       "addedAt": "2026-06-18T16:22:28Z",
       "addedBy": "csbuddy",
       "description": "Wargame providing various pwn challenges regarding system security and binary exploitation.",
-      "summary": "Pwnable.kr is a wargame site offering system security and binary exploitation challenges for learners to solve. Participants work through contained problems that develop understanding of low-level programming and software behavior. It is best for programmers with foundational command-line and C knowledge who want challenging, hands-on study of binary security concepts in a dedicated practice environment.",
+      "summary": "Pwnable.kr is a wargame site offering system security and binary exploitation challenges for learners to solve. Participants work through contained problems that develop understanding of low-level programming and software behavior. The exercises assume familiarity with C, command-line tools and low-level program behavior.",
       "price": "free"
     },
     {
@@ -262,7 +266,7 @@
     },
     {
       "name": "Reversing.kr",
-      "url": "http://reversing.kr/",
+      "url": "https://reversing.kr/",
       "addedAt": "2026-06-18T16:22:28Z",
       "addedBy": "csbuddy",
       "description": "Reverse engineering challenges testing cracking and reverse code engineering abilities.",
@@ -280,7 +284,7 @@
     },
     {
       "name": "WebHacking.kr",
-      "url": "http://webhacking.kr",
+      "url": "https://webhacking.kr",
       "addedAt": "2026-06-18T16:22:28Z",
       "addedBy": "csbuddy",
       "description": "Web-focused hacking challenges with levels ranging from basic to advanced techniques.",
@@ -298,7 +302,7 @@
     },
     {
       "name": "Hackxor",
-      "url": "http://hackxor.net/",
+      "url": "https://hackxor.net/",
       "addedAt": "2026-06-18T16:22:28Z",
       "addedBy": "csbuddy",
       "description": "Realistic web application hacking game designed by a PortSwigger researcher for training.",

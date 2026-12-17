@@ -1,3 +1,4 @@
+import { facets } from '../../../shared/catalog-facets'
 import { pages, sections, summaries, searchTitles } from '../../../shared/catalog'
 import { ftsSchema, normalize } from '../../../shared/search'
 import type { Entry } from '../shared'
@@ -16,6 +17,7 @@ export function buildCatalog(
     ftsSchema +
       `
     CREATE TABLE items(id INTEGER PRIMARY KEY,url TEXT,price TEXT,compact TEXT,nameOrder INTEGER,payload TEXT);
+    CREATE TABLE item_tags(tag TEXT,id INTEGER,PRIMARY KEY(tag,id)) WITHOUT ROWID;
     CREATE INDEX items_by_url ON items(url);
     CREATE TABLE membership(base TEXT,id INTEGER,position INTEGER,PRIMARY KEY(base,id)) WITHOUT ROWID;
     CREATE INDEX by_position ON membership(base,position);
@@ -41,6 +43,8 @@ export function buildCatalog(
     for (const [i, row] of sorted.entries()) {
       if (i && names.compare(row.name, sorted[i - 1].name)) order++
       const id = ids.get(row)!
+      const tags = facets(row, summaries.get(row.url))
+      for (const tag of tags) db.query('INSERT INTO item_tags VALUES(?,?)').run(tag, id)
       const name = normalize(row.name)
       const compact = name.replaceAll(' ', '')
       db.query('INSERT INTO items VALUES(?,?,?,?,?,?)').run(
@@ -49,7 +53,7 @@ export function buildCatalog(
         row.price,
         compact,
         order,
-        JSON.stringify(row)
+        JSON.stringify({ ...row, labels: tags })
       )
       db.query('INSERT INTO terms(rowid,title,subject,body,compact) VALUES(?,?,?,?,?)').run(
         id,

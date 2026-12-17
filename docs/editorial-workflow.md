@@ -22,8 +22,11 @@ Search the [archive](https://csbuddy.dev/), [issues](https://github.com/sametcn9
 
 | What the reader sees | Form and useful evidence |
 | --- | --- |
+| Favorites, collections, notes, Following, settings or offline reading | [Report a profile problem](https://github.com/sametcn99/computer-science-resources/issues/new?template=profile.yml) |
+| Import, export, local versions or unreadable library data | [Report a backup or recovery problem](https://github.com/sametcn99/computer-science-resources/issues/new?template=backup.yml) |
+| Missing results, unexpected ranking or active filters | [Report a search problem](https://github.com/sametcn99/computer-science-resources/issues/new?template=search.yml) |
 | A learning resource is missing | [Suggest a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml). Give the direct English URL, format, activity, price and account requirements. Include a proposed topic, affiliation or public feed if relevant. CSBuddy accepts RSS & Atom feeds. For video, identify lessons and the language of instruction. |
-| A listing has an old URL, price, description, topic, icon or preview | [Correct a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml). Include the CSBuddy page, the incorrect fact and a public reference for the correction. |
+| A listing has an old URL, price, account rule, search attribute, access check, description, topic, icon or preview | [Correct a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml). Include the CSBuddy page, the incorrect fact and a public reference for the correction. |
 | A listing is redundant, retired or out of scope | [Request removal](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource-removal.yml). Specify the affected topics or the whole archive and identify any listing to preserve. |
 | A source is silent or its recent posts are missing | [Missing or stale feed](https://github.com/sametcn99/computer-science-resources/issues/new?template=rss.yml). Include the last visible post, a missing example and the time you checked with timezone. |
 | The wrong feed, publisher or topic appears, or the feed should be disabled or restored | [RSS & Atom source or publisher](https://github.com/sametcn99/computer-science-resources/issues/new?template=rss-source.yml). Distinguish the readable page from any known current and proposed feed URLs. |
@@ -35,6 +38,8 @@ For a reproducible problem with the interface, search or delivery, use the [site
 **Keep sensitive reports private.** For a dangerous redirect, compromised listing or vulnerability, use [private reporting](https://github.com/sametcn99/computer-science-resources/security/advisories/new) and follow the [security policy](../SECURITY.md). Leave dangerous destinations, signed URLs, cookies, recovery links, personal feeds, webhook URLs and identifying screenshots out of public issues and fixtures.
 
 ### Issue labels and review fields
+
+Separate public evidence from personal state. Reproduce a public search with fictional inputs and clear RSS filters before treating missing items in Following as a feed failure. Keep backups, local data and private URLs out of issues. Run `bun run check:forms` after changing a form or its links.
 
 The [issue forms](../.github/ISSUE_TEMPLATE/) specify the initial GitHub type and labels. Use `catalog` with one of `resource: suggestion`, `resource: correction` or `resource: removal`. Use `rss` with `rss: freshness`, `rss: source`, `rss: content` or `rss: metadata`. For a general report, use the selected area to refine labels during triage. An issue about a bot delivering the wrong posts may need `discord` or `telegram` alongside `rss`.
 
@@ -266,6 +271,16 @@ bun run validate
 
 The [importer](../scripts/merge_resources.ts) targets existing topics and skips same-topic duplicates after ignoring a trailing slash. It checks shared fields before writing. It cannot determine global novelty, editorial suitability, current access or price. Correct existing objects directly. Check `git status --short` for new files that a plain diff omits.
 
+## Maintain search attributes
+
+Use [resource facts](../data/catalog-settings/resource-facts.json) for attributes supported by the resource or its recorded description. Key each object by its exact catalog URL. Use [the shared vocabulary](../shared/resource-facets.ts). Level, format, setup, language and duration accept nonempty arrays. Access, maintenance and license take a single value. Omit unknown attributes. An open repository alone does not establish a license. Do not infer access from price or use an account-free sample to describe a whole paid course.
+
+For an account label, check the activity itself, record a dated `reviewed` access check in every listing and add one `access` value to its facts. Use `No account` for a public activity, `Account optional` when a learner can choose to sign in for extra features and `Account required` for a required sign-in or submission. If the condition becomes uncertain, remove the account label and record the access problem. Search never infers an account policy from a title, summary or price.
+
+Explicit values override text hints for that dimension. The same vocabulary drives resource search, comparison and collection filters. Update the fact key when moving a URL. Run `bun run validate` to catch orphaned entries, duplicate options and invalid values. Run `bun run check:search` for multiword intent and label regressions.
+
+Run `bun scripts/validate.ts --review` to inspect repeated sentences and claims that may change with time. A shared instruction or technical warning can be appropriate. Remove boilerplate only if the remaining summary explains the resource, still differs from its short description and stays consistent across all listings. Review time-sensitive claims against the publisher before changing them or setting a review date.
+
 ## Maintain existing resources
 
 ### Choose the scope of the change
@@ -285,7 +300,7 @@ flowchart TD
     F --> K["Pause unavailable material or remove a duplicate"]
 ```
 
-For a price, summary, exercise or topic correction, inspect every membership and keep the original timestamp. A topic-only removal leaves the resource active elsewhere. Check for an empty topic and for [study guide steps](../data/catalog-settings/study-guides.json) that rely on membership in that specific collection or price filter.
+For a price, summary, exercise or topic correction, inspect every membership and keep the original timestamp. Every listing of a URL must agree on price, access status and check date. Record a real UTC date no later than today. A topic-only removal leaves the resource active elsewhere. Check for an empty topic and for [study guide steps](../data/catalog-settings/study-guides.json) that rely on membership in that specific collection or price filter.
 
 ### Access and preview problems
 
@@ -305,7 +320,7 @@ Suppose the SQL lab moves to a learning subdomain. First confirm it is the same 
 
 **Record both versions.** Capture the old detail slug and all topic memberships before editing. Update each listing to the verified destination and retain `addedAt` and any exercise. If the target already exists, reconcile the records and original dates first.
 
-**Check the slugs.** The [slug logic](../shared/editorial-catalog.ts) uses the URL, including a digest for non-root pages. Run the following lookup before and after the edit with the matching URL.
+**Check the slugs.** The [slug logic](../shared/resource-slug.ts) uses the URL, including a digest for non-root pages. Run the following lookup before and after the edit with the matching URL.
 
 ```sh
 bun -e 'import { all } from "./shared/catalog"; console.log(all.find(row => row.url === process.argv[1])?.slug)' 'https://example.org/sql/joins'

@@ -1,3 +1,4 @@
+import { PostButtons } from './profile/quick-actions'
 import { ArrowRight, ChevronRight, Newspaper, Rss } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Mark } from './mark'
@@ -53,10 +54,13 @@ function Headlines({
       )}
       <ul className="list-none m-0 p-0">
         {posts.slice(0, limit).map((post) => (
-          <li key={post.articleId} className="[border-top:1px_solid_var(--line)]">
+          <li
+            key={post.articleId}
+            className="flex items-center gap-2 [border-top:1px_solid_var(--line)]"
+          >
             <a
               href={'/rss/post/' + post.articleId}
-              className="group grid! grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3 gap-y-1 py-3 hover:text-(--accent)"
+              className="group grid! min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3 gap-y-1 py-3 hover:text-(--accent)"
             >
               {!name && (
                 <span className="col-span-3 flex items-center gap-2 text-xs text-(--soft) wrap-anywhere [&_:is(.brand,.initial)]:size-5! [&_.initial]:text-xs!">
@@ -82,6 +86,7 @@ function Headlines({
                 </span>
               )}
             </a>
+            <PostButtons post={{ ...post, summary: post.summary ?? '' }} showFollow={!name} />
           </li>
         ))}
       </ul>

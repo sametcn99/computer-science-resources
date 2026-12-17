@@ -7,6 +7,7 @@ body:
   - type: markdown
     attributes:
       value: |
+        If the public article is correct and only **Following** or **Saved posts** is affected, use the [profile form](https://github.com/sametcn99/computer-science-resources/issues/new?template=profile.yml). Never attach personal feed lists or backups.
         Check **All** in the [public reader](https://csbuddy.dev/rss) with filters cleared. CSBuddy keeps up to 20 dated posts per feed from the last 30 days.
         For other reports, choose [source or publisher](https://github.com/sametcn99/computer-science-resources/issues/new?template=rss-source.yml), [content filtering](https://github.com/sametcn99/computer-science-resources/issues/new?template=rss-content.yml) or [article details and duplicates](https://github.com/sametcn99/computer-science-resources/issues/new?template=rss-metadata.yml).
         Share public URLs only. Omit private feeds, tokens and webhook URLs. [Report harmful destinations privately](https://github.com/sametcn99/computer-science-resources/security/advisories/new).
@@ -23,6 +24,8 @@ body:
       label: What is missing?
       options:
         - No feed appears for a listed source
+        - Follow is missing on a resource with a known public feed
+        - The last successful refresh or latest post date looks wrong
         - An existing feed stopped updating
         - Some recent posts are missing
         - The public reader has stopped updating across sources

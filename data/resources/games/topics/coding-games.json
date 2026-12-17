@@ -21,7 +21,11 @@
       "addedBy": "csbuddy",
       "description": "RPG-style coding game for learning Python and JavaScript.",
       "summary": "CodeCombat teaches programming through game missions where students write code to move characters and solve puzzles. Its courses introduce Python, JavaScript, and web concepts while letting learners see the result of each instruction in the game world. It is especially suited to younger beginners and classrooms seeking an engaging way to practice coding.",
-      "price": "free"
+      "price": "freemium",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "CodeSignal",
@@ -39,16 +43,24 @@
       "addedBy": "csbuddy",
       "description": "Python and TypeScript coding games with community.",
       "summary": "CheckiO teaches Python and TypeScript through island themed missions and coding puzzles. Complete a task, receive feedback, and progress to more challenging problems while comparing approaches with other players. The game structure suits learners who want a clear sequence of small challenges and a more playful way to practice programming logic.",
-      "price": "free"
+      "price": "freemium",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "RoboCode",
-      "url": "https://robocode.sourceforge.net/",
+      "url": "https://robocode.sourceforge.io/",
       "addedAt": "2026-05-16T21:47:34Z",
       "addedBy": "csbuddy",
-      "description": "Robot battle programming game for Java, C#, and Python.",
+      "description": "Write a robot program and test its behavior in the Robocode simulation.",
       "summary": "Robocode is a programming game where players write robot behavior and pit their bots against others in an arena. The classic version uses Java, while additional editions support other languages. Learners iterate on movement, targeting, and decision logic by watching battles and improving their code, making it a playful introduction to programming strategy and event driven behavior.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Screeps",
@@ -84,7 +96,11 @@
       "addedBy": "csbuddy",
       "description": "Learn CSS Flexbox by writing rules to move frogs onto lily pads. Practice alignment, direction, wrapping and spacing in a browser game.",
       "summary": "Flexbox Froggy is a browser puzzle game for learning CSS Flexbox. Players write CSS properties to move frogs onto matching lily pads, gradually practicing alignment, direction, wrapping, and spacing rules. It is a short, approachable exercise for web design learners who know basic CSS and want a visual way to understand how flex containers position elements.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "CSS Grid Garden",
@@ -132,7 +148,7 @@
       "price": "free",
       "accessCheck": {
         "status": "unconfirmed",
-        "date": "2026-12-12"
+        "date": "2026-12-17"
       }
     },
     {
@@ -209,12 +225,16 @@
     },
     {
       "name": "Untrusted",
-      "url": "https://alexnisnevich.github.io/untrusted/",
+      "url": "https://untrustedgame.com/",
       "addedAt": "2026-06-18T16:22:28Z",
       "addedBy": "csbuddy",
       "description": "JavaScript adventure game where you modify the game's source code to progress.",
       "summary": "Untrusted is a JavaScript puzzle adventure in which the player edits and executes source code to alter the game world and progress through levels. Challenges require understanding program behavior, APIs, and the structure of the game’s code. It is aimed at learners with basic JavaScript experience who want an unusual, hands on way to explore code and debugging.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "CSS Diner",
@@ -245,12 +265,16 @@
     },
     {
       "name": "TerminalQuest (formerly TwilioQuest)",
-      "url": "https://www.twilio.com/quest",
+      "url": "https://github.com/TerminalQuest",
       "addedAt": "2026-06-18T16:22:28Z",
       "addedBy": "csbuddy",
-      "description": "Explore the project repositories. Check setup instructions before trying a mission.",
-      "summary": "TwilioQuest used role-playing missions to introduce programming, APIs and developer tools. Its original site now points to the TerminalQuest organization on GitHub. Readers can explore the successor project and its repositories there, although the link does not open the original playable course.",
-      "price": "free"
+      "description": "Explore the public TerminalQuest repositories that followed TwilioQuest.",
+      "summary": "TwilioQuest taught programming and APIs through missions in a role-playing game. TerminalQuest is the public home for the successor project and its repositories. Check the setup notes for a particular mission before using it. A working hosted version of the original game is no longer advertised.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kodu Game Lab",
@@ -370,7 +394,7 @@
       "price": "paid",
       "accessCheck": {
         "status": "unconfirmed",
-        "date": "2026-12-12"
+        "date": "2026-12-17"
       }
     },
     {
@@ -416,7 +440,11 @@
       "addedBy": "csbuddy",
       "description": "Create and test retro arcade games with blocks or JavaScript in a browser simulator.",
       "summary": "Microsoft MakeCode Arcade offers guided skill maps and tutorials for building small games. Create sprites, respond to button presses and change the score when objects overlap. Run the game in the simulator to check each change as you build.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Codepip",
@@ -433,8 +461,12 @@
       "addedAt": "2026-12-09T22:52:18Z",
       "addedBy": "csbuddy",
       "description": "Solve detective cases by querying evidence in a browser-based SQL workspace.",
-      "summary": "Each SQL Noir case hides clues in database records. Read the case file, inspect the available tables and write queries to connect people, events and locations. The first three cases can be played without an account, and a one-time purchase opens additional investigations.",
-      "price": "freemium"
+      "summary": "Use clues in a case file to join tables of people, events and locations. The introductory cases are free to play as a guest. An account saves progress and a separate purchase opens additional investigations.",
+      "price": "freemium",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SQL Sip",
@@ -505,8 +537,12 @@
       "addedAt": "2026-12-10T00:02:53Z",
       "addedBy": "csbuddy",
       "description": "Game-like programming courses turn JavaScript, Python and other coding lessons into quests, tests and boss battles.",
-      "summary": "Learners pick a language realm, read short lessons, write code in an in-browser editor and pass automated challenges to earn progress and rewards. The courses range from beginner material to advanced topics, so it works for learners who prefer structured practice with game progression.",
-      "price": "freemium"
+      "summary": "Pick a JavaScript, Python or SQL course and write code to pass tests in a browser game. A boss battle checks what you learned at the end of a chapter. Try the first chapter without an account, then buy access to a course or a wider learning path to continue.",
+      "price": "freemium",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "KidsCode",
@@ -532,7 +568,7 @@
       "addedAt": "2026-12-10T00:02:53Z",
       "addedBy": "csbuddy",
       "description": "A daily hexagonal crossword challenges players to fill cells so every row matches its regular expression.",
-      "summary": "Players enter letters or numbers in a shared grid and use intersecting regex clues to satisfy each whole line. The puzzles train pattern reading and constraint solving, making them best for learners who already know basic regular-expression syntax.",
+      "summary": "Players enter letters or numbers in a shared grid and use intersecting regex clues to satisfy each whole line. The puzzles train pattern reading and constraint solving, so familiarity with basic regular-expression syntax helps.",
       "price": "free"
     },
     {
@@ -551,7 +587,11 @@
       "addedBy": "csbuddy",
       "description": "A calm 3D puzzle game introduces digital electronics by wiring logic gates around a neon city.",
       "summary": "Players explore small stages, place gates and flip switches to route signals that light up targets. The gradual progression and visual cause-and-effect are intended for newcomers to logic circuits and digital electronics. The game can be played in a browser.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Johdota",
@@ -560,7 +600,11 @@
       "addedBy": "csbuddy",
       "description": "A browser game teaches relay, motor-control and PLC ladder logic through interactive wiring puzzles.",
       "summary": "Players connect switches, relays, timers and sensors to make circuits behave as requested, with later challenges introducing interlocks and motor control. It is suited to learners of electrical control systems who want to experiment with circuit logic in a game-like setting.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Pragma Twice",
@@ -578,7 +622,11 @@
       "addedBy": "csbuddy",
       "description": "A self-contained browser game teaches Python through an island adventure with levels, stars and a built-in interpreter.",
       "summary": "Players guide Pip through themed worlds by writing Python that runs directly in the page, earning stars and achievements for solving each level. The lessons cover beginner concepts and include a sandbox for experimenting, making it useful for independent learners who want immediate feedback.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Program Booly",

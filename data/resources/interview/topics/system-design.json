@@ -13,7 +13,11 @@
       "description": "Open-source guide for learning system design and architecture.",
       "summary": "The System Design Primer is an open GitHub guide to large-scale system design, combining concepts, interview questions, examples, and Anki flashcards. Learners can review a topic and then practice explaining a design, including the tradeoffs involved. It serves both engineers preparing for architecture interviews and developers building a foundation in scalable systems.",
       "price": "free",
-      "exercise": "Sketch a URL shortener before opening the worked example. Estimate peak reads, choose a key format and identify a single point of failure."
+      "exercise": "Sketch a URL shortener before opening the worked example. Estimate peak reads, choose a key format and identify a single point of failure.",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "System Design Interview Guide",
@@ -44,7 +48,11 @@
       "description": "System design course with real-world examples.",
       "summary": "Educative’s Grokking System Design course covers distributed systems fundamentals and scalable architecture patterns through lessons, examples, and mock interview practice. Learners study design concepts and apply them to real-world style questions, building a repeatable approach to architecture discussions. It is aimed at engineers preparing for system design interviews or strengthening their architectural reasoning. The course is a paid product with introductory access.",
       "price": "paid",
-      "exercise": "Time a design exercise. Spend the first five minutes clarifying requirements, then compare your component boundaries with the walkthrough."
+      "exercise": "Time a design exercise. Spend the first five minutes clarifying requirements, then compare your component boundaries with the walkthrough.",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "System Design Course",
@@ -56,7 +64,7 @@
       "price": "paid",
       "accessCheck": {
         "status": "unconfirmed",
-        "date": "2026-12-12"
+        "date": "2026-12-17"
       }
     },
     {
@@ -67,7 +75,11 @@
       "description": "GitHub repository with comprehensive system design interview resources.",
       "summary": "The System Design Primer is an open GitHub guide to large-scale system design, combining concepts, interview questions, examples, and Anki flashcards. Learners can review a topic and then practice explaining a design, including the tradeoffs involved. It serves both engineers preparing for architecture interviews and developers building a foundation in scalable systems.",
       "price": "free",
-      "exercise": "Sketch a URL shortener before opening the worked example. Estimate peak reads, choose a key format and identify a single point of failure."
+      "exercise": "Sketch a URL shortener before opening the worked example. Estimate peak reads, choose a key format and identify a single point of failure.",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Grokking the System Design Interview",
@@ -77,7 +89,11 @@
       "description": "In-depth course on designing large-scale distributed systems.",
       "summary": "Educative’s Grokking System Design course covers distributed systems fundamentals and scalable architecture patterns through lessons, examples, and mock interview practice. Learners study design concepts and apply them to real-world style questions, building a repeatable approach to architecture discussions. It is aimed at engineers preparing for system design interviews or strengthening their architectural reasoning. The course is a paid product with introductory access.",
       "price": "paid",
-      "exercise": "Time a design exercise. Spend the first five minutes clarifying requirements, then compare your component boundaries with the walkthrough."
+      "exercise": "Time a design exercise. Spend the first five minutes clarifying requirements, then compare your component boundaries with the walkthrough.",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "The System Design Newsletter",
@@ -94,7 +110,7 @@
       "addedAt": "2026-05-16T21:58:03Z",
       "addedBy": "csbuddy",
       "description": "Book on distributed systems, databases, and data processing architectures.",
-      "summary": "Designing Data-Intensive Applications is Martin Kleppmann’s book about building reliable, scalable, and maintainable data systems. It explores distributed systems, databases, data processing, replication, partitioning, and consistency through detailed conceptual explanations. Learners use it as a rigorous text for understanding architecture tradeoffs. It is best suited to software engineers with programming experience who want depth beyond interview summaries.",
+      "summary": "Designing Data-Intensive Applications examines how data systems handle replication, partitioning, transactions and failures. Compare the consistency guarantees of two architectures and consider how each behaves when a node or network link fails. The publisher lists the available editions and purchase options.",
       "price": "paid",
       "exercise": "Compare two replication approaches. Draw a write followed by a read from a lagging replica and describe what the user sees."
     },
@@ -113,30 +129,42 @@
       "url": "https://aws.amazon.com/architecture/",
       "addedAt": "2026-06-18T16:22:28Z",
       "addedBy": "csbuddy",
-      "description": "Reference architectures diagrams and best practices for building on AWS.",
+      "description": "AWS architecture diagrams, reference designs and implementation guidance.",
       "summary": "AWS Architecture Center collects reference architectures, diagrams, and design guidance for building solutions on Amazon Web Services. Learners and practitioners can explore recommended approaches and examples for cloud workloads, then adapt them to their own system requirements. It is intended for developers, architects, and operations teams working with AWS and is most useful when paired with familiarity with the platform’s services.",
       "price": "free",
-      "exercise": "Pick a reference architecture and label the stateful components. Walk through the effect of losing one availability zone."
+      "exercise": "Pick a reference architecture and label the stateful components. Walk through the effect of losing one availability zone.",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Google Cloud Architecture Center",
       "url": "https://cloud.google.com/architecture",
       "addedAt": "2026-06-18T16:22:28Z",
       "addedBy": "csbuddy",
-      "description": "Architecture guides reference architectures and best practices for Google Cloud.",
-      "summary": "Google Cloud Architecture Center provides reference architectures, design guides, and best practices for workloads on Google Cloud. Learners can examine solution patterns and deployment guidance across cloud services, using examples to inform architecture decisions. It is aimed at developers and architects designing or operating Google Cloud systems, and its recommendations are most useful alongside practical knowledge of the platform.",
+      "description": "Read reference architectures and workload design guidance for Google Cloud.",
+      "summary": "Google Cloud Architecture Center provides reference architectures, design guides, and deployment recommendations for workloads on Google Cloud. Learners can examine solution patterns and deployment guidance across cloud services, using examples to inform architecture decisions. It is aimed at developers and architects designing or operating Google Cloud systems, and its recommendations are most useful alongside practical knowledge of the platform.",
       "price": "free",
-      "exercise": "Trace a request through a cloud architecture. Identify the first service that would need more capacity if traffic doubled."
+      "exercise": "Trace a request through a cloud architecture. Identify the first service that would need more capacity if traffic doubled.",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Microsoft Azure Architecture Center",
       "url": "https://learn.microsoft.com/en-us/azure/architecture/",
       "addedAt": "2026-06-18T16:22:28Z",
       "addedBy": "csbuddy",
-      "description": "Architecture patterns reference architectures and best practices for Azure.",
+      "description": "Compare application design patterns, reference architectures and deployment examples for Azure.",
       "summary": "Microsoft’s Azure Architecture Center is a catalog of solution ideas, reference architectures, and established patterns for designing Azure workloads. Learners can review guidance and examples to understand how to compose cloud services for common scenarios. It is intended for developers and architects building on Azure, from teams exploring design approaches to practitioners validating decisions against documented patterns.",
       "price": "free",
-      "exercise": "Apply one reliability pattern to a slow downstream service. Write down when to retry, when to stop and what to show the caller."
+      "exercise": "Apply one reliability pattern to a slow downstream service. Write down when to retry, when to stop and what to show the caller.",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Martin Fowler",
@@ -158,12 +186,16 @@
     },
     {
       "name": "Distributed Systems for Fun and Profit",
-      "url": "http://book.mixu.net/distsys/",
+      "url": "https://book.mixu.net/distsys/",
       "addedAt": "2026-06-18T16:22:28Z",
       "addedBy": "csbuddy",
       "description": "Free online book covering distributed systems concepts from basics to advanced topics.",
       "summary": "Distributed Systems for Fun and Profit is a free online book introducing ideas behind distributed systems, including systems such as Dynamo, Bigtable, MapReduce, and Hadoop. Learners read connected chapters that explain fundamental concepts and design approaches, with downloadable formats for study. It suits programmers who want an accessible conceptual introduction before moving to more formal distributed systems texts or implementation-heavy courses.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "MIT 6.824 Distributed Systems",
@@ -205,12 +237,16 @@
     },
     {
       "name": "Scalable Web Architecture",
-      "url": "http://www.aosabook.org/en/distsys.html",
+      "url": "https://aosabook.org/en/v2/distsys.html",
       "addedAt": "2026-06-18T16:22:28Z",
       "addedBy": "csbuddy",
       "description": "Free online chapter on scalable web architecture and distributed systems design.",
       "summary": "Kate Matsudaira’s chapter in The Architecture of Open-Source Applications examines the design of a scalable web service. An image-hosting example ties together read and write paths, caching, replication and load balancing. The chapter explains how a design decision that improves one workload can create a bottleneck elsewhere.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Awesome System Design",
@@ -219,7 +255,11 @@
       "addedBy": "csbuddy",
       "description": "Curated list of system design articles, videos, books, and learning tools.",
       "summary": "Awesome System Design is an open-source curated list of system design and distributed systems resources, including articles, books, videos, and tools. Learners can browse the repository to find material for different experience levels and study needs. It is useful as a discovery index for engineers preparing for interviews or broadening architecture knowledge, rather than a single coherent course with a fixed learning sequence.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Design Gurus Grokking System Design",

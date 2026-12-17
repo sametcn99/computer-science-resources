@@ -12,7 +12,11 @@
       "addedBy": "csbuddy",
       "description": "MIT OCW video lectures and materials for the classic undergraduate algorithms course.",
       "summary": "MIT OpenCourseWare’s Fall 2011 6.006 course provides undergraduate instruction in algorithms, including mathematical modeling, common algorithmic paradigms, and data structures. The course site organizes lecture videos, notes, readings, recitations, assignments, and exams, allowing learners to follow a substantial course independently. It suits students with programming and discrete mathematics foundations who want rigorous university-level study and problem sets.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Algorithms Illuminated",

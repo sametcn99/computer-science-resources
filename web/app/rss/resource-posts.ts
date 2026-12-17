@@ -3,7 +3,7 @@ import { deadline } from '../../../shared/rss/links'
 import type { Post } from '../../../shared/rss/posts'
 import type { Entry } from '../shared'
 
-export type PostLink = Pick<Post, 'title' | 'source' | 'author'> & {
+export type PostLink = Pick<Post, 'title' | 'source' | 'author' | 'url' | 'publisherUrl'> & {
   summary?: string
   articleId: string
   published: string
@@ -68,9 +68,17 @@ export function resourcePosts(
   for (const row of rows.iterate(JSON.stringify([url, ...related.map((r) => r.url)]), now)) {
     const group = row.own ? own : similar
     if (group.length >= 6) continue
-    const { title, author, summary, source, published, articleId, expiresAt }: Post = JSON.parse(
-      row.payload
-    )
+    const {
+      title,
+      author,
+      summary,
+      source,
+      published,
+      articleId,
+      expiresAt,
+      url: postUrl,
+      publisherUrl
+    }: Post = JSON.parse(row.payload)
     if (
       !published ||
       !Number.isFinite(Date.parse(published)) ||
@@ -80,6 +88,8 @@ export function resourcePosts(
     )
       continue
     group.push({
+      url: postUrl,
+      publisherUrl,
       title,
       ...(author ? { author } : {}),
       source,

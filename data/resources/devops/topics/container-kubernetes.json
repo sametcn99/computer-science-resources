@@ -35,7 +35,7 @@
       "price": "free",
       "accessCheck": {
         "status": "unconfirmed",
-        "date": "2026-12-12"
+        "date": "2026-12-17"
       }
     },
     {
@@ -55,7 +55,11 @@
       "description": "Official Kubernetes interactive tutorials for beginners and advanced users.",
       "summary": "The Kubernetes documentation’s Tutorials section organizes walkthroughs around goals, such as deploying applications and exploring cluster features. Each tutorial explains the steps and links to concepts needed along the way. It is a useful companion for learners who want authoritative instructions grounded in the Kubernetes project.",
       "price": "free",
-      "exercise": "Choose a tutorial that matches your cluster version. Write down the namespace and the cleanup steps before creating any resources."
+      "exercise": "Choose a tutorial that matches your cluster version. Write down the namespace and the cleanup steps before creating any resources.",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Killer.sh",
@@ -179,7 +183,11 @@
       "description": "Quick reference of commonly used kubectl commands for managing Kubernetes clusters.",
       "summary": "Kubernetes’ kubectl Quick Reference collects command examples for common cluster tasks, including shell completion and resource management. Operators can look up syntax while inspecting or changing resources and contexts. It is a practical companion at the terminal once a learner has basic familiarity with Kubernetes and kubectl.",
       "price": "free",
-      "exercise": "Use the kubectl quick reference to list pods in two output formats. Extract the names alone and compare the result with the full table."
+      "exercise": "Use the kubectl quick reference to list pods in two output formats. Extract the names alone and compare the result with the full table.",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Carpentries – Reproducible Environments with Containers",
@@ -214,9 +222,13 @@
       "addedAt": "2026-12-09T23:25:24Z",
       "addedBy": "csbuddy",
       "description": "Package a web application in a Docker image and run it locally and on Azure Container Instances.",
-      "summary": "Start from a base image, add the application files and configure the startup command in a Dockerfile. Build the image and check that the web app runs before moving it to Azure Container Instances. The module is free, though the deployment exercise requires access to Azure.",
+      "summary": "Start from a base image, add the application files and configure the startup command in a Dockerfile. Build the image and check that the web app runs before moving it to Azure Container Instances. The module is free, though the deployment exercise requires access to Azure. The prerequisites also list a Docker subscription.",
       "price": "free",
-      "searchTitle": "Microsoft Learn – Build a Web App with Docker"
+      "searchTitle": "Microsoft Learn – Build a Web App with Docker",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "ITDrills Kubernetes Hands-on",
@@ -270,7 +282,11 @@
       "addedBy": "csbuddy",
       "description": "Deploy, explore, expose, scale and update an application through six Kubernetes tutorials.",
       "summary": "Work with a running Kubernetes cluster and use a small application to understand deployments and services. Each step introduces one cluster operation, so newcomers can tie a command to changes in application availability.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "HashiCorp – Get Started with Terraform and Docker",
@@ -538,8 +554,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/monitor-apps-azure-kubernetes-service/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Monitor and troubleshoot applications on Azure Kubernetes Service.",
-      "summary": "Microsoft Learn – Monitor and troubleshoot applications on Azure Kubernetes Service is a 65-minute intermediate module. Study its steps, then use the exercise to troubleshoot apps on Azure Kubernetes Service and attempt the knowledge check.",
+      "description": "Monitor and troubleshoot applications on Azure Kubernetes Service — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Monitor and troubleshoot applications on Azure Kubernetes Service” covers “Monitor application logs and metrics” and includes the exercise “Troubleshoot apps on Azure Kubernetes Service”.",
       "price": "free"
     },
     {
@@ -547,8 +563,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/scale-containers-azure-container-apps/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Scale containers in Azure Container Apps.",
-      "summary": "Microsoft Learn – Scale containers in Azure Container Apps is a 87-minute intermediate module. Study its steps, then use the exercise to configure autoscaling using KEDA triggers and attempt the knowledge check.",
+      "description": "Scale containers in Azure Container Apps — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Scale containers in Azure Container Apps” covers “Configure scale rules” and includes the exercise “Configure autoscaling using KEDA triggers”.",
       "price": "free"
     },
     {
@@ -556,17 +572,21 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/aks-governance-azure-policy/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Azure Kubernetes Service governance with Azure Policy.",
-      "summary": "Microsoft Learn – Azure Kubernetes Service governance with Azure Policy is a 117-minute intermediate module. Study its steps, then use the exercise to enable Azure Policy for Azure Kubernetes Service and attempt the knowledge check.",
-      "price": "freemium"
+      "description": "Azure Kubernetes Service governance with Azure Policy — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Azure Kubernetes Service governance with Azure Policy” covers “Azure Policy and how it integrates with Azure Kubernetes Service” and includes the exercise “Enable Azure Policy for Azure Kubernetes Service”. Azure subscription required for practice. Usage charges may apply.",
+      "price": "freemium",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Microsoft Learn – Configure Azure Container Instances",
       "url": "https://learn.microsoft.com/en-us/training/modules/configure-azure-container-instances/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Configure Azure Container Instances.",
-      "summary": "Microsoft Learn – Configure Azure Container Instances is a 37-minute intermediate module. Study its steps, then use the exercise to implement Container Instances and attempt the knowledge check.",
+      "description": "Configure Azure Container Instances — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Configure Azure Container Instances” covers “Compare containers to virtual machines” and includes the exercise “Implement Container Instances”.",
       "price": "free"
     },
     {
@@ -574,8 +594,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/java-spring-on-azure-container-apps/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Deploy a Spring Boot app to Azure Container Apps.",
-      "summary": "Microsoft Learn – Deploy a Spring Boot app to Azure Container Apps is a 30-minute beginner module. Study its steps, then use the exercise to deploy Spring Boot application and attempt the knowledge check.",
+      "description": "Deploy a Spring Boot app to Azure Container Apps — beginner Microsoft Learn module.",
+      "summary": "The beginner Microsoft Learn module “Deploy a Spring Boot app to Azure Container Apps” covers “Prepare Spring Boot application” and includes the exercise “Deploy Spring Boot application”.",
       "price": "freemium"
     },
     {
@@ -583,8 +603,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/manage-containers-azure-container-apps/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Manage containers in Azure Container Apps.",
-      "summary": "Microsoft Learn – Manage containers in Azure Container Apps is a 68-minute intermediate module. Study its steps, then use the exercise to diagnose and fix a failing deployment and attempt the knowledge check.",
+      "description": "Manage containers in Azure Container Apps — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Manage containers in Azure Container Apps” covers “Update images and manage revisions safely” and includes the exercise “Diagnose and fix a failing deployment”.",
       "price": "free"
     },
     {
@@ -592,8 +612,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/deploy-containers-azure-container-apps/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Deploy containers to Azure Container Apps.",
-      "summary": "Microsoft Learn – Deploy containers to Azure Container Apps is a 72-minute intermediate module. Study its steps, then use the exercise to deploy a containerized backend API to Container Apps and attempt the knowledge check.",
+      "description": "Deploy containers to Azure Container Apps — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Deploy containers to Azure Container Apps” covers “Explore Container Apps environments” and includes the exercise “Deploy a containerized backend API to Container Apps”.",
       "price": "free"
     },
     {
@@ -601,17 +621,21 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/use-docker-container-dev-env-vs-code/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Use a Docker container as a development environment with Visual Studio Code.",
-      "summary": "Microsoft Learn – Use a Docker container as a development environment with Visual Studio Code is a 34-minute beginner module. Study its steps, then use the exercise to prepare the project and attempt the knowledge check.",
-      "price": "free"
+      "description": "Use a Docker container as a development environment with Visual Studio Code — beginner Microsoft Learn module.",
+      "summary": "The beginner Microsoft Learn module “Use a Docker container as a development environment with Visual Studio Code” covers “Use the Dev Containers extension in Visual Studio Code” and includes the exercise “Prepare the project”.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Microsoft Learn – Deploy applications to Azure Kubernetes Service",
       "url": "https://learn.microsoft.com/en-us/training/modules/deploy-apps-azure-kubernetes-service/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Deploy applications to Azure Kubernetes Service.",
-      "summary": "Microsoft Learn – Deploy applications to Azure Kubernetes Service is a 75-minute intermediate module. Study its steps, then use the exercise to deploy an AI inference API to Azure Kubernetes Service and attempt the knowledge check.",
+      "description": "Deploy applications to Azure Kubernetes Service — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Deploy applications to Azure Kubernetes Service” covers “Create Kubernetes deployment manifests” and includes the exercise “Deploy an AI inference API to Azure Kubernetes Service”.",
       "price": "free"
     },
     {
@@ -619,8 +643,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/dynamic-sessions-azure-container-apps/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Run AI-generated code securely in Azure Container Apps dynamic sessions.",
-      "summary": "Microsoft Learn – Run AI-generated code securely in Azure Container Apps dynamic sessions is a 84-minute intermediate module. Study its steps, then use the exercise to execute AI-generated code securely in Azure Container Apps dynamic sessions and attempt the knowledge check.",
+      "description": "Run AI-generated code securely in Azure Container Apps dynamic sessions — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Run AI-generated code securely in Azure Container Apps dynamic sessions” covers “Choose a dynamic session pool” and includes the exercise “Execute AI-generated code securely in Azure Container Apps dynamic sessions”.",
       "price": "free"
     },
     {
@@ -628,17 +652,21 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/deploy-java-quarkus-azure-container-app-postgres/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Deploy a Quarkus application to Azure Container Apps.",
-      "summary": "Microsoft Learn – Deploy a Quarkus application to Azure Container Apps is a 51-minute intermediate module. Study its steps, then use the exercise to create a Quarkus application and attempt the knowledge check.",
-      "price": "freemium"
+      "description": "Deploy a Quarkus application to Azure Container Apps — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Deploy a Quarkus application to Azure Container Apps” covers “Set up Azure Container Apps” and includes the exercise “Create a Quarkus application”. Azure subscription required for practice. Usage charges may apply.",
+      "price": "freemium",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Microsoft Learn – Store and manage containers in Azure Container Registry",
       "url": "https://learn.microsoft.com/en-us/training/modules/store-manage-containers-azure-container-registry/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Store and manage containers in Azure Container Registry.",
-      "summary": "Microsoft Learn – Store and manage containers in Azure Container Registry is a 66-minute intermediate module. Study its steps, then use the exercise to build and manage a container image with ACR Tasks and attempt the knowledge check.",
+      "description": "Store and manage containers in Azure Container Registry — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Store and manage containers in Azure Container Registry” covers “Registries, repositories, and artifacts” and includes the exercise “Build and manage a container image with ACR Tasks”.",
       "price": "free"
     },
     {
@@ -646,8 +674,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/configure-apps-azure-kubernetes-service/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Configure applications on Azure Kubernetes Service.",
-      "summary": "Microsoft Learn – Configure applications on Azure Kubernetes Service is a 72-minute intermediate module. Study its steps, then use the exercise to configure apps on Azure Kubernetes Service and attempt the knowledge check.",
+      "description": "Configure applications on Azure Kubernetes Service — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Configure applications on Azure Kubernetes Service” covers “Define ConfigMaps for application settings” and includes the exercise “Configure apps on Azure Kubernetes Service”.",
       "price": "free"
     },
     {
@@ -655,17 +683,21 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/dotnet-deploy-microservices-kubernetes/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Deploy a .NET microservice to Kubernetes.",
-      "summary": "Microsoft Learn – Deploy a .NET microservice to Kubernetes is a 26-minute beginner module. Apply the lesson to push a microservice image to Docker Hub in the guided exercise.",
-      "price": "free"
+      "description": "Deploy a .NET microservice to Kubernetes — beginner Microsoft Learn module.",
+      "summary": "The beginner Microsoft Learn module “Deploy a .NET microservice to Kubernetes” covers “What are orchestrators?” and includes the exercise “Push a microservice image to Docker Hub”. The exercise lists a Docker account as a prerequisite.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Microsoft Learn – Guided project - Deploy applications to Azure Kubernetes Service",
       "url": "https://learn.microsoft.com/en-us/training/modules/project-deploy-applications-azure-kubernetes-service/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Guided project - Deploy applications to Azure Kubernetes Service.",
-      "summary": "Microsoft Learn – Guided project - Deploy applications to Azure Kubernetes Service is a 65-minute intermediate module. Study its steps, then use the exercise to provision Azure Container Registry and Azure Kubernetes Service and attempt the knowledge check.",
+      "description": "Guided project - Deploy applications to Azure Kubernetes Service — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Guided project - Deploy applications to Azure Kubernetes Service” includes the units “Provision Azure Container Registry and Azure Kubernetes Service” and “Build Linux and Windows container images to store in the registry”.",
       "price": "freemium"
     },
     {
@@ -673,8 +705,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/deploy-manage-container-app-using-azure-container-apps/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Guided project - Deploy and manage a container app using Azure Container Apps.",
-      "summary": "Microsoft Learn – Guided project - Deploy and manage a container app using Azure Container Apps is a 111-minute intermediate module. Study its steps, then use the exercise to configure Azure Container Registry for a secure connection with Azure Container Apps and attempt the knowledge check.",
+      "description": "Guided project - Deploy and manage a container app using Azure Container Apps — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Guided project - Deploy and manage a container app using Azure Container Apps” covers “Prepare your app deployment tools and resources” and includes the exercise “Configure Azure Container Registry for a secure connection with Azure Container Apps”.",
       "price": "free"
     },
     {
@@ -682,9 +714,13 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/use-docker-business-central/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Use Docker in your Business Central development process.",
-      "summary": "Microsoft Learn – Use Docker in your Business Central development process is a 68-minute intermediate module. Study its steps, then use the exercise to use Docker to test the latest Business Central version and attempt the knowledge check.",
-      "price": "free"
+      "description": "Use Docker containers to set up and test a Business Central development environment.",
+      "summary": "This Microsoft Learn module covers Docker images, Windows container isolation and common container commands. Work through the example with BcContainerHelper to create a test environment. The instructions assume basic knowledge of AL code.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "iximiuz Labs – How Container Filesystem Works: Building a Docker-like Container From Scratch",
@@ -837,7 +873,11 @@
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
       "summary": "Kubernetes Tutorial – Create a Cluster offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes Tutorial – Using Minikube to Create a Cluster",
@@ -846,7 +886,11 @@
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
       "summary": "Kubernetes Tutorial – Using Minikube to Create a Cluster offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes Tutorial – Using kubectl to Create a Deployment",
@@ -855,7 +899,11 @@
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
       "summary": "Kubernetes Tutorial – Using kubectl to Create a Deployment offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes Tutorial – Using a Service to Expose Your App",
@@ -864,7 +912,11 @@
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
       "summary": "Kubernetes Tutorial – Using a Service to Expose Your App offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes Tutorial – Adopting Sidecar Containers",
@@ -873,7 +925,11 @@
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
       "summary": "Kubernetes Tutorial – Adopting Sidecar Containers offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes Tutorial – Configure a Pod to Use a PersistentVolume for Storage",
@@ -882,7 +938,11 @@
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
       "summary": "Kubernetes Tutorial – Configure a Pod to Use a PersistentVolume for Storage offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes Tutorial – Apply Pod Security Standards at the Cluster Level",
@@ -891,7 +951,11 @@
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
       "summary": "Kubernetes Tutorial – Apply Pod Security Standards at the Cluster Level offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes Tutorial – Apply Pod Security Standards at the Namespace Level",
@@ -900,7 +964,11 @@
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
       "summary": "Kubernetes Tutorial – Apply Pod Security Standards at the Namespace Level offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes Tutorial – Restrict a Container's Access to Resources with AppArmor",
@@ -909,7 +977,11 @@
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
       "summary": "Kubernetes Tutorial – Restrict a Container's Access to Resources with AppArmor offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes Tutorial – Deploy a Release Using a Canary Deployment",
@@ -918,7 +990,11 @@
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
       "summary": "Kubernetes Tutorial – Deploy a Release Using a Canary Deployment offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes Tutorial – Exposing an External IP Address to Access an Application in a Cluster",
@@ -927,7 +1003,11 @@
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
       "summary": "Kubernetes Tutorial – Exposing an External IP Address to Access an Application in a Cluster offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes Tutorial – Example: Deploying PHP Guestbook application with Redis",
@@ -936,7 +1016,11 @@
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
       "summary": "Kubernetes Tutorial – Example: Deploying PHP Guestbook application with Redis offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes Tutorial – Example: Deploying WordPress and MySQL with Persistent Volumes",
@@ -945,7 +1029,11 @@
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
       "summary": "Kubernetes Tutorial – Example: Deploying WordPress and MySQL with Persistent Volumes offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes Tutorial – Example: Deploying Cassandra with a StatefulSet",
@@ -954,7 +1042,11 @@
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
       "summary": "Kubernetes Tutorial – Example: Deploying Cassandra with a StatefulSet offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes Tutorial – Use Pod-Level Resources with kubelet Resource Managers",
@@ -963,7 +1055,11 @@
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
       "summary": "Kubernetes Tutorial – Use Pod-Level Resources with kubelet Resource Managers offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes Tutorial – Connecting Applications with Services",
@@ -972,7 +1068,11 @@
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
       "summary": "Kubernetes Tutorial – Connecting Applications with Services offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes Tutorial – Explore Termination Behavior for Pods And Their Endpoints",
@@ -981,7 +1081,11 @@
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
       "summary": "Kubernetes Tutorial – Explore Termination Behavior for Pods And Their Endpoints offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "AWS Workshop – AI for ECS Ops",
@@ -1313,8 +1417,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Adding Windows worker nodes in a guided exercise from Kubernetes.",
-      "summary": "Practice Adding Windows worker nodes in a guided exercise from Kubernetes. The walkthrough includes steps to install containerd and install kubeadm and kubelet. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Practice Adding Windows worker nodes in a guided exercise from Kubernetes. The walkthrough includes steps to install containerd and install kubeadm and kubelet.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Certificate Management with kubeadm",
@@ -1322,8 +1430,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Certificate Management with kubeadm in a guided exercise from Kubernetes.",
-      "summary": "Practice Certificate Management with kubeadm in a guided exercise from Kubernetes. The walkthrough includes steps to create certificate signing requests (CSR). Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Practice Certificate Management with kubeadm in a guided exercise from Kubernetes. The walkthrough includes steps to create certificate signing requests (CSR).",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Changing the Container Runtime on a Node from Docker Engine to containerd",
@@ -1331,8 +1443,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Changing the Container Runtime on a Node from Docker Engine to containerd in a guided exercise from Kubernetes.",
-      "summary": "Practice Changing the Container Runtime on a Node from Docker Engine to containerd in a guided exercise from Kubernetes. The walkthrough includes steps to install Containerd and configure the kubelet to use containerd as its container runtime. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Practice Changing the Container Runtime on a Node from Docker Engine to containerd in a guided exercise from Kubernetes. The walkthrough includes steps to install Containerd and configure the kubelet to use containerd as its container runtime.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Configure Default Memory Requests and Limits for a Namespace",
@@ -1340,8 +1456,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Kubernetes’ hands-on steps to configure Default Memory Requests and Limits for a Namespace.",
-      "summary": "Follow Kubernetes’ hands-on steps to configure Default Memory Requests and Limits for a Namespace. The walkthrough includes steps to create a namespace and create a LimitRange and a Pod. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Follow Kubernetes’ hands-on steps to configure Default Memory Requests and Limits for a Namespace. The walkthrough includes steps to create a namespace and create a LimitRange and a Pod.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Configure Default CPU Requests and Limits for a Namespace",
@@ -1349,8 +1469,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Kubernetes’ hands-on steps to configure Default CPU Requests and Limits for a Namespace.",
-      "summary": "Follow Kubernetes’ hands-on steps to configure Default CPU Requests and Limits for a Namespace. The walkthrough includes steps to create a namespace and create a LimitRange and a Pod. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Follow Kubernetes’ hands-on steps to configure Default CPU Requests and Limits for a Namespace. The walkthrough includes steps to create a namespace and create a LimitRange and a Pod.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Configure Minimum and Maximum Memory Constraints for a Namespace",
@@ -1358,8 +1482,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Kubernetes’ hands-on steps to configure Minimum and Maximum Memory Constraints for a Namespace.",
-      "summary": "Follow Kubernetes’ hands-on steps to configure Minimum and Maximum Memory Constraints for a Namespace. The walkthrough includes steps to create a namespace and create a LimitRange and a Pod. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Follow Kubernetes’ hands-on steps to configure Minimum and Maximum Memory Constraints for a Namespace. The walkthrough includes steps to create a namespace and create a LimitRange and a Pod.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Configure Minimum and Maximum CPU Constraints for a Namespace",
@@ -1367,8 +1495,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Kubernetes’ hands-on steps to configure Minimum and Maximum CPU Constraints for a Namespace.",
-      "summary": "Follow Kubernetes’ hands-on steps to configure Minimum and Maximum CPU Constraints for a Namespace. The walkthrough includes steps to create a namespace and create a LimitRange and a Pod. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Follow Kubernetes’ hands-on steps to configure Minimum and Maximum CPU Constraints for a Namespace. The walkthrough includes steps to create a namespace and create a LimitRange and a Pod.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Configure Memory and CPU Quotas for a Namespace",
@@ -1376,8 +1508,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Kubernetes’ hands-on steps to configure Memory and CPU Quotas for a Namespace.",
-      "summary": "Follow Kubernetes’ hands-on steps to configure Memory and CPU Quotas for a Namespace. The walkthrough includes steps to create a namespace and create a ResourceQuota. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Follow Kubernetes’ hands-on steps to configure Memory and CPU Quotas for a Namespace. The walkthrough includes steps to create a namespace and create a ResourceQuota.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Configure a Pod Quota for a Namespace",
@@ -1385,8 +1521,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Kubernetes’ hands-on steps to configure a Pod Quota for a Namespace.",
-      "summary": "Follow Kubernetes’ hands-on steps to configure a Pod Quota for a Namespace. The walkthrough includes steps to create a namespace and create a ResourceQuota. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Follow Kubernetes’ hands-on steps to configure a Pod Quota for a Namespace. The walkthrough includes steps to create a namespace and create a ResourceQuota.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Configure Quotas for API Objects",
@@ -1394,8 +1534,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Kubernetes’ hands-on steps to configure Quotas for API Objects.",
-      "summary": "Follow Kubernetes’ hands-on steps to configure Quotas for API Objects. The walkthrough includes steps to create a namespace and create a ResourceQuota. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Follow Kubernetes’ hands-on steps to configure Quotas for API Objects. The walkthrough includes steps to create a namespace and create a ResourceQuota.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Declare Network Policy",
@@ -1403,8 +1547,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Declare Network Policy in a guided exercise from Kubernetes.",
-      "summary": "Practice Declare Network Policy in a guided exercise from Kubernetes. The walkthrough includes steps to create an nginx deployment and expose it via a service and test the service by accessing it from another Pod. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Practice Declare Network Policy in a guided exercise from Kubernetes. The walkthrough includes steps to create an nginx deployment and expose it via a service and test the service by accessing it from another Pod.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Set Kubelet Parameters Via A Configuration File",
@@ -1412,8 +1560,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Set Kubelet Parameters Via A Configuration File in a guided exercise from Kubernetes.",
-      "summary": "Practice Set Kubelet Parameters Via A Configuration File in a guided exercise from Kubernetes. The walkthrough includes steps to create the config file and start a kubelet process configured via the config file. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Practice Set Kubelet Parameters Via A Configuration File in a guided exercise from Kubernetes. The walkthrough includes steps to create the config file and start a kubelet process configured via the config file.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Share a Cluster with Namespaces",
@@ -1421,8 +1573,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Share a Cluster with Namespaces in a guided exercise from Kubernetes.",
-      "summary": "Practice Share a Cluster with Namespaces in a guided exercise from Kubernetes. The walkthrough includes steps to create new namespaces and create pods in each namespace. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Practice Share a Cluster with Namespaces in a guided exercise from Kubernetes. The walkthrough includes steps to create new namespaces and create pods in each namespace.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Use Cascading Deletion in a Cluster",
@@ -1430,8 +1586,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Kubernetes’ hands-on steps to use Cascading Deletion in a Cluster.",
-      "summary": "Follow Kubernetes’ hands-on steps to use Cascading Deletion in a Cluster. The walkthrough includes steps to check owner references on your pods and use foreground cascading deletion. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Follow Kubernetes’ hands-on steps to use Cascading Deletion in a Cluster. The walkthrough includes steps to check owner references on your pods and use foreground cascading deletion.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Verify Signed Kubernetes Artifacts",
@@ -1439,8 +1599,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Verify Signed Kubernetes Artifacts in a guided exercise from Kubernetes.",
-      "summary": "Practice Verify Signed Kubernetes Artifacts in a guided exercise from Kubernetes. The walkthrough includes steps to verifying binary signatures and verifying the release provenance. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Practice Verify Signed Kubernetes Artifacts in a guided exercise from Kubernetes. The walkthrough includes steps to verifying binary signatures and verifying the release provenance.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Set Up DRA in a Cluster",
@@ -1448,8 +1612,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Kubernetes’ hands-on steps to set Up DRA in a Cluster.",
-      "summary": "Follow Kubernetes’ hands-on steps to set Up DRA in a Cluster. The walkthrough includes steps to verify that DRA is enabled and install device drivers. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Follow Kubernetes’ hands-on steps to set Up DRA in a Cluster. The walkthrough includes steps to verify that DRA is enabled and install device drivers.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Assign Pod-level CPU and memory resources",
@@ -1457,8 +1625,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Assign Pod-level CPU and memory resources in a guided exercise from Kubernetes.",
-      "summary": "Practice Assign Pod-level CPU and memory resources in a guided exercise from Kubernetes. The walkthrough includes steps to create a namespace and create a pod with memory requests and limits at pod-level. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Practice Assign Pod-level CPU and memory resources in a guided exercise from Kubernetes. The walkthrough includes steps to create a namespace and create a pod with memory requests and limits at pod-level.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Configure Quality of Service for Pods",
@@ -1466,8 +1638,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Kubernetes’ hands-on steps to configure Quality of Service for Pods.",
-      "summary": "Follow Kubernetes’ hands-on steps to configure Quality of Service for Pods. The walkthrough includes steps to create a namespace and create a Pod that gets assigned a QoS class of Guaranteed. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Follow Kubernetes’ hands-on steps to configure Quality of Service for Pods. The walkthrough includes steps to create a namespace and create a Pod that gets assigned a QoS class of Guaranteed.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Configure a Security Context for a Pod or Container",
@@ -1475,8 +1651,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Kubernetes’ hands-on steps to configure a Security Context for a Pod or Container.",
-      "summary": "Follow Kubernetes’ hands-on steps to configure a Security Context for a Pod or Container. The walkthrough includes steps to configure fine-grained SupplementalGroups control for a Pod and configure volume permission and ownership change policy for Pods. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Follow Kubernetes’ hands-on steps to configure a Security Context for a Pod or Container. The walkthrough includes steps to configure fine-grained SupplementalGroups control for a Pod and configure volume permission and ownership change policy for Pods.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Configure Service Accounts for Pods",
@@ -1484,8 +1664,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Kubernetes’ hands-on steps to configure Service Accounts for Pods.",
-      "summary": "Follow Kubernetes’ hands-on steps to configure Service Accounts for Pods. The walkthrough includes steps to use the default service account to access the API server and use more than one ServiceAccount. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Follow Kubernetes’ hands-on steps to configure Service Accounts for Pods. The walkthrough includes steps to use the default service account to access the API server and use more than one ServiceAccount.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Pull an Image from a Private Registry",
@@ -1493,8 +1677,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Pull an Image from a Private Registry in a guided exercise from Kubernetes.",
-      "summary": "Practice Pull an Image from a Private Registry in a guided exercise from Kubernetes. The walkthrough includes steps to create a Secret based on existing credentials and create a Secret by providing credentials on the command line. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Practice Pull an Image from a Private Registry in a guided exercise from Kubernetes. The walkthrough includes steps to create a Secret based on existing credentials and create a Secret by providing credentials on the command line.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Configure Liveness, Readiness and Startup Probes",
@@ -1502,8 +1690,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Kubernetes’ hands-on steps to configure Liveness, Readiness and Startup Probes.",
-      "summary": "Follow Kubernetes’ hands-on steps to configure Liveness, Readiness and Startup Probes. The walkthrough includes steps to use HTTP/2 cleartext (h2c) with HTTP probes and use TLS with gRPC probes. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Follow Kubernetes’ hands-on steps to configure Liveness, Readiness and Startup Probes. The walkthrough includes steps to use HTTP/2 cleartext (h2c) with HTTP probes and use TLS with gRPC probes.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Use an Image Volume With a Pod",
@@ -1511,8 +1703,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Kubernetes’ hands-on steps to use an Image Volume With a Pod.",
-      "summary": "Follow Kubernetes’ hands-on steps to use an Image Volume With a Pod. The walkthrough includes steps to run a Pod that uses an image volume and use subPath (or subPathExpr ). Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Follow Kubernetes’ hands-on steps to use an Image Volume With a Pod. The walkthrough includes steps to run a Pod that uses an image volume and use subPath (or subPathExpr ).",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Debug Running Pods",
@@ -1520,8 +1716,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Kubernetes’ hands-on steps to debug Running Pods.",
-      "summary": "Follow Kubernetes’ hands-on steps to debug Running Pods. The walkthrough includes steps to debugging with container exec and debugging with an ephemeral debug container. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Follow Kubernetes’ hands-on steps to debug Running Pods. The walkthrough includes steps to debugging with container exec and debugging with an ephemeral debug container.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Update API Objects in Place Using kubectl patch",
@@ -1529,8 +1729,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Update API Objects in Place Using kubectl patch in a guided exercise from Kubernetes.",
-      "summary": "Practice Update API Objects in Place Using kubectl patch in a guided exercise from Kubernetes. The walkthrough includes steps to use a strategic merge patch to update a Deployment and use a JSON merge patch to update a Deployment. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Practice Update API Objects in Place Using kubectl patch in a guided exercise from Kubernetes. The walkthrough includes steps to use a strategic merge patch to update a Deployment and use a JSON merge patch to update a Deployment.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Managing Secrets using kubectl",
@@ -1539,7 +1743,11 @@
       "addedBy": "csbuddy",
       "description": "Practice Managing Secrets using kubectl in a guided exercise from Kubernetes.",
       "summary": "Practice Managing Secrets using kubectl in a guided exercise from Kubernetes. The walkthrough includes steps to verify the Secret. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Define a Command and Arguments for a Container",
@@ -1547,8 +1755,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Define a Command and Arguments for a Container in a guided exercise from Kubernetes.",
-      "summary": "Practice Define a Command and Arguments for a Container in a guided exercise from Kubernetes. The walkthrough includes steps to use environment variables to define arguments and run a command in a shell. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Practice Define a Command and Arguments for a Container in a guided exercise from Kubernetes. The walkthrough includes steps to use environment variables to define arguments and run a command in a shell.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Expose Pod Information to Containers Through Environment Variables",
@@ -1556,8 +1768,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Kubernetes’ hands-on steps to expose Pod Information to Containers Through Environment Variables.",
-      "summary": "Follow Kubernetes’ hands-on steps to expose Pod Information to Containers Through Environment Variables. The walkthrough includes steps to use Pod fields as values for environment variables and use container fields as values for environment variables. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Follow Kubernetes’ hands-on steps to expose Pod Information to Containers Through Environment Variables. The walkthrough includes steps to use Pod fields as values for environment variables and use container fields as values for environment variables.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Run a Replicated Stateful Application",
@@ -1565,8 +1781,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Kubernetes’ hands-on steps to run a Replicated Stateful Application.",
-      "summary": "Follow Kubernetes’ hands-on steps to run a Replicated Stateful Application. The walkthrough includes steps to create a ConfigMap and create the StatefulSet. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Follow Kubernetes’ hands-on steps to run a Replicated Stateful Application. The walkthrough includes steps to create a ConfigMap and create the StatefulSet.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – HorizontalPodAutoscaler Walkthrough",
@@ -1574,8 +1794,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice HorizontalPodAutoscaler Walkthrough in a guided exercise from Kubernetes.",
-      "summary": "Practice HorizontalPodAutoscaler Walkthrough in a guided exercise from Kubernetes. The walkthrough includes steps to run and expose php-apache server and create the HorizontalPodAutoscaler. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Practice HorizontalPodAutoscaler Walkthrough in a guided exercise from Kubernetes. The walkthrough includes steps to run and expose php-apache server and create the HorizontalPodAutoscaler.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Deploy and Access the Kubernetes Dashboard",
@@ -1583,8 +1807,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Kubernetes’ hands-on steps to deploy and Access the Kubernetes Dashboard.",
-      "summary": "Follow Kubernetes’ hands-on steps to deploy and Access the Kubernetes Dashboard. The walkthrough includes steps to deploying the Dashboard UI and deploying containerized applications. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Follow Kubernetes’ hands-on steps to deploy and Access the Kubernetes Dashboard. The walkthrough includes steps to deploying the Dashboard UI and deploying containerized applications.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Configure Access to a Single Cluster",
@@ -1592,8 +1820,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Kubernetes’ hands-on steps to configure Access to a Single Cluster.",
-      "summary": "Follow Kubernetes’ hands-on steps to configure Access to a Single Cluster. The walkthrough includes steps to try the task with Minikube and use a supplied kubeconfig file. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Follow Kubernetes’ hands-on steps to configure Access to a Single Cluster. The walkthrough includes steps to try the task with Minikube and use a supplied kubeconfig file.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Configure Access to Multiple Clusters",
@@ -1601,8 +1833,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Kubernetes’ hands-on steps to configure Access to Multiple Clusters.",
-      "summary": "Follow Kubernetes’ hands-on steps to configure Access to Multiple Clusters. The walkthrough includes steps to create a second configuration file and check the subject represented by the kubeconfig. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Follow Kubernetes’ hands-on steps to configure Access to Multiple Clusters. The walkthrough includes steps to create a second configuration file and check the subject represented by the kubeconfig.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Manage TLS Certificates in a Cluster",
@@ -1610,8 +1846,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Manage TLS Certificates in a Cluster in a guided exercise from Kubernetes.",
-      "summary": "Practice Manage TLS Certificates in a Cluster in a guided exercise from Kubernetes. The walkthrough includes steps to create a certificate signing request and create a CertificateSigningRequest object to send to the Kubernetes API. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Practice Manage TLS Certificates in a Cluster in a guided exercise from Kubernetes. The walkthrough includes steps to create a certificate signing request and create a CertificateSigningRequest object to send to the Kubernetes API.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Perform a Rollback on a DaemonSet",
@@ -1619,8 +1859,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Perform a Rollback on a DaemonSet in a guided exercise from Kubernetes.",
-      "summary": "Practice Perform a Rollback on a DaemonSet in a guided exercise from Kubernetes. The walkthrough includes steps to step 1: Find the DaemonSet revision you want to roll back to and step 2: Roll back to a specific revision. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Practice Perform a Rollback on a DaemonSet in a guided exercise from Kubernetes. The walkthrough includes steps to step 1: Find the DaemonSet revision you want to roll back to and step 2: Roll back to a specific revision.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Running Pods on Only Some Nodes",
@@ -1628,8 +1872,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Running Pods on Only Some Nodes in a guided exercise from Kubernetes.",
-      "summary": "Practice Running Pods on Only Some Nodes in a guided exercise from Kubernetes. The walkthrough includes steps to running Pods on only some Nodes and step 1: Add labels to your nodes. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Practice Running Pods on Only Some Nodes in a guided exercise from Kubernetes. The walkthrough includes steps to running Pods on only some Nodes and step 1: Add labels to your nodes.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Restrict a Container's Syscalls with seccomp",
@@ -1637,8 +1885,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Restrict a Container's Syscalls with seccomp in a guided exercise from Kubernetes.",
-      "summary": "Practice Restrict a Container's Syscalls with seccomp in a guided exercise from Kubernetes. The walkthrough includes steps to create a local Kubernetes cluster with kind and create a Pod that uses the container runtime default seccomp profile. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Practice Restrict a Container's Syscalls with seccomp in a guided exercise from Kubernetes. The walkthrough includes steps to create a local Kubernetes cluster with kind and create a Pod that uses the container runtime default seccomp profile.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Running ZooKeeper, A Distributed System Coordinator",
@@ -1646,8 +1898,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Running ZooKeeper, A Distributed System Coordinator in a guided exercise from Kubernetes.",
-      "summary": "Practice Running ZooKeeper, A Distributed System Coordinator in a guided exercise from Kubernetes. The walkthrough includes steps to testing for liveness and testing for readiness. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Practice Running ZooKeeper, A Distributed System Coordinator in a guided exercise from Kubernetes. The walkthrough includes steps to testing for liveness and testing for readiness.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Namespaces Walkthrough",
@@ -1655,8 +1911,12 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Namespaces Walkthrough in a guided exercise from Kubernetes.",
-      "summary": "Practice Namespaces Walkthrough in a guided exercise from Kubernetes. The walkthrough includes steps to create new namespaces and create pods in each namespace. Use the resulting configuration or output to check your work.",
-      "price": "free"
+      "summary": "Practice Namespaces Walkthrough in a guided exercise from Kubernetes. The walkthrough includes steps to create new namespaces and create pods in each namespace.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Istio – Request Routing",
@@ -1673,7 +1933,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Fault Injection in a guided exercise from Istio.",
-      "summary": "Practice Fault Injection in a guided exercise from Istio. The walkthrough includes steps to testing the delay configuration and testing the abort configuration. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Fault Injection in a guided exercise from Istio. The walkthrough includes steps to testing the delay configuration and testing the abort configuration.",
       "price": "free"
     },
     {
@@ -1682,7 +1942,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Before you begin in a guided exercise from Istio.",
-      "summary": "Practice Before you begin in a guided exercise from Istio. The walkthrough includes steps to create the sample namespace and deploy HelloWorld. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Before you begin in a guided exercise from Istio. The walkthrough includes steps to create the sample namespace and deploy HelloWorld.",
       "price": "free"
     },
     {
@@ -1691,7 +1951,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Locality failover in a guided exercise from Istio.",
-      "summary": "Practice Locality failover in a guided exercise from Istio. The walkthrough includes steps to configure locality failover and verify traffic stays in region1.zone1. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Locality failover in a guided exercise from Istio. The walkthrough includes steps to configure locality failover and verify traffic stays in region1.zone1.",
       "price": "free"
     },
     {
@@ -1700,7 +1960,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Locality weighted distribution in a guided exercise from Istio.",
-      "summary": "Practice Locality weighted distribution in a guided exercise from Istio. The walkthrough includes steps to configure Weighted Distribution and verify the distribution. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Locality weighted distribution in a guided exercise from Istio. The walkthrough includes steps to configure Weighted Distribution and verify the distribution.",
       "price": "free"
     },
     {
@@ -1709,7 +1969,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Secure Gateways in a guided exercise from Istio.",
-      "summary": "Practice Secure Gateways in a guided exercise from Istio. The walkthrough includes steps to configure a TLS ingress gateway for a single host and configure a TLS ingress gateway for multiple hosts. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Secure Gateways in a guided exercise from Istio. The walkthrough includes steps to configure a TLS ingress gateway for a single host and configure a TLS ingress gateway for multiple hosts.",
       "price": "free"
     },
     {
@@ -1718,7 +1978,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Ingress Gateway without TLS Termination in a guided exercise from Istio.",
-      "summary": "Practice Ingress Gateway without TLS Termination in a guided exercise from Istio. The walkthrough includes steps to deploy an NGINX server and configure an ingress gateway. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Ingress Gateway without TLS Termination in a guided exercise from Istio. The walkthrough includes steps to deploy an NGINX server and configure an ingress gateway.",
       "price": "free"
     },
     {
@@ -1727,7 +1987,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Ingress Sidecar TLS Termination in a guided exercise from Istio.",
-      "summary": "Practice Ingress Sidecar TLS Termination in a guided exercise from Istio. The walkthrough includes steps to create k8s secrets for the certificates and keys and deploy the httpbin test service. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Ingress Sidecar TLS Termination in a guided exercise from Istio. The walkthrough includes steps to create k8s secrets for the certificates and keys and deploy the httpbin test service.",
       "price": "free"
     },
     {
@@ -1736,7 +1996,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Egress TLS Origination in a guided exercise from Istio.",
-      "summary": "Practice Egress TLS Origination in a guided exercise from Istio. The walkthrough includes steps to deploy a mutual TLS server and configure the client (curl pod). Use the resulting configuration or output to check your work.",
+      "summary": "Practice Egress TLS Origination in a guided exercise from Istio. The walkthrough includes steps to deploy a mutual TLS server and configure the client (curl pod).",
       "price": "free"
     },
     {
@@ -1754,7 +2014,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Egress Gateways with TLS Origination in a guided exercise from Istio.",
-      "summary": "Practice Egress Gateways with TLS Origination in a guided exercise from Istio. The walkthrough includes steps to deploy a mutual TLS server and configure mutual TLS origination for egress traffic. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Egress Gateways with TLS Origination in a guided exercise from Istio. The walkthrough includes steps to deploy a mutual TLS server and configure mutual TLS origination for egress traffic.",
       "price": "free"
     },
     {
@@ -1763,7 +2023,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Egress using Wildcard Hosts in a guided exercise from Istio.",
-      "summary": "Practice Egress using Wildcard Hosts in a guided exercise from Istio. The walkthrough includes steps to configure direct traffic to a wildcard host and configure egress gateway traffic to a wildcard host. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Egress using Wildcard Hosts in a guided exercise from Istio. The walkthrough includes steps to configure direct traffic to a wildcard host and configure egress gateway traffic to a wildcard host.",
       "price": "free"
     },
     {
@@ -1772,7 +2032,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Kubernetes Services for Egress Traffic in a guided exercise from Istio.",
-      "summary": "Practice Kubernetes Services for Egress Traffic in a guided exercise from Istio. The walkthrough includes steps to use a Kubernetes service with endpoints to access an external service. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Kubernetes Services for Egress Traffic in a guided exercise from Istio. The walkthrough includes steps to use a Kubernetes service with endpoints to access an external service.",
       "price": "free"
     },
     {
@@ -1781,7 +2041,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Using an External HTTPS Proxy in a guided exercise from Istio.",
-      "summary": "Practice Using an External HTTPS Proxy in a guided exercise from Istio. The walkthrough includes steps to deploy an HTTPS proxy and configure traffic to external HTTPS proxy. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Using an External HTTPS Proxy in a guided exercise from Istio. The walkthrough includes steps to deploy an HTTPS proxy and configure traffic to external HTTPS proxy.",
       "price": "free"
     },
     {
@@ -1790,7 +2050,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Plug in CA Certificates in a guided exercise from Istio.",
-      "summary": "Practice Plug in CA Certificates in a guided exercise from Istio. The walkthrough includes steps to deploying example services and verifying the certificates. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Plug in CA Certificates in a guided exercise from Istio. The walkthrough includes steps to deploying example services and verifying the certificates.",
       "price": "free"
     },
     {
@@ -1799,7 +2059,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Custom CA Integration using Kubernetes CSR in a guided exercise from Istio.",
-      "summary": "Practice Custom CA Integration using Kubernetes CSR in a guided exercise from Istio. The walkthrough includes steps to deploy custom CA controller in the Kubernetes cluster and verify secrets are created for each cluster issuer. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Custom CA Integration using Kubernetes CSR in a guided exercise from Istio. The walkthrough includes steps to deploy custom CA controller in the Kubernetes cluster and verify secrets are created for each cluster issuer.",
       "price": "free"
     },
     {
@@ -1808,7 +2068,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice HTTP Traffic in a guided exercise from Istio.",
-      "summary": "Practice HTTP Traffic in a guided exercise from Istio. The walkthrough includes steps to configure access control for workloads using HTTP traffic. Use the resulting configuration or output to check your work.",
+      "summary": "Practice HTTP Traffic in a guided exercise from Istio. The walkthrough includes steps to configure access control for workloads using HTTP traffic.",
       "price": "free"
     },
     {
@@ -1817,7 +2077,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice TCP Traffic in a guided exercise from Istio.",
-      "summary": "Practice TCP Traffic in a guided exercise from Istio. The walkthrough includes steps to configure ALLOW authorization policy for a TCP workload and configure DENY authorization policy for a TCP workload. Use the resulting configuration or output to check your work.",
+      "summary": "Practice TCP Traffic in a guided exercise from Istio. The walkthrough includes steps to configure ALLOW authorization policy for a TCP workload and configure DENY authorization policy for a TCP workload.",
       "price": "free"
     },
     {
@@ -1835,7 +2095,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Dry Run in a guided exercise from Istio.",
-      "summary": "Practice Dry Run in a guided exercise from Istio. The walkthrough includes steps to create dry-run policy and check dry-run result in proxy log. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Dry Run in a guided exercise from Istio. The walkthrough includes steps to create dry-run policy and check dry-run result in proxy log.",
       "price": "free"
     },
     {
@@ -1844,7 +2104,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Istio Workload Minimum TLS Version Configuration in a guided exercise from Istio.",
-      "summary": "Practice Istio Workload Minimum TLS Version Configuration in a guided exercise from Istio. The walkthrough includes steps to check the TLS configuration of Istio workloads. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Istio Workload Minimum TLS Version Configuration in a guided exercise from Istio. The walkthrough includes steps to check the TLS configuration of Istio workloads.",
       "price": "free"
     },
     {
@@ -1853,7 +2113,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Enabling Rate Limits using Envoy in a guided exercise from Istio.",
-      "summary": "Practice Enabling Rate Limits using Envoy in a guided exercise from Istio. The walkthrough includes steps to verify the results and verify global rate limit. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Enabling Rate Limits using Envoy in a guided exercise from Istio. The walkthrough includes steps to verify the results and verify global rate limit.",
       "price": "free"
     },
     {
@@ -1862,7 +2122,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Customizing Istio Metrics in a guided exercise from Istio.",
-      "summary": "Practice Customizing Istio Metrics in a guided exercise from Istio. The walkthrough includes steps to verify the results and use expressions for values. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Customizing Istio Metrics in a guided exercise from Istio. The walkthrough includes steps to verify the results and use expressions for values.",
       "price": "free"
     },
     {
@@ -1871,7 +2131,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Securing Prometheus Scraping for Istio Sidecar and Gateway in a guided exercise from Istio.",
-      "summary": "Practice Securing Prometheus Scraping for Istio Sidecar and Gateway in a guided exercise from Istio. The walkthrough includes steps to configure Prometheus for mTLS scraping and verify secure metrics scraping with Prometheus. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Securing Prometheus Scraping for Istio Sidecar and Gateway in a guided exercise from Istio. The walkthrough includes steps to configure Prometheus for mTLS scraping and verify secure metrics scraping with Prometheus.",
       "price": "free"
     },
     {
@@ -1898,7 +2158,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Istio’s hands-on steps to configure tracing with Telemetry API.",
-      "summary": "Follow Istio’s hands-on steps to configure tracing with Telemetry API. The walkthrough includes steps to configure an extension provider and verify the results. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Istio’s hands-on steps to configure tracing with Telemetry API. The walkthrough includes steps to configure an extension provider and verify the results.",
       "price": "free"
     },
     {
@@ -1907,7 +2167,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Istio’s hands-on steps to configure trace sampling.",
-      "summary": "Follow Istio’s hands-on steps to configure trace sampling. The walkthrough includes steps to deploy the OpenTelemetry Collector and deploy the Bookinfo Application. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Istio’s hands-on steps to configure trace sampling. The walkthrough includes steps to deploy the OpenTelemetry Collector and deploy the Bookinfo Application.",
       "price": "free"
     },
     {
@@ -1916,7 +2176,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Apache SkyWalking in a guided exercise from Istio.",
-      "summary": "Practice Apache SkyWalking in a guided exercise from Istio. The walkthrough includes steps to configure tracing and deploy the SkyWalking Collector. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Apache SkyWalking in a guided exercise from Istio. The walkthrough includes steps to configure tracing and deploy the SkyWalking Collector.",
       "price": "free"
     },
     {
@@ -1925,7 +2185,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Executing WebAssembly Modules in a guided exercise from Istio.",
-      "summary": "Practice Executing WebAssembly Modules in a guided exercise from Istio. The walkthrough includes steps to configure a Wasm module and verify the Wasm module. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Executing WebAssembly Modules in a guided exercise from Istio. The walkthrough includes steps to configure a Wasm module and verify the Wasm module.",
       "price": "free"
     },
     {
@@ -1934,7 +2194,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Executing Lua Scripts in a guided exercise from Istio.",
-      "summary": "Practice Executing Lua Scripts in a guided exercise from Istio. The walkthrough includes steps to configure a Lua script and verify the Lua script. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Executing Lua Scripts in a guided exercise from Istio. The walkthrough includes steps to configure a Lua script and verify the Lua script.",
       "price": "free"
     },
     {
@@ -1943,7 +2203,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Docker Compose Quickstart in a guided exercise from Docker Documentation.",
-      "summary": "Practice Docker Compose Quickstart in a guided exercise from Docker Documentation. The walkthrough includes steps to step 1: Set up the project and step 2: Define and start your services. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Docker Compose Quickstart in a guided exercise from Docker Documentation. The walkthrough includes steps to step 1: Set up the project and step 2: Define and start your services.",
       "price": "free"
     },
     {
@@ -1952,7 +2212,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Docker Documentation’s hands-on steps to run jobs in Compose.",
-      "summary": "Follow Docker Documentation’s hands-on steps to run jobs in Compose. The walkthrough includes steps to run a job on demand and run a job on a schedule. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Docker Documentation’s hands-on steps to run jobs in Compose. The walkthrough includes steps to run a job on demand and run a job on a schedule.",
       "price": "free"
     },
     {
@@ -1961,7 +2221,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Kubernetes for Beginners in a guided exercise from Play with Kubernetes.",
-      "summary": "Practice Kubernetes for Beginners in a guided exercise from Play with Kubernetes. The walkthrough includes steps to start the cluster and running the application. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Kubernetes for Beginners in a guided exercise from Play with Kubernetes. The walkthrough includes steps to start the cluster and running the application.",
       "price": "free"
     },
     {
@@ -1970,7 +2230,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow IBM Developer’s hands-on steps to debug and log your Kubernetes applications.",
-      "summary": "Follow IBM Developer’s hands-on steps to debug and log your Kubernetes applications. The walkthrough includes steps to use a shell inside a running container and debug your service. Use the resulting configuration or output to check your work.",
+      "summary": "Follow IBM Developer’s hands-on steps to debug and log your Kubernetes applications. The walkthrough includes steps to use a shell inside a running container and debug your service.",
       "price": "free"
     },
     {
@@ -1979,7 +2239,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow IBM Developer’s hands-on steps to build and deploy a Docker image on Kubernetes using Tekton Pipelines.",
-      "summary": "Follow IBM Developer’s hands-on steps to build and deploy a Docker image on Kubernetes using Tekton Pipelines. The walkthrough includes steps to create a Task to clone the Git repository and create a Task to build an image and push it to a container registry. Use the resulting configuration or output to check your work.",
+      "summary": "Follow IBM Developer’s hands-on steps to build and deploy a Docker image on Kubernetes using Tekton Pipelines. The walkthrough includes steps to create a Task to clone the Git repository and create a Task to build an image and push it to a container registry.",
       "price": "free"
     },
     {
@@ -1988,7 +2248,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to create a cluster and deploy a workload using Terraform.",
-      "summary": "Follow Google Cloud’s hands-on steps to create a cluster and deploy a workload using Terraform. The walkthrough includes steps to create a cluster and deploy an application and verify the cluster is working. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to create a cluster and deploy a workload using Terraform. The walkthrough includes steps to create a cluster and deploy an application and verify the cluster is working.",
       "price": "free"
     },
     {
@@ -1997,7 +2257,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to install kubectl and configure cluster access.",
-      "summary": "Follow Google Cloud’s hands-on steps to install kubectl and configure cluster access. The walkthrough includes steps to install required plugins and run individual kubectl commands against a specific cluster. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to install kubectl and configure cluster access. The walkthrough includes steps to install required plugins and run individual kubectl commands against a specific cluster.",
       "price": "free"
     },
     {
@@ -2006,7 +2266,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to deploy and update from an IDE.",
-      "summary": "Follow Google Cloud’s hands-on steps to deploy and update from an IDE. The walkthrough includes steps to create an app in Cloud Shell Editor and run the app in your development environment. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to deploy and update from an IDE. The walkthrough includes steps to create an app in Cloud Shell Editor and run the app in your development environment.",
       "price": "free"
     },
     {
@@ -2015,7 +2275,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to use the GKE remote MCP server.",
-      "summary": "Follow Google Cloud’s hands-on steps to use the GKE remote MCP server. The walkthrough includes steps to configure an MCP client to use the GKE MCP server and configure protection for Google and Google Cloud remote MCP servers. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to use the GKE remote MCP server. The walkthrough includes steps to configure an MCP client to use the GKE MCP server and configure protection for Google and Google Cloud remote MCP servers.",
       "price": "free"
     },
     {
@@ -2024,7 +2284,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to create an Autopilot cluster.",
-      "summary": "Follow Google Cloud’s hands-on steps to create an Autopilot cluster. The walkthrough includes steps to set up IAM service accounts for GKE and create an Autopilot cluster. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to create an Autopilot cluster. The walkthrough includes steps to set up IAM service accounts for GKE and create an Autopilot cluster.",
       "price": "free"
     },
     {
@@ -2033,7 +2293,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Creating a zonal cluster in a guided exercise from Google Cloud.",
-      "summary": "Practice Creating a zonal cluster in a guided exercise from Google Cloud. The walkthrough includes steps to set up IAM service accounts for GKE and create a zonal cluster. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Creating a zonal cluster in a guided exercise from Google Cloud. The walkthrough includes steps to set up IAM service accounts for GKE and create a zonal cluster.",
       "price": "free"
     },
     {
@@ -2042,7 +2302,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Creating a regional cluster in a guided exercise from Google Cloud.",
-      "summary": "Practice Creating a regional cluster in a guided exercise from Google Cloud. The walkthrough includes steps to set up IAM service accounts for GKE and create a regional cluster with a single-zone node pool. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Creating a regional cluster in a guided exercise from Google Cloud. The walkthrough includes steps to set up IAM service accounts for GKE and create a regional cluster with a single-zone node pool.",
       "price": "free"
     },
     {
@@ -2051,7 +2311,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Creating an alpha cluster in a guided exercise from Google Cloud.",
-      "summary": "Practice Creating an alpha cluster in a guided exercise from Google Cloud. The walkthrough includes steps to set up IAM service accounts for GKE and create an alpha cluster. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Creating an alpha cluster in a guided exercise from Google Cloud. The walkthrough includes steps to set up IAM service accounts for GKE and create an alpha cluster.",
       "price": "free"
     },
     {
@@ -2060,7 +2320,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Creating a cluster using Windows Server node pools in a guided exercise from Google Cloud.",
-      "summary": "Practice Creating a cluster using Windows Server node pools in a guided exercise from Google Cloud. The walkthrough includes steps to set up IAM service accounts for GKE and create a cluster and node pools. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Creating a cluster using Windows Server node pools in a guided exercise from Google Cloud. The walkthrough includes steps to set up IAM service accounts for GKE and create a cluster and node pools.",
       "price": "free"
     },
     {
@@ -2069,7 +2329,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to set up Standard clusters to use Autopilot by default.",
-      "summary": "Follow Google Cloud’s hands-on steps to set up Standard clusters to use Autopilot by default. The walkthrough includes steps to create a Standard cluster that uses Autopilot mode and verify that your cluster uses Autopilot mode. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to set up Standard clusters to use Autopilot by default. The walkthrough includes steps to create a Standard cluster that uses Autopilot mode and verify that your cluster uses Autopilot mode.",
       "price": "free"
     },
     {
@@ -2078,7 +2338,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to create and manage cluster and node pool labels.",
-      "summary": "Follow Google Cloud’s hands-on steps to create and manage cluster and node pool labels. The walkthrough includes steps to create a cluster with labels and create a Standard node pool with labels. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to create and manage cluster and node pool labels. The walkthrough includes steps to create a cluster with labels and create a Standard node pool with labels.",
       "price": "free"
     },
     {
@@ -2087,7 +2347,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to set up multi-tenant logging.",
-      "summary": "Follow Google Cloud’s hands-on steps to set up multi-tenant logging. The walkthrough includes steps to configure multi-tenant logging and verify tenant logs. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to set up multi-tenant logging. The walkthrough includes steps to configure multi-tenant logging and verify tenant logs.",
       "price": "free"
     },
     {
@@ -2096,7 +2356,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to configure capacity buffers.",
-      "summary": "Follow Google Cloud’s hands-on steps to configure capacity buffers. The walkthrough includes steps to create prerequisite Kubernetes objects and configure a fixed replicas buffer. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to configure capacity buffers. The walkthrough includes steps to create prerequisite Kubernetes objects and configure a fixed replicas buffer.",
       "price": "free"
     },
     {
@@ -2105,7 +2365,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Provision extra compute capacity for rapid Pod scaling in a guided exercise from Google Cloud.",
-      "summary": "Practice Provision extra compute capacity for rapid Pod scaling in a guided exercise from Google Cloud. The walkthrough includes steps to create a PriorityClass and use a Deployment for consistent capacity provisioning. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Provision extra compute capacity for rapid Pod scaling in a guided exercise from Google Cloud. The walkthrough includes steps to create a PriorityClass and use a Deployment for consistent capacity provisioning.",
       "price": "free"
     },
     {
@@ -2114,7 +2374,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Configuring horizontal Pod autoscaling in a guided exercise from Google Cloud.",
-      "summary": "Practice Configuring horizontal Pod autoscaling in a guided exercise from Google Cloud. The walkthrough includes steps to create the example Deployment and deploy traffic-based autoscaling. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Configuring horizontal Pod autoscaling in a guided exercise from Google Cloud. The walkthrough includes steps to create the example Deployment and deploy traffic-based autoscaling.",
       "price": "free"
     },
     {
@@ -2123,7 +2383,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Scale GKE workloads to and from zero using HPA in a guided exercise from Google Cloud.",
-      "summary": "Practice Scale GKE workloads to and from zero using HPA in a guided exercise from Google Cloud. The walkthrough includes steps to set up your environment and create Pub/Sub resources. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Scale GKE workloads to and from zero using HPA in a guided exercise from Google Cloud. The walkthrough includes steps to set up your environment and create Pub/Sub resources.",
       "price": "free"
     },
     {
@@ -2132,7 +2392,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Scale to zero using KEDA in a guided exercise from Google Cloud.",
-      "summary": "Practice Scale to zero using KEDA in a guided exercise from Google Cloud. The walkthrough includes steps to deploy a Pub/Sub workload and configure scale-to-zero. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Scale to zero using KEDA in a guided exercise from Google Cloud. The walkthrough includes steps to deploy a Pub/Sub workload and configure scale-to-zero.",
       "price": "free"
     },
     {
@@ -2141,7 +2401,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Rightsize HPA workloads with VPA in a guided exercise from Google Cloud.",
-      "summary": "Practice Rightsize HPA workloads with VPA in a guided exercise from Google Cloud. The walkthrough includes steps to deploy a workload with HPA and VPA rightsizing and deploy the example workload and HPA. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Rightsize HPA workloads with VPA in a guided exercise from Google Cloud. The walkthrough includes steps to deploy a workload with HPA and VPA rightsizing and deploy the example workload and HPA.",
       "price": "free"
     },
     {
@@ -2150,7 +2410,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Collect vertical Pod autoscaler event logs in a guided exercise from Google Cloud.",
-      "summary": "Practice Collect vertical Pod autoscaler event logs in a guided exercise from Google Cloud. The walkthrough includes steps to set up Cloud Shell and verify that logging is enabled. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Collect vertical Pod autoscaler event logs in a guided exercise from Google Cloud. The walkthrough includes steps to set up Cloud Shell and verify that logging is enabled.",
       "price": "free"
     },
     {
@@ -2159,7 +2419,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Accelerate application startup with CPU startup boost in a guided exercise from Google Cloud.",
-      "summary": "Practice Accelerate application startup with CPU startup boost in a guided exercise from Google Cloud. The walkthrough includes steps to configure a Pod-level boost and configure a container-level boost. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Accelerate application startup with CPU startup boost in a guided exercise from Google Cloud. The walkthrough includes steps to configure a Pod-level boost and configure a container-level boost.",
       "price": "free"
     },
     {
@@ -2168,7 +2428,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Autoscaling a cluster in a guided exercise from Google Cloud.",
-      "summary": "Practice Autoscaling a cluster in a guided exercise from Google Cloud. The walkthrough includes steps to verifying that autoscaling for the existing node pool is enabled. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Autoscaling a cluster in a guided exercise from Google Cloud. The walkthrough includes steps to verifying that autoscaling for the existing node pool is enabled.",
       "price": "free"
     },
     {
@@ -2177,7 +2437,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to configure granular resource limits.",
-      "summary": "Follow Google Cloud’s hands-on steps to configure granular resource limits. The walkthrough includes steps to configure resource limits in a CapacityQuota and verify the CapacityQuota configuration. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to configure granular resource limits. The walkthrough includes steps to configure resource limits in a CapacityQuota and verify the CapacityQuota configuration.",
       "price": "free"
     },
     {
@@ -2186,7 +2446,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to deploy a self-hosted cluster autoscaler.",
-      "summary": "Follow Google Cloud’s hands-on steps to deploy a self-hosted cluster autoscaler. The walkthrough includes steps to configure IAM permissions for the self-hosted cluster autoscaler and deploy the self-hosted cluster autoscaler by using Helm. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to deploy a self-hosted cluster autoscaler. The walkthrough includes steps to configure IAM permissions for the self-hosted cluster autoscaler and deploy the self-hosted cluster autoscaler by using Helm.",
       "price": "free"
     },
     {
@@ -2195,7 +2455,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to use preemptible VMs to run fault-tolerant workloads.",
-      "summary": "Follow Google Cloud’s hands-on steps to use preemptible VMs to run fault-tolerant workloads. The walkthrough includes steps to create a cluster or node pool with preemptible VMs and use nodeSelector to schedule Pods on preemptible VMs. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to use preemptible VMs to run fault-tolerant workloads. The walkthrough includes steps to create a cluster or node pool with preemptible VMs and use nodeSelector to schedule Pods on preemptible VMs.",
       "price": "free"
     },
     {
@@ -2204,7 +2464,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Right-size your GKE workloads at scale in a guided exercise from Google Cloud.",
-      "summary": "Practice Right-size your GKE workloads at scale in a guided exercise from Google Cloud. The walkthrough includes steps to set up your project and set up your environment. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Right-size your GKE workloads at scale in a guided exercise from Google Cloud. The walkthrough includes steps to set up your project and set up your environment.",
       "price": "free"
     },
     {
@@ -2213,7 +2473,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Automate data transfer from Cloud Storage to a Hyperdisk ML volume using GKE Volume Populator in a guided exercise from Google Cloud.",
-      "summary": "Practice Automate data transfer from Cloud Storage to a Hyperdisk ML volume using GKE Volume Populator in a guided exercise from Google Cloud. The walkthrough includes steps to create your GKE cluster and create your compute class. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Automate data transfer from Cloud Storage to a Hyperdisk ML volume using GKE Volume Populator in a guided exercise from Google Cloud. The walkthrough includes steps to create your GKE cluster and create your compute class.",
       "price": "free"
     },
     {
@@ -2222,7 +2482,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Using the Compute Engine persistent disk CSI Driver in a guided exercise from Google Cloud.",
-      "summary": "Practice Using the Compute Engine persistent disk CSI Driver in a guided exercise from Google Cloud. The walkthrough includes steps to use the Compute Engine persistent disk CSI Driver for Linux clusters and create a StorageClass. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Using the Compute Engine persistent disk CSI Driver in a guided exercise from Google Cloud. The walkthrough includes steps to use the Compute Engine persistent disk CSI Driver for Linux clusters and create a StorageClass.",
       "price": "free"
     },
     {
@@ -2231,7 +2491,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Using pre-existing persistent disks as PersistentVolumes in a guided exercise from Google Cloud.",
-      "summary": "Practice Using pre-existing persistent disks as PersistentVolumes in a guided exercise from Google Cloud. The walkthrough includes steps to create the PersistentVolume and PersistentVolumeClaim and use the PersistentVolume in a Pod. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Using pre-existing persistent disks as PersistentVolumes in a guided exercise from Google Cloud. The walkthrough includes steps to create the PersistentVolume and PersistentVolumeClaim and use the PersistentVolume in a Pod.",
       "price": "free"
     },
     {
@@ -2240,7 +2500,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Increase stateful app availability with Stateful HA Operator in a guided exercise from Google Cloud.",
-      "summary": "Practice Increase stateful app availability with Stateful HA Operator in a guided exercise from Google Cloud. The walkthrough includes steps to set up and use Stateful HA Operator and install a HighAvailabilityApplication resource. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Increase stateful app availability with Stateful HA Operator in a guided exercise from Google Cloud. The walkthrough includes steps to set up and use Stateful HA Operator and install a HighAvailabilityApplication resource.",
       "price": "free"
     },
     {
@@ -2249,7 +2509,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Scale your storage performance with Hyperdisk in a guided exercise from Google Cloud.",
-      "summary": "Practice Scale your storage performance with Hyperdisk in a guided exercise from Google Cloud. The walkthrough includes steps to create a Hyperdisk volume for GKE and create a StorageClass. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Scale your storage performance with Hyperdisk in a guided exercise from Google Cloud. The walkthrough includes steps to create a Hyperdisk volume for GKE and create a StorageClass.",
       "price": "free"
     },
     {
@@ -2258,7 +2518,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Optimize storage performance and cost with Hyperdisk Storage Pools in a guided exercise from Google Cloud.",
-      "summary": "Practice Optimize storage performance and cost with Hyperdisk Storage Pools in a guided exercise from Google Cloud. The walkthrough includes steps to create a Hyperdisk Storage Pool and create a GKE cluster. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Optimize storage performance and cost with Hyperdisk Storage Pools in a guided exercise from Google Cloud. The walkthrough includes steps to create a Hyperdisk Storage Pool and create a GKE cluster.",
       "price": "free"
     },
     {
@@ -2267,7 +2527,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Accelerate AI/ML data loading with Hyperdisk ML in a guided exercise from Google Cloud.",
-      "summary": "Practice Accelerate AI/ML data loading with Hyperdisk ML in a guided exercise from Google Cloud. The walkthrough includes steps to create a GKE cluster and create a StorageClass that supports Hyperdisk ML. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Accelerate AI/ML data loading with Hyperdisk ML in a guided exercise from Google Cloud. The walkthrough includes steps to create a GKE cluster and create a StorageClass that supports Hyperdisk ML.",
       "price": "free"
     },
     {
@@ -2276,7 +2536,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Accelerate read performance of stateful workloads with GKE Data Cache in a guided exercise from Google Cloud.",
-      "summary": "Practice Accelerate read performance of stateful workloads with GKE Data Cache in a guided exercise from Google Cloud. The walkthrough includes steps to deployment architecture and configure GKE nodes for using Data Cache. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Accelerate read performance of stateful workloads with GKE Data Cache in a guided exercise from Google Cloud. The walkthrough includes steps to deployment architecture and configure GKE nodes for using Data Cache.",
       "price": "free"
     },
     {
@@ -2285,7 +2545,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to create clones of persistent volumes.",
-      "summary": "Follow Google Cloud’s hands-on steps to create clones of persistent volumes. The walkthrough includes steps to create a source volume and create a Pod that consumes the cloned volume. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to create clones of persistent volumes. The walkthrough includes steps to create a source volume and create a Pod that consumes the cloned volume.",
       "price": "free"
     },
     {
@@ -2294,7 +2554,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Back up Persistent Disk storage using volume snapshots in a guided exercise from Google Cloud.",
-      "summary": "Practice Back up Persistent Disk storage using volume snapshots in a guided exercise from Google Cloud. The walkthrough includes steps to create a PersistentVolumeClaim and a Deployment and create a VolumeSnapshotClass object. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Back up Persistent Disk storage using volume snapshots in a guided exercise from Google Cloud. The walkthrough includes steps to create a PersistentVolumeClaim and a Deployment and create a VolumeSnapshotClass object.",
       "price": "free"
     },
     {
@@ -2303,7 +2563,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Provision and use Local SSD-backed ephemeral storage in a guided exercise from Google Cloud.",
-      "summary": "Practice Provision and use Local SSD-backed ephemeral storage in a guided exercise from Google Cloud. The walkthrough includes steps to create a cluster or node pool with Local SSD-backed ephemeral storage and create a cluster with Local SSD. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Provision and use Local SSD-backed ephemeral storage in a guided exercise from Google Cloud. The walkthrough includes steps to create a cluster or node pool with Local SSD-backed ephemeral storage and create a cluster with Local SSD.",
       "price": "free"
     },
     {
@@ -2312,7 +2572,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Provision and use Local SSD-backed raw block storage in a guided exercise from Google Cloud.",
-      "summary": "Practice Provision and use Local SSD-backed raw block storage in a guided exercise from Google Cloud. The walkthrough includes steps to create a cluster or node pool with Local SSD-backed raw block storage and create a cluster with Local SSD. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Provision and use Local SSD-backed raw block storage in a guided exercise from Google Cloud. The walkthrough includes steps to create a cluster or node pool with Local SSD-backed raw block storage and create a cluster with Local SSD.",
       "price": "free"
     },
     {
@@ -2321,7 +2581,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Provision and use mixed Local SSDs for raw block and ephemeral storage in a guided exercise from Google Cloud.",
-      "summary": "Practice Provision and use mixed Local SSDs for raw block and ephemeral storage in a guided exercise from Google Cloud. The walkthrough includes steps to create a cluster or node pool with mixed Local SSD storage and create a cluster with mixed Local SSD storage. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Provision and use mixed Local SSDs for raw block and ephemeral storage in a guided exercise from Google Cloud. The walkthrough includes steps to create a cluster or node pool with mixed Local SSD storage and create a cluster with mixed Local SSD storage.",
       "price": "free"
     },
     {
@@ -2330,7 +2590,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to access Managed Lustre instances on GKE with the Managed Lustre CSI driver.",
-      "summary": "Follow Google Cloud’s hands-on steps to access Managed Lustre instances on GKE with the Managed Lustre CSI driver. The walkthrough includes steps to set up environment variables and set up a VPC network. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to access Managed Lustre instances on GKE with the Managed Lustre CSI driver. The walkthrough includes steps to set up environment variables and set up a VPC network.",
       "price": "free"
     },
     {
@@ -2339,7 +2599,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to access existing Managed Lustre instances on GKE using the Managed Lustre CSI driver.",
-      "summary": "Follow Google Cloud’s hands-on steps to access existing Managed Lustre instances on GKE using the Managed Lustre CSI driver. The walkthrough includes steps to set up environment variables and configure the Managed Lustre CSI driver. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to access existing Managed Lustre instances on GKE using the Managed Lustre CSI driver. The walkthrough includes steps to set up environment variables and configure the Managed Lustre CSI driver.",
       "price": "free"
     },
     {
@@ -2348,7 +2608,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to access Filestore instances with the Filestore CSI driver.",
-      "summary": "Follow Google Cloud’s hands-on steps to access Filestore instances with the Filestore CSI driver. The walkthrough includes steps to create a PersistentVolume and a PersistentVolumeClaim to access the instance and create a volume using the Filestore CSI driver. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to access Filestore instances with the Filestore CSI driver. The walkthrough includes steps to create a PersistentVolume and a PersistentVolumeClaim to access the instance and create a volume using the Filestore CSI driver.",
       "price": "free"
     },
     {
@@ -2357,7 +2617,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to deploy a stateful workload with Filestore.",
-      "summary": "Follow Google Cloud’s hands-on steps to deploy a stateful workload with Filestore. The walkthrough includes steps to set up your project and create a GKE cluster. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to deploy a stateful workload with Filestore. The walkthrough includes steps to set up your project and create a GKE cluster.",
       "price": "free"
     },
     {
@@ -2366,7 +2626,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Optimize storage with Filestore Multishares for GKE in a guided exercise from Google Cloud.",
-      "summary": "Practice Optimize storage with Filestore Multishares for GKE in a guided exercise from Google Cloud. The walkthrough includes steps to use Filestore multishares with multiple applications and create a custom StorageClass. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Optimize storage with Filestore Multishares for GKE in a guided exercise from Google Cloud. The walkthrough includes steps to use Filestore multishares with multiple applications and create a custom StorageClass.",
       "price": "free"
     },
     {
@@ -2375,7 +2635,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Back up Filestore storage using volume snapshots in a guided exercise from Google Cloud.",
-      "summary": "Practice Back up Filestore storage using volume snapshots in a guided exercise from Google Cloud. The walkthrough includes steps to create a PersistentVolumeClaim and a Deployment and create a VolumeSnapshotClass object. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Back up Filestore storage using volume snapshots in a guided exercise from Google Cloud. The walkthrough includes steps to create a PersistentVolumeClaim and a Deployment and create a VolumeSnapshotClass object.",
       "price": "free"
     },
     {
@@ -2384,7 +2644,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to set up the Cloud Storage FUSE CSI driver for GKE.",
-      "summary": "Follow Google Cloud’s hands-on steps to set up the Cloud Storage FUSE CSI driver for GKE. The walkthrough includes steps to create the Cloud Storage bucket and configure access to Cloud Storage buckets. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to set up the Cloud Storage FUSE CSI driver for GKE. The walkthrough includes steps to create the Cloud Storage bucket and configure access to Cloud Storage buckets.",
       "price": "free"
     },
     {
@@ -2393,7 +2653,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Mount Cloud Storage buckets as persistent volumes in a guided exercise from Google Cloud.",
-      "summary": "Practice Mount Cloud Storage buckets as persistent volumes in a guided exercise from Google Cloud. The walkthrough includes steps to create a PersistentVolume and create a PersistentVolumeClaim. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Mount Cloud Storage buckets as persistent volumes in a guided exercise from Google Cloud. The walkthrough includes steps to create a PersistentVolume and create a PersistentVolumeClaim.",
       "price": "free"
     },
     {
@@ -2402,7 +2662,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Automate performance tuning with Cloud Storage FUSE profiles in a guided exercise from Google Cloud.",
-      "summary": "Practice Automate performance tuning with Cloud Storage FUSE profiles in a guided exercise from Google Cloud. The walkthrough includes steps to configure IAM permissions and deploy a workload with a Cloud Storage FUSE profile. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Automate performance tuning with Cloud Storage FUSE profiles in a guided exercise from Google Cloud. The walkthrough includes steps to configure IAM permissions and deploy a workload with a Cloud Storage FUSE profile.",
       "price": "free"
     },
     {
@@ -2411,7 +2671,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Manually optimize Cloud Storage FUSE CSI driver for performance in a guided exercise from Google Cloud.",
-      "summary": "Practice Manually optimize Cloud Storage FUSE CSI driver for performance in a guided exercise from Google Cloud. The walkthrough includes steps to configure mount options and configure caching. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Manually optimize Cloud Storage FUSE CSI driver for performance in a guided exercise from Google Cloud. The walkthrough includes steps to configure mount options and configure caching.",
       "price": "free"
     },
     {
@@ -2420,7 +2680,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Control autoscaled node attributes with custom ComputeClasses in a guided exercise from Google Cloud.",
-      "summary": "Practice Control autoscaled node attributes with custom ComputeClasses in a guided exercise from Google Cloud. The walkthrough includes steps to configure a ComputeClass in Autopilot mode and configure a ComputeClass in Standard mode. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Control autoscaled node attributes with custom ComputeClasses in a guided exercise from Google Cloud. The walkthrough includes steps to configure a ComputeClass in Autopilot mode and configure a ComputeClass in Standard mode.",
       "price": "free"
     },
     {
@@ -2429,7 +2689,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Choose a minimum CPU platform in a guided exercise from Google Cloud.",
-      "summary": "Practice Choose a minimum CPU platform in a guided exercise from Google Cloud. The walkthrough includes steps to check CPU platform availability. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Choose a minimum CPU platform in a guided exercise from Google Cloud. The walkthrough includes steps to check CPU platform availability.",
       "price": "free"
     },
     {
@@ -2438,7 +2698,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to configure Pod bursting in GKE.",
-      "summary": "Follow Google Cloud’s hands-on steps to configure Pod bursting in GKE. The walkthrough includes steps to connect to the cluster and verify that your cluster supports bursting. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to configure Pod bursting in GKE. The walkthrough includes steps to connect to the cluster and verify that your cluster supports bursting.",
       "price": "free"
     },
     {
@@ -2447,7 +2707,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to run high performance computing (HPC) workloads with H4D.",
-      "summary": "Follow Google Cloud’s hands-on steps to run high performance computing (HPC) workloads with H4D. The walkthrough includes steps to configure the GKE cluster and networks and configure your manifests for RDMA. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to run high performance computing (HPC) workloads with H4D. The walkthrough includes steps to configure the GKE cluster and networks and configure your manifests for RDMA.",
       "price": "free"
     },
     {
@@ -2456,7 +2716,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Control privileged workload admission in Autopilot mode in a guided exercise from Google Cloud.",
-      "summary": "Practice Control privileged workload admission in Autopilot mode in a guided exercise from Google Cloud. The walkthrough includes steps to configure allowlist paths for a cluster and create a new AllowlistSynchronizer. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Control privileged workload admission in Autopilot mode in a guided exercise from Google Cloud. The walkthrough includes steps to configure allowlist paths for a cluster and create a new AllowlistSynchronizer.",
       "price": "free"
     },
     {
@@ -2465,7 +2725,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Prepare for Pod snapshots in a guided exercise from Google Cloud.",
-      "summary": "Practice Prepare for Pod snapshots in a guided exercise from Google Cloud. The walkthrough includes steps to configure storage for snapshots. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Prepare for Pod snapshots in a guided exercise from Google Cloud. The walkthrough includes steps to configure storage for snapshots.",
       "price": "free"
     },
     {
@@ -2474,7 +2734,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Trigger a Pod snapshot in a guided exercise from Google Cloud.",
-      "summary": "Practice Trigger a Pod snapshot in a guided exercise from Google Cloud. The walkthrough includes steps to create a snapshot policy and configure additional Pod snapshot policy settings. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Trigger a Pod snapshot in a guided exercise from Google Cloud. The walkthrough includes steps to create a snapshot policy and configure additional Pod snapshot policy settings.",
       "price": "free"
     },
     {
@@ -2483,7 +2743,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Prepare to migrate to Autopilot from Standard in a guided exercise from Google Cloud.",
-      "summary": "Practice Prepare to migrate to Autopilot from Standard in a guided exercise from Google Cloud. The walkthrough includes steps to run a pre-flight check on your Standard cluster and create the Autopilot cluster. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Prepare to migrate to Autopilot from Standard in a guided exercise from Google Cloud. The walkthrough includes steps to run a pre-flight check on your Standard cluster and create the Autopilot cluster.",
       "price": "free"
     },
     {
@@ -2492,7 +2752,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Simulate a zone failure in GKE regional clusters in a guided exercise from Google Cloud.",
-      "summary": "Practice Simulate a zone failure in GKE regional clusters in a guided exercise from Google Cloud. The walkthrough includes steps to create a regional Standard cluster and deploy a sample microservices application. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Simulate a zone failure in GKE regional clusters in a guided exercise from Google Cloud. The walkthrough includes steps to create a regional Standard cluster and deploy a sample microservices application.",
       "price": "free"
     },
     {
@@ -2501,7 +2761,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Improve workload efficiency using NCCL Fast Socket in a guided exercise from Google Cloud.",
-      "summary": "Practice Improve workload efficiency using NCCL Fast Socket in a guided exercise from Google Cloud. The walkthrough includes steps to install NVIDIA GPU device drivers and verify that NCCL Fast Socket is enabled. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Improve workload efficiency using NCCL Fast Socket in a guided exercise from Google Cloud. The walkthrough includes steps to install NVIDIA GPU device drivers and verify that NCCL Fast Socket is enabled.",
       "price": "free"
     },
     {
@@ -2510,7 +2770,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to use Image streaming to pull container images.",
-      "summary": "Follow Google Cloud’s hands-on steps to use Image streaming to pull container images. The walkthrough includes steps to verify Image streaming is enabled on a cluster and verify Image streaming is enabled on a node pool. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to use Image streaming to pull container images. The walkthrough includes steps to verify Image streaming is enabled on a cluster and verify Image streaming is enabled on a node pool.",
       "price": "free"
     },
     {
@@ -2519,7 +2779,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice GitOps-style continuous delivery with Cloud Build in a guided exercise from Google Cloud.",
-      "summary": "Practice GitOps-style continuous delivery with Cloud Build in a guided exercise from Google Cloud. The walkthrough includes steps to testing the complete pipeline and testing the rollback. Use the resulting configuration or output to check your work.",
+      "summary": "Practice GitOps-style continuous delivery with Cloud Build in a guided exercise from Google Cloud. The walkthrough includes steps to testing the complete pipeline and testing the rollback.",
       "price": "free"
     },
     {
@@ -2528,7 +2788,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Modern CI/CD with GKE: A software delivery framework in a guided exercise from Google Cloud.",
-      "summary": "Practice Modern CI/CD with GKE: A software delivery framework in a guided exercise from Google Cloud. The walkthrough includes steps to starter repositories and starter applications. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Modern CI/CD with GKE: A software delivery framework in a guided exercise from Google Cloud. The walkthrough includes steps to starter repositories and starter applications.",
       "price": "free"
     },
     {
@@ -2537,7 +2797,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to deploy an app using GKE Autopilot and Spanner.",
-      "summary": "Follow Google Cloud’s hands-on steps to deploy an app using GKE Autopilot and Spanner. The walkthrough includes steps to set up Cloud Shell and configure Spanner. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to deploy an app using GKE Autopilot and Spanner. The walkthrough includes steps to set up Cloud Shell and configure Spanner.",
       "price": "free"
     },
     {
@@ -2546,7 +2806,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to deploy Apache Kafka to GKE using Strimzi.",
-      "summary": "Follow Google Cloud’s hands-on steps to deploy Apache Kafka to GKE using Strimzi. The walkthrough includes steps to deployment architecture and deployment diagram. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to deploy Apache Kafka to GKE using Strimzi. The walkthrough includes steps to deployment architecture and deployment diagram.",
       "price": "free"
     },
     {
@@ -2555,7 +2815,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to deploy Apache Kafka to GKE using Confluent.",
-      "summary": "Follow Google Cloud’s hands-on steps to deploy Apache Kafka to GKE using Confluent. The walkthrough includes steps to deployment architecture and deployment diagram. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to deploy Apache Kafka to GKE using Confluent. The walkthrough includes steps to deployment architecture and deployment diagram.",
       "price": "free"
     },
     {
@@ -2564,7 +2824,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to create a multi-tier web application with Redis and PHP.",
-      "summary": "Follow Google Cloud’s hands-on steps to create a multi-tier web application with Redis and PHP. The walkthrough includes steps to create a GKE cluster and connect to the cluster. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to create a multi-tier web application with Redis and PHP. The walkthrough includes steps to create a GKE cluster and connect to the cluster.",
       "price": "free"
     },
     {
@@ -2573,7 +2833,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to deploy a Redis cluster on GKE.",
-      "summary": "Follow Google Cloud’s hands-on steps to deploy a Redis cluster on GKE. The walkthrough includes steps to set up your project and create a GKE cluster enrolled in a release channel. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to deploy a Redis cluster on GKE. The walkthrough includes steps to set up your project and create a GKE cluster enrolled in a release channel.",
       "price": "free"
     },
     {
@@ -2582,7 +2842,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to deploy Redis to GKE using Redis Enterprise.",
-      "summary": "Follow Google Cloud’s hands-on steps to deploy Redis to GKE using Redis Enterprise. The walkthrough includes steps to deployment architecture and set up your environment. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to deploy Redis to GKE using Redis Enterprise. Review the deployment diagram and prerequisites before creating the cluster. Identify which cloud resources you will need to remove after testing to avoid ongoing charges.",
       "price": "free"
     },
     {
@@ -2591,7 +2851,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to deploy a stateful MySQL cluster on GKE.",
-      "summary": "Follow Google Cloud’s hands-on steps to deploy a stateful MySQL cluster on GKE. The walkthrough includes steps to set up your project and set up your environment. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to deploy a stateful MySQL cluster on GKE. The walkthrough includes steps to set up your project and set up your environment.",
       "price": "free"
     },
     {
@@ -2600,7 +2860,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to deploy PostgreSQL to GKE using Zalando.",
-      "summary": "Follow Google Cloud’s hands-on steps to deploy PostgreSQL to GKE using Zalando. The walkthrough includes steps to deployment architecture and set up your environment. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to deploy PostgreSQL to GKE using Zalando. Review the deployment diagram and prerequisites before creating the cluster. Identify which cloud resources you will need to remove after testing to avoid ongoing charges.",
       "price": "free"
     },
     {
@@ -2609,7 +2869,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to deploy PostgreSQL to GKE using CloudNativePG.",
-      "summary": "Follow Google Cloud’s hands-on steps to deploy PostgreSQL to GKE using CloudNativePG. The walkthrough includes steps to deployment architecture and set up your environment. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to deploy PostgreSQL to GKE using CloudNativePG. Review the deployment diagram and prerequisites before creating the cluster. Identify which cloud resources you will need to remove after testing to avoid ongoing charges.",
       "price": "free"
     },
     {
@@ -2618,7 +2878,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Deploying Memcached on GKE in a guided exercise from Google Cloud.",
-      "summary": "Practice Deploying Memcached on GKE in a guided exercise from Google Cloud. The walkthrough includes steps to deploying a Memcached service and connecting the pods. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Deploying Memcached on GKE in a guided exercise from Google Cloud. The walkthrough includes steps to deploying a Memcached service and connecting the pods.",
       "price": "free"
     },
     {
@@ -2627,7 +2887,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to build a RAG chatbot with GKE and Cloud Storage.",
-      "summary": "Follow Google Cloud’s hands-on steps to build a RAG chatbot with GKE and Cloud Storage. The walkthrough includes steps to deployment architecture and set up your environment. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to build a RAG chatbot with GKE and Cloud Storage. Review the deployment diagram and prerequisites before creating the cluster. Identify which cloud resources you will need to remove after testing to avoid ongoing charges.",
       "price": "free"
     },
     {
@@ -2636,7 +2896,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to deploy a Qdrant vector database on GKE.",
-      "summary": "Follow Google Cloud’s hands-on steps to deploy a Qdrant vector database on GKE. The walkthrough includes steps to deployment architecture and set up your environment. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to deploy a Qdrant vector database on GKE. Review the deployment diagram and prerequisites before creating the cluster. Identify which cloud resources you will need to remove after testing to avoid ongoing charges.",
       "price": "free"
     },
     {
@@ -2645,7 +2905,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to deploy an Elasticsearch vector database on GKE.",
-      "summary": "Follow Google Cloud’s hands-on steps to deploy an Elasticsearch vector database on GKE. The walkthrough includes steps to deployment architecture and set up your environment. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to deploy an Elasticsearch vector database on GKE. Review the deployment diagram and prerequisites before creating the cluster. Identify which cloud resources you will need to remove after testing to avoid ongoing charges.",
       "price": "free"
     },
     {
@@ -2654,7 +2914,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to deploy a PostgreSQL vector database on GKE.",
-      "summary": "Follow Google Cloud’s hands-on steps to deploy a PostgreSQL vector database on GKE. The walkthrough includes steps to set up your environment and create your cluster infrastructure. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to deploy a PostgreSQL vector database on GKE. The walkthrough includes steps to set up your environment and create your cluster infrastructure.",
       "price": "free"
     },
     {
@@ -2663,7 +2923,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to deploy a Weaviate vector database on GKE.",
-      "summary": "Follow Google Cloud’s hands-on steps to deploy a Weaviate vector database on GKE. The walkthrough includes steps to set up your environment and create your cluster infrastructure. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to deploy a Weaviate vector database on GKE. The walkthrough includes steps to set up your environment and create your cluster infrastructure.",
       "price": "free"
     },
     {
@@ -2672,7 +2932,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to run full-stack workloads at scale on GKE.",
-      "summary": "Follow Google Cloud’s hands-on steps to run full-stack workloads at scale on GKE. The walkthrough includes steps to set up the cluster and permissions and deploy Bank of Anthos and PostgreSQL. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to run full-stack workloads at scale on GKE. The walkthrough includes steps to set up the cluster and permissions and deploy Bank of Anthos and PostgreSQL.",
       "price": "free"
     },
     {
@@ -2681,7 +2941,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Prepare to deploy an Arm workload in a Standard cluster in a guided exercise from Google Cloud.",
-      "summary": "Practice Prepare to deploy an Arm workload in a Standard cluster in a guided exercise from Google Cloud. The walkthrough includes steps to use a node selector to schedule an Arm workload and use a node affinity rule to schedule an Arm workload. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Prepare to deploy an Arm workload in a Standard cluster in a guided exercise from Google Cloud. The walkthrough includes steps to use a node selector to schedule an Arm workload and use a node affinity rule to schedule an Arm workload.",
       "price": "free"
     },
     {
@@ -2690,7 +2950,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to build multi-architecture images for Arm workloads.",
-      "summary": "Follow Google Cloud’s hands-on steps to build multi-architecture images for Arm workloads. The walkthrough includes steps to build multi-arch image to deploy across x86 and Arm nodes and check the workload for Arm readiness. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to build multi-architecture images for Arm workloads. The walkthrough includes steps to build multi-arch image to deploy across x86 and Arm nodes and check the workload for Arm readiness.",
       "price": "free"
     },
     {
@@ -2699,7 +2959,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to migrate x86 application on GKE to multi-arch with Arm.",
-      "summary": "Follow Google Cloud’s hands-on steps to migrate x86 application on GKE to multi-arch with Arm. The walkthrough includes steps to create a GKE cluster and deploy the x86 application and create a GKE cluster. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to migrate x86 application on GKE to multi-arch with Arm. The walkthrough includes steps to create a GKE cluster and deploy the x86 application and create a GKE cluster.",
       "price": "free"
     },
     {
@@ -2708,7 +2968,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Deploying a Windows Server application in a guided exercise from Google Cloud.",
-      "summary": "Practice Deploying a Windows Server application in a guided exercise from Google Cloud. The walkthrough includes steps to deploying a Windows Server application to a cluster with public nodes and create a cluster with public nodes. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Deploying a Windows Server application in a guided exercise from Google Cloud. The walkthrough includes steps to deploying a Windows Server application to a cluster with public nodes and create a cluster with public nodes.",
       "price": "free"
     },
     {
@@ -2717,7 +2977,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Building Windows Server multi-arch images in a guided exercise from Google Cloud.",
-      "summary": "Practice Building Windows Server multi-arch images in a guided exercise from Google Cloud. The walkthrough includes steps to building multi-arch images manually and building multi-arch images using the Cloud Build gke-windows-builder. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Building Windows Server multi-arch images in a guided exercise from Google Cloud. The walkthrough includes steps to building multi-arch images manually and building multi-arch images using the Cloud Build gke-windows-builder.",
       "price": "free"
     },
     {
@@ -2726,7 +2986,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to deploy ASP.NET apps with Windows Authentication in GKE Windows containers.",
-      "summary": "Follow Google Cloud’s hands-on steps to deploy ASP.NET apps with Windows Authentication in GKE Windows containers. The walkthrough includes steps to create a development VM and create an Artifact Registry Docker repository. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to deploy ASP.NET apps with Windows Authentication in GKE Windows containers. The walkthrough includes steps to create a development VM and create an Artifact Registry Docker repository.",
       "price": "free"
     },
     {
@@ -2735,7 +2995,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Auto-upgrading nodes in a guided exercise from Google Cloud.",
-      "summary": "Practice Auto-upgrading nodes in a guided exercise from Google Cloud. The walkthrough includes steps to check the state of auto-upgrade for an existing node pool and check the status of node upgrades. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Auto-upgrading nodes in a guided exercise from Google Cloud. The walkthrough includes steps to check the state of auto-upgrade for an existing node pool and check the status of node upgrades.",
       "price": "free"
     },
     {
@@ -2744,7 +3004,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Manually upgrade a cluster's control plane or node pools in a guided exercise from Google Cloud.",
-      "summary": "Practice Manually upgrade a cluster's control plane or node pools in a guided exercise from Google Cloud. The walkthrough includes steps to start a two-step upgrade and test the new binary during a two-step upgrade. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Manually upgrade a cluster's control plane or node pools in a guided exercise from Google Cloud. The walkthrough includes steps to start a two-step upgrade and test the new binary during a two-step upgrade.",
       "price": "free"
     },
     {
@@ -2753,7 +3013,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to configure node upgrade strategies.",
-      "summary": "Follow Google Cloud’s hands-on steps to configure node upgrade strategies. The walkthrough includes steps to configure a node upgrade strategy and configure surge upgrades. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to configure node upgrade strategies. The walkthrough includes steps to configure a node upgrade strategy and configure surge upgrades.",
       "price": "free"
     },
     {
@@ -2762,7 +3022,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to configure maintenance windows and exclusions.",
-      "summary": "Follow Google Cloud’s hands-on steps to configure maintenance windows and exclusions. The walkthrough includes steps to configure a maintenance window and configure a maintenance exclusion. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to configure maintenance windows and exclusions. The walkthrough includes steps to configure a maintenance window and configure a maintenance exclusion.",
       "price": "free"
     },
     {
@@ -2771,7 +3031,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Sequence the rollout of cluster upgrades with custom stages in a guided exercise from Google Cloud.",
-      "summary": "Practice Sequence the rollout of cluster upgrades with custom stages in a guided exercise from Google Cloud. The walkthrough includes steps to configure a rollout sequence and create subsets of clusters (optional). Use the resulting configuration or output to check your work.",
+      "summary": "Practice Sequence the rollout of cluster upgrades with custom stages in a guided exercise from Google Cloud. The walkthrough includes steps to configure a rollout sequence and create subsets of clusters (optional).",
       "price": "free"
     },
     {
@@ -2780,7 +3040,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Sequence the rollout of cluster upgrades in a guided exercise from Google Cloud.",
-      "summary": "Practice Sequence the rollout of cluster upgrades in a guided exercise from Google Cloud. The walkthrough includes steps to configure a rollout sequence and create a rollout sequence. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Sequence the rollout of cluster upgrades in a guided exercise from Google Cloud. The walkthrough includes steps to configure a rollout sequence and create a rollout sequence.",
       "price": "free"
     },
     {
@@ -2789,7 +3049,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Receive cluster notifications through Pub/Sub in a guided exercise from Google Cloud.",
-      "summary": "Practice Receive cluster notifications through Pub/Sub in a guided exercise from Google Cloud. The walkthrough includes steps to verify setup for cluster notifications. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Receive cluster notifications through Pub/Sub in a guided exercise from Google Cloud. The walkthrough includes steps to verify setup for cluster notifications.",
       "price": "free"
     },
     {
@@ -2798,7 +3058,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to configure cluster notifications for third-party services.",
-      "summary": "Follow Google Cloud’s hands-on steps to configure cluster notifications for third-party services. The walkthrough includes steps to create the Slack application and deploy the Cloud Run function. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to configure cluster notifications for third-party services. The walkthrough includes steps to create the Slack application and deploy the Cloud Run function.",
       "price": "free"
     },
     {
@@ -2816,7 +3076,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Customize containerd configuration in GKE nodes in a guided exercise from Google Cloud.",
-      "summary": "Practice Customize containerd configuration in GKE nodes in a guided exercise from Google Cloud. The walkthrough includes steps to check access scopes and check Autopilot access scopes. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Customize containerd configuration in GKE nodes in a guided exercise from Google Cloud. The walkthrough includes steps to check access scopes and check Autopilot access scopes.",
       "price": "free"
     },
     {
@@ -2825,7 +3085,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Customizing node system configuration in a guided exercise from Google Cloud.",
-      "summary": "Practice Customizing node system configuration in a guided exercise from Google Cloud. The walkthrough includes steps to use a ComputeClass for node system configuration and create the ComputeClass. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Customizing node system configuration in a guided exercise from Google Cloud. The walkthrough includes steps to use a ComputeClass for node system configuration and create the ComputeClass.",
       "price": "free"
     },
     {
@@ -2834,7 +3094,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to configure nodes to use disk space as virtual memory.",
-      "summary": "Follow Google Cloud’s hands-on steps to configure nodes to use disk space as virtual memory. The walkthrough includes steps to verify the configuration and monitor memory swap use. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to configure nodes to use disk space as virtual memory. The walkthrough includes steps to verify the configuration and monitor memory swap use.",
       "price": "free"
     },
     {
@@ -2843,7 +3103,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to configure simultaneous multi-threading (SMT).",
-      "summary": "Follow Google Cloud’s hands-on steps to configure simultaneous multi-threading (SMT). The walkthrough includes steps to configure SMT on a new cluster and configure SMT on a new node pool. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to configure simultaneous multi-threading (SMT). The walkthrough includes steps to configure SMT on a new cluster and configure SMT on a new node pool.",
       "price": "free"
     },
     {
@@ -2852,7 +3112,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to deploy Managed OpenTelemetry for GKE.",
-      "summary": "Follow Google Cloud’s hands-on steps to deploy Managed OpenTelemetry for GKE. The walkthrough includes steps to configure your application to use the Managed OpenTelemetry collector and set up automatic configuration. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to deploy Managed OpenTelemetry for GKE. The walkthrough includes steps to configure your application to use the Managed OpenTelemetry collector and set up automatic configuration.",
       "price": "free"
     },
     {
@@ -2861,7 +3121,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Understanding cluster resource usage in a guided exercise from Google Cloud.",
-      "summary": "Practice Understanding cluster resource usage in a guided exercise from Google Cloud. The walkthrough includes steps to create the BigQuery dataset and verify that GKE usage metering is enabled. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Understanding cluster resource usage in a guided exercise from Google Cloud. The walkthrough includes steps to create the BigQuery dataset and verify that GKE usage metering is enabled.",
       "price": "free"
     },
     {
@@ -2870,7 +3130,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Application observability with Prometheus on GKE in a guided exercise from Google Cloud.",
-      "summary": "Practice Application observability with Prometheus on GKE in a guided exercise from Google Cloud. The walkthrough includes steps to deploy Prometheus and deploy Bank of Anthos. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Application observability with Prometheus on GKE in a guided exercise from Google Cloud. The walkthrough includes steps to deploy Prometheus and deploy Bank of Anthos.",
       "price": "free"
     },
     {
@@ -2879,7 +3139,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to set up Elastic Stack on GKE.",
-      "summary": "Follow Google Cloud’s hands-on steps to set up Elastic Stack on GKE. The walkthrough includes steps to create a GKE cluster and deploy the ECK operator. Use the resulting configuration or output to check your work.",
+      "summary": "Follow Google Cloud’s hands-on steps to set up Elastic Stack on GKE. The walkthrough includes steps to create a GKE cluster and deploy the ECK operator.",
       "price": "free"
     },
     {
@@ -2887,8 +3147,8 @@
       "url": "https://learn.microsoft.com/en-us/training/paths/deploy-manage-containers-azure-kubernetes-service/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Deploy containers by using Azure Kubernetes Service (AKS) with 7 connected modules on Microsoft Learn.",
-      "summary": "Study Deploy containers by using Azure Kubernetes Service (AKS) with 7 connected modules on Microsoft Learn. The learning path includes sections to plan an Azure Kubernetes Service deployment, deploy and use Azure Container Registry, deploy an Azure Kubernetes Service cluster. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "description": "Deploy containers by using Azure Kubernetes Service (AKS) — intermediate Microsoft Learn learning path.",
+      "summary": "This intermediate Microsoft Learn path groups 7 modules under “Deploy containers by using Azure Kubernetes Service (AKS)”. The activities ask you to plan an Azure Kubernetes Service deployment, deploy and use Azure Container Registry, and deploy an Azure Kubernetes Service cluster.",
       "price": "free"
     },
     {
@@ -2896,17 +3156,21 @@
       "url": "https://learn.microsoft.com/en-us/training/paths/deploy-manage-monitor-wincontainers-aks/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Deploy, manage, and monitor Windows containers on Azure Kubernetes Service with 5 connected modules on Microsoft Learn.",
-      "summary": "Study Deploy, manage, and monitor Windows containers on Azure Kubernetes Service with 5 connected modules on Microsoft Learn. The learning path includes sections to run containers on Windows Server, build a containerized web application with Docker, manage Azure Kubernetes Service on Azure Local. Use the practical units to apply the configurations or methods in an exercise environment.",
-      "price": "freemium"
+      "description": "Deploy, manage, and monitor Windows containers on Azure Kubernetes Service — beginner Microsoft Learn learning path.",
+      "summary": "This beginner Microsoft Learn path groups 5 modules under “Deploy, manage, and monitor Windows containers on Azure Kubernetes Service”. The activities ask you to run containers on Windows Server, build a containerized web application with Docker, and manage Azure Kubernetes Service on Azure Local. Azure subscription required for practice. Usage charges may apply.",
+      "price": "freemium",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Microsoft Learn Path – Deploy and manage apps on Azure Container Apps",
       "url": "https://learn.microsoft.com/en-us/training/paths/deploy-manage-apps-azure-container-apps/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Deploy and manage apps on Azure Container Apps with 4 connected modules on Microsoft Learn.",
-      "summary": "Study Deploy and manage apps on Azure Container Apps with 4 connected modules on Microsoft Learn. The learning path includes sections to deploy containers to Azure Container Apps, manage containers in Azure Container Apps, scale containers in Azure Container Apps. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "description": "Deploy and manage apps on Azure Container Apps — intermediate Microsoft Learn learning path.",
+      "summary": "This intermediate Microsoft Learn path groups 4 modules under “Deploy and manage apps on Azure Container Apps”. The activities ask you to deploy containers to Azure Container Apps, manage containers in Azure Container Apps, and scale containers in Azure Container Apps.",
       "price": "free"
     },
     {
@@ -2914,8 +3178,8 @@
       "url": "https://learn.microsoft.com/en-us/training/paths/deploy-monitor-apps-azure-kubernetes-service/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Deploy and monitor applications on Azure Kubernetes Service with 3 connected modules on Microsoft Learn.",
-      "summary": "Study Deploy and monitor applications on Azure Kubernetes Service with 3 connected modules on Microsoft Learn. The learning path includes sections to deploy applications to Azure Kubernetes Service, configure applications on Azure Kubernetes Service, monitor and troubleshoot applications on Azure Kubernetes Service. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "description": "Deploy and monitor applications on Azure Kubernetes Service — intermediate Microsoft Learn learning path.",
+      "summary": "This intermediate Microsoft Learn path groups 3 modules under “Deploy and monitor applications on Azure Kubernetes Service”. The activities ask you to deploy applications to Azure Kubernetes Service, configure applications on Azure Kubernetes Service, and monitor and troubleshoot applications on Azure Kubernetes Service.",
       "price": "free"
     },
     {
@@ -2923,8 +3187,8 @@
       "url": "https://learn.microsoft.com/en-us/training/paths/deploy-cloud-native-applications-to-azure-container-apps/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Deploy cloud-native apps using Azure Container Apps with 6 connected modules on Microsoft Learn.",
-      "summary": "Study Deploy cloud-native apps using Azure Container Apps with 6 connected modules on Microsoft Learn. The learning path includes sections to get started with cloud native apps and containerized deployments, configure Azure Container Registry for container app deployments, configure a container app in Azure Container Apps. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "description": "Deploy cloud-native apps using Azure Container Apps — intermediate Microsoft Learn learning path.",
+      "summary": "This intermediate Microsoft Learn path groups 6 modules under “Deploy cloud-native apps using Azure Container Apps”. The activities ask you to get started with cloud native apps and containerized deployments, configure Azure Container Registry for container app deployments, and configure a container app in Azure Container Apps.",
       "price": "free"
     },
     {
@@ -2961,7 +3225,11 @@
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Deploy an App.",
       "summary": "Kubernetes – Deploy an App provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Explore Your App",
@@ -2970,7 +3238,11 @@
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Explore Your App.",
       "summary": "Kubernetes – Explore Your App provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Viewing Pods and Nodes",
@@ -2979,7 +3251,11 @@
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Viewing Pods and Nodes.",
       "summary": "Kubernetes – Viewing Pods and Nodes focuses on Containers and Kubernetes. Use the section on troubleshooting with kubectl as a concrete place to begin. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Expose Your App Publicly",
@@ -2988,7 +3264,11 @@
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Expose Your App Publicly.",
       "summary": "Kubernetes – Expose Your App Publicly provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Scale Your App",
@@ -2997,7 +3277,11 @@
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Scale Your App.",
       "summary": "Kubernetes – Scale Your App provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Running Multiple Instances of Your App",
@@ -3006,7 +3290,11 @@
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Running Multiple Instances of Your App.",
       "summary": "Kubernetes – Running Multiple Instances of Your App focuses on Containers and Kubernetes. Use the section on scaling a Deployment as a concrete place to begin. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Update Your App",
@@ -3015,7 +3303,11 @@
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Update Your App.",
       "summary": "Kubernetes – Update Your App provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Performing a Rolling Update",
@@ -3024,7 +3316,11 @@
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Performing a Rolling Update.",
       "summary": "Kubernetes – Performing a Rolling Update provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Updating Configuration via a ConfigMap",
@@ -3033,7 +3329,11 @@
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Updating Configuration via a ConfigMap.",
       "summary": "Kubernetes – Updating Configuration via a ConfigMap provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Configuring Redis using a ConfigMap",
@@ -3042,7 +3342,11 @@
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Configuring Redis using a ConfigMap.",
       "summary": "Kubernetes – Configuring Redis using a ConfigMap provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – StatefulSet Basics",
@@ -3051,7 +3355,11 @@
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. StatefulSet Basics.",
       "summary": "Kubernetes – StatefulSet Basics focuses on Containers and Kubernetes. Use the section on using stable network identities as a concrete place to begin. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Running Kubelet in Standalone Mode",
@@ -3060,7 +3368,11 @@
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Running Kubelet in Standalone Mode.",
       "summary": "Kubernetes – Running Kubelet in Standalone Mode focuses on Containers and Kubernetes. Use the section on swap configuration as a concrete place to begin. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Configuring swap memory on Kubernetes nodes",
@@ -3069,7 +3381,11 @@
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Configuring swap memory on Kubernetes nodes.",
       "summary": "Kubernetes – Configuring swap memory on Kubernetes nodes provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Install Drivers and Allocate Devices with DRA",
@@ -3078,7 +3394,11 @@
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Install Drivers and Allocate Devices with DRA.",
       "summary": "Kubernetes – Install Drivers and Allocate Devices with DRA focuses on Containers and Kubernetes. Use the section on deploy the DRA driver components as a concrete place to begin. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Explore Validating and Mutating Admission Policies",
@@ -3087,7 +3407,11 @@
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Explore Validating and Mutating Admission Policies.",
       "summary": "Kubernetes – Explore Validating and Mutating Admission Policies focuses on Containers and Kubernetes. Use the section on test the policy as a concrete place to begin. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Kubernetes – Using Source IP",
@@ -3096,7 +3420,11 @@
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Using Source IP.",
       "summary": "Kubernetes – Using Source IP provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "IBM Kubernetes Tutorials and Labs",
@@ -3194,7 +3522,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Use a step-by-step Google codelab to practice Module 4: Migrate from Google App Engine to Cloud Run with Docker.",
-      "summary": "Use a step-by-step Google codelab to practice Module 4: Migrate from Google App Engine to Cloud Run with Docker. The walkthrough has sections on Deploy service. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "summary": "Use a step-by-step Google codelab to practice Module 4: Migrate from Google App Engine to Cloud Run with Docker. The walkthrough has sections on Deploy service.",
       "price": "freemium"
     },
     {
@@ -3212,7 +3540,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Use a step-by-step Google codelab to practice Agent Gateway for Google Kubernetes Engine (GKE) Governance featuring Agents and LLMs.",
-      "summary": "Use a step-by-step Google codelab to practice Agent Gateway for Google Kubernetes Engine (GKE) Governance featuring Agents and LLMs. The walkthrough has sections on Deploy Gemma 4 (CPU) & agents. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "summary": "Use a step-by-step Google codelab to practice Agent Gateway for Google Kubernetes Engine (GKE) Governance featuring Agents and LLMs. The walkthrough has sections on Deploy Gemma 4 (CPU) & agents.",
       "price": "freemium"
     },
     {
@@ -3221,7 +3549,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Use a step-by-step Google codelab to practice GKE Autopilot clusters with TPUs, GKE managed DRANET and Gemma 4.",
-      "summary": "Use a step-by-step Google codelab to practice GKE Autopilot clusters with TPUs, GKE managed DRANET and Gemma 4. The walkthrough has sections on Create your secret. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "summary": "Use a step-by-step Google codelab to practice GKE Autopilot clusters with TPUs, GKE managed DRANET and Gemma 4. The walkthrough has sections on Create your secret.",
       "price": "freemium"
     },
     {
@@ -3230,7 +3558,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Use a step-by-step Google codelab to practice OSS Kubernetes on GCE with TPUs, DRA for TPU, DRANET (OSS) and Gemma 4.",
-      "summary": "Use a step-by-step Google codelab to practice OSS Kubernetes on GCE with TPUs, DRA for TPU, DRANET (OSS) and Gemma 4. The walkthrough has sections on Create your VM nodes. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "summary": "Use a step-by-step Google codelab to practice OSS Kubernetes on GCE with TPUs, DRA for TPU, DRANET (OSS) and Gemma 4. The walkthrough has sections on Create your VM nodes.",
       "price": "freemium"
     },
     {
@@ -3275,7 +3603,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Use a step-by-step Google codelab to practice Jenkins Multi-branch Pipeline on GKE.",
-      "summary": "Use a step-by-step Google codelab to practice Jenkins Multi-branch Pipeline on GKE. The walkthrough has sections on Create the Cluster, Connect to Jenkins. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "summary": "Use a step-by-step Google codelab to practice Jenkins Multi-branch Pipeline on GKE. The walkthrough has sections on Create the Cluster, Connect to Jenkins.",
       "price": "freemium"
     },
     {
@@ -3283,8 +3611,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/build-validate-pipelines-containers-artifacts-ai-assistance/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical Microsoft Learn module. Build and validate pipelines, containers, and artifacts with AI assistance.",
-      "summary": "Microsoft Learn – Build and validate pipelines, containers, and artifacts with AI assistance includes a guided practical exercise. Use the unit on build web and chat CI with GitHub Copilot. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "description": "Build and validate pipelines, containers, and artifacts with AI assistance — advanced Microsoft Learn module.",
+      "summary": "The advanced Microsoft Learn module “Build and validate pipelines, containers, and artifacts with AI assistance” covers “Design CI pipelines and build verification” and includes the exercise “Build web and chat CI with GitHub Copilot”.",
       "price": "free"
     },
     {
@@ -3292,8 +3620,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/deploy-containers-azure-app-service/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical Microsoft Learn module. Deploy containers to Azure App Service.",
-      "summary": "Microsoft Learn – Deploy containers to Azure App Service includes a guided practical exercise. Use the unit on deploy a container to Azure App Service. Follow the practical unit steps and check the state of the example environment as you complete the exercise.",
+      "description": "Deploy containers to Azure App Service — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Deploy containers to Azure App Service” covers “Configure container runtime behavior” and includes the exercise “Deploy a container to Azure App Service”.",
       "price": "freemium"
     }
   ]

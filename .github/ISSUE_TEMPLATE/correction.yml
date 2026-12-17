@@ -1,5 +1,5 @@
 name: Correct a resource
-description: Report a broken link, inaccurate summary, pricing change, or preview issue.
+description: Fix links, price, account rules, summaries, search labels, comparison fields or previews.
 title: '[Correction] '
 type: Task
 labels: ['catalog', 'resource: correction']
@@ -23,6 +23,10 @@ body:
       options:
         - Broken or outdated link
         - Price or access changed
+        - Account requirement or demo limit
+        - Level, setup, format, duration or technology
+        - Language, maintenance or license
+        - Wrong access check date or availability warning
         - Duplicate entry
         - Incorrect description or detailed summary
         - Wrong category, topic or subtopic
@@ -34,6 +38,17 @@ body:
     id: details
     attributes:
       label: What did you find?
-      description: Include the current collection path and suggest a correction. For a blog in the wrong subject, name the proposed subtopic. Include a public source if available.
+      description: State the current value and the correction. Include the topic or subtopic if relevant. For access problems, say whether you could open the actual lesson or exercise while signed out.
     validations:
       required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: Public evidence (optional)
+      description: A public lesson, fee schedule or license page helps. Avoid signed or private URLs. Describe any dangerous redirect privately.
+      placeholder: https://example.org/course/lesson-1
+  - type: input
+    id: checked
+    attributes:
+      label: When and how did you check? (optional)
+      placeholder: 2026-12-17, signed out, free demo only

@@ -23,6 +23,12 @@ Hosted separates database and key volumes. Privileged operators or compromised r
 
 The [reading list export](docs/reader.md#back-up-saved-items) can reveal reading interests. The separate [Hosted recovery backup](docs/rss-connections.md#restore-a-browser-backup) contains management keys. Exclude both files and Private recovery material from issue attachments.
 
+## Local library
+
+Treat [library exports and recovery files](docs/reader.md#export-a-local-library) as private. Files can include reading history, notes and personal URLs. A SHA-256 checksum detects unintended changes. It does not authenticate the sender or encrypt data. Use a trusted file. Review the preview before replacing local data. Damaged-record downloads may include the original raw data. Never attach them to public issues.
+
+Before saving a personal link, remove session tokens and check the title and path for private information. Check the destination before opening shared article links, which are supplied by the sender.
+
 ## Browser agent permissions
 
 Connections WebMCP tools run on the RSS page and use authorized browser sessions. Check the action and target in each confirmation. Keep secrets out of names and prompts. Report unexpected disclosure of private fields, unconfirmed writes or exposure of browser-only tools through public agent endpoints privately.

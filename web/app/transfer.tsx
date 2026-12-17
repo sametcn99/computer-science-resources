@@ -13,38 +13,13 @@ import {
 import { usePreferences, migrateSaved } from './store'
 import { useReader } from './rss/state'
 import type { Post } from '../../shared/rss/posts'
+import { redistribute } from '../../shared/rss/posts'
+import { bookmarks, BackupError, contents } from './profile/backup'
+import { prepare, restore } from './profile/restore'
 import { notify } from './notice'
 
-function link(value: unknown): value is string {
-  if (typeof value !== 'string' || value.length > 4096 || !URL.canParse(value)) return false
-  const parsed = new URL(value)
-  return ['http:', 'https:'].includes(parsed.protocol) && !parsed.username && !parsed.password
-}
-function post(value: Post) {
-  return (
-    value &&
-    link(value.url) &&
-    link(value.source?.url) &&
-    [value.source.name, value.source.topic, value.title, value.summary].every(
-      (text) => typeof text === 'string' && text.length < 20000
-    ) &&
-    (value.published === null ||
-      (typeof value.published === 'string' && Number.isFinite(Date.parse(value.published))))
-  )
-}
-
 export function parseBackup(text: string) {
-  const data = JSON.parse(text)
-  if (
-    data?.version !== 1 ||
-    !Array.isArray(data.resources) ||
-    !Array.isArray(data.posts) ||
-    data.resources.length > 10000 ||
-    data.posts.length > 5000 ||
-    !data.resources.every(link) ||
-    !data.posts.every(post)
-  )
-    throw Error('Invalid backup')
+  const data = bookmarks.parse(JSON.parse(text))
   return {
     resources: migrateSaved(data.resources),
     posts: [...new Map<string, Post>(data.posts.map((row: Post) => [row.url, row])).values()]
@@ -66,7 +41,8 @@ function items(count: number, noun: string) {
   return count.toLocaleString('en') + ' ' + noun + (count === 1 ? '' : 's')
 }
 
-export function Transfer() {
+type TransferProps = { onMerged?: () => void }
+export function Transfer({ onMerged }: TransferProps) {
   const [open, setOpen] = useState(false)
   return (
     <Dialog.Root
@@ -93,14 +69,14 @@ export function Transfer() {
           overflow-y-auto overscroll-contain rounded-2xl border border-solid border-(--slate-6) bg-(--slate-2)
           text-(--slate-12) shadow-2xl motion-safe:animate-panel-enter [--panel-offset-y:8px] [--panel-start-opacity:0]"
         >
-          <BackupPanel close={() => setOpen(false)} />
+          <BackupPanel close={() => setOpen(false)} onMerged={onMerged} />
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
   )
 }
 
-function BackupPanel({ close }: { close: () => void }) {
+function BackupPanel({ close, onMerged }: TransferProps & { close: () => void }) {
   const input = useRef<HTMLInputElement>(null)
   const choose = useRef<HTMLButtonElement>(null)
   const cancel = useRef<HTMLButtonElement>(null)
@@ -114,13 +90,14 @@ function BackupPanel({ close }: { close: () => void }) {
     if (pending) cancel.current?.focus()
   }, [pending])
   function download(json: boolean) {
+    const posts = articles.map(redistribute)
     const text = json
-      ? JSON.stringify({ version: 1, resources: saved, posts: articles }, null, 2)
+      ? JSON.stringify({ version: 1, resources: saved, posts }, null, 2)
       : [
           '# Saved resources',
           ...saved.map((url) => markdown(snapshots[url]?.row.name ?? url, url)),
           '## RSS',
-          ...articles.map(
+          ...posts.map(
             (row) =>
               markdown(row.title, row.url) +
               ' · ' +
@@ -157,20 +134,39 @@ function BackupPanel({ close }: { close: () => void }) {
     try {
       setPending({ name: file.name, ...parseBackup(await file.text()) })
     } catch {
-      setError('This file is not a CSBuddy backup. Choose a JSON file exported from CSBuddy.')
+      setError('Choose a v1 bookmark file. For a full backup, use Profile → Import & export.')
     } finally {
       setReading(false)
     }
   }
 
-  function merge() {
+  async function merge() {
+    if (reading) return
+    setReading(true)
     try {
-      if (resources.length) usePreferences.setState({ saved: [...saved, ...resources] })
-      if (posts.length) useReader.setState({ saved: [...articles, ...posts] })
+      const before = prepare()
+      if (before.file.format === 'csbuddy-damaged')
+        throw new BackupError('Recover your library in Profile before merging bookmarks.')
+      const current = contents(before.file)
+      await restore(
+        {
+          ...current,
+          resources: [...saved, ...resources],
+          reader: { ...current.reader, saved: [...articles, ...posts] }
+        },
+        before
+      )
+      onMerged?.()
       close()
       notify('Added ' + items(added, 'item') + ' to this browser.', 'success')
-    } catch {
-      setError('Storage full. Check saved items before retrying.')
+    } catch (e) {
+      setError(
+        e instanceof BackupError
+          ? e.message
+          : 'Could not merge bookmarks. Check the backup and storage.'
+      )
+    } finally {
+      setReading(false)
     }
   }
 
@@ -194,13 +190,20 @@ function BackupPanel({ close }: { close: () => void }) {
           <X aria-hidden="true" />
         </Dialog.Close>
       </div>
+      {!onMerged && (
+        <Dialog.Close asChild>
+          <a href="/profile#transfer" className="mt-4 text-(--accent) hover:underline">
+            Full profile backup with settings and history →
+          </a>
+        </Dialog.Close>
+      )}
       {!empty && !pending && (
         <div className="mt-5 grid gap-2">
           <h3 className="text-(--slate-12) text-[14px] font-semibold">Export</h3>
           {[
             {
               name: 'JSON',
-              detail: 'Back up and restore in CSBuddy',
+              detail: 'Bookmarks only · JSON v1',
               icon: FileJson,
               tone: 'bg-(--mint-3) text-(--mint-11)'
             },
@@ -268,6 +271,7 @@ function BackupPanel({ close }: { close: () => void }) {
               <button
                 type="button"
                 ref={cancel}
+                disabled={reading}
                 className="px-4 h-10 rounded-lg hover:bg-(--slate-4)"
                 onClick={() => {
                   setPending(undefined)
@@ -281,7 +285,7 @@ function BackupPanel({ close }: { close: () => void }) {
                 type="button"
                 className="px-5 h-10 font-semibold rounded-lg bg-(--accent) text-(--mint-1)
                 hover:bg-(--mint-10) disabled:opacity-40 disabled:cursor-default"
-                disabled={!added}
+                disabled={!added || reading}
                 onClick={merge}
               >
                 Merge

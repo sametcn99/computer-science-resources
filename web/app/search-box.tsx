@@ -3,7 +3,7 @@
 import { Pins } from './pins'
 import { useState, useRef, useEffect, type FormEvent } from 'react'
 import { ArrowRight, Search, X } from 'lucide-react'
-import { limitQuery } from '../../shared/search'
+import { limitQuery, suggestTechnology } from '../../shared/search'
 import { Mark } from './mark'
 import { SiteLink, useSiteNavigation } from './navigation'
 import { Skeleton } from './skeleton'
@@ -30,6 +30,7 @@ export function SearchBox({ archive }: { archive?: ArchiveSearch }) {
   const [modifier, setModifier] = useState('Ctrl')
   const value = archive?.value ?? draft
   const term = value.trim()
+  const correction = suggestTechnology(term)
   const show = !archive && open && !!term
   const current = suggestions?.term === term ? suggestions : undefined
   const options = show ? (current?.rows ?? []) : []
@@ -251,6 +252,11 @@ export function SearchBox({ archive }: { archive?: ArchiveSearch }) {
           ) : !options.length ? (
             <p role="status">
               {current.rows === null ? 'Press Enter to search the archive.' : 'No quick matches'}
+              {correction && (
+                <SiteLink href={'/resources?q=' + encodeURIComponent(correction)}>
+                  Try {correction}
+                </SiteLink>
+              )}
             </p>
           ) : null}
           <ul role="listbox" aria-label="Matching resources" id="quick-results">

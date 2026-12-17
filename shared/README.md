@@ -10,6 +10,8 @@ These modules define data formats and behavior used across CSBuddy services. Kee
 
 [Catalog settings](../data/catalog-settings/) and [resource moves](../data/resource-moves.json) supply the editorial rules for shared catalog helpers.
 
+[resource-slug.ts](resource-slug.ts) gives the catalog builder and redirect validator the same permanent URL rules. [catalog-facets.ts](catalog-facets.ts) joins the full editorial metadata on the server. The browser uses [resource-facets.ts](resource-facets.ts) and the labels supplied with each result.
+
 [editorial-catalog.ts](editorial-catalog.ts) shares resource entries between a parent topic and its subtopics. The URL-keyed `detailMetadata` map keeps issue attribution and both product reviews (`productRelated` and `productRelatedFeed`) separate from search and card payloads. [catalog.ts](catalog.ts) creates separate paginated collections for each level. The [RSS topic helpers](rss/posts.ts) match either a parent label or a qualified subject such as `Personal Blogs / Databases`.
 
 - [source-runs.ts](source-runs.ts) groups the ordered catalog before pagination. Static pages, indexed search and saved selections use the same visible positions. Stop at 24 groups or 96 resources and navigate by the returned page count. Continuous lists use full runs.

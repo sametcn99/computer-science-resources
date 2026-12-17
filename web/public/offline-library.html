@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saved library offline | CSBuddy</title>
+  <style>
+    :root {color-scheme:dark;background:#101214;color:#eff2f4;font:15px/1.55 system-ui,sans-serif}
+    body {max-width:840px;margin:0 auto;padding:clamp(18px,5vw,52px) 20px}
+    header,form {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+    a {color:#98e7d3;text-decoration:none}
+    a:hover,a:focus-visible {text-decoration:underline}
+    h1 {font-size:clamp(28px,5vw,38px);letter-spacing:-.04em;margin:24px 0 4px}
+    h2 {font-size:17px;margin:0}
+    article {background:#191b1f;border:1px solid #32363b;border-radius:14px;margin-bottom:12px;padding:18px;overflow-wrap:anywhere}
+    p {margin:6px 0;color:#bec4ca}
+    aside {margin-top:12px;border-left:2px solid #75c7b0;padding-left:12px;white-space:pre-wrap}
+    form {margin-top:24px}
+    input,select,button {border-radius:10px;font:inherit;background:#1e2025;border:1px solid #41454b;padding:10px 12px;min-width:0;max-width:100%}
+    input {flex:2 1 240px}
+    select {flex:1 1 160px}
+    button {cursor:pointer}
+    small,#status {color:#aab4ba}
+    #status {font-size:13px;margin:14px 0}
+  </style>
+  <script src="/offline-library.js" defer></script>
+</head>
+<body>
+<header><strong>CSBuddy · Offline</strong><a href="/profile">Reconnect ↗</a></header>
+<main>
+<h1>Saved library</h1>
+<p>Read-only copy from this browser. Visit original websites when you’re back online.</p>
+<search><form>
+<input type="search" placeholder="Search titles, notes or addresses" aria-label="Search library">
+<select aria-label="Filter saved library">
+<option value="">All items</option><option>Favorites</option><option>Saved posts</option><option>Personal links</option><option>Notes</option>
+</select>
+</form></search>
+<p id="status" role="status"></p>
+<div id="items"></div>
+<button hidden type="button">Show more</button>
+</main>
+</body>
+</html>

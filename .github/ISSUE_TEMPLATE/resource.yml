@@ -70,20 +70,48 @@ body:
         - Free
         - Freemium
         - Paid
+        - Unsure
     validations:
       required: true
   - type: dropdown
     id: access
     attributes:
       label: Account requirements
-      description: Consider the material at the submitted URL, including the exercises.
+      description: Check the activity while signed out. A public landing page alone does not establish access.
       options:
         - Fully accessible without an account
+        - Account optional for progress or extras
+        - Only a demo is available without signing in
         - Some activities require an account
         - Account required before starting
         - Unsure
     validations:
       required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: Intended level (optional)
+      multiple: true
+      options:
+        - Beginner
+        - Intermediate
+        - Advanced
+  - type: dropdown
+    id: setup
+    attributes:
+      label: Where does the activity run? (optional)
+      description: Select all that apply. Leave blank for reading or when the setup is unknown.
+      multiple: true
+      options:
+        - Browser
+        - Local
+        - Cloud
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Access and filter evidence (optional)
+      description: Link a public lesson and give the date checked. Mention prerequisites, duration, language options, license or maintenance status only if supported. Omit signed links, accounts and private data.
+      placeholder: The free browser exercise runs without login. An account saves progress.
   - type: input
     id: topic
     attributes:

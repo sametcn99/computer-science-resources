@@ -1,9 +1,12 @@
+import { migrateReader } from '../profile/moves'
+import { storage } from '../profile/storage'
+import { readerPatch } from '../profile/store-schema'
 import { report } from './events'
 import { notify } from '../notice'
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { SavedView } from './filters'
-import type { Post } from '../../../shared/rss/posts'
+import { redistribute, type Post } from '../../../shared/rss/posts'
 
 // A later visit to a post confirms that read even while a bulk undo is visible.
 let undoable = new Set<string>()
@@ -12,6 +15,7 @@ type View = 'grid' | 'list' | 'compact'
 type ReaderState = {
   saved: Post[]
   read: string[]
+  readAt: Record<string, number>
   savedViews: SavedView[]
   addView: (view: SavedView) => void
   removeView: (id: string) => void
@@ -19,7 +23,7 @@ type ReaderState = {
   infinite: boolean
   setInfinite: (enabled: boolean) => void
   setView: (view: View) => void
-  save: (post: Post) => void
+  save: (post: Post, recordActivity?: boolean) => void
   mark: (urls: string[], read: boolean, explicit?: boolean) => void
 }
 export const useReader = create<ReaderState>()(
@@ -27,6 +31,7 @@ export const useReader = create<ReaderState>()(
     (set, get) => ({
       saved: [],
       read: [],
+      readAt: {},
       view: 'grid',
       infinite: false,
       setInfinite: (infinite) => set({ infinite }),
@@ -35,12 +40,12 @@ export const useReader = create<ReaderState>()(
       removeView: (id) =>
         set((state) => ({ savedViews: state.savedViews.filter((view) => view.id !== id) })),
       setView: (view) => set({ view }),
-      save: (post) => {
+      save: (post, recordActivity = true) => {
         const { saved } = get()
         const at = saved.findIndex((p) => p.url === post.url)
         if (at < 0) {
-          set({ saved: [post, ...saved] })
-          report(post, 'save')
+          set({ saved: [redistribute(post), ...saved] })
+          if (recordActivity) report(post, 'save')
           notify('Article saved', 'success', 'article:' + post.url)
           return
         }
@@ -64,7 +69,13 @@ export const useReader = create<ReaderState>()(
         for (const url of changed)
           if (read) next.add(url)
           else next.delete(url)
-        set({ read: [...next] })
+        const previous = get().readAt
+        const readAt = { ...previous }
+        const now = Date.now()
+        for (const url of changed)
+          if (read) readAt[url] = now
+          else delete readAt[url]
+        set({ read: [...next], readAt })
         if (urls.length > 1 || explicit || !read) {
           const delta = new Set(changed)
           undoable = delta
@@ -78,12 +89,21 @@ export const useReader = create<ReaderState>()(
               for (const url of delta)
                 if (read) current.delete(url)
                 else current.add(url)
-              set({ read: [...current] })
+              const readAt = { ...get().readAt }
+              for (const url of delta)
+                if (previous[url] !== undefined) readAt[url] = previous[url]
+                else delete readAt[url]
+              set({ read: [...current], readAt })
             }
           )
         }
       }
     }),
-    { name: 'cs-resources-rss', skipHydration: true }
+    {
+      name: 'cs-resources-rss',
+      storage: storage<ReaderState>(readerPatch, 0),
+      skipHydration: true,
+      merge: (stored, current) => migrateReader({ ...current, ...(stored as Partial<ReaderState>) })
+    }
   )
 )

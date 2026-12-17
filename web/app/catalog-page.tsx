@@ -3,7 +3,8 @@ import { popularPicks, popularPicksByPrice } from '../../shared/popular'
 import { collectionCopy, schemaPage } from './seo'
 import { sourceHost } from '../../shared/source-runs'
 import { notFound, redirect } from 'next/navigation'
-import { legacyPages, pages, sections } from './catalog'
+import { facets } from '../../shared/catalog-facets'
+import { legacyPages, pages, sections, summaries } from './catalog'
 import Archive from './archive'
 
 type Props = { params: Promise<{ path: string[] }> }
@@ -68,7 +69,7 @@ export async function CatalogPage({
       }
       key={path}
       collection={collection}
-      initialRows={rows}
+      initialRows={rows.map((r) => ({ ...r, labels: facets(r, summaries.get(r.url)) }))}
       initialWindow={entry.window}
       rowCount={catalogRows.length}
       page={page}

@@ -18,6 +18,8 @@ import {
 import { Mark } from '../../mark'
 import { resourcePosts } from '../../rss/resource-posts'
 import { Related } from '../../related'
+import { dimension } from '../../../../shared/resource-facets'
+import { ResourceTools } from '../../profile/resource-tools'
 import { Shell, DetailActions, PriceBadge } from '../../library'
 import { SiteLink } from '../../navigation'
 
@@ -187,6 +189,41 @@ export default async function Detail(props: Props) {
           <DetailActions row={row} />
         </div>
         <p>{summary}</p>
+        <ResourceTools row={row} labels={resource.labels} />
+        <details className="mt-3 text-[13px] text-(--soft)">
+          <summary className="cursor-pointer py-2 hover:text-(--accent)">
+            Learning details and access
+          </summary>
+          <dl className="mt-2 mb-3 grid grid-cols-[repeat(auto-fit,minmax(min(100%,160px),1fr))] gap-4 p-4 rounded-xl border border-solid border-(--line)">
+            {[
+              'Level',
+              'Setup',
+              'Access',
+              'Format',
+              'Duration',
+              'Language',
+              'Maintenance',
+              'License',
+              'Technology'
+            ].map((group) => (
+              <div key={group}>
+                <dt>{group}</dt>
+                <dd className="text-(--slate-12) font-medium mt-1">
+                  {dimension(resource.labels, group)}
+                </dd>
+              </div>
+            ))}
+            <div>
+              <dt>Last access check</dt>
+              <dd className="text-(--slate-12) font-medium mt-1">
+                {row.accessCheck
+                  ? row.accessCheck.date + ' · ' + row.accessCheck.status
+                  : 'Unknown'}
+              </dd>
+            </div>
+          </dl>
+          Based on catalog descriptions and editorial notes. Check the provider for current terms.
+        </details>
         {metadata?.productRelated && (
           <small className="mt-2 flex items-start gap-1.5 text-[13px] leading-5 text-(--soft)">
             <Info aria-hidden="true" className="mt-[3px] size-[14px] shrink-0" />

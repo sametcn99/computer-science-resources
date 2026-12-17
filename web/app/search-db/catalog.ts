@@ -1,3 +1,4 @@
+import { validFacets, resourceQuery, queryParts } from '../../../shared/resource-facets'
 import type { Database } from 'bun:sqlite'
 import { indexedPage, pageRows } from './windows'
 import {
@@ -7,7 +8,7 @@ import {
 } from '../../../shared/runtime/catalog-order'
 import { catalogOrderId } from '../catalog'
 import { sourceRuns, sourcePage } from '../../../shared/source-runs'
-import { normalize, suggestName, limitQuery } from '../../../shared/search'
+import { normalize, suggestName, suggestTechnology, limitQuery } from '../../../shared/search'
 import { pageSize, prices, type Entry } from '../shared'
 import { database, expression, invalid, json, selected } from './common'
 
@@ -30,6 +31,8 @@ export async function catalogPage(request: Request, suggest = false) {
   const term = params.get('q')?.trim() ?? ''
   const sort = suggest ? '0' : (params.get('sort') ?? '0')
   const price = suggest ? 'all' : (params.get('price') ?? 'all')
+  const tags = params.getAll('tag')
+  if (tags.length > 16 || tags.some((tag) => !validFacets.has(tag))) return invalid()
   const requested = Number(params.get('page') ?? 1)
   if (
     (suggest && !term) ||
@@ -43,6 +46,14 @@ export async function catalogPage(request: Request, suggest = false) {
   const db = await catalogDatabase()
   if (!suggest && params.has('pick')) return selected<Entry>(db, params.get('pick')!)
   const mode = params.get('mode')
+  if (!suggest && mode === 'facets') {
+    const tags = db
+      .query<{ tag: string }, [string]>(
+        'SELECT DISTINCT t.tag FROM item_tags t JOIN membership m ON t.id=m.id WHERE m.base=?'
+      )
+      .all(base)
+    return json(tags.map(({ tag }) => tag))
+  }
   function respond(data: unknown, cache = 'bypass') {
     const response = json(data)
     response.headers.set(
@@ -55,6 +66,7 @@ export async function catalogPage(request: Request, suggest = false) {
   if (
     !suggest &&
     !term &&
+    !tags.length &&
     base === '/' &&
     price === 'all' &&
     sort === '0' &&
@@ -85,7 +97,8 @@ export async function catalogPage(request: Request, suggest = false) {
     suggest,
     !suggest && ['keys', 'runs'].includes(params.get('mode') ?? ''),
     !suggest && params.get('mode') === 'stacked',
-    ranking
+    ranking,
+    tags
   )
   if (!result) return invalid(404)
   if (result.keys && params.get('mode') === 'runs')
@@ -108,15 +121,17 @@ export function queryCatalog(
   suggest = false,
   keysOnly = false,
   stacked = false,
-  ranking?: string
+  ranking?: string,
+  tags: string[] = []
 ) {
   const collection = db
     .query<{ total: number }, [string]>('SELECT total FROM collections WHERE base=?')
     .get(base)
   if (!collection) return
-  const words = normalize(term).split(' ')
+  const intent = resourceQuery(term)
+  const words = normalize(intent.text).split(' ')
   const costs = /^https?:\/\//i.test(term) ? [] : words.filter((w) => prices.some((p) => p === w))
-  const text = costs.length ? words.filter((w) => !costs.includes(w)).join(' ') : term
+  const text = costs.length ? words.filter((w) => !costs.includes(w)).join(' ') : intent.text
   const filters: string[] = [base]
   let from = ' FROM membership m JOIN items i ON i.id=m.id'
   if (text) from += ' JOIN terms ON terms.rowid=i.id'
@@ -130,6 +145,10 @@ export function queryCatalog(
       from += ' AND i.price=?'
       filters.push(cost)
     }
+  for (const tag of new Set([...tags, ...intent.constraints])) {
+    from += ' AND i.id IN (SELECT id FROM item_tags WHERE tag=?)'
+    filters.push(tag)
+  }
   const live = ranking !== undefined && sort === '0'
   const prefix = live
     ? 'WITH ranked AS MATERIALIZED (SELECT i.id,k.key AS position FROM json_each(?) k JOIN items i ON i.url=k.value) '
@@ -143,8 +162,17 @@ export function queryCatalog(
   if (sort !== '0')
     order = ' ORDER BY i.nameOrder ' + (sort === '1' ? 'ASC' : 'DESC') + ',m.position'
   else if (text) {
-    order = ' ORDER BY (i.url=?) DESC,(i.compact=?) DESC, bm25(terms,12,4,1,8),' + position
-    orderedArgs.push(term, normalize(text).replaceAll(' ', ''))
+    const phrase = normalize(text)
+    order = ' ORDER BY (i.url=?) DESC,(i.compact=?) DESC,'
+    orderedArgs.push(term, phrase.replaceAll(' ', ''))
+    // Prefer complete words from the title and topic over incidental prefixes
+    // or body matches. Keep partial matches available after the direct hits.
+    const tokens = [...new Set(phrase.split(' '))]
+    if (tokens.length > 1 && !/^https?:\/\//i.test(term)) {
+      order += ' (i.id IN (SELECT rowid FROM terms WHERE terms MATCH ?)) DESC,'
+      orderedArgs.push('{title subject}:(' + tokens.map((t) => '"' + t + '"').join(' AND ') + ')')
+    }
+    order += ' bm25(terms,12,4,1,8),' + position
   }
   // Grouped pages already need every ordered key to find source boundaries.
   // Fetch payloads only for that window, without ranking or matching the rows again.
@@ -157,7 +185,7 @@ export function queryCatalog(
       : undefined
   const total =
     keys?.length ??
-    (suggest || (!term && price === 'all')
+    (suggest || (!term && !tags.length && price === 'all')
       ? collection.total
       : db.query<{ n: number }, string[]>('SELECT count(*) AS n' + from).get(...filters)!.n)
   const page = Math.min(requested, Math.max(1, Math.ceil(total / pageSize)))
@@ -187,10 +215,18 @@ export function queryCatalog(
       WHERE base=? AND (?='all' OR price=?) AND length(compact) BETWEEN ? AND ? ORDER BY m.position`
       )
       .all(base, price, price, length - 1, length + 1)
-    suggestion = suggestName(
-      candidates.map(({ name, compact }) => ({ row: { name }, compact })),
-      term
-    )
+    suggestion =
+      suggestTechnology(term) ??
+      suggestName(
+        candidates.map(({ name, compact }) => ({ row: { name }, compact })),
+        term
+      )
+  }
+  if (!total && term.includes(' ') && !/^https?:/i.test(term)) {
+    const parts = queryParts(term)
+    const correction = parts.map((word) => suggestTechnology(word) ?? word)
+    if (correction.some((word, i) => word !== parts[i])) suggestion = correction.join(' ')
+    else if (intent.constraints.length || costs.length) suggestion = undefined
   }
   return {
     rows,

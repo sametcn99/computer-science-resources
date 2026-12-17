@@ -4,6 +4,10 @@ title: '[AI Agent] '
 type: Bug
 labels: ['bug', 'ai agents']
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Use fictional requests and public catalog URLs. Omit chat history, personal library data, private endpoints, credentials and recovery files. For the website search interface, [report a search problem](https://github.com/sametcn99/computer-science-resources/issues/new?template=search.yml).
   - type: dropdown
     id: integration
     attributes:

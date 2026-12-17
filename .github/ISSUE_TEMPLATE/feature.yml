@@ -11,8 +11,10 @@ body:
       options:
         - Resource catalog and detail pages
         - Search, filters and ranking
-        - Navigation, bookmarks and display
-        - RSS reader
+        - Profile, collections, notes and offline reading
+        - Import, export or recovery
+        - Navigation, shortcuts and display
+        - RSS reader, Following and saved posts
         - RSS Connections and deliveries
         - Public API
         - AI agents and tools
@@ -32,6 +34,6 @@ body:
     id: proposal
     attributes:
       label: What would you like to see?
-      description: Describe how the improvement would work. A sketch or example is welcome.
+      description: Describe how the improvement would work. Use fictional examples for private library features. Include a way to verify the improvement.
     validations:
       required: true

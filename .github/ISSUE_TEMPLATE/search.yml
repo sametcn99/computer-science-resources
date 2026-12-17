@@ -1,0 +1,59 @@
+name: Report a search or filter problem
+description: Missing results, ranking, spelling, filters, comparison or saved searches.
+title: '[Search] '
+type: Bug
+labels: ['bug', 'catalog']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use a public example or a fictional query. Leave private search history, notes, library exports and shared links out of this report.
+        If one resource has incorrect pricing, availability or labels, [correct its listing](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml). For a missing publisher article, [report an RSS issue](https://github.com/sametcn99/computer-science-resources/issues/new?template=rss.yml).
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where did you search?
+      options:
+        - Global search or keyboard shortcuts
+        - All resources or a category
+        - Add resources or search within a collection
+        - Compare resources or find alternatives
+        - Pinned search or favorites
+        - Public resource search API
+        - Other search surface
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What went wrong?
+      options:
+        - No results or a missing match
+        - Incorrect match or order
+        - Spelling suggestion or retry lost a condition
+        - Filter choice, removable chip or saved query
+        - Highlight, navigation or keyboard focus
+        - Duplicate, missing or shifted result after scrolling
+        - Other search problem
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Example query and steps
+      description: Include the category, price, extra filters, sort order and stacking if relevant. Say if your query was empty.
+      placeholder: Search for SQL practice without signup, choose Browser under Setup, then remove the filter.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Actual and expected results
+      description: Name a public example that should appear or disappear and explain why. Include counts if helpful.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser or client and screen size (optional)
+      placeholder: Mobile Safari, portrait, 375 px wide

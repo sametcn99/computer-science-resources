@@ -1,4 +1,5 @@
 'use client'
+import { PostButtons } from '../profile/quick-actions'
 import { useEffect, useState } from 'react'
 import { ArrowRight, ArrowUpRight, ChartNoAxesColumn, TrendingUp } from 'lucide-react'
 import { activity, type Post } from '../../../shared/rss/posts'
@@ -94,7 +95,7 @@ export function MostRead() {
           className="flex items-center gap-3 text-[clamp(29px,3.6cqw,46px)]! leading-tight tracking-[-.045em] font-[640]"
         >
           <TrendingUp aria-hidden="true" className="size-[.95em]! text-(--accent)" />
-          Most Read
+          Most Opened
         </h2>
         <fieldset
           aria-label="Most read period"
@@ -175,8 +176,9 @@ export function MostRead() {
                     Publisher excerpt · {lead.summary}
                   </p>
                 )}
-                <div className="mt-auto pt-6">
+                <div className="mt-auto pt-6 flex gap-2 items-center">
                   <ArticleDetails post={lead} />
+                  <PostButtons post={lead} />
                 </div>
               </li>
               {others.map((post, i) => (
@@ -194,6 +196,7 @@ export function MostRead() {
                     <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[12px] text-(--soft) items-center">
                       <span className="wrap-anywhere">{post.source.name}</span>
                       <Opens post={post} />
+                      <PostButtons post={post} />
                     </div>
                   </div>
                   <div className="col-start-2 @min-[510px]:col-start-3 justify-self-start">

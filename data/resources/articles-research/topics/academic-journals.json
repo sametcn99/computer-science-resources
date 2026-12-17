@@ -30,7 +30,11 @@
       "addedBy": "csbuddy",
       "description": "Read articles from the Information Processing Society of Japan's English-language journal.",
       "summary": "Browse J-STAGE volumes for research on software, networks, computation and information systems. Records provide abstracts and accessible article text, making them useful for following research outside the most widely indexed venues.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Informatica – An International Journal of Computing and Informatics",
@@ -624,7 +628,11 @@
       "addedBy": "csbuddy",
       "description": "Read the archived interactive journal of machine learning research and explanations.",
       "summary": "Distill published peer-reviewed articles whose graphics and interactive figures explain concepts such as optimization and model behavior. Its archive remains available even though regular publication has ended.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Journal of Internet and Software Engineering",
@@ -979,12 +987,16 @@
     },
     {
       "name": "Journal of Computing and Information Technology",
-      "url": "https://cit.fer.hr/index.php/CIT/index",
+      "url": "https://ojs.srce.hr/cit",
       "addedAt": "2026-12-10T00:35:38Z",
       "addedBy": "csbuddy",
       "description": "Open-access papers on software engineering and computer engineering.",
       "summary": "Journal of Computing and Information Technology publishes open research on software engineering and computer engineering. The collection also covers information systems and information technology, with full papers and citations available through its article pages.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "IJAIN (International Journal of Advances in Intelligent Informatics)",
@@ -1308,15 +1320,6 @@
       "addedBy": "csbuddy",
       "description": "Open-access papers on autonomous medical devices and systems and interactive intelligent systems.",
       "summary": "Artificial Intelligence and Autonomous Systems collects full-text research on autonomous medical devices and systems and interactive intelligent systems. Related coverage includes autonomous robotics and control and artificial intelligence. Individual records link to the complete article.",
-      "price": "free"
-    },
-    {
-      "name": "Inspiration",
-      "url": "https://ojs.unitama.ac.id/index.php/inspiration",
-      "addedAt": "2026-12-10T00:35:38Z",
-      "addedBy": "csbuddy",
-      "description": "Open-access papers on human computer interaction and artificial intelligence.",
-      "summary": "Inspiration publishes open research on human computer interaction and artificial intelligence. The collection also covers software engineering and internet of things, with full papers and citations available through its article pages.",
       "price": "free"
     },
     {
@@ -1722,7 +1725,11 @@
       "addedBy": "csbuddy",
       "description": "Open-access papers on telecommunications engineering and electronics engineering.",
       "summary": "Jurnal ELTIKOM: Jurnal Teknik Elektro, Teknologi Informasi dan Komputer provides open research articles in computing and related methods. Use the archive to find additional work on electrical engineering and information technology and follow references to earlier research.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "unconfirmed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Robotica & Management",
@@ -2172,7 +2179,11 @@
       "addedBy": "csbuddy",
       "description": "Open computational linguistics papers at the ACL Anthology.",
       "summary": "The ACL Anthology's TACL collection indexes the journal's articles by volume and makes individual papers freely readable. It covers language modeling, machine translation, evaluation and other computational approaches to language.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SIGMOD Record",
@@ -3296,7 +3307,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Read open research on computer and information processing systems in Finnish Journal of eHealth and eWelfare.",
-      "summary": "Finnish Journal of eHealth and eWelfare is an open-access source of written research on computer and information processing systems. Topics listed by the journal include medical informatics and nursing informatics. Open an article record to check the methods, evidence and references behind its results.",
+      "summary": "Finnish Journal of eHealth and eWelfare is an open-access source of written research on computer and information processing systems. Topics listed by the journal include medical informatics and nursing informatics.",
       "price": "free"
     },
     {
@@ -3305,7 +3316,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Read open research on computer vision, image processing and visual computing in ELCVIA Electronic Letters on Computer Vision and Image Analysis.",
-      "summary": "ELCVIA Electronic Letters on Computer Vision and Image Analysis is an open-access source of written research on computer vision, image processing and visual computing. Topics listed by the journal include artificial intelligence. Open an article record to check the methods, evidence and references behind its results.",
+      "summary": "ELCVIA Electronic Letters on Computer Vision and Image Analysis is an open-access source of written research on computer vision, image processing and visual computing. Topics listed by the journal include artificial intelligence.",
       "price": "free"
     },
     {
@@ -3314,7 +3325,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Read open research on software systems and the methods used to design, verify and maintain them in Teknika.",
-      "summary": "Teknika is an open-access source of written research on software systems and the methods used to design, verify and maintain them. Topics listed by the journal include information technology and computer science. Open an article record to check the methods, evidence and references behind its results.",
+      "summary": "Teknika is an open-access source of written research on software systems and the methods used to design, verify and maintain them. Topics listed by the journal include information technology and computer science.",
       "price": "free"
     },
     {
@@ -3323,7 +3334,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Read open research on computer-controlled systems, automation and computational control in Archives of Control Sciences.",
-      "summary": "Archives of Control Sciences is an open-access source of written research on computer-controlled systems, automation and computational control. Topics listed by the journal include information technology. Open an article record to check the methods, evidence and references behind its results.",
+      "summary": "Archives of Control Sciences is an open-access source of written research on computer-controlled systems, automation and computational control. Topics listed by the journal include information technology.",
       "price": "free"
     },
     {
@@ -3332,7 +3343,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Read open research on the design and analysis of computational and numerical methods in Enumerative Combinatorics and Applications.",
-      "summary": "Enumerative Combinatorics and Applications is an open-access source of written research on the design and analysis of computational and numerical methods. Topics listed by the journal include combinatorics and enumerative combinatorics. Open an article record to check the methods, evidence and references behind its results.",
+      "summary": "Enumerative Combinatorics and Applications is an open-access source of written research on the design and analysis of computational and numerical methods. Topics listed by the journal include combinatorics and enumerative combinatorics.",
       "price": "free"
     },
     {
@@ -3341,7 +3352,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Read open research on computer and information processing systems in Sukkur IBA Journal of Computing and Mathematical Sciences.",
-      "summary": "Sukkur IBA Journal of Computing and Mathematical Sciences is an open-access source of written research on computer and information processing systems. Browse the issue or volume links to find papers and compare related results. Open an article record to check the methods, evidence and references behind its results.",
+      "summary": "Sukkur IBA Journal of Computing and Mathematical Sciences is an open-access source of written research on computer and information processing systems. Browse the issue or volume links to find papers and compare related results.",
       "price": "free"
     },
     {
@@ -3350,7 +3361,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Read open research on software systems and the methods used to design, verify and maintain them in Jurnal Masyarakat Informatika.",
-      "summary": "Jurnal Masyarakat Informatika is an open-access source of written research on software systems and the methods used to design, verify and maintain them. Topics listed by the journal include computer science and information systems. Open an article record to check the methods, evidence and references behind its results.",
+      "summary": "Jurnal Masyarakat Informatika is an open-access source of written research on software systems and the methods used to design, verify and maintain them. Topics listed by the journal include computer science and information systems.",
       "price": "free"
     },
     {
@@ -3359,7 +3370,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Read open research on software systems and the methods used to design, verify and maintain them in Studia Universitatis Babes-Bolyai: Series Informatica.",
-      "summary": "Studia Universitatis Babes-Bolyai: Series Informatica is an open-access source of written research on software systems and the methods used to design, verify and maintain them. Topics listed by the journal include software engineering and artificial intelligence. Open an article record to check the methods, evidence and references behind its results.",
+      "summary": "Studia Universitatis Babes-Bolyai: Series Informatica is an open-access source of written research on software systems and the methods used to design, verify and maintain them. Topics listed by the journal include software engineering and artificial intelligence.",
       "price": "free"
     },
     {
@@ -3368,7 +3379,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Read open research on information organization, data-processing methods and their evaluation in International Journal of Computer Engineering and Data Science.",
-      "summary": "International Journal of Computer Engineering and Data Science is an open-access source of written research on information organization, data-processing methods and their evaluation. Topics listed by the journal include artificial intelligence and data science. Open an article record to check the methods, evidence and references behind its results.",
+      "summary": "International Journal of Computer Engineering and Data Science is an open-access source of written research on information organization, data-processing methods and their evaluation. Topics listed by the journal include artificial intelligence and data science.",
       "price": "free"
     },
     {
@@ -3377,7 +3388,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Read open research on methods in quantum information processing and quantum computation in Chaos Theory and Applications.",
-      "summary": "Chaos Theory and Applications is an open-access source of written research on methods in quantum information processing and quantum computation. Topics listed by the journal include computer science. Open an article record to check the methods, evidence and references behind its results.",
+      "summary": "Chaos Theory and Applications is an open-access source of written research on methods in quantum information processing and quantum computation. Topics listed by the journal include computer science.",
       "price": "free"
     },
     {
@@ -3386,7 +3397,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Read open research on computer and information processing systems in Informática y Sistemas.",
-      "summary": "Informática y Sistemas is an open-access source of written research on computer and information processing systems. Topics listed by the journal include computer science and information science. Open an article record to check the methods, evidence and references behind its results.",
+      "summary": "Informática y Sistemas is an open-access source of written research on computer and information processing systems. Topics listed by the journal include computer science and information science.",
       "price": "free"
     },
     {
@@ -3395,7 +3406,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Read open research on computer and information processing systems in CHIPSET.",
-      "summary": "CHIPSET is an open-access source of written research on computer and information processing systems. Topics listed by the journal include mobile computing and cloud computing. Open an article record to check the methods, evidence and references behind its results.",
+      "summary": "CHIPSET is an open-access source of written research on computer and information processing systems. Topics listed by the journal include mobile computing and cloud computing.",
       "price": "free"
     },
     {
@@ -3404,7 +3415,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Read open research on computer and information processing systems in Problems of Information Society.",
-      "summary": "Problems of Information Society is an open-access source of written research on computer and information processing systems. Topics listed by the journal include information science and computer science. Open an article record to check the methods, evidence and references behind its results.",
+      "summary": "Problems of Information Society is an open-access source of written research on computer and information processing systems. Topics listed by the journal include information science and computer science.",
       "price": "free"
     },
     {
@@ -3413,7 +3424,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Read open research on AI methods, statistical learning and the assessment of models in Technology and Regulation.",
-      "summary": "Technology and Regulation is an open-access source of written research on AI methods, statistical learning and the assessment of models. Topics listed by the journal include information technology and artificial intelligence. Open an article record to check the methods, evidence and references behind its results.",
+      "summary": "Technology and Regulation is an open-access source of written research on AI methods, statistical learning and the assessment of models. Topics listed by the journal include information technology and artificial intelligence.",
       "price": "free"
     },
     {
@@ -3422,7 +3433,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Read open research on computer and information processing systems in TIERS Information Technology Journal.",
-      "summary": "TIERS Information Technology Journal is an open-access source of written research on computer and information processing systems. Topics listed by the journal include information systems and artificial intelligence. Open an article record to check the methods, evidence and references behind its results.",
+      "summary": "TIERS Information Technology Journal is an open-access source of written research on computer and information processing systems. Topics listed by the journal include information systems and artificial intelligence.",
       "price": "free"
     },
     {
@@ -3431,7 +3442,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Read open research on computer and information processing systems in Journal of China Computer-Assisted Language Learning.",
-      "summary": "Journal of China Computer-Assisted Language Learning is an open-access source of written research on computer and information processing systems. Topics listed by the journal include computer-assisted language learning. Open an article record to check the methods, evidence and references behind its results.",
+      "summary": "Journal of China Computer-Assisted Language Learning is an open-access source of written research on computer and information processing systems. Topics listed by the journal include computer-assisted language learning.",
       "price": "free"
     },
     {
@@ -3440,7 +3451,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Read open research on AI methods, statistical learning and the assessment of models in Journal of Artificial Intelligence in Architecture.",
-      "summary": "Journal of Artificial Intelligence in Architecture is an open-access source of written research on AI methods, statistical learning and the assessment of models. Browse the issue or volume links to find papers and compare related results. Open an article record to check the methods, evidence and references behind its results.",
+      "summary": "Journal of Artificial Intelligence in Architecture is an open-access source of written research on AI methods, statistical learning and the assessment of models. Browse the issue or volume links to find papers and compare related results.",
       "price": "free"
     },
     {
@@ -3449,7 +3460,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Read open research on information organization, data-processing methods and their evaluation in Journal of Information Management and Practices.",
-      "summary": "Journal of Information Management and Practices is an open-access source of written research on information organization, data-processing methods and their evaluation. Topics listed by the journal include data science. Open an article record to check the methods, evidence and references behind its results.",
+      "summary": "Journal of Information Management and Practices is an open-access source of written research on information organization, data-processing methods and their evaluation. Topics listed by the journal include data science.",
       "price": "free"
     },
     {
@@ -3458,7 +3469,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Read open research on the design and analysis of computational and numerical methods in The American Journal of Combinatorics.",
-      "summary": "The American Journal of Combinatorics is an open-access source of written research on the design and analysis of computational and numerical methods. Topics listed by the journal include combinatorics. Open an article record to check the methods, evidence and references behind its results.",
+      "summary": "The American Journal of Combinatorics is an open-access source of written research on the design and analysis of computational and numerical methods. Topics listed by the journal include combinatorics.",
       "price": "free"
     },
     {
@@ -3467,7 +3478,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Read open research on computer and information processing systems in Journal of Electrical Engineering and Computer Sciences.",
-      "summary": "Journal of Electrical Engineering and Computer Sciences is an open-access source of written research on computer and information processing systems. Topics listed by the journal include computer sciences. Open an article record to check the methods, evidence and references behind its results.",
+      "summary": "Journal of Electrical Engineering and Computer Sciences is an open-access source of written research on computer and information processing systems. Topics listed by the journal include computer sciences.",
       "price": "free"
     },
     {
@@ -3476,7 +3487,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Read open research on computer and information processing systems in Transactions on Computational Modeling and Intelligent Systems.",
-      "summary": "Transactions on Computational Modeling and Intelligent Systems is an open-access source of written research on computer and information processing systems. Topics listed by the journal include artificial intelligence. Open an article record to check the methods, evidence and references behind its results.",
+      "summary": "Transactions on Computational Modeling and Intelligent Systems is an open-access source of written research on computer and information processing systems. Topics listed by the journal include artificial intelligence.",
       "price": "free"
     },
     {
@@ -3603,7 +3614,11 @@
       "addedBy": "csbuddy",
       "description": "Read peer-reviewed work on algorithms, software engineering and applied computer science.",
       "summary": "The Brazilian Computer Society publishes research in English across computing disciplines. Use the archive to compare theoretical results with empirical software studies.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Journal of Information and Data Management",

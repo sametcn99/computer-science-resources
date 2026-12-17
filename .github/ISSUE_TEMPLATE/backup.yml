@@ -1,0 +1,75 @@
+name: Report a backup or recovery problem
+description: JSON v1–v4, OPML, Markdown, local versions, failed imports and recovery in this browser.
+title: '[Backup] '
+type: Bug
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not upload a backup, damaged records, OPML, private URLs, keys or browser storage.** Describe the problem using fictional examples and counts. Keep original files and site data intact. Avoid repeated restores while investigating.
+        Read [Export a local library](https://github.com/sametcn99/computer-science-resources/blob/main/docs/reader.md#export-a-local-library). Connection credentials have separate recovery files. For confidential reports use [private reporting](https://github.com/sametcn99/computer-science-resources/security/advisories/new).
+  - type: dropdown
+    id: operation
+    attributes:
+      label: Which operation was affected?
+      options:
+        - Export library or save a local version
+        - Preview or cancel an import
+        - Confirm import or merge bookmarks
+        - Download, restore or delete a local version
+        - Recover unreadable browser records
+        - Import or export publisher subscriptions
+        - Export bookmarks or a collection as Markdown
+        - Other transfer
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: Which format did you use?
+      description: Read the version from the filename or preview if available. You can choose Unsure.
+      options:
+        - JSON v4
+        - JSON v3
+        - JSON v2
+        - JSON v1 bookmarks
+        - OPML
+        - Markdown
+        - Local versions or damaged records
+        - Unsure
+    validations:
+      required: true
+  - type: dropdown
+    id: state
+    attributes:
+      label: How was the library before this action?
+      options:
+        - Readable
+        - Empty or new browser
+        - Unreadable or partially missing
+        - Storage blocked, unavailable or full
+        - Unsure
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do?
+      description: Mention the screen and whether you confirmed the preview. Do not repeat an action that could replace data.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What changed or failed?
+      description: Include a redacted error message, affected field names and expected counts. Omit real values and attachments.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser versions and operating system
+      description: Mention the source and destination browsers if different, private mode and storage restrictions.
+    validations:
+      required: true

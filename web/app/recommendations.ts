@@ -1,3 +1,4 @@
+import { facets } from '../../shared/catalog-facets'
 import { all, categories, summaries } from './catalog'
 import type { Entry } from './shared'
 
@@ -50,6 +51,7 @@ const profiles = all.map((row) => {
   return {
     row,
     summary: summaries.get(row.url) ?? row.description,
+    labels: facets(row, summaries.get(row.url)),
     words,
     topics: memberships.get(row.url)!,
     host: new URL(row.url).hostname.replace(/^www\./, '')
@@ -99,7 +101,28 @@ export function similarResources(source: (typeof profiles)[number], limit = 6) {
       (sameTopic ? 12 : sameCategory ? 4 : 0) +
       overlap +
       Math.min(3, Math.max(0, sharedTopics - 1)) * 3 +
-      (source.row.price === other.row.price ? 1 : 0)
+      (source.row.price === other.row.price ? 1 : 0) +
+      (sameTopic
+        ? Math.min(
+            5,
+            other.labels.filter(
+              (tag) =>
+                source.labels.includes(tag) &&
+                [
+                  'Browser',
+                  'Local',
+                  'No account',
+                  'Interactive',
+                  'Practice',
+                  'Course',
+                  'Beginner',
+                  'Advanced',
+                  'Video',
+                  'Mock interview'
+                ].includes(tag)
+            ).length
+          )
+        : 0)
     candidates.push({ other, score })
   }
   candidates.sort(
@@ -110,7 +133,7 @@ export function similarResources(source: (typeof profiles)[number], limit = 6) {
   for (const { other } of candidates) {
     if (hosts.has(other.host)) continue
     hosts.add(other.host)
-    rows.push(other.row)
+    rows.push({ ...other.row, labels: other.labels })
     if (rows.length === Math.max(13, limit)) break
   }
   if (related.size >= 128) related.delete(related.keys().next().value!)

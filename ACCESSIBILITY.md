@@ -53,3 +53,9 @@ Interactive search, copying, saved resources and view preferences require JavaSc
 [Report an accessibility problem](https://github.com/sametcn99/computer-science-resources/issues/new?template=accessibility.yml). Tell us which page you were using, what you tried to do and what got in the way. Browser and assistive technology details are optional. A text description is enough.
 
 GitHub issues are public. Omit sensitive information. If you cannot use the issue form, [email the maintainer](mailto:sametcn99@gmail.com?subject=CSBuddy%20accessibility).
+
+## My profile
+
+Open Profile from the sidebar or the mobile navigation drawer. Use the Profile sections links to switch between the overview, favorites, saved posts, followed publishers and collections. Follow and bookmark controls announce their pressed state. Settings includes labeled layout and scrolling controls. Review the import summary before confirming a restore. Import status changes are announced. The preview focuses **Cancel**. The **Organize** dialog supports keyboard selection, named collection creation and note editing. Escape closes the dialog. Use the labeled up and down buttons to reorder items without dragging.
+
+Use Ctrl or Command + K to focus search. Outside text fields and dialogs, Alt + Down and Alt + Up focus adjacent mounted results. With a result focused, use Alt + S to toggle the bookmark, Alt + O to organize it and Alt + M to toggle an RSS read mark. The corresponding buttons remain available when a browser or operating system reserves a key combination.

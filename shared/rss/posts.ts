@@ -39,3 +39,12 @@ export function activity(post: Pick<Post, 'opens' | 'shares' | 'saves'>) {
     })
     .join(' · ')
 }
+
+// Keep reader-only excerpts out of exports and delivery queues.
+export function redistribute<T extends Post>(post: T): T {
+  if (!post.webOnly || post.kind === 'resource') return post
+  const copy = { ...post }
+  copy.summary = ''
+  delete copy.webOnly
+  return copy
+}

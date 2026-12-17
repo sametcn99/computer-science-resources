@@ -62,3 +62,51 @@ export function suggestName(index: { compact: string; row: { name: string } }[],
 export const ftsSchema = `CREATE VIRTUAL TABLE IF NOT EXISTS terms USING fts5(
   title, subject, body, compact, tokenize="unicode61 tokenchars '+#'", prefix='2 3'
 );`
+
+const technologies = [
+  'PostgreSQL',
+  'MySQL',
+  'SQLite',
+  'JavaScript',
+  'TypeScript',
+  'Kubernetes',
+  'Docker',
+  'Python',
+  'React',
+  'Angular',
+  'Terraform',
+  'Redis',
+  'MongoDB',
+  'GraphQL',
+  'Golang',
+  'Rust',
+  'Linux',
+  'Django',
+  'Next.js',
+  'Tailwind',
+  'Spring Boot',
+  'practice',
+  'beginner',
+  'intermediate',
+  'advanced',
+  'algorithm',
+  'programming',
+  'tutorial',
+  'database',
+  'exercises',
+  'interview',
+  'challenges',
+  'development',
+  'security',
+  'machine learning',
+  'project',
+  'documentation',
+  'browser',
+  'frontend',
+  'backend'
+].map((name) => ({ compact: normalize(name).replaceAll(' ', ''), row: { name } }))
+export function suggestTechnology(query: string) {
+  const value = normalize(query).replaceAll(' ', '')
+  if (technologies.some((item) => item.compact === value)) return
+  return suggestName(technologies, query)
+}

@@ -48,7 +48,7 @@ export function proxy(request: NextRequest) {
   }
   const legacyArchive =
     url.pathname === '/' &&
-    ['q', 'price', 'saved', 'sort', 'page'].some((key) => url.searchParams.has(key))
+    ['q', 'price', 'saved', 'tag', 'sort', 'page'].some((key) => url.searchParams.has(key))
   if (legacyArchive) url.pathname = '/resources'
   // Older unfiltered links used a query even when a numbered document exists.
   const page = url.searchParams.get('page')
@@ -57,7 +57,7 @@ export function proxy(request: NextRequest) {
     /^[1-9]\d{0,5}$/.test(page) &&
     !url.pathname.startsWith('/resource/') &&
     !/\/page\/\d+$/.test(url.pathname) &&
-    !['q', 'price', 'saved', 'sort'].some((key) => url.searchParams.has(key))
+    !['q', 'price', 'saved', 'tag', 'sort'].some((key) => url.searchParams.has(key))
   ) {
     url.searchParams.delete('page')
     if (page !== '1')
@@ -71,6 +71,7 @@ export function proxy(request: NextRequest) {
     if (url.pathname === '/resources' || url.pathname.startsWith('/resources/')) {
       const params = url.searchParams
       const personal =
+        params.has('tag') ||
         !!params.get('q')?.trim() ||
         (params.get('saved') === '1' && /^\/resources(?:\/page\/\d+)?$/.test(url.pathname))
       if (personal || ['1', '2', '3'].includes(params.get('sort') ?? '') || params.get('price')) {

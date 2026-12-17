@@ -1,3 +1,4 @@
+import facts from '../data/catalog-settings/resource-facts.json'
 import reading from '../data/catalog-settings/reading.json'
 import priority from '../data/catalog-settings/editorial-priority.json'
 import moved from '../data/resource-moves.json'
@@ -8,12 +9,19 @@ import { readRules, validateSources } from '../data/rss-config'
 import { topicLabel } from '../shared/rss/posts'
 import { resourceTimestamp } from '../shared/resources'
 import { readCatalog } from '../data/catalog'
-import { editorialWarnings, validateFile, validateSummaries } from './catalog-validation'
+import {
+  editorialWarnings,
+  validateFacts,
+  validateFile,
+  validateMoves,
+  validateSummaries
+} from './catalog-validation'
 
 const categories = await readCatalog(validateFile)
 const topics = categories.flatMap((c) => c.subcategories)
 const entries = topics.flatMap((t) => t.resources)
 const summaries = validateSummaries(entries)
+validateFacts(facts, new Map(entries.map(({ url, accessCheck }) => [url, accessCheck])))
 for (const [url, articles] of Object.entries(reading)) {
   if (!summaries.has(url) || !articles.length) throw Error('Unknown reading source ' + url)
   const seen = new Set<string>()
@@ -37,7 +45,7 @@ if (warnings.repeated.length || warnings.claims.length)
   console.warn(
     'Editorial review recommended for',
     warnings.repeated.length,
-    'repeated endings and',
+    'repeated sentences and',
     warnings.claims.length,
     'URLs with time-sensitive or comparative claims. Use --review to export candidates.'
   )
@@ -76,15 +84,7 @@ console.log(
   `Validated ${categories.length} categories, ${topics.length} topics and ${entries.length} entries (${summaries.size} distinct URLs).`
 )
 
-if (
-  new Set(moved.map((row) => row.previous)).size !== moved.length ||
-  new Set(moved.map((row) => row.fromSlug)).size !== moved.length
-)
-  throw Error('Duplicate resource redirect')
-for (const { previous, current } of moved) {
-  if (summaries.has(previous) || !summaries.has(current))
-    throw Error('Invalid resource move ' + previous)
-}
+validateMoves(moved, summaries)
 for (const { entry } of await Bun.file('data/paused.json').json()) {
   resourceTimestamp(entry)
   if (summaries.has(entry.url)) throw Error('Paused resource still active ' + entry.url)

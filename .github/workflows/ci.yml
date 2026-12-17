@@ -45,6 +45,11 @@ jobs:
       - name: Validate JSON schema
         run: bun run validate
 
+      - name: Verify issue forms and application links
+        run: bun run check:forms
+      - name: Verify profile schemas, backup compatibility and recovery
+        run: bun run check:profile
+
       - name: Verify resource search and ranking
         run: bun run check:search && bun run check:ranking
 
@@ -99,6 +104,7 @@ jobs:
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           curl --retry 12 --retry-connrefused --retry-delay 1 --fail --silent --output /dev/null http://127.0.0.1:3000/robots.txt
+          bun run check:profile-ui
           bun run check:preview-ui
           bun run check:site
           bun run check:pagination

@@ -54,7 +54,7 @@ export function createNotifications() {
   return { notify, copyText, dismiss, store, clear: () => store.setState({ items: [] }) }
 }
 const globalNotices = createNotifications()
-export const { notify, copyText } = globalNotices
+export const { notify, copyText, clear: clearNotices } = globalNotices
 
 export function Notifications({
   channel = globalNotices

@@ -67,7 +67,11 @@
       "addedBy": "csbuddy",
       "description": "Open-source security training platform.",
       "summary": "OWASP Security Shepherd is an open-source platform for learning web and mobile application security through lessons and challenges based on common risk areas. Instructors can use it for classroom activities or capture-the-flag exercises, while learners practice in a contained environment. It is designed for varied skill levels and security awareness training.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Metasploitable",
@@ -93,7 +97,7 @@
       "addedAt": "2026-05-16T21:47:34Z",
       "addedBy": "csbuddy",
       "description": "Various hacking challenges platform.",
-      "summary": "WeChall helps learners discover and track challenges across a network of security and problem-solving sites. Its directory links to participating platforms, forums, and rankings, letting users find exercises in different areas and compare progress. It is best used as a challenge index for learners already exploring ethical security training.",
+      "summary": "WeChall helps learners discover and track challenges across a network of security and problem-solving sites. Its directory links to participating platforms, forums, and rankings, letting users find exercises in different areas and compare progress. Use the directory to compare which subjects the participating training sites cover.",
       "price": "free"
     },
     {
@@ -184,7 +188,11 @@
       "addedBy": "csbuddy",
       "description": "Open-source collection of pre-built vulnerable Docker environments for security practice.",
       "summary": "Vulhub is an open-source collection of pre-built vulnerable environments that use Docker Compose for security education. Learners can study known software weaknesses in reproducible, isolated labs and observe how vulnerable configurations behave. It is intended for researchers and practitioners with container experience who need authorized environments for analysis and defensive learning.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Metasploitable3",
@@ -247,7 +255,11 @@
       "addedBy": "csbuddy",
       "description": "Open-source encyclopedia of cybersecurity covering offensive and defensive topics.",
       "summary": "The Cyberclopaedia is an open-source encyclopedia organizing cybersecurity knowledge across offensive and defensive topics. Learners can browse concise reference material and follow links to develop understanding of security concepts and terminology. It is useful as a supplementary reference for students and practitioners, rather than a sequenced hands-on curriculum.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Bugcrowd",
@@ -278,11 +290,11 @@
     },
     {
       "name": "Phrack Magazine",
-      "url": "http://www.phrack.org/",
+      "url": "https://phrack.org/",
       "addedAt": "2026-06-18T16:22:28Z",
       "addedBy": "csbuddy",
       "description": "Ezine written by and for hackers covering advanced security research and exploitation.",
-      "summary": "Phrack is a long-running technical journal and cultural publication covering computer security and hacker research. Readers explore articles on systems, networking, reverse engineering, and security ideas, with content reflecting the period in which each piece was written. It is best suited to technically experienced readers using material for research and education.",
+      "summary": "Phrack is a long-running technical journal and cultural publication covering computer security and hacker research. Readers explore articles on systems, networking, reverse engineering, and security ideas, with content reflecting the period in which each piece was written. Use the issue date to put each technical result in the context of the systems available at the time.",
       "price": "free"
     },
     {
@@ -305,12 +317,16 @@
     },
     {
       "name": "Offensive Security",
-      "url": "https://www.offensive-security.com/",
+      "url": "https://www.offsec.com/",
       "addedAt": "2026-06-18T16:22:28Z",
       "addedBy": "csbuddy",
-      "description": "Industry-leading penetration testing training and certifications like OSCP.",
+      "description": "Explore OffSec’s professional security courses, labs and certification programs.",
       "summary": "OffSec provides professional cybersecurity courses, hands-on labs, and certifications across penetration testing and related security areas. Learners combine study with practical assessments in controlled environments to develop job-relevant skills. Its programs are aimed at aspiring and working security professionals, with prerequisites and access dependent on the selected course.",
-      "price": "paid"
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "INE Security",
@@ -319,7 +335,11 @@
       "addedBy": "csbuddy",
       "description": "Hands-on technical training platform offering cybersecurity courses and certifications.",
       "summary": "INE delivers training and hands-on labs in networking, cybersecurity, cloud, and data science, with paths aligned to professional certifications. Learners can study course material and practice technical procedures in lab environments. It is aimed at IT practitioners and certification candidates building specialized skills in infrastructure and security.",
-      "price": "freemium"
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Intigriti",
@@ -373,7 +393,11 @@
       "addedBy": "csbuddy",
       "description": "Practice auditing security settings for a Kubernetes cluster.",
       "summary": "Use Kubernetes Security Checklist to practice auditing security settings for a Kubernetes cluster. Use the checklist on a test cluster to review access, workload isolation and configuration, then track what needs strengthening.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "NCSC Netherlands Cyber Incident Exercises",
@@ -461,17 +485,21 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/query-data-sentinel/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Query, visualize, and monitor data in Microsoft Sentinel.",
-      "summary": "Microsoft Learn – Query, visualize, and monitor data in Microsoft Sentinel is a 48-minute intermediate module. Apply the lesson to query and visualize data with Microsoft Sentinel Workbooks in the guided exercise.",
-      "price": "freemium"
+      "description": "Query, visualize, and monitor data in Microsoft Sentinel — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Query, visualize, and monitor data in Microsoft Sentinel” covers “Monitor and visualize data” and includes the exercise “Query and visualize data with Microsoft Sentinel Workbooks”. The exercise requires Microsoft Sentinel in an Azure subscription.",
+      "price": "freemium",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Microsoft Learn – Configure and manage threat protection by using Microsoft Defender for Cloud",
       "url": "https://learn.microsoft.com/en-us/training/modules/microsoft-defender-cloud-threat-protection/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Configure and manage threat protection by using Microsoft Defender for Cloud.",
-      "summary": "Microsoft Learn – Configure and manage threat protection by using Microsoft Defender for Cloud is a 200-minute intermediate module. Study its steps, then use the exercise to log Analytics workspace and attempt the knowledge check.",
+      "description": "Configure and manage threat protection by using Microsoft Defender for Cloud — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Configure and manage threat protection by using Microsoft Defender for Cloud” covers “Enable workload protection services in Microsoft Defender for Cloud” and includes the exercise “Configuring Microsoft Defender for Cloud for Enhanced Protection”.",
       "price": "freemium"
     },
     {
@@ -479,17 +507,21 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/configure-siem-security-operations-using-microsoft-sentinel/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Configure SIEM security operations using Microsoft Sentinel.",
-      "summary": "Microsoft Learn – Configure SIEM security operations using Microsoft Sentinel is a 90-minute intermediate module. Apply the lesson to configure SIEM operations using Microsoft Sentinel in the guided exercise.",
-      "price": "freemium"
+      "description": "Configure SIEM security operations using Microsoft Sentinel — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Configure SIEM security operations using Microsoft Sentinel” includes the units “Configure SIEM operations using Microsoft Sentinel” and “Install Microsoft Sentinel Content Hub solutions and data connectors”. Azure subscription required for practice. Usage charges may apply.",
+      "price": "freemium",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Microsoft Learn – Set up Microsoft Defender for Cloud",
       "url": "https://learn.microsoft.com/en-us/training/modules/set-up-microsoft-defender-cloud/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Set up Microsoft Defender for Cloud.",
-      "summary": "Microsoft Learn – Set up Microsoft Defender for Cloud is a 248-minute intermediate module. Study its steps, then use the exercise to enable Defender for Cloud on your Azure subscription and attempt the knowledge check.",
+      "description": "Set up Microsoft Defender for Cloud — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Set up Microsoft Defender for Cloud” covers “Implement Microsoft Defender for Cloud” and includes the exercise “Enable Defender for Cloud on your Azure subscription”.",
       "price": "freemium"
     },
     {
@@ -497,9 +529,13 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/analyze-data-in-sentinel/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Threat detection with Microsoft Sentinel analytics.",
-      "summary": "Microsoft Learn – Threat detection with Microsoft Sentinel analytics is a 70-minute intermediate module. Apply the lesson to detect threats with Microsoft Sentinel analytics in the guided exercise.",
-      "price": "freemium"
+      "description": "Threat detection with Microsoft Sentinel analytics — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Threat detection with Microsoft Sentinel analytics” covers “What is Microsoft Sentinel Analytics?” and includes the exercise “Detect threats with Microsoft Sentinel analytics”. The exercise requires Microsoft Sentinel in an Azure subscription.",
+      "price": "freemium",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Introductory Defensive Log Analysis Labs",
@@ -727,60 +763,6 @@
       "price": "free"
     },
     {
-      "name": "Automation and orchestration",
-      "url": "https://www.splunk.com/en_us/solutions/automate-and-orchestrate-the-soc.html",
-      "addedAt": "2026-12-10T05:33:03Z",
-      "addedBy": "csbuddy",
-      "description": "Work through Automation and orchestration with defensive security instruction and exercises.",
-      "summary": "Work through Automation and orchestration with defensive security instruction and exercises. Sections include See Splunk Cloud Platform in action, Explore Splunk Enterprise Security, Explore Infrastructure Monitoring.",
-      "price": "free"
-    },
-    {
-      "name": "Security monitoring",
-      "url": "https://www.splunk.com/en_us/solutions/security-monitoring.html",
-      "addedAt": "2026-12-10T05:33:03Z",
-      "addedBy": "csbuddy",
-      "description": "Work through Security monitoring with defensive security instruction and exercises.",
-      "summary": "Work through Security monitoring with defensive security instruction and exercises. Sections include See Splunk Cloud Platform in action, Explore Splunk Enterprise Security, Explore Infrastructure Monitoring.",
-      "price": "free"
-    },
-    {
-      "name": "Optimize cloud monitoring",
-      "url": "https://www.splunk.com/en_us/solutions/extend-visibility-to-the-cloud.html",
-      "addedAt": "2026-12-10T05:33:03Z",
-      "addedBy": "csbuddy",
-      "description": "Work through Optimize cloud monitoring with defensive security instruction and exercises.",
-      "summary": "Work through Optimize cloud monitoring with defensive security instruction and exercises. Sections include See Splunk Cloud Platform in action, Explore Splunk Enterprise Security, Explore Infrastructure Monitoring.",
-      "price": "free"
-    },
-    {
-      "name": "Infrastructure Monitoring Guided Product Tour",
-      "url": "https://www.splunk.com/en_us/form/infrastructure-monitoring-tour.html",
-      "addedAt": "2026-12-10T05:33:03Z",
-      "addedBy": "csbuddy",
-      "description": "Work through Infrastructure Monitoring Guided Product Tour with defensive security instruction and exercises.",
-      "summary": "Work through Infrastructure Monitoring Guided Product Tour with defensive security instruction and exercises. Sections include See Splunk Cloud Platform in action, Explore Splunk Enterprise Security, Explore Infrastructure Monitoring.",
-      "price": "free"
-    },
-    {
-      "name": "Aerospace and Defense Solutions",
-      "url": "https://www.splunk.com/en_us/solutions/industries/aerospace-defense.html",
-      "addedAt": "2026-12-10T05:33:03Z",
-      "addedBy": "csbuddy",
-      "description": "Work through Aerospace and Defense Solutions with defensive security instruction and exercises.",
-      "summary": "Work through Aerospace and Defense Solutions with defensive security instruction and exercises. Sections include See Splunk Cloud Platform in action, Explore Splunk Enterprise Security, Explore Infrastructure Monitoring.",
-      "price": "free"
-    },
-    {
-      "name": "What’s IT Monitoring? IT Systems Monitoring Explained",
-      "url": "https://www.splunk.com/en_us/blog/learn/it-monitoring.html",
-      "addedAt": "2026-12-10T05:33:03Z",
-      "addedBy": "csbuddy",
-      "description": "Work through What’s IT Monitoring? IT Systems Monitoring Explained with defensive security instruction and exercises.",
-      "summary": "Work through What’s IT Monitoring? IT Systems Monitoring Explained with defensive security instruction and exercises. Sections include What is IT systems monitoring?, What to monitor in IT systems, Four golden signals.",
-      "price": "paid"
-    },
-    {
       "name": "CIS Critical Security Controls®",
       "url": "https://www.cisecurity.org/controls",
       "addedAt": "2026-12-10T05:33:03Z",
@@ -808,30 +790,38 @@
       "price": "free"
     },
     {
-      "name": "CIS Critical Security Controls v8.1 — Brazilian Portuguese",
-      "url": "https://www.cisecurity.org/insights/white-papers/cis-critical-security-controls-v8-1-brazilian-portuguese",
+      "name": "CIS Critical Security Controls v8.1",
+      "url": "https://www.cisecurity.org/controls/v8-1",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Work through CIS Critical Security Controls v8.1 — Brazilian Portuguese with defensive security instruction and exercises.",
-      "summary": "Work through CIS Critical Security Controls v8.1 — Brazilian Portuguese with defensive security instruction and exercises. Follow the examples in order and use the included material to check your understanding of the topic.",
-      "price": "free"
+      "description": "Read the English overview of the CIS Controls and the changes in revision 8.1.",
+      "summary": "The Center for Internet Security explains how the safeguards in this revision relate to governance and asset management. Compare the terminology and examples with an earlier edition to identify updates to a defensive security program.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Microsoft Learn Path – Deploy Defender for IoT for OT monitoring",
       "url": "https://learn.microsoft.com/en-us/training/paths/defender-iot-deploy-ot-monitoring/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Deploy Defender for IoT for OT monitoring with 5 connected modules on Microsoft Learn.",
-      "summary": "Study Deploy Defender for IoT for OT monitoring with 5 connected modules on Microsoft Learn. The learning path includes sections to prepare to deploy Microsoft Defender for IoT, onboard your first OT sensor to Microsoft Defender for IoT, fine-tune your Microsoft Defender for IoT OT sensor. Use the practical units to apply the configurations or methods in an exercise environment.",
-      "price": "freemium"
+      "description": "Deploy Defender for IoT for OT monitoring — intermediate Microsoft Learn learning path.",
+      "summary": "This intermediate Microsoft Learn path groups 5 modules under “Deploy Defender for IoT for OT monitoring”. The activities ask you to prepare to deploy Microsoft Defender for IoT, onboard your first OT sensor to Microsoft Defender for IoT, and fine-tune your Microsoft Defender for IoT OT sensor. Azure subscription required for practice. Usage charges may apply.",
+      "price": "freemium",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Microsoft Learn Path – Manage security posture by using Microsoft Defender for Cloud",
       "url": "https://learn.microsoft.com/en-us/training/paths/manage-security-posture-defender-cloud/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Manage security posture by using Microsoft Defender for Cloud with 6 connected modules on Microsoft Learn.",
-      "summary": "Study Manage security posture by using Microsoft Defender for Cloud with 6 connected modules on Microsoft Learn. The learning path includes sections to identify security risks by using Cloud Security Posture Management, evaluate regulatory compliance in Defender for Cloud. Review the knowledge checks to see which subjects you need to study again.",
+      "description": "Manage security posture by using Microsoft Defender for Cloud — intermediate Microsoft Learn learning path.",
+      "summary": "This intermediate Microsoft Learn path groups 6 modules under “Manage security posture by using Microsoft Defender for Cloud”. The activities ask you to identify security risks by using Cloud Security Posture Management and evaluate regulatory compliance in Defender for Cloud.",
       "price": "free"
     },
     {
@@ -839,8 +829,8 @@
       "url": "https://learn.microsoft.com/en-us/training/paths/manage-identity-and-access/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Manage identity and access in Microsoft Entra ID with 3 connected modules on Microsoft Learn.",
-      "summary": "Study Manage identity and access in Microsoft Entra ID with 3 connected modules on Microsoft Learn. The learning path includes sections to manage users and groups in Microsoft Entra ID, secure Microsoft Entra users with multifactor authentication. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "description": "Manage identity and access in Microsoft Entra ID — beginner Microsoft Learn learning path.",
+      "summary": "This beginner Microsoft Learn path groups 3 modules under “Manage identity and access in Microsoft Entra ID”. The activities ask you to manage users and groups in Microsoft Entra ID and secure Microsoft Entra users with multifactor authentication.",
       "price": "free"
     },
     {
@@ -848,8 +838,8 @@
       "url": "https://learn.microsoft.com/en-us/training/paths/configure-manage-entitlement-microsoft-entra-id/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Configure and govern entitlement with Microsoft Entra ID with 4 connected modules on Microsoft Learn.",
-      "summary": "Study Configure and govern entitlement with Microsoft Entra ID with 4 connected modules on Microsoft Learn. The learning path includes sections to plan and implement entitlement management, plan, implement, and manage access review, monitor and maintain Microsoft Entra ID. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "description": "Configure and govern entitlement with Microsoft Entra ID — intermediate Microsoft Learn learning path.",
+      "summary": "This intermediate Microsoft Learn path groups 4 modules under “Configure and govern entitlement with Microsoft Entra ID”. The activities ask you to plan and implement entitlement management, plan, implement, and manage access review, and monitor and maintain Microsoft Entra ID.",
       "price": "free"
     },
     {
@@ -857,8 +847,8 @@
       "url": "https://learn.microsoft.com/en-us/training/paths/sc-200-mitigate-threats-using-azure-defender/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Mitigate threats using Microsoft Defender for Cloud with 6 connected modules on Microsoft Learn.",
-      "summary": "Study Mitigate threats using Microsoft Defender for Cloud with 6 connected modules on Microsoft Learn. The learning path includes sections to plan for cloud workload protections using Microsoft Defender for Cloud, connect Azure assets to Microsoft Defender for Cloud, connect non-Azure resources to Microsoft Defender for Cloud. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "description": "Mitigate threats using Microsoft Defender for Cloud — intermediate Microsoft Learn learning path.",
+      "summary": "This intermediate Microsoft Learn path groups 6 modules under “Mitigate threats using Microsoft Defender for Cloud”. The activities ask you to plan for cloud workload protections using Microsoft Defender for Cloud, connect Azure assets to Microsoft Defender for Cloud, and connect non-Azure resources to Microsoft Defender for Cloud.",
       "price": "free"
     },
     {
@@ -866,8 +856,8 @@
       "url": "https://learn.microsoft.com/en-us/training/paths/plan-implement-identity-governance-strategy/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Plan and implement an identity governance strategy with 4 connected modules on Microsoft Learn.",
-      "summary": "Study Plan and implement an identity governance strategy with 4 connected modules on Microsoft Learn. The learning path includes sections to plan and implement entitlement management, plan, implement, and manage access review, plan and implement privileged access. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "description": "Plan and implement an identity governance strategy — intermediate Microsoft Learn learning path.",
+      "summary": "This intermediate Microsoft Learn path groups 4 modules under “Plan and implement an identity governance strategy”. The activities ask you to plan and implement entitlement management, plan, implement, and manage access review, and plan and implement privileged access.",
       "price": "free"
     },
     {
@@ -875,8 +865,8 @@
       "url": "https://learn.microsoft.com/en-us/training/paths/security-copilot-and-ai/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Enhance security operations by using Microsoft Security Copilot with 6 connected modules on Microsoft Learn.",
-      "summary": "Study Enhance security operations by using Microsoft Security Copilot with 6 connected modules on Microsoft Learn. The learning path includes sections to introduction to generative AI and agents, describe Microsoft Security Copilot, describe the core features of Microsoft Security Copilot. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "description": "Enhance security operations by using Microsoft Security Copilot — beginner Microsoft Learn learning path.",
+      "summary": "This beginner Microsoft Learn path groups 6 modules under “Enhance security operations by using Microsoft Security Copilot”. Topics include introduction to generative AI and agents, describe Microsoft Security Copilot, and describe the core features of Microsoft Security Copilot.",
       "price": "free"
     },
     {
@@ -884,8 +874,8 @@
       "url": "https://learn.microsoft.com/en-us/training/paths/secure-azure-using-microsoft-defender-cloud-sentinel/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Strengthen security posture using Microsoft Defender for Cloud and Microsoft Sentinel with 4 connected modules on Microsoft Learn.",
-      "summary": "Study Strengthen security posture using Microsoft Defender for Cloud and Microsoft Sentinel with 4 connected modules on Microsoft Learn. The learning path includes sections to implement and manage enforcement of cloud governance policies, manage security posture by using Microsoft Defender for Cloud, configure and manage security monitoring and automation solutions. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "description": "Strengthen security posture using Microsoft Defender for Cloud and Microsoft Sentinel — intermediate Microsoft Learn learning path.",
+      "summary": "This intermediate Microsoft Learn path groups 4 modules under “Strengthen security posture using Microsoft Defender for Cloud and Microsoft Sentinel”. The activities ask you to implement and manage enforcement of cloud governance policies, manage security posture by using Microsoft Defender for Cloud, and configure and manage security monitoring and automation solutions.",
       "price": "free"
     },
     {
@@ -893,8 +883,8 @@
       "url": "https://learn.microsoft.com/en-us/training/paths/implement-identity-management-solution/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Implement an identity management solution using Microsoft Entra ID with 4 connected modules on Microsoft Learn.",
-      "summary": "Study Implement an identity management solution using Microsoft Entra ID with 4 connected modules on Microsoft Learn. The learning path includes sections to implement initial configuration of Microsoft Entra ID, create, configure, and manage identities, implement and manage external identities. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "description": "Implement an identity management solution using Microsoft Entra ID — intermediate Microsoft Learn learning path.",
+      "summary": "This intermediate Microsoft Learn path groups 4 modules under “Implement an identity management solution using Microsoft Entra ID”. The activities ask you to implement initial configuration of Microsoft Entra ID, create, configure, and manage identities, and implement and manage external identities.",
       "price": "free"
     },
     {
@@ -902,26 +892,34 @@
       "url": "https://learn.microsoft.com/en-us/training/paths/implement-storage-azure-files-azure-blob-storage/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Secure storage for Azure Files and Azure Blob Storage with 4 connected modules on Microsoft Learn.",
-      "summary": "Study Secure storage for Azure Files and Azure Blob Storage with 4 connected modules on Microsoft Learn. The learning path includes sections to configure Azure Blob Storage, configure Azure Files, configure Azure Storage security. Use the practical units to apply the configurations or methods in an exercise environment.",
-      "price": "freemium"
+      "description": "Secure storage for Azure Files and Azure Blob Storage — intermediate Microsoft Learn learning path.",
+      "summary": "This intermediate Microsoft Learn path groups 4 modules under “Secure storage for Azure Files and Azure Blob Storage”. The activities ask you to configure Azure Blob Storage, configure Azure Files, and configure Azure Storage security. Azure subscription required for practice. Usage charges may apply.",
+      "price": "freemium",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Microsoft Learn Path – Configure SIEM security operations using Microsoft Sentinel",
       "url": "https://learn.microsoft.com/en-us/training/paths/configure-security-information-event-management-operations-using-microsoft-sentinel/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Configure SIEM security operations using Microsoft Sentinel with 6 connected modules on Microsoft Learn.",
-      "summary": "Study Configure SIEM security operations using Microsoft Sentinel with 6 connected modules on Microsoft Learn. The learning path includes sections to create and manage Microsoft Sentinel workspaces, connect Microsoft services to Microsoft Sentinel, connect Windows hosts to Microsoft Sentinel. Use the practical units to apply the configurations or methods in an exercise environment.",
-      "price": "freemium"
+      "description": "Configure SIEM security operations using Microsoft Sentinel — intermediate Microsoft Learn learning path.",
+      "summary": "This intermediate Microsoft Learn path groups 6 modules under “Configure SIEM security operations using Microsoft Sentinel”. The activities ask you to create and manage Microsoft Sentinel workspaces, connect Microsoft services to Microsoft Sentinel, and connect Windows hosts to Microsoft Sentinel. Azure subscription required for practice. Usage charges may apply.",
+      "price": "freemium",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Microsoft Learn Path – Design security operations, identity, and compliance capabilities",
       "url": "https://learn.microsoft.com/en-us/training/paths/sc-100-design-operations-identity-compliance-capabilities/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Design security operations, identity, and compliance capabilities with 6 connected modules on Microsoft Learn.",
-      "summary": "Study Design security operations, identity, and compliance capabilities with 6 connected modules on Microsoft Learn. The learning path includes sections to design solutions for regulatory compliance, design solutions for identity and access management, design solutions for securing privileged access. Review the knowledge checks to see which subjects you need to study again.",
+      "description": "Design security operations, identity, and compliance capabilities — advanced Microsoft Learn learning path.",
+      "summary": "This advanced Microsoft Learn path groups 6 modules under “Design security operations, identity, and compliance capabilities”. The activities ask you to design solutions for regulatory compliance, design solutions for identity and access management, and design solutions for securing privileged access.",
       "price": "free"
     },
     {
@@ -929,8 +927,8 @@
       "url": "https://learn.microsoft.com/en-us/training/paths/secure-azure-services-workloads-defender-cloud/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Secure Azure services and workloads with Microsoft Defender for Cloud regulatory compliance controls with 7 connected modules on Microsoft Learn.",
-      "summary": "Study Secure Azure services and workloads with Microsoft Defender for Cloud regulatory compliance controls with 7 connected modules on Microsoft Learn. The learning path includes sections to examine Defender for Cloud regulatory compliance standards, enable Defender for Cloud on your Azure subscription, explore just-in-time virtual machine access. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "description": "Secure Azure services and workloads with Microsoft Defender for Cloud regulatory compliance controls — intermediate Microsoft Learn learning path.",
+      "summary": "This intermediate Microsoft Learn path groups 7 modules under “Secure Azure services and workloads with Microsoft Defender for Cloud regulatory compliance controls”. The activities ask you to examine Defender for Cloud regulatory compliance standards, enable Defender for Cloud on your Azure subscription, and explore just-in-time virtual machine access.",
       "price": "freemium"
     },
     {
@@ -938,8 +936,8 @@
       "url": "https://learn.microsoft.com/en-us/training/paths/prepare-infrastructure-devices-intune-microsoft-entra-id/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Prepare infrastructure for devices using Microsoft Intune and Microsoft Entra ID with 5 connected modules on Microsoft Learn.",
-      "summary": "Study Prepare infrastructure for devices using Microsoft Intune and Microsoft Entra ID with 5 connected modules on Microsoft Learn. The learning path includes sections to understand endpoint management strategies and Microsoft Intune, configure Microsoft Entra ID for device and policy management, administer device identity and authentication using Microsoft Entra ID. Review the knowledge checks to see which subjects you need to study again.",
+      "description": "Prepare infrastructure for devices using Microsoft Intune and Microsoft Entra ID — intermediate Microsoft Learn learning path.",
+      "summary": "This intermediate Microsoft Learn path groups 5 modules under “Prepare infrastructure for devices using Microsoft Intune and Microsoft Entra ID”. The activities ask you to understand endpoint management strategies and Microsoft Intune, configure Microsoft Entra ID for device and policy management, and administer device identity and authentication using Microsoft Entra ID. Microsoft recommends a Microsoft 365 test tenant for practice.",
       "price": "free"
     },
     {
@@ -1119,7 +1117,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Use a step-by-step Google codelab to practice Secure Workloads with GKE ClusterNetworkPolicy - AI Inference example (Gemma, TPU).",
-      "summary": "Use a step-by-step Google codelab to practice Secure Workloads with GKE ClusterNetworkPolicy - AI Inference example (Gemma, TPU). The walkthrough has sections on Deploy Workload vLLM and Gemma. Follow the steps using the listed prerequisites and compare the result with the examples shown.",
+      "summary": "Use a step-by-step Google codelab to practice Secure Workloads with GKE ClusterNetworkPolicy - AI Inference example (Gemma, TPU). The walkthrough has sections on Deploy Workload vLLM and Gemma.",
       "price": "freemium"
     },
     {
@@ -1127,8 +1125,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/integrate-microsoft-defender-xdr-with-microsoft-sentinel/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical Microsoft Learn module. Integrate Microsoft Defender XDR with Microsoft Sentinel.",
-      "summary": "Microsoft Learn – Integrate Microsoft Defender XDR with Microsoft Sentinel includes a guided practical exercise. Use the unit on connect Microsoft Sentinel to Microsoft Defender XDR. Apply the operations lesson in a training environment and review the expected configuration or signals.",
+      "description": "Integrate Microsoft Defender XDR with Microsoft Sentinel — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Integrate Microsoft Defender XDR with Microsoft Sentinel” covers “Understand the benefits of integrating Microsoft Sentinel with Defender XDR” and includes the exercise “Connect Microsoft Sentinel to Microsoft Defender XDR”.",
       "price": "free"
     },
     {
@@ -1136,8 +1134,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/plan-implement-administer-conditional-access/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical Microsoft Learn module. Plan, implement, and administer Conditional Access.",
-      "summary": "Microsoft Learn – Plan, implement, and administer Conditional Access includes a guided practical exercise. Use the unit on work with security defaults. Apply the operations lesson in a training environment and review the expected configuration or signals.",
+      "description": "Plan, implement, and administer Conditional Access — advanced Microsoft Learn module.",
+      "summary": "The advanced Microsoft Learn module “Plan, implement, and administer Conditional Access” covers “Plan security defaults” and includes the exercise “Work with security defaults”.",
       "price": "free"
     },
     {
@@ -1145,8 +1143,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/monitor-report-aad-security-events/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical Microsoft Learn module. Monitor and report on security events in Microsoft Entra ID.",
-      "summary": "Microsoft Learn – Monitor and report on security events in Microsoft Entra ID includes a guided practical exercise. Use the unit on set up and view sign-in logs and audit logs. Apply the operations lesson in a training environment and review the expected configuration or signals.",
+      "description": "Monitor and report on security events in Microsoft Entra ID — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Monitor and report on security events in Microsoft Entra ID” covers “Use logs to detect suspicious activity” and includes the exercise “Set up and view sign-in logs and audit logs”.",
       "price": "free"
     },
     {
@@ -1154,8 +1152,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/manage-implement-authentication-methods/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical Microsoft Learn module. Manage and implement authentication methods in Microsoft Entra ID.",
-      "summary": "Microsoft Learn – Manage and implement authentication methods in Microsoft Entra ID includes a guided practical exercise. Use the unit on configure authentication methods in Microsoft Entra ID. Apply the operations lesson in a training environment and review the expected configuration or signals.",
+      "description": "Manage and implement authentication methods in Microsoft Entra ID — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Manage and implement authentication methods in Microsoft Entra ID” covers “Explore Microsoft Entra ID authentication methods” and includes the exercise “Configure authentication methods in Microsoft Entra ID”.",
       "price": "free"
     },
     {
@@ -1163,8 +1161,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/what-is-azure-defender/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical Microsoft Learn module. Plan for cloud workload protections using Microsoft Defender for Cloud.",
-      "summary": "Microsoft Learn – Plan for cloud workload protections using Microsoft Defender for Cloud includes a guided practical exercise. Use the unit on microsoft Defender for Cloud interactive guide. Apply the operations lesson in a training environment and review the expected configuration or signals.",
+      "description": "Plan for cloud workload protections using Microsoft Defender for Cloud — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Plan for cloud workload protections using Microsoft Defender for Cloud” covers “Explain Microsoft Defender for Cloud” and includes the exercise “Microsoft Defender for Cloud interactive guide”.",
       "price": "free"
     },
     {
@@ -1172,17 +1170,21 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/enable-defender-cloud-azure-subscription/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical Microsoft Learn module. Enable Defender for Cloud on your Azure subscription.",
-      "summary": "Microsoft Learn – Enable Defender for Cloud on your Azure subscription includes a guided practical exercise. Use the unit on configuring Microsoft Defender for Cloud for enhanced protection. Apply the operations lesson in a training environment and review the expected configuration or signals.",
-      "price": "freemium"
+      "description": "Enable Defender for Cloud on your Azure subscription — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Enable Defender for Cloud on your Azure subscription” covers “Connect your Azure subscriptions” and includes the exercise “configuring Microsoft Defender for Cloud for enhanced protection”. Use an authorized Azure commercial training subscription for the exercise.",
+      "price": "freemium",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Microsoft Learn – Guided Project: Set up new employee access (Entra ID and RBAC)",
       "url": "https://learn.microsoft.com/en-us/training/modules/guided-project-new-employee-access/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical Microsoft Learn module. Guided Project: Set up new employee access (Entra ID and RBAC).",
-      "summary": "Microsoft Learn – Guided Project: Set up new employee access (Entra ID and RBAC) includes a guided practical exercise. Use the unit on create user and group. Apply the operations lesson in a training environment and review the expected configuration or signals.",
+      "description": "Guided Project: Set up new employee access (Entra ID and RBAC) — beginner Microsoft Learn module.",
+      "summary": "The beginner Microsoft Learn module “Guided Project: Set up new employee access (Entra ID and RBAC)” covers “Clean up resources” and includes the exercise “Create user and group”.",
       "price": "free"
     },
     {
@@ -1190,8 +1192,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/monitor-maintain-azure-active-directory/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical Microsoft Learn module. Monitor and maintain Microsoft Entra ID.",
-      "summary": "Microsoft Learn – Monitor and maintain Microsoft Entra ID includes a guided practical exercise. Use the unit on connect data from Microsoft Entra ID to Microsoft Sentinel. Apply the operations lesson in a training environment and review the expected configuration or signals.",
+      "description": "Monitor and maintain Microsoft Entra ID — advanced Microsoft Learn module.",
+      "summary": "The advanced Microsoft Learn module “Monitor and maintain Microsoft Entra ID” covers “Analyze and investigate sign-in logs to troubleshoot access issues” and includes the exercise “connect data from Microsoft Entra ID to Microsoft Sentinel”.",
       "price": "free"
     },
     {
@@ -1199,17 +1201,21 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/hunt-threats-sentinel/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical Microsoft Learn module. Threat hunting with Microsoft Sentinel.",
-      "summary": "Microsoft Learn – Threat hunting with Microsoft Sentinel includes a guided practical exercise. Use the unit on explore creation and management of threat-hunting queries. Apply the operations lesson in a training environment and review the expected configuration or signals.",
-      "price": "freemium"
+      "description": "Threat hunting with Microsoft Sentinel — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Threat hunting with Microsoft Sentinel” covers “Explore creation and management of threat-hunting queries” and includes the exercise “Hunt for threats by using Microsoft Sentinel”. Azure subscription required for practice. Usage charges may apply.",
+      "price": "freemium",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Microsoft Learn – Implement initial configuration of Microsoft Entra ID",
       "url": "https://learn.microsoft.com/en-us/training/modules/implement-initial-configuration-of-azure-active-directory/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical Microsoft Learn module. Implement initial configuration of Microsoft Entra ID.",
-      "summary": "Microsoft Learn – Implement initial configuration of Microsoft Entra ID includes a guided practical exercise. Use the unit on manage users roles. Apply the operations lesson in a training environment and review the expected configuration or signals.",
+      "description": "Implement initial configuration of Microsoft Entra ID — advanced Microsoft Learn module.",
+      "summary": "The advanced Microsoft Learn module “Implement initial configuration of Microsoft Entra ID” covers “Configure company brand” and includes the exercise “manage users roles”.",
       "price": "free"
     },
     {
@@ -1217,8 +1223,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/threat-response-sentinel-playbooks/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical Microsoft Learn module. Threat response with Microsoft Sentinel playbooks.",
-      "summary": "Microsoft Learn – Threat response with Microsoft Sentinel playbooks includes a guided practical exercise. Use the unit on create a Microsoft Sentinel playbook. Apply the operations lesson in a training environment and review the expected configuration or signals.",
+      "description": "Threat response with Microsoft Sentinel playbooks — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Threat response with Microsoft Sentinel playbooks” covers “What are Microsoft Sentinel playbooks?” and includes the exercise “Create a Microsoft Sentinel playbook”.",
       "price": "free"
     },
     {
@@ -1226,8 +1232,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/incident-management-sentinel/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical Microsoft Learn module. Security incident management in Microsoft Sentinel.",
-      "summary": "Microsoft Learn – Security incident management in Microsoft Sentinel includes a guided practical exercise. Use the unit on set up the Azure environment. Apply the operations lesson in a training environment and review the expected configuration or signals.",
+      "description": "Security incident management in Microsoft Sentinel — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Security incident management in Microsoft Sentinel” covers “Understand incidents” and includes the exercise “Set up the Azure environment”.",
       "price": "free"
     },
     {
@@ -1235,8 +1241,8 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/protect-data-control-access-intune-conditional-access/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical Microsoft Learn module. Protect data and control access with Microsoft Intune and Conditional Access.",
-      "summary": "Microsoft Learn – Protect data and control access with Microsoft Intune and Conditional Access includes a guided practical exercise. Use the unit on protect data and control access with policies. Apply the operations lesson in a training environment and review the expected configuration or signals.",
+      "description": "Protect data and control access with Microsoft Intune and Conditional Access — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Protect data and control access with Microsoft Intune and Conditional Access” covers “Protect organizational data with app protection policies” and includes the exercise “Protect data and control access with policies”.",
       "price": "free"
     }
   ]

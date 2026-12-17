@@ -2,6 +2,7 @@ import priority from '../data/catalog-settings/editorial-priority.json'
 import moves from '../data/resource-moves.json'
 import { readCatalog, interleave } from '../data/catalog'
 import type { Entry, ResourceMetadata } from './resources'
+import { slugFor } from './resource-slug'
 import type { RankCatalog } from './runtime/catalog-order'
 
 // Keep the first listing for a URL within each independent collection.
@@ -12,18 +13,6 @@ export function unique(rows: Entry[]) {
     seen.add(row.url)
     return true
   })
-}
-// Derive permanent paths from the URL, independent of names, order and categories.
-function slugFor(url: string) {
-  const { hostname, pathname } = new URL(url)
-  if (url === 'https://' + hostname + '/') return hostname
-  const stem = pathname
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .slice(0, 54)
-    .replace(/^-|-$/g, '')
-  const digest = Bun.SHA256.hash(url, 'hex').slice(0, 10)
-  return [hostname, stem, digest].filter(Boolean).join('-')
 }
 // Keep long descriptions on the server, out of the card and search payloads.
 const catalog = await readCatalog()

@@ -11,14 +11,14 @@ body:
     id: location
     attributes:
       label: Page or feature
-      placeholder: Opening a sidebar topic with the keyboard
+      placeholder: Returning focus after closing Organize with the keyboard
     validations:
       required: true
   - type: textarea
     id: barrier
     attributes:
       label: What were you trying to do and what got in the way?
-      description: If possible, include the page URL and the label of the control involved.
+      description: If possible, include the public page path, control label, expected focus and keyboard steps. Omit query strings, shared fragments and personal data.
     validations:
       required: true
   - type: input

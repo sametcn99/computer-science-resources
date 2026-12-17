@@ -179,6 +179,7 @@ export function SourceStacks<T extends { url: string }>({
   stacks,
   offset,
   onExpand,
+  publisherControl,
   sourceUrl = (row) => row.url
 }: {
   rows: T[]
@@ -189,6 +190,7 @@ export function SourceStacks<T extends { url: string }>({
   noun: string
   compact?: (row: T) => ReactNode
   children: (row: T, index: number) => ReactNode
+  publisherControl?: (row: T) => ReactNode
   sourceUrl?: (row: T) => string
   onExpand?: (position: number) => void
   stacks?: Record<number, number>
@@ -213,7 +215,7 @@ export function SourceStacks<T extends { url: string }>({
       const summaryOnly = compact && members.length > 5 && !opened.has(first.url)
       items.push(
         <li
-          className="source-stack min-w-0 [list-style:none] pb-[8px] [&_details]:h-full [&_summary]:relative [&_summary]:flex
+          className="source-stack relative min-w-0 [list-style:none] pb-[8px] [&_details]:h-full [&_summary]:relative [&_summary]:flex
             [&_summary]:flex-col [&_summary]:gap-[12px] [&_summary]:h-full [&_summary]:min-h-[96px] [&_summary]:p-[16px_20px]
             [&_summary]:[background:var(--slate-2)] [&_summary]:[border:1px_solid_var(--line)] [&_summary]:rounded-[13px]
             [&_summary]:[box-shadow:0_5px_0_-2px_var(--slate-4),0_6px_0_-2px_var(--line),0_10px_0_-4px_var(--slate-3),0_11px_0_-4px_var(--line)]
@@ -259,7 +261,7 @@ export function SourceStacks<T extends { url: string }>({
           >
             <summary aria-label={name + ', ' + (end - start) + ' ' + noun}>
               <span
-                className="stack-source flex items-center gap-[8px] wrap-anywhere font-semibold [&>svg:last-child]:w-[16px]
+                className="stack-source [.rss_&]:pr-9 [.rss_.results[data-view=compact]_&]:pr-0 [.rss_.results[data-view=compact]_&]:pl-8 flex items-center gap-[8px] wrap-anywhere font-semibold [&>svg:last-child]:w-[16px]
                   [&>svg:last-child]:ml-auto [&>svg:last-child]:shrink-0 [.rss_.results[data-view=compact]_&]:[grid-area:source]
                   [.rss_.results[data-view=compact]_&]:text-(--soft) [.rss_.results[data-view=compact]_&]:gap-[7px]
                   [.rss_.results[data-view=compact]_&]:min-h-[18px] [.rss_.results[data-view=compact]_&]:text-[12px]
@@ -284,6 +286,11 @@ export function SourceStacks<T extends { url: string }>({
               </ul>
             )}
           </details>
+          {publisherControl && (
+            <div className="absolute right-[14px] top-[16px] [.source-stack:has(>details[open])_&]:hidden [.results[data-view=compact]_&]:top-[6px] [.results[data-view=compact]_&]:right-auto [.results[data-view=compact]_&]:left-[9px]">
+              {publisherControl(first)}
+            </div>
+          )}
         </li>
       )
     }

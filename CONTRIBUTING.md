@@ -9,7 +9,10 @@ For worked examples, follow the [editorial workflow for resources and feeds](doc
 | What you want to do | Where to start |
 | --- | --- |
 | Recommend learning material | [Suggest a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml) |
-| Fix a link, price, summary, category or preview | [Correct a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml) |
+| Favorites, collections, notes, Following, settings or offline reading | [Report a profile problem](https://github.com/sametcn99/computer-science-resources/issues/new?template=profile.yml) |
+| Import, export, local versions or unreadable library data | [Report a backup or recovery problem](https://github.com/sametcn99/computer-science-resources/issues/new?template=backup.yml) |
+| Missing results, unexpected ranking or active filters | [Report a search problem](https://github.com/sametcn99/computer-science-resources/issues/new?template=search.yml) |
+| Fix a link, price, account requirement, filter label, summary, category or preview | [Correct a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml) |
 | Remove a resource from the catalog or specific topics | [Request resource removal](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource-removal.yml) |
 | Report a problem with the site, API, RSS Connections, Discord or Telegram | [Report a bug](https://github.com/sametcn99/computer-science-resources/issues/new?template=bug.yml) |
 | Suggest a new feature or improvement | [Request a feature](https://github.com/sametcn99/computer-science-resources/issues/new?template=feature.yml) |
@@ -22,6 +25,8 @@ For worked examples, follow the [editorial workflow for resources and feeds](doc
 | Report a problem with MCP or agent endpoints | [Report an AI agent integration issue](https://github.com/sametcn99/computer-science-resources/issues/new?template=agent-integration.yml) |
 | Describe an accessibility barrier | [Accessibility guide](ACCESSIBILITY.md#report-a-barrier) |
 | Report a vulnerability or harmful destination | [Private security report](SECURITY.md) |
+
+For local library issues, use invented examples. Keep backups, browser data, private search terms, collection fragments and screenshots that identify you out of public issues. Report the format version and approximate counts if they help. Preserve the original files and site data.
 
 For a suggestion, share the direct URL, format, a concrete learning example, pricing and account requirements. You can also include your connection to the publisher, a proposed topic and a public feed URL. A detailed summary is optional in the issue form. Every entry merged into the catalog needs one.
 
@@ -175,6 +180,12 @@ Edit the Markdown under [docs](docs/) and follow the [documentation checks](docs
 
 In the pull request, link the guide, name the steps you tried and distinguish local checks from deployed results. Use synthetic data for command output and screenshots.
 
+When changing the [issue forms](.github/ISSUE_TEMPLATE/), run `bun run check:forms`. Keep field IDs and dropdown values aligned with links that prefill a report.
+
+For filter annotations, follow [Maintain search attributes](docs/editorial-workflow.md#maintain-search-attributes). Changes to profile storage must include a migration, a complete round-trip fixture, malformed-input tests and a restore check in a second browser context. Run `bun run check:profile` and `bun run check:profile-ui` against a local build with recent RSS data. See [browser profile](web/README.md#browser-profile).
+
 ## Publisher requests
 
 Send rights and removal requests through [private email](https://csbuddy.dev/copyright). Keep evidence out of issues. Editors should use the [publisher workflow](docs/publisher-requests.md).
+
+Review repeated sentences throughout each summary with `bun scripts/validate.ts --review`. Keep concrete examples and remove generic exercises repeated across unrelated authors. Validate editorial judgments against the original material.

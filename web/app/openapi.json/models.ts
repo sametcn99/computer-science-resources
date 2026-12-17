@@ -52,6 +52,7 @@ export const schemas = {
     {
       ...entry,
       exercise: text,
+      labels: array(text),
       addedAt: { type: 'string', format: 'date-time' },
       canonicalSlug: text
     },
@@ -123,7 +124,8 @@ export const schemas = {
       count: integer,
       updated: text,
       version: text,
-      resources: array({ ...array(url), minItems: 1 })
+      resources: array({ ...array(url), minItems: 1 }),
+      followable: array(url)
     },
     ['count', 'updated', 'version']
   ),

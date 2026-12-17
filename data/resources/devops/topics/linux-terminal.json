@@ -42,7 +42,7 @@
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
-        "date": "2026-12-13"
+        "date": "2026-12-17"
       }
     },
     {
@@ -100,7 +100,7 @@
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
-        "date": "2026-12-13"
+        "date": "2026-12-17"
       }
     },
     {
@@ -154,8 +154,12 @@
       "addedAt": "2026-06-18T16:22:28Z",
       "addedBy": "csbuddy",
       "description": "In-depth guide to Bash scripting covering advanced techniques and edge cases.",
-      "summary": "The Advanced Bash-Scripting Guide is a detailed reference exploring shell scripting techniques, examples, and edge cases. Learners can study scripts and explanations covering control flow, variables, command substitution, and system tasks. The edition is dated, so readers should verify behavior against current Bash documentation. It serves experienced shell learners best.",
-      "price": "free"
+      "summary": "The Advanced Bash-Scripting Guide is a detailed reference exploring shell scripting techniques, examples, and edge cases. Learners can study scripts and explanations covering control flow, variables, command substitution, and system tasks. The edition is dated, so readers should verify behavior against current Bash documentation. The examples assume some familiarity with a command line.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Google Shell Style Guide",
@@ -226,7 +230,7 @@
       "addedAt": "2026-06-18T16:22:28Z",
       "addedBy": "csbuddy",
       "description": "Linux how-tos tutorials and guides covering commands sysadmin and shell scripting.",
-      "summary": "TecMint provides Linux tutorials, command references, and administration guides for beginners, sysadmins, and DevOps practitioners. Learners can explore articles on system tools, distributions, server management, and scripting to solve practical tasks. Its broad editorial library works best as a reference for specific questions rather than a sequential curriculum.",
+      "summary": "TecMint provides Linux tutorials, command references, and administration guides for beginners, sysadmins, and DevOps practitioners. Learners can explore articles on system tools, distributions, server management, and scripting to solve practical tasks. Look up a particular command or administrative task and check the distribution and version used in the example.",
       "price": "freemium"
     },
     {
@@ -496,8 +500,12 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Write checked Bash solutions for programming exercises.",
-      "summary": "Use Exercism Bash Track to write checked Bash solutions for programming exercises. Use the track's exercises to practice scripting, inspect test failures and compare different ways to work with input and shell utilities.",
-      "price": "free"
+      "summary": "Try “Space Age”, “Hello World” and “Proverb” on Exercism’s Bash track. Use the test results to check how your Bash solution handles unexpected input, then compare it with other submissions to see different approaches.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Shell Gym – Meet the Linux Shell",
@@ -594,17 +602,21 @@
       "url": "https://learn.microsoft.com/en-us/training/modules/customize-suse-linux-enterprise-server-azure/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Customize a SUSE Linux Enterprise Server virtual machine on Azure.",
-      "summary": "Microsoft Learn – Customize a SUSE Linux Enterprise Server virtual machine on Azure is a 37-minute beginner module. Study its steps, then use the exercise to setup: Create a new SUSE SLES virtual machine on Azure and attempt the knowledge check.",
-      "price": "freemium"
+      "description": "Customize a SUSE Linux Enterprise Server virtual machine on Azure — beginner Microsoft Learn module.",
+      "summary": "The beginner Microsoft Learn module “Customize a SUSE Linux Enterprise Server virtual machine on Azure” covers “Add packages using the YaST admin tool” and includes the exercise “Setup: Create a new SUSE SLES virtual machine on Azure”. Azure subscription required for practice. Usage charges may apply.",
+      "price": "freemium",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Microsoft Learn – Guided Project: Deploy and administer Linux virtual machines on Azure",
       "url": "https://learn.microsoft.com/en-us/training/modules/guided-project-deploy-administer-linux-virtual-machines-azure/",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Hands-on Microsoft Learn module. Guided Project: Deploy and administer Linux virtual machines on Azure.",
-      "summary": "Microsoft Learn – Guided Project: Deploy and administer Linux virtual machines on Azure is a 180-minute intermediate module. Study its steps, then use the exercise to create and configure Linux virtual machines and attempt the knowledge check.",
+      "description": "Guided Project: Deploy and administer Linux virtual machines on Azure — intermediate Microsoft Learn module.",
+      "summary": "The intermediate Microsoft Learn module “Guided Project: Deploy and administer Linux virtual machines on Azure” includes the units “Create and configure Linux virtual machines” and “Monitor virtual machines”.",
       "price": "free"
     },
     {
@@ -640,8 +652,12 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Practice AWK on a dedicated track with submission tests.",
-      "summary": "The Exercism AWK track includes 92 programming exercises. Work through prompts with automated checks and compare your solution with examples from other learners to see alternative ways to express the same behavior.",
-      "price": "free"
+      "summary": "Try “Bob”, “Vehicle Purchase” and “Robot Simulator” on Exercism’s AWK track. Use the test results to check how your AWK solution handles unexpected input, then compare it with other submissions to see different approaches.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "iximiuz Labs – Why Deleting a File Doesn't Free the Disk: Inodes, File Descriptors, and truncate",
@@ -892,7 +908,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practice Project: restricted deployment workspace in a guided exercise from The Work Gym.",
-      "summary": "Practice Project: restricted deployment workspace in a guided exercise from The Work Gym. The walkthrough includes steps to deployment directory. Use the resulting configuration or output to check your work.",
+      "summary": "Practice Project: restricted deployment workspace in a guided exercise from The Work Gym. The walkthrough focuses on the deployment directory.",
       "price": "free"
     },
     {
@@ -900,8 +916,8 @@
       "url": "https://learn.microsoft.com/en-us/training/paths/deploy-administer-linux-virtual-machines-azure/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Deploy and administer Linux virtual machines on Azure with 5 connected modules on Microsoft Learn.",
-      "summary": "Study Deploy and administer Linux virtual machines on Azure with 5 connected modules on Microsoft Learn. The learning path includes sections to monitor your Azure virtual machines with Azure Monitor, protect your virtual machines by using Azure Backup, implement access management for Azure resources. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "description": "Deploy and administer Linux virtual machines on Azure — intermediate Microsoft Learn learning path.",
+      "summary": "This intermediate Microsoft Learn path groups 5 modules under “Deploy and administer Linux virtual machines on Azure”. The activities ask you to monitor your Azure virtual machines with Azure Monitor, protect your virtual machines by using Azure Backup, and implement access management for Azure resources.",
       "price": "free"
     },
     {
@@ -909,189 +925,265 @@
       "url": "https://learn.microsoft.com/en-us/training/paths/migrate-linux-postgres-azure/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Study Migrate Linux and PostgreSQL Workloads to Azure with 3 connected modules on Microsoft Learn.",
-      "summary": "Study Migrate Linux and PostgreSQL Workloads to Azure with 3 connected modules on Microsoft Learn. The learning path includes sections to migrate Linux and PostgreSQL workloads, migrate to Azure Database for PostgreSQL flexible server, get started with generative AI in Azure Database for PostgreSQL. Use the practical units to apply the configurations or methods in an exercise environment.",
+      "description": "Migrate Linux and PostgreSQL Workloads to Azure — intermediate Microsoft Learn learning path.",
+      "summary": "This intermediate Microsoft Learn path groups 3 modules under “Migrate Linux and PostgreSQL Workloads to Azure”. The activities ask you to migrate Linux and PostgreSQL workloads, migrate to Azure Database for PostgreSQL flexible server, and get started with generative AI in Azure Database for PostgreSQL.",
       "price": "free"
     },
     {
-      "name": "Linuxlab – English",
+      "name": "Linuxlab – Linux Sandbox Lessons",
       "url": "https://linuxlab.io/en/p/linux/practice",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical learning resource for Linux and terminal workflows. English.",
-      "summary": "Linuxlab – English provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
-      "price": "free"
+      "description": "Sign in to practice Linux commands in a browser terminal with step-by-step checks.",
+      "summary": "Linuxlab starts a temporary container for each terminal session. Read the instructions first, then sign in to run commands and check each step. The first three labs are free. Later lessons show a preview before asking for course access.",
+      "price": "freemium",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
-      "name": "Linuxlab – Knowledge base",
+      "name": "Linuxlab – Linux Command Reference",
       "url": "https://linuxlab.io/en/p/linux/kb",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical learning resource for Linux and terminal workflows. Knowledge base.",
-      "summary": "Linuxlab – Knowledge base provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "description": "Look up Linux commands and shell concepts by topic or name.",
+      "summary": "The knowledge base explains individual Linux commands with examples and links to related terminal lessons. Compare command options in the reference before deciding which one fits a particular file, process or text operation.",
       "price": "free"
     },
     {
-      "name": "Linuxlab – 1 The command line Name, options and arguments, a date format and an && chain - all checked. 4 steps Start",
+      "name": "Linuxlab – The Command Line",
       "url": "https://linuxlab.io/en/p/linux/practice/command-line",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical learning resource for Linux and terminal workflows. 1 The command line Name, options and arguments, a date format and an && chain - all checked.….",
-      "summary": "Linuxlab – 1 The command line Name, options and arguments, a date format and an && chain - all checked. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
-      "price": "free"
+      "description": "Practice command names, arguments and options in a Linux shell.",
+      "summary": "Format a date with command options, then chain commands with &&. Compare the terminal output with the requested format and check what happens when the first command fails.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
-      "name": "Linuxlab – 2 The filesystem and navigation Absolute and relative paths, a hidden file, ls -l. 4 steps Start",
+      "name": "Linuxlab – Filesystem Navigation",
       "url": "https://linuxlab.io/en/p/linux/practice/filesystem-navigation",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical learning resource for Linux and terminal workflows. 2 The filesystem and navigation Absolute and relative paths, a hidden file, ls -l. 4 steps….",
-      "summary": "Linuxlab – 2 The filesystem and navigation Absolute and relative paths, a hidden file, ls -l. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
-      "price": "free"
+      "description": "Move between Linux directories and interpret long file listings.",
+      "summary": "Navigate to a directory using both an absolute path and a relative path. In the lab terminal, compare the normal directory listing with one that includes hidden files and permission details.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
-      "name": "Linuxlab – 3 Files and directories Create, copy, move and delete files by pattern - all step-checked. 4 steps Start",
+      "name": "Linuxlab – Files and Directories",
       "url": "https://linuxlab.io/en/p/linux/practice/files-and-directories",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical learning resource for Linux and terminal workflows. 3 Files and directories Create, copy, move and delete files by pattern - all step-checked. 4….",
-      "summary": "Linuxlab – 3 Files and directories Create, copy, move and delete files by pattern - all step-checked. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
-      "price": "free"
+      "description": "Create, copy and move files in the Linuxlab sandbox.",
+      "summary": "Build a small directory tree, move files between its branches and inspect the result. The final task uses a name pattern to select files in the temporary lab environment.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
-      "name": "Linuxlab – 4 Streams and pipelines Redirection, appending and a pipeline that dissects a log. 4 steps Start",
+      "name": "Linuxlab – Streams and Pipelines",
       "url": "https://linuxlab.io/en/p/linux/practice/streams-redirection-pipelines",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical learning resource for Linux and terminal workflows. 4 Streams and pipelines Redirection, appending and a pipeline that dissects a log. 4 steps….",
-      "summary": "Linuxlab – 4 Streams and pipelines Redirection, appending and a pipeline that dissects a log. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
-      "price": "free"
+      "description": "Redirect shell output and combine commands in a pipeline.",
+      "summary": "Use a sample log to compare writing a new output file with appending to an existing one. Connect commands through a pipe and inspect the records that reach the last stage.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
-      "name": "Linuxlab – 5 Reading text head, tail, wc and line numbering on a ready file. 5 steps Start",
+      "name": "Linuxlab – Reading Text",
       "url": "https://linuxlab.io/en/p/linux/practice/reading-editing-text",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical learning resource for Linux and terminal workflows. 5 Reading text head, tail, wc and line numbering on a ready file. 5 steps Start.",
-      "summary": "Linuxlab – 5 Reading text head, tail, wc and line numbering on a ready file. 5 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
-      "price": "free"
+      "description": "Inspect the first and last lines of a text file and count its contents.",
+      "summary": "The lab supplies a file to examine with head, tail and wc. Use line numbers to check which records appear in each sample and compare the result with the size of the full file.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
-      "name": "Linuxlab – 6 Finding files find by name and type, -exec over the results, which and type. 5 steps Start",
+      "name": "Linuxlab – Finding Files",
       "url": "https://linuxlab.io/en/p/linux/practice/finding-files",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical learning resource for Linux and terminal workflows. 6 Finding files find by name and type, -exec over the results, which and type. 5 steps Start.",
-      "summary": "Linuxlab – 6 Finding files find by name and type, -exec over the results, which and type. 5 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
-      "price": "free"
+      "description": "Search a directory tree by filename and file type.",
+      "summary": "Narrow a find query to matching files, then apply a command to each result. Compare that search with how the shell resolves a command name using which and type.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
-      "name": "Linuxlab – 7 Getting help --help, type, which and whereis: ask the system, not the internet. 4 steps Start",
+      "name": "Linuxlab – Finding Command Help",
       "url": "https://linuxlab.io/en/p/linux/practice/getting-help",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical learning resource for Linux and terminal workflows. 7 Getting help --help, type, which and whereis: ask the system, not the internet. 4 steps….",
-      "summary": "Linuxlab – 7 Getting help --help, type, which and whereis: ask the system, not the internet. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
-      "price": "free"
+      "description": "Locate built-in help and identify which implementation of a command runs.",
+      "summary": "Check the help output for an unfamiliar option. Compare the information from type, which and whereis to distinguish a shell builtin from a program on disk.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
-      "name": "Linuxlab – 8 Bash: writing scripts A script, variables, a loop and strict mode - all step-checked. 4 steps Start",
+      "name": "Linuxlab – Writing Bash Scripts",
       "url": "https://linuxlab.io/en/p/linux/practice/bash-intro",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical learning resource for Linux and terminal workflows. 8 Bash: writing scripts A script, variables, a loop and strict mode - all step-checked. 4….",
-      "summary": "Linuxlab – 8 Bash: writing scripts A script, variables, a loop and strict mode - all step-checked. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
-      "price": "free"
+      "description": "Write a short script with variables, a loop and shell error checks.",
+      "summary": "Turn a sequence of commands into a Bash script and run it against multiple inputs. Inspect the exit status and see how stricter error handling changes the execution path.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
-      "name": "Linuxlab – 9 The shell environment export, alias and your own PATH directory - persistent, via ~/.bashrc. 4 steps Start",
+      "name": "Linuxlab – The Shell Environment",
       "url": "https://linuxlab.io/en/p/linux/practice/shell-environment",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical learning resource for Linux and terminal workflows. 9 The shell environment export, alias and your own PATH directory - persistent, via….",
-      "summary": "Linuxlab – 9 The shell environment export, alias and your own PATH directory - persistent, via ~/.bashrc. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
-      "price": "free"
+      "description": "Set variables, define aliases and add a directory to PATH.",
+      "summary": "Compare the environment in a fresh shell with the settings in the current session. Use the lab account’s startup file to make selected changes persist when Bash starts again.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
-      "name": "Linuxlab – 10 Networking: inspection Interfaces, the loopback address and listening sockets - read-only. 4 steps Start",
+      "name": "Linuxlab – Local Network Interfaces",
       "url": "https://linuxlab.io/en/p/linux/practice/networking-basics",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical learning resource for Linux and terminal workflows. 10 Networking: inspection Interfaces, the loopback address and listening sockets -….",
-      "summary": "Linuxlab – 10 Networking: inspection Interfaces, the loopback address and listening sockets - read-only. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
-      "price": "free"
+      "description": "Inspect the lab container’s interfaces and loopback address.",
+      "summary": "Read the addresses assigned to the container and identify the local loopback interface. Examine the listening sockets and relate them to the services running in that environment.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
-      "name": "Linuxlab – 11 Processes and jobs Start, find, prioritise and terminate processes - all step-checked. 4 steps Start",
+      "name": "Linuxlab – Processes and Jobs",
       "url": "https://linuxlab.io/en/p/linux/practice/processes-and-jobs",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical learning resource for Linux and terminal workflows. 11 Processes and jobs Start, find, prioritise and terminate processes - all step-checked. 4….",
-      "summary": "Linuxlab – 11 Processes and jobs Start, find, prioritise and terminate processes - all step-checked. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
-      "price": "free"
+      "description": "Manage a background process and examine its scheduling priority.",
+      "summary": "Start a job in the sandbox and find its process identifier. Inspect the priority, change it for that job and confirm that the process disappears when the job ends.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
-      "name": "Linuxlab – 12 The kernel via /proc CPU, memory, a kernel parameter and cmdline - read from /proc. 4 steps Start",
+      "name": "Linuxlab – The Kernel and /proc",
       "url": "https://linuxlab.io/en/p/linux/practice/the-kernel-at-work",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical learning resource for Linux and terminal workflows. 12 The kernel via /proc CPU, memory, a kernel parameter and cmdline - read from /proc. 4….",
-      "summary": "Linuxlab – 12 The kernel via /proc CPU, memory, a kernel parameter and cmdline - read from /proc. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
-      "price": "free"
+      "description": "Read kernel and hardware information from the Linux proc filesystem.",
+      "summary": "Locate CPU and memory information in /proc and inspect the kernel command line. Compare those records with a kernel parameter exposed through the same virtual filesystem.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
-      "name": "Linuxlab – 13 Text: grep, sed, awk Pattern search, substitution and field counting on live logs. 4 steps Start",
+      "name": "Linuxlab – Text Processing with grep, sed and awk",
       "url": "https://linuxlab.io/en/p/linux/practice/text-processing",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical learning resource for Linux and terminal workflows. 13 Text: grep, sed, awk Pattern search, substitution and field counting on live logs. 4….",
-      "summary": "Linuxlab – 13 Text: grep, sed, awk Pattern search, substitution and field counting on live logs. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
-      "price": "free"
+      "description": "Filter, transform and summarize records from a log file.",
+      "summary": "Find matching log lines with grep, change part of a line with sed and select fields with awk. Inspect the intermediate output so you can tell which transformation changed a record.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
-      "name": "Linuxlab – 14 Monitoring ps, free, load average and vmstat - a snapshot of the system. 4 steps Start",
+      "name": "Linuxlab – Monitoring Linux",
       "url": "https://linuxlab.io/en/p/linux/practice/monitoring-bottlenecks",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical learning resource for Linux and terminal workflows. 14 Monitoring ps, free, load average and vmstat - a snapshot of the system. 4 steps Start.",
-      "summary": "Linuxlab – 14 Monitoring ps, free, load average and vmstat - a snapshot of the system. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
-      "price": "free"
+      "description": "Compare process, memory and load indicators in a Linux terminal.",
+      "summary": "Take a snapshot with ps and free, then inspect load averages and vmstat samples. Identify which measurements describe individual processes and which describe the system as a whole.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
-      "name": "Linuxlab – 15 Capacity planning df, du and a size analysis: where space and inodes go. 4 steps Start",
+      "name": "Linuxlab – Storage Capacity",
       "url": "https://linuxlab.io/en/p/linux/practice/capacity-planning",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical learning resource for Linux and terminal workflows. 15 Capacity planning df, du and a size analysis: where space and inodes go. 4 steps Start.",
-      "summary": "Linuxlab – 15 Capacity planning df, du and a size analysis: where space and inodes go. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
-      "price": "free"
+      "description": "Measure space usage and inode availability with df and du.",
+      "summary": "Check free space on a filesystem, then estimate the size of individual directories. Compare block usage with inode counts to distinguish a few large files from many small ones.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
-      "name": "Linuxlab – 16 Inodes and links Hard and symbolic links, inodes and the link count - on live files. 3 steps Start",
+      "name": "Linuxlab – Inodes and Links",
       "url": "https://linuxlab.io/en/p/linux/practice/inodes-and-links",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical learning resource for Linux and terminal workflows. 16 Inodes and links Hard and symbolic links, inodes and the link count - on live files. 3….",
-      "summary": "Linuxlab – 16 Inodes and links Hard and symbolic links, inodes and the link count - on live files. 3 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
-      "price": "free"
+      "description": "Compare hard links and symbolic links to a file in the sandbox.",
+      "summary": "Create two types of links and inspect their inode numbers and link counts. Test how the remaining paths behave after the original filename changes.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
-      "name": "Linuxlab – 17 Archives: tar and gzip Pack, check compression and restore a directory, compared with the original. 3 steps Start",
+      "name": "Linuxlab – Archives with tar and gzip",
       "url": "https://linuxlab.io/en/p/linux/practice/archives-tar",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical learning resource for Linux and terminal workflows. 17 Archives: tar and gzip Pack, check compression and restore a directory, compared with the….",
-      "summary": "Linuxlab – 17 Archives: tar and gzip Pack, check compression and restore a directory, compared with the original. 3 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
-      "price": "free"
+      "description": "Pack a directory, inspect a compressed archive and restore its files.",
+      "summary": "Create an archive of sample files and inspect its contents before extraction. Restore the tree in a separate location and compare it with the original to check the result.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
-      "name": "Linuxlab – 18 Users and permissions Create a user and group and set rwx permissions on a shared file. 4 steps Start",
+      "name": "Linuxlab – Users, Groups and Permissions",
       "url": "https://linuxlab.io/en/p/linux/practice/users-groups-permissions",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practical learning resource for Linux and terminal workflows. 18 Users and permissions Create a user and group and set rwx permissions on a shared file. 4….",
-      "summary": "Linuxlab – 18 Users and permissions Create a user and group and set rwx permissions on a shared file. 4 steps Start provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
-      "price": "free"
+      "description": "Set access permissions for a shared file in a Linux container.",
+      "summary": "Create a lab user and add the account to a group. Inspect the shared file’s owner and permission bits, then determine which users can read or modify it.",
+      "price": "paid",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "The Work Gym – Start lesson 1",

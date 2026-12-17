@@ -1,3 +1,4 @@
+import { Follow } from '../profile/follow'
 import * as Dialog from '@radix-ui/react-dialog'
 import { ArrowDownUp, Bookmark, Check, Plus, SlidersHorizontal, X } from 'lucide-react'
 import { useMemo, useRef, useState, type ReactNode } from 'react'
@@ -125,24 +126,26 @@ function SourcePicker({
   function sourceOption([url, name]: readonly [string, string]) {
     const checked = selected.includes(url)
     return (
-      <label
-        className="rss-source-option [&:hover]:border-(--slate-8) [&:hover]:[background:var(--slate-4)] flex items-center gap-[10px]
+      <div key={url} className="flex items-center gap-1">
+        <label
+          className="rss-source-option flex-1 min-w-0 [&:hover]:border-(--slate-8) [&:hover]:[background:var(--slate-4)] flex items-center gap-[10px]
               p-[7px_6px] [border:1px_solid_transparent] rounded-[7px] cursor-pointer [&_input]:shrink-0
               [&_input]:accent-(--mint-9) [&_input]:size-[16px] [&_span]:grid [&_span]:[justify-content:start]
               [&_span]:text-start [&_span]:wrap-anywhere [&_small]:text-(--soft)"
-        key={url}
-      >
-        <input
-          type="checkbox"
-          checked={checked}
-          disabled={!checked && selected.length >= maxSources}
-          onChange={() => onChange(url)}
-        />
-        <span>
-          <strong>{name}</strong>
-          <small>{displayHost(url)}</small>
-        </span>
-      </label>
+        >
+          <input
+            type="checkbox"
+            checked={checked}
+            disabled={!checked && selected.length >= maxSources}
+            onChange={() => onChange(url)}
+          />
+          <span>
+            <strong>{name}</strong>
+            <small>{displayHost(url)}</small>
+          </span>
+        </label>
+        <Follow compact name={name} url={url} />
+      </div>
     )
   }
 
@@ -252,7 +255,7 @@ function FilterPanel({
       <Panel title="Filters">
         <div className={`rss-panel-body ${rssPanelBodyClasses}`}>
           <fieldset>
-            <legend>Topics</legend>
+            <legend>Publisher topics</legend>
             <div className={`rss-chips ${rssChipsClasses}`}>
               <TopicChips
                 topics={topics.filter((t) => !t.includes(' / '))}

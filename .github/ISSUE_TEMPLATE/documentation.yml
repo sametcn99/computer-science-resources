@@ -8,14 +8,14 @@ body:
     id: location
     attributes:
       label: Page or section
-      placeholder: docs/maintenance.md, Deployment
+      placeholder: docs/reader.md, Export a local library
     validations:
       required: true
   - type: textarea
     id: issue
     attributes:
       label: What needs clarification or correction?
-      description: Share what you were trying to do and which part of the instructions was unclear.
+      description: Describe the task, what was unclear and any differences in the current screen. Omit real profile details and recovery files.
     validations:
       required: true
   - type: textarea

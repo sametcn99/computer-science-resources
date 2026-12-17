@@ -5,7 +5,7 @@ export function Pin({ label }: { label: string }) {
   const { pins } = usePreferences()
   const url = new URL(location.href)
   for (const key of [...url.searchParams.keys()])
-    if (!['q', 'price', 'sort', 'page'].includes(key)) url.searchParams.delete(key)
+    if (!['q', 'price', 'sort', 'page', 'tag'].includes(key)) url.searchParams.delete(key)
   const href = url.pathname + url.search
   const pinned = pins.some((pin) => pin.href === href)
   return (

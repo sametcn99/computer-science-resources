@@ -165,9 +165,9 @@ The [collection route](../web/app/%5B...path%5D/page.tsx) sends one page of card
 
 Resources within an active virtual window trigger page requests as needed. The browser retains a small cache of fetched pages and mounts only the nearby rows plus any row needed for focus. For stacked results, the catalog returns consecutive source runs as start positions and lengths in the selected sort order. Row positions are independent of page-cache eviction. A pending page displays placeholders only for its missing slots. Pressing `End` jumps to the final rows and requests their pages. Editable controls keep native key handling. [Virtualized list](../web/app/virtual-results.tsx)
 
-Resource archives retain the sponsor and spotlight across searches, saved views, sort changes and pagination. Filtered results supply eligible slides, falling back to the price or collection picks while loading and for empty results.
+For text searches, saved lists and attribute filters, the results or recovery controls precede the sponsor and spotlight. The default archive retains its existing placement. Filtered results supply eligible slides, falling back to the price or collection picks while loading and for empty results.
 
-Related resources are ranked using topic overlap, category, text signals and price. The list avoids repeating the current publisher and returns results in groups of six. Popular picks use an editorial fallback in the compiled catalog. First-page price filters keep the sponsored preview visible and display picks from the selected price tier when available. When a collection render has access to runtime ranks, it can incorporate Tranco and source diversity. Because collection routes are prerendered, a database write does not invalidate published HTML. [Recommendations](../web/app/recommendations.ts) · [Popular picks](../shared/popular.ts)
+Related resources are ranked using topic overlap, category, text signals, price and shared learning attributes. The list avoids repeating the current publisher and returns results in groups of six. Popular picks use an editorial fallback in the compiled catalog. First-page price filters keep the sponsored preview visible and display picks from the selected price tier when available. When a collection render has access to runtime ranks, it can incorporate Tranco and source diversity. Because collection routes are prerendered, a database write does not invalidate published HTML. [Recommendations](../web/app/recommendations.ts) · [Popular picks](../shared/popular.ts)
 
 [Resource posts](../web/app/rss/resource-posts.ts) match catalog URLs to publishers in the current RSS publication, including URLs that share an exact feed. The current resource takes precedence over similar resources when a feed overlaps. Each group includes up to six unexpired posts and excludes catalog announcements. The selection gives each publisher a turn before filling the remaining places, then displays the selected posts newest first. Both HTML and Markdown include the initial selection. The browser hides expired links and merges additional batches by article ID.
 
@@ -193,7 +193,7 @@ The sitemap includes all guides. Add an optional summary and icon in `web/app/do
 | `/suggestions.json` | Up to five ranked catalog matches for quick suggestions. |
 | `/related.json` | Additional similar resources for a resource slug, six at a time, with up to six recent RSS posts from that batch. |
 | `/rss/search.json` | RSS full-text search, source and topic filters, date cutoff, sorting and versioned cursor pagination. Also serves initial publication data, source facets, public keys and selections by ID. |
-| `/rss/meta.json` | Current RSS version, count and update time. With `?resources=1`, each group in `resources` starts with a publisher URL that has unexpired articles, followed by any catalog URLs sharing its feed. Cards link to `/rss?source=…` using the first URL. The HTTP response has a 60-second public cache lifetime. |
+| `/rss/meta.json` | Current RSS version, count and update time. With `?resources=1`, each group in `resources` starts with a publisher URL that has unexpired articles, followed by any catalog URLs sharing its feed. Cards link to `/rss?source=…` using the first URL. The `followable` list also allows following resources with pinned or successfully fetched feeds during publication gaps. The HTTP response has a 60-second public cache lifetime. |
 | `/rss/posts.json` | Full public RSS JSON export for bulk consumers. Supports gzip and ETag validation. |
 | `/preview.json` and `/site-icon/[host]` | Compatibility endpoint for publisher metadata and a separate publisher icon endpoint. Detail pages read SQLite directly. |
 | `/worker.json` | Aggregate worker status, including runtime schema version, queue summaries and loop heartbeats. |
@@ -330,11 +330,16 @@ flowchart TD
     Run --> Ops["jobs, job_runs and worker_state"]
     Local["Browser localStorage"] --> Archive["cs-resources"]
     Local --> Reader["cs-resources-rss"]
+    Local --> Profile["csbuddy-profile-v1"]
+    Local -->|confirmed import or export| File["JSON v4 library"]
+    Local --> Copies["IndexedDB recovery versions"]
+    Local --> Viewer["Offline viewer"]
+    Cache["Cache Storage · viewer HTML and JS"] --> Viewer
 ```
 
 | Store | Contents and lifecycle |
 | --- | --- |
-| `web/.search/resources.sqlite` | Read-only image artifact with `items`, `collections`, `membership` and resource FTS5 `terms`. Rebuilt from Git. |
+| `web/.search/resources.sqlite` | Read-only image artifact with `items`, `item_tags`, `collections`, `membership` and resource FTS5 `terms`. Rebuilt from Git. |
 | `web/.search/catalog.zst` | Read-only image artifact with ordered collections, routes, navigation, editorial descriptions and indexes used by page renderers. |
 | `/storage/csbuddy.sqlite` | Mutable runtime database. Stores the discovered feed mapping, retained feed posts, published exports, article search, website enrichment and worker state. Survives image replacement. |
 | `/outbound/outbound.sqlite` | The app writes anonymous hourly counters. Hosted and Discord read them for rankings. Telegram and Private use the public ranking endpoint. |
@@ -343,13 +348,18 @@ flowchart TD
 | `vaults` | The relay stores the latest encrypted snapshot, device metadata, challenges and short-lived leases. Keep [independent Private backups](private-connections.md#recovery-and-optional-sync). |
 | Hosted data | Separate SQLite volumes for grants, encrypted configuration and provider credentials. Independent key volumes mount read-only at runtime. |
 | `cs-resources` | Browser storage for resource URLs, up to 150 recent card copies, three explicit public pins and layout preferences. |
-| `cs-resources-rss` | Browser storage for saved article copies, read URLs, display choice, infinite-scroll preference and user-created RSS views. |
+| `cs-resources-rss` | Browser storage for saved article copies, read URLs and available read timestamps, display choice, infinite-scroll preference and user-created RSS views. |
+| `csbuddy-profile-v1` | Local follows, snoozes, hidden or muted content, collections, private links, notes, comparisons, recent resources and reader preferences. |
+| `csbuddy-library` | Up to five IndexedDB recovery copies shared by manual versions, exports and pre-import snapshots. |
+| `csbuddy-viewer-*` | Cache Storage holds the two static offline viewer files. Saved content comes from localStorage. |
 
 The runtime database uses WAL mode and foreign keys. The web container has a read-only volume mount and its connection also enforces `query_only`. The worker owns the writes and the SQLite side files. Keep the main file, WAL and shared-memory files on the same local volume. Ordered migrations run through `PRAGMA user_version` within an immediate transaction. The version-1 migration adopts unversioned volumes, checks foreign keys and checks that existing article IDs have search rows. A failed migration rolls back. A runtime binary rejects versions it does not support. [Schema and migrations](../worker/runtime.ts) · [Read-only runtime connection](../shared/runtime/database.ts)
 
 A single saved resource can render from the browser for 24 hours when its catalog ID matches. Legacy URL-only saves, stale copies, multi-item ordering and text filters use the public identity index. A missing match leaves the bookmark intact. [Reading list exports](reader.md#back-up-saved-items) contain bookmark URLs and saved RSS posts. They exclude read history, pins and display settings. Import validates the backup and merges only new URLs after preview. Undo for bulk read changes affects only previously unread matches.
 
 Transient feedback uses [the shared notification component](../web/app/notice.tsx). The site and Private client each mount a notification region. Modal panels use a local instance inside their focus boundary. Each region keeps the latest two temporary messages and one persistent Undo action in memory. A repeated message refreshes its timeout. A matching item key replaces obsolete bookmark feedback. Clipboard values never appear in notification text. Validation errors and recovery instructions remain next to the relevant controls.
+
+[Profile](../web/app/profile/profile.tsx) combines three browser stores. Collection rows first resolve against stored item references. Catalog browsing, explicit lookups of older addresses and shared resource links load the full directory. Following filters public 72-row slices in the browser. If a subscription is absent from the initial slice, it can check up to two additional slices automatically. A publication change resets the cursor. No subscription list is sent. [Backup validation](../web/app/profile/backup.ts) checks full v3 and v4 files before conversion. [Restore](../web/app/profile/restore.ts) rechecks the preview, records a recovery version and rolls back failed writes. Damaged stores are retained only as raw copies for manual repair. See [reader recovery](reader.md#export-a-local-library).
 
 CSBuddy has no account database. Resource bookmarks and RSS read history stay in the browser. The RSS filter state can be shared as a URL with search text, topic and source selections, relative date range, sort and the selected tab. Applying a view reconstructs the controls, while the recipient's own storage determines what is unread or saved. Saved-view names stay local. The Views panel includes nine presets covering daily unread posts, engineering, research, Hacker News, technical articles, security and machine learning. Users can name, reopen and delete saved combinations. The filter panel stages changes before applying them and lists every publisher in the active RSS publication. The filter strip shows each topic once and keeps only active filters visible on narrow screens. The navigation drawer, RSS panels and agent card use entry and exit animations and honor reduced-motion preferences. [Filter state and presets](../web/app/rss/filters.ts) · [Filter controls](../web/app/rss/filter-controls.tsx)
 
@@ -414,6 +424,7 @@ Back up each database and store its matching keys separately. Take a consistent 
 | --- | --- |
 | `bun run validate` and `bun run lint` | Editorial schema and consistency, TypeScript, application lint and Markdown lint |
 | `bun run check:search` and `bun run check:ranking` | Catalog normalization, blended ranking, editorial fallback, filters and suggestions |
+| `bun run check:profile` and `bun run check:profile-ui` | Backup compatibility, recovery, manual link entry, privacy, keyboard controls, collections and the offline reader |
 | `bun run check:preview-ui` | Inline publisher text, browser requests, conditional responses and versioned SVGs against the offline server fixture |
 | `bun run check:rss` and `bun run check:previews` | Feed parsing, scheduling, persistence, migrations, preview parsing, image handling and fetch restrictions |
 | `bun run check:site`, `bun run check:pagination`, `bun run check:agents` and `bun run check:api` | Production routes, metadata, full-text queries, cursor traversal, catalog discovery, A2A, WebMCP and remote MCP |

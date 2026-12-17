@@ -509,5 +509,109 @@
         "date": "2026-12-12"
       }
     }
+  },
+  {
+    "topic": "articles-research/academic-journals",
+    "reason": "destination mismatch",
+    "entry": {
+      "name": "Inspiration",
+      "url": "https://ojs.unitama.ac.id/index.php/inspiration",
+      "addedAt": "2026-12-10T00:35:38Z",
+      "addedBy": "csbuddy",
+      "description": "Open-access papers on human computer interaction and artificial intelligence.",
+      "summary": "Inspiration publishes open research on human computer interaction and artificial intelligence. The collection also covers software engineering and internet of things, with full papers and citations available through its article pages.",
+      "price": "free"
+    }
+  },
+  {
+    "topic": "courses/course-platforms",
+    "reason": "unavailable",
+    "entry": {
+      "name": "Linux Academy",
+      "url": "https://linuxacademy.com/",
+      "addedAt": "2026-05-16T21:47:34Z",
+      "addedBy": "csbuddy",
+      "description": "Cloud and Linux training courses.",
+      "summary": "Linux Academy offered Linux administration and cloud certification training through video lessons and practice environments. Its original learning platform was folded into A Cloud Guru. Learners looking for a particular course may find it under a different name or provider.",
+      "price": "paid"
+    }
+  },
+  {
+    "topic": "security/security-training",
+    "reason": "Product overview listed as security training",
+    "entry": {
+      "name": "Automation and orchestration",
+      "url": "https://www.splunk.com/en_us/solutions/automate-and-orchestrate-the-soc.html",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
+      "description": "Work through Automation and orchestration with defensive security instruction and exercises.",
+      "summary": "Work through Automation and orchestration with defensive security instruction and exercises. Sections include See Splunk Cloud Platform in action, Explore Splunk Enterprise Security, Explore Infrastructure Monitoring.",
+      "price": "free"
+    }
+  },
+  {
+    "topic": "security/security-training",
+    "reason": "Product overview listed as security training",
+    "entry": {
+      "name": "Security monitoring",
+      "url": "https://www.splunk.com/en_us/solutions/security-monitoring.html",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
+      "description": "Work through Security monitoring with defensive security instruction and exercises.",
+      "summary": "Work through Security monitoring with defensive security instruction and exercises. Sections include See Splunk Cloud Platform in action, Explore Splunk Enterprise Security, Explore Infrastructure Monitoring.",
+      "price": "free"
+    }
+  },
+  {
+    "topic": "security/security-training",
+    "reason": "Product overview listed as security training",
+    "entry": {
+      "name": "Optimize cloud monitoring",
+      "url": "https://www.splunk.com/en_us/solutions/extend-visibility-to-the-cloud.html",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
+      "description": "Work through Optimize cloud monitoring with defensive security instruction and exercises.",
+      "summary": "Work through Optimize cloud monitoring with defensive security instruction and exercises. Sections include See Splunk Cloud Platform in action, Explore Splunk Enterprise Security, Explore Infrastructure Monitoring.",
+      "price": "free"
+    }
+  },
+  {
+    "topic": "security/security-training",
+    "reason": "Product tour without a verifiable training exercise",
+    "entry": {
+      "name": "Infrastructure Monitoring Guided Product Tour",
+      "url": "https://www.splunk.com/en_us/form/infrastructure-monitoring-tour.html",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
+      "description": "Work through Infrastructure Monitoring Guided Product Tour with defensive security instruction and exercises.",
+      "summary": "Work through Infrastructure Monitoring Guided Product Tour with defensive security instruction and exercises. Sections include See Splunk Cloud Platform in action, Explore Splunk Enterprise Security, Explore Infrastructure Monitoring.",
+      "price": "free"
+    }
+  },
+  {
+    "topic": "security/security-training",
+    "reason": "Product overview listed as security training",
+    "entry": {
+      "name": "Aerospace and Defense Solutions",
+      "url": "https://www.splunk.com/en_us/solutions/industries/aerospace-defense.html",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
+      "description": "Work through Aerospace and Defense Solutions with defensive security instruction and exercises.",
+      "summary": "Work through Aerospace and Defense Solutions with defensive security instruction and exercises. Sections include See Splunk Cloud Platform in action, Explore Splunk Enterprise Security, Explore Infrastructure Monitoring.",
+      "price": "free"
+    }
+  },
+  {
+    "topic": "security/security-training",
+    "reason": "Single introductory article listed as a paid training lab",
+    "entry": {
+      "name": "What’s IT Monitoring? IT Systems Monitoring Explained",
+      "url": "https://www.splunk.com/en_us/blog/learn/it-monitoring.html",
+      "addedAt": "2026-12-10T05:33:03Z",
+      "addedBy": "csbuddy",
+      "description": "Work through What’s IT Monitoring? IT Systems Monitoring Explained with defensive security instruction and exercises.",
+      "summary": "Work through What’s IT Monitoring? IT Systems Monitoring Explained with defensive security instruction and exercises. Sections include What is IT systems monitoring?, What to monitor in IT systems, Four golden signals.",
+      "price": "paid"
+    }
   }
 ]

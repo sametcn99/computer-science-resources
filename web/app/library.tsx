@@ -1,4 +1,10 @@
 'use client'
+import { useBrowserTools } from './profile/browser'
+import { Follow } from './profile/follow'
+import { Organize, reference } from './profile/organize'
+import { Highlight } from './facet-controls'
+import { loadProfile } from './profile/state'
+import { CircleUserRound } from 'lucide-react'
 import { NewResource } from './new-resource'
 import { Wordmark } from './wordmark'
 import { focusAfterRemoval } from './archive-position'
@@ -90,8 +96,15 @@ const icons: Record<string, LucideIcon> = {
   'practice-projects': FolderCode,
   'articles-research': Newspaper
 }
-const ResourcePublishers = createContext<Map<string, string> | undefined>(undefined)
-type FeedMetadata = { count: number; publishers: Map<string, string> }
+type FeedMetadata = { count: number; publishers: Map<string, string>; followable: Set<string> }
+const ResourcePublishers = createContext<FeedMetadata | null>(null)
+
+function useResourceFeed(url: string) {
+  const feeds = useContext(ResourcePublishers)
+  const publisher = feeds?.publishers.get(url)
+  return { publisher, followUrl: publisher ?? (feeds?.followable.has(url) ? url : undefined) }
+}
+
 const metadata = new Map<boolean, { until: number; value: Promise<FeedMetadata | null> }>()
 
 function feedMetadata(resources: boolean) {
@@ -100,13 +113,16 @@ function feedMetadata(resources: boolean) {
   const value = fetch(resources ? '/rss/meta.json?resources=1' : '/rss/meta.json')
     .then(async (response) => {
       if (!response.ok) return null
-      const { count, resources: groups = [] }: { count: number; resources?: string[][] } =
-        await response.json()
+      const {
+        count,
+        resources: groups = [],
+        followable
+      }: { count: number; resources?: string[][]; followable?: string[] } = await response.json()
       const publishers = new Map<string, string>()
       for (const group of groups) {
         for (const url of group) publishers.set(url, group[0])
       }
-      return { count, publishers }
+      return { count, publishers, followable: new Set(followable) }
     })
     .catch(() => null)
   metadata.set(resources, { until: Date.now() + 60000, value })
@@ -141,6 +157,13 @@ function Sidebar({
         beforeNavigate={close}
       >
         <Rss /> RSS Feed<span>{rssCount}</span>
+      </SiteLink>
+      <SiteLink
+        href="/profile"
+        beforeNavigate={close}
+        aria-current={c.base === '/profile' ? 'page' : undefined}
+      >
+        <CircleUserRound /> Profile
       </SiteLink>
       <h2>Categories</h2>
       {sections.map((s) => {
@@ -266,13 +289,14 @@ export function Card({
 }) {
   const { saved, toggle } = usePreferences()
   const marked = saved.includes(r.url)
-  const publisher = useContext(ResourcePublishers)?.get(r.url)
+  const { publisher, followUrl } = useResourceFeed(r.url)
   const Icon = icons[r.category] ?? FolderCode
   const Heading = related ? 'h3' : 'h2'
   return (
     <li
       data-has-rss={publisher ? true : undefined}
-      className="card min-[951px]:[.list_&]:data-has-rss:pr-[96px] data-[returned=true]:border-(--mint-8) flex relative flex-col min-w-0 [background:var(--slate-2)] p-[20px] [border:1px_solid_var(--line)] rounded-[13px]
+      data-followable={followUrl ? true : undefined}
+      className="card min-[951px]:[.list_&]:data-[followable]:pr-[96px] min-[951px]:[.list_&]:data-has-rss:pr-[132px] data-[returned=true]:border-(--mint-8) flex relative flex-col min-w-0 [background:var(--slate-2)] p-[20px] [border:1px_solid_var(--line)] rounded-[13px]
         [transition:background_0.15s,border-color_0.15s] [&:hover]:border-(--slate-7)
         [&:hover]:[background:color-mix(in_srgb,var(--slate-2)_75%,var(--slate-3))] [&_:is(h2,h3)]:text-[16px]
         [&_:is(h2,h3)]:leading-[1.35] [&_:is(h2,h3)]:font-[620] [&_:is(h2,h3)]:tracking-[-0.35px] [&_:is(h2,h3)]:wrap-anywhere
@@ -298,7 +322,7 @@ export function Card({
       aria-setsize={size}
     >
       <div
-        className="resource [[data-has-rss]_&]:pr-[44px] min-[951px]:[.list_[data-has-rss]_&]:pr-0 flex items-center gap-[12px] mr-[31px] min-h-[34px] [.list_&]:m-0 max-950:[.list_&]:mr-[30px]
+        className="resource [[data-followable]_&]:pr-[40px] [[data-has-rss]_&]:pr-[76px] min-[951px]:[.list_[data-followable]_&]:pr-0 flex items-center gap-[12px] mr-[31px] min-h-[34px] [.list_&]:m-0 max-950:[.list_&]:mr-[30px]
           [.skeleton-results[data-skeleton-feed=grid]_&]:mbe-[16px]
           [.skeleton-results[data-skeleton-feed]:not(.grid-view)_&]:[grid-area:source]
           [.skeleton-results[data-skeleton-feed]:not(.grid-view)_&]:min-h-[24px]
@@ -323,7 +347,7 @@ export function Card({
             data-umami-event-placement="card"
             href={resourcePath(r)}
           >
-            {r.name}
+            <Highlight text={r.name} />
             <ChevronRight />
           </SiteLink>
           {!related && <NewResource addedAt={r.addedAt} />}
@@ -334,6 +358,7 @@ export function Card({
           [&>*:hover]:text-(--accent) [&>*:hover]:bg-(--slate-3) [.list_&]:top-[calc(50%-18px)]
           max-950:[.list_&]:top-[16px] max-700:[.list_&]:top-[9px]"
       >
+        {followUrl && <Follow compact url={followUrl} name={r.name} />}
         {publisher && (
           <SiteLink
             href={'/rss?' + new URLSearchParams({ source: publisher })}
@@ -367,10 +392,10 @@ export function Card({
       <p>
         {reason && <span className="text-(--accent) text-xs">{reason} · </span>}
         {r.accessCheck?.status === 'unconfirmed' && <strong>Access unconfirmed · </strong>}
-        {r.description}
+        <Highlight text={r.description} />
       </p>
       <div
-        className="details flex items-center justify-between gap-[8px] mt-auto text-[12px] text-(--soft) [&_a:hover]:text-(--accent)
+        className="details flex flex-wrap items-center justify-between gap-[8px] [&_.organize]:ml-auto mt-auto text-[12px] text-(--soft) [&_a:hover]:text-(--accent)
           [&_a]:relative [&_a]:gap-[7px] [&_a]:min-h-[26px] [&_svg]:size-[15px] [.list_&]:col-2 [.list_&]:row-[1/3] [.list_&]:m-0
           [.list_&]:gap-[18px] max-950:[.list_&]:m-[8px_0_0_44px] max-700:[.list_&]:ml-0
           [.skeleton-results_&]:min-h-[26px] [.skeleton-results.list_&]:min-w-[105px]
@@ -384,6 +409,7 @@ export function Card({
           <Icon />
           {section.name}
         </SiteLink>
+        <Organize item={reference(r)} />
         {r.price === 'freemium' ? (
           <button
             type="button"
@@ -410,6 +436,7 @@ export function Shell({
   fullWidth = false,
   children
 }: Navigation & { fullWidth?: boolean; searchForm?: React.ReactNode; children: React.ReactNode }) {
+  useBrowserTools()
   const [drawer, setDrawer] = useState(false)
   const [feed, setFeed] = useState<FeedMetadata | null>(null)
   const showSidebar = !fullWidth || drawer
@@ -425,7 +452,22 @@ export function Shell({
   }, [c.base, showSidebar])
 
   useEffect(() => {
-    if (!usePreferences.persist?.hasHydrated()) usePreferences.persist?.rehydrate()
+    function refresh() {
+      loadProfile()
+      usePreferences.persist?.rehydrate()
+      useReader.persist?.rehydrate()
+    }
+    function storage(e: StorageEvent) {
+      if (!e.key || ['csbuddy-profile-v1', 'cs-resources', 'cs-resources-rss'].includes(e.key))
+        refresh()
+    }
+    refresh()
+    window.addEventListener('storage', storage)
+    window.addEventListener('pageshow', refresh)
+    return () => {
+      window.removeEventListener('storage', storage)
+      window.removeEventListener('pageshow', refresh)
+    }
   }, [])
   return (
     <>
@@ -574,7 +616,7 @@ export function Shell({
               rssCount={rssCount ?? feed?.count}
             />
           </aside>
-          <ResourcePublishers.Provider value={feed?.publishers}>
+          <ResourcePublishers.Provider value={feed}>
             <PageContent>{children}</PageContent>
           </ResourcePublishers.Provider>
         </div>
@@ -611,6 +653,7 @@ export function PageContent({
 export function DetailActions({ row }: { row: Entry }) {
   const { saved, toggle } = usePreferences()
   const marked = saved.includes(row.url)
+  const { followUrl } = useResourceFeed(row.url)
   const url = origin + resourcePath(row)
   const manual = useRef<HTMLInputElement>(null)
   const [fallback, setFallback] = useState(false)
@@ -637,7 +680,12 @@ export function DetailActions({ row }: { row: Entry }) {
     await copyText(url, 'Resource link copied', () => setFallback(true))
   }
   return (
-    <div className="detail-tools flex-none max-800:order-1 max-800:mt-[18px]">
+    <div
+      className="detail-tools flex-none grid gap-[10px] max-800:order-1 max-800:mt-[18px]
+        min-[1250px]:has-[.follow-publisher]:grid-cols-[1fr_auto] min-[601px]:max-800:has-[.follow-publisher]:grid-cols-[1fr_auto]
+        [&_.follow-publisher]:h-[40px] [&_.follow-publisher]:text-[13px] [&_.follow-publisher]:text-(--accent)
+        [&_.follow-publisher]:border-(--mint-7) [&_.follow-publisher:hover]:bg-(--mint-3)"
+    >
       <div
         className="detail-actions flex items-center gap-[10px] [&>*]:text-[13px] [&>*]:justify-center [&>*]:h-[40px] [&>*]:gap-[8px]
           [&_button]:text-(--slate-12) [&_button]:[border:1px_solid_var(--slate-6)] [&_button]:rounded-[8px]
@@ -678,9 +726,10 @@ export function DetailActions({ row }: { row: Entry }) {
           <Share2 aria-hidden="true" /> Share
         </button>
       </div>
+      {followUrl && <Follow url={followUrl} name={row.name} />}
       {fallback && (
         <label
-          className="share-manual grid gap-[6px] mt-[12px] text-(--soft) text-[13px] [&_input]:min-w-0 [&_input]:w-full
+          className="share-manual col-span-full grid gap-[6px] mt-[12px] text-(--soft) text-[13px] [&_input]:min-w-0 [&_input]:w-full
             [&_input]:[background:var(--slate-1)] [&_input]:text-(--slate-12) [&_input]:[border:1px_solid_var(--slate-6)]
             [&_input]:rounded-[8px] [&_input]:p-[9px]"
         >

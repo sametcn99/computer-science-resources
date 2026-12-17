@@ -556,7 +556,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Browse Knowledge and resources – Technical Writing for written articles on networking and communication infrastructure.",
-      "summary": "Knowledge and resources – Technical Writing collects written work on networking and communication infrastructure. The archive includes multiple articles on networking and communication infrastructure, with links to the full entries. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "summary": "Knowledge and resources – Technical Writing collects written work on networking and communication infrastructure. The archive includes multiple articles on networking and communication infrastructure, with links to the full entries.",
       "price": "free"
     },
     {
@@ -566,7 +566,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Browse Bonfire – Technical Writing for written articles on networking and communication infrastructure.",
-      "summary": "Bonfire – Technical Writing collects written work on networking and communication infrastructure. Recurring subjects include network, networking. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "summary": "Bonfire – Technical Writing collects written work on networking and communication infrastructure. Recurring subjects include network, networking.",
       "price": "free"
     },
     {
@@ -575,7 +575,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Browse Hugging Face Research – Technical Writing for written articles on measurement and software performance.",
-      "summary": "Hugging Face Research – Technical Writing collects written work on measurement and software performance. The archive includes multiple articles on measurement and software performance, with links to the full entries. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "summary": "Hugging Face Research – Technical Writing collects written work on measurement and software performance. The archive includes multiple articles on measurement and software performance, with links to the full entries.",
       "price": "free"
     },
     {
@@ -585,7 +585,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Browse turbopuffer – Technical Writing for written articles on database internals and data management and machine learning systems and applied methods.",
-      "summary": "turbopuffer – Technical Writing collects written work on database internals and data management and machine learning systems and applied methods. Recurring subjects include database, postgres. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "summary": "turbopuffer – Technical Writing collects written work on database internals and data management and machine learning systems and applied methods. Recurring subjects include database, postgres.",
       "price": "free"
     },
     {
@@ -594,7 +594,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Browse 6 Jepsen Correctness under failure – Technical Writing for written articles on distributed systems and service infrastructure.",
-      "summary": "6 Jepsen Correctness under failure – Technical Writing collects written work on distributed systems and service infrastructure. The archive includes multiple articles on distributed systems and service infrastructure, with links to the full entries. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "summary": "6 Jepsen Correctness under failure – Technical Writing collects written work on distributed systems and service infrastructure. The archive includes multiple articles on distributed systems and service infrastructure, with links to the full entries.",
       "price": "free"
     },
     {
@@ -603,7 +603,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Browse the archive for written articles on database internals and data management and back-end development and application architecture.",
-      "summary": "JusDB jusdb.com PostgreSQL, MySQL, MongoDB, HA, migrations – Technical Writing collects written work on database internals and data management and back-end development and application architecture. Recurring subjects include database, postgresql. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "summary": "JusDB jusdb.com PostgreSQL, MySQL, MongoDB, HA, migrations – Technical Writing collects written work on database internals and data management and back-end development and application architecture. Recurring subjects include database, postgresql.",
       "price": "free"
     },
     {
@@ -613,7 +613,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Browse Google Cloud Blog for written articles on machine learning systems and applied methods and data engineering and analytics.",
-      "summary": "Google Cloud Blog collects written work on machine learning systems and applied methods and data engineering and analytics. The archive includes multiple articles on machine learning systems and applied methods, with links to the full entries. Browse the post list to follow changes in techniques, implementations and engineering trade-offs across related articles.",
+      "summary": "Google Cloud Blog collects written work on machine learning systems and applied methods and data engineering and analytics. The archive includes multiple articles on machine learning systems and applied methods, with links to the full entries.",
       "price": "free"
     },
     {
@@ -1249,8 +1249,12 @@
       "addedAt": "2026-12-11T21:17:04Z",
       "addedBy": "csbuddy",
       "description": "Browse articles on the costs of design shortcuts and deferred maintenance.",
-      "summary": "Explore distinctions between different kinds of debt. Use the examples to explain how a past choice increases the cost of a concrete change today.",
-      "price": "free"
+      "summary": "Explore distinctions between different kinds of debt. Use the examples to explain how a past choice increases the cost of a later change to the system.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Martin Fowler – Team Organization",
@@ -1551,7 +1555,11 @@
       "addedBy": "csbuddy",
       "description": "Explore technical articles on multimodal models that interpret and generate visual content.",
       "summary": "The English archive links research updates to longer explanations. Look for how SenseNova combines understanding and generation and how the team tests whether a model follows an editing instruction.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "ByteDance Seed – Foundation Models",

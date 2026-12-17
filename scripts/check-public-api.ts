@@ -46,6 +46,26 @@ async function read(
 
 await read('/bot/keys.json', undefined, 200, false, 'application/jwk-set+json')
 await read('/bot/status.json', undefined, 200, false)
+await read('/profile/index.json', undefined, 200, false)
+await read('/profile/library.json', undefined, 200, false)
+const firstWindow = await read('/profile/posts.json', undefined, 200, false)
+if (firstWindow.next !== null) {
+  const older = await read(
+    '/profile/posts.json',
+    '/profile/posts.json?' +
+      new URLSearchParams({ after: String(firstWindow.next), version: firstWindow.version }),
+    200,
+    false
+  )
+  const ids = new Set(firstWindow.rows.map((p: { url: string }) => p.url))
+  expect(older.rows.every((p: { url: string }) => !ids.has(p.url))).toBeTrue()
+}
+await read('/collection-search.json', '/collection-search.json?mode=facets', 200, false)
+for (const [query, status] of [
+  ['after=-1', 400],
+  ['version=expired', 409]
+] as const)
+  expect((await fetch(new URL('/profile/posts.json?' + query, base))).status).toBe(status)
 
 for (const path of ['/api/v1/resources', '/api/v1/rss/posts', '/api/v1/rss/sources']) {
   const parameter = spec.paths[path].get.parameters.find(

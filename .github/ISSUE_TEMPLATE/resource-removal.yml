@@ -7,6 +7,7 @@ body:
   - type: markdown
     attributes:
       value: |
+        To remove a favorite or saved post only from this browser, use [Profile](https://csbuddy.dev/profile). If the local action fails, [report a profile problem](https://github.com/sametcn99/computer-science-resources/issues/new?template=profile.yml). For copyright and ownership requests, [contact the maintainer privately](https://csbuddy.dev/copyright).
         To keep the listing and exclude its feed, [request an RSS & Atom exclusion](https://github.com/sametcn99/computer-science-resources/issues/new?template=rss-source.yml).
         For an entry that can be fixed, [request a correction](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml). If a destination is dangerous, [report it privately](https://github.com/sametcn99/computer-science-resources/security/advisories/new) and avoid posting the link here.
   - type: input
@@ -43,7 +44,7 @@ body:
     id: evidence
     attributes:
       label: What did you find?
-      description: Explain why removal is appropriate. Give the affected topic or subtopic paths and supporting evidence. To move a blog to a different subject, use the correction form.
+      description: Give the date and describe what changed. A temporary error or blocked automated check alone does not establish permanent removal. Give the affected topic or subtopic paths and supporting evidence. To move a blog to a different subject, use the correction form.
       placeholder: The publisher discontinued the course. The linked page now shows a product landing page.
     validations:
       required: true

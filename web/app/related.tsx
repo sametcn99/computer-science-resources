@@ -32,6 +32,7 @@ export function Related({
   sections: Section[]
   hasMore: boolean
 }) {
+  const [free, setFree] = useState(false)
   const [posts, setPosts] = useState(articles.similar)
   const [rows, setRows] = useState(initial)
   const [more, setMore] = useState(hasMore)
@@ -73,22 +74,41 @@ export function Related({
       {rows.length > 0 && (
         <section aria-labelledby="similar">
           {children}
+          <div className="mb-3 flex flex-wrap items-center gap-2 text-[13px] text-(--soft)">
+            <span>Alternatives from other sites</span>
+            <button
+              type="button"
+              aria-pressed={free}
+              className="rounded-lg min-h-9 px-3 border border-solid border-(--line) aria-pressed:text-(--accent) aria-pressed:bg-(--mint-3) hover:bg-(--slate-3)"
+              onClick={() => setFree(!free)}
+            >
+              Free only
+            </button>
+          </div>
+          {free && !rows.some((r) => r.price === 'free') && (
+            <p role="status" className="text-sm text-(--soft)">
+              No free options in these results.
+              {more ? ' Load more to check other alternatives.' : ''}
+            </p>
+          )}
           <ul className={`${resultsClasses} ${gridViewClasses}`}>
-            {rows.map((row) => (
-              <Card
-                related
-                reason={
-                  row.category === category
-                    ? row.topic === topic
-                      ? 'Same topic'
-                      : 'Same category'
-                    : undefined
-                }
-                row={row}
-                section={sections.find((s) => s.id === row.category)!}
-                key={row.url}
-              />
-            ))}
+            {rows
+              .filter((r) => !free || r.price === 'free')
+              .map((row) => (
+                <Card
+                  related
+                  reason={
+                    row.category === category
+                      ? row.topic === topic
+                        ? 'Same topic'
+                        : 'Same category'
+                      : undefined
+                  }
+                  row={row}
+                  section={sections.find((s) => s.id === row.category)!}
+                  key={row.url}
+                />
+              ))}
           </ul>
           {more && (
             <button

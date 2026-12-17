@@ -162,10 +162,12 @@ async function checkPage(url: URL) {
   expect(!/<meta name="robots" content="[^"]*noindex/.test(html), url.pathname).toBeTruthy()
   const title = html.match(/<title>([^<]+)<\/title>/)?.[1]
   if (!(title && !titles.has(title))) throw new Error(url.pathname)
-  titles.add(title)
+  // A captured substring can retain the entire response until the crawl ends.
+  // Copy just the two strings used in the cross-page uniqueness checks.
+  titles.add(Buffer.from(title).toString())
   const description = meta('description')
   expect(!descriptions.has(description), 'Repeated description on ' + url.pathname).toBeTruthy()
-  descriptions.add(description)
+  descriptions.add(Buffer.from(description).toString())
   for (const prefix of ['og:', 'twitter:']) {
     expect(meta(prefix + 'title'), url.pathname).toBe(title)
     expect(meta(prefix + 'description'), url.pathname).toBe(description)
@@ -377,9 +379,13 @@ async function checkPage(url: URL) {
 }
 const pages = [...urls, ...Array.from(aliases.keys(), (link) => new URL(link))]
 let nextPage = 0
+let completed = 0
 await Promise.all(
   Array.from({ length: Math.min(concurrency, pages.length) }, async () => {
-    while (nextPage < pages.length) await checkPage(pages[nextPage++])
+    while (nextPage < pages.length) {
+      await checkPage(pages[nextPage++])
+      if (++completed % 1000 === 0) console.log('Checked', completed, 'of', pages.length, 'pages')
+    }
   })
 )
 async function checkPicks(path: string, resources: Set<string>) {

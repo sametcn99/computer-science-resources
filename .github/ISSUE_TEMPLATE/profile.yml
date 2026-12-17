@@ -1,0 +1,64 @@
+name: Report a profile or library problem
+description: Favorites, collections, notes, links, Following, saved posts, preferences or offline reading.
+title: '[Profile] '
+type: Bug
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Profile data stays in one browser profile at one site address. **Keep your site data intact.** Use made-up titles and public examples. Omit private links, collection fragments, notes, reading history, backups and storage dumps.
+        For a failed transfer or recovery, use [Backup and recovery](https://github.com/sametcn99/computer-science-resources/issues/new?template=backup.yml). If a post is missing from **All** with filters cleared, use [Missing RSS posts](https://github.com/sametcn99/computer-science-resources/issues/new?template=rss.yml). [Report security issues privately](https://github.com/sametcn99/computer-science-resources/security/advisories/new).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of your library is affected?
+      options:
+        - Favorites or saved posts
+        - Collections, ordering, sharing or Markdown
+        - Personal links or notes
+        - Resource comparison
+        - Following publishers or authors
+        - Snooze, mute or Following filters
+        - Read marks, reading activity or recently viewed
+        - Settings, pins or saved views
+        - Offline reader
+        - Other profile behavior
+    validations:
+      required: true
+  - type: dropdown
+    id: entry
+    attributes:
+      label: Where did you start?
+      options:
+        - Resource card or detail page
+        - RSS reader or article
+        - Profile
+        - Shared collection
+        - Offline library
+        - Other or unsure
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What steps reproduce the problem?
+      description: Name the controls used. For Following, mention publisher, author or both and whether the post appears in All. For offline reading, mention the readiness message.
+      placeholder: I added a public resource to two example collections, moved it in one and reloaded the page.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what did you expect?
+      description: Mention whether the result changed after a normal reload in the same browser, if already tried.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, version and platform
+      description: Include private browsing, disabled storage or offline mode if relevant. Omit device names and identifiers.
+      placeholder: Firefox on Linux, normal window, online
+    validations:
+      required: true

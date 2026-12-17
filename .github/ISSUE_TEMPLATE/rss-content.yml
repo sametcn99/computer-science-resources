@@ -7,6 +7,7 @@ body:
   - type: markdown
     attributes:
       value: |
+        If the public article is correct and only **Following** or **Saved posts** is affected, use the [profile form](https://github.com/sametcn99/computer-science-resources/issues/new?template=profile.yml). Never attach personal feed lists or backups.
         Report one pattern per issue. A single example is welcome. For a wrong publisher or an entire feed, [report the source](https://github.com/sametcn99/computer-science-resources/issues/new?template=rss-source.yml).
         Share public examples only. Omit tokens, personal feeds and webhook URLs. [Report harmful links privately](https://github.com/sametcn99/computer-science-resources/security/advisories/new) without posting the destination here.
   - type: input

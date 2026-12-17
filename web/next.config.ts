@@ -145,6 +145,13 @@ export default {
         source,
         headers: [{ key: 'X-Robots-Tag', value: 'noindex' }]
       })),
+      ...['/offline-library.html', '/offline-library.js', '/library-worker.js'].map((source) => ({
+        source,
+        headers: [
+          { key: 'Cache-Control', value: 'no-cache' },
+          { key: 'X-Robots-Tag', value: 'noindex' }
+        ]
+      })),
       ...[logo, brands].map((source) => ({
         source,
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }]

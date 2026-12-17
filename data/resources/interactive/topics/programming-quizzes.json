@@ -87,7 +87,7 @@
       "price": "free",
       "accessCheck": {
         "status": "unconfirmed",
-        "date": "2026-12-12"
+        "date": "2026-12-17"
       }
     },
     {
@@ -177,7 +177,7 @@
       "addedAt": "2026-06-18T14:34:35Z",
       "addedBy": "csbuddy",
       "description": "Community-created programming quizzes covering Java, Python, PHP, Ruby, and general computer programming concepts.",
-      "summary": "ProProfs hosts community-created programming quizzes on subjects including Java, Python, PHP, Ruby, and general programming concepts. Learners choose quizzes made by contributors and answer questions for informal knowledge checks. Content varies by quiz, so it is best suited to exploratory review rather than a consistent, sequenced course.",
+      "summary": "ProProfs hosts community-created programming quizzes on subjects including Java, Python, PHP, Ruby, and general programming concepts. Learners choose quizzes made by contributors and answer questions for informal knowledge checks. The focus and difficulty vary by contributor, so inspect the sample questions before choosing a quiz.",
       "price": "free"
     },
     {
@@ -358,7 +358,11 @@
       "addedBy": "csbuddy",
       "description": "Test programming knowledge with topic quizzes in Python, Java, JavaScript and SQL.",
       "summary": "Choose a language and focus on a particular concept, from Python expressions to SQL queries. Short quizzes give you a way to predict what a fragment of code does before checking the answer. The collection can be used for independent review without signing in.",
-      "price": "free"
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "ExceptionHunters",
@@ -635,450 +639,650 @@
       "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-variables-and-data-types/quiz-javascript-variables-and-data-types",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check JavaScript knowledge with 20 questions on JavaScript Variables and Data Types.",
-      "summary": "This freeCodeCamp assessment tests JavaScript Variables and Data Types through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of JavaScript Variables and Data Types with a freeCodeCamp quiz.",
+      "summary": "The “JavaScript Variables and Data Types Quiz” assessment belongs to freeCodeCamp’s JavaScript curriculum. Predict the type and value of a variable before and after a reassignment.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – JavaScript Strings Quiz",
       "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-strings/quiz-javascript-strings",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check JavaScript knowledge with 20 questions on JavaScript Strings.",
-      "summary": "This freeCodeCamp assessment tests JavaScript Strings through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of JavaScript Strings with a freeCodeCamp quiz.",
+      "summary": "The “JavaScript Strings Quiz” assessment belongs to freeCodeCamp’s JavaScript curriculum. Trace a slice operation at the first and last character of a string.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – JavaScript Math Quiz",
       "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-math/quiz-javascript-math",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check JavaScript knowledge with 20 questions on JavaScript Math.",
-      "summary": "This freeCodeCamp assessment tests JavaScript Math through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of JavaScript Math with a freeCodeCamp quiz.",
+      "summary": "The “JavaScript Math Quiz” assessment belongs to freeCodeCamp’s JavaScript curriculum. Compare rounding, remainders and the order in which arithmetic operations run.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – JavaScript Functions Quiz",
       "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-functions/quiz-javascript-functions",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check JavaScript knowledge with 20 questions on JavaScript Functions.",
-      "summary": "This freeCodeCamp assessment tests JavaScript Functions through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of JavaScript Functions with a freeCodeCamp quiz.",
+      "summary": "The “JavaScript Functions Quiz” assessment belongs to freeCodeCamp’s JavaScript curriculum. Distinguish what a function returns from what it prints to the console.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – JavaScript Arrays Quiz",
       "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-arrays/quiz-javascript-arrays",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check JavaScript knowledge with 20 questions on JavaScript Arrays.",
-      "summary": "This freeCodeCamp assessment tests JavaScript Arrays through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of JavaScript Arrays with a freeCodeCamp quiz.",
+      "summary": "The “JavaScript Arrays Quiz” assessment belongs to freeCodeCamp’s JavaScript curriculum. Track how an insertion or deletion changes array length and the positions of later elements.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – JavaScript Objects Quiz",
       "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-objects/quiz-javascript-objects",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check JavaScript knowledge with 20 questions on JavaScript Objects.",
-      "summary": "This freeCodeCamp assessment tests JavaScript Objects through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of JavaScript Objects with a freeCodeCamp quiz.",
+      "summary": "The “JavaScript Objects Quiz” assessment belongs to freeCodeCamp’s JavaScript curriculum. Compare reading a known property with looking up a key supplied at runtime.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – JavaScript Loops Quiz",
       "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-loops/quiz-javascript-loops",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check JavaScript knowledge with 20 questions on JavaScript Loops.",
-      "summary": "This freeCodeCamp assessment tests JavaScript Loops through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of JavaScript Loops with a freeCodeCamp quiz.",
+      "summary": "The “JavaScript Loops Quiz” assessment belongs to freeCodeCamp’s JavaScript curriculum. Trace the initial value, stopping condition and update to catch an extra iteration.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – JavaScript Fundamentals Quiz",
       "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-fundamentals/quiz-javascript-fundamentals",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check JavaScript knowledge with 20 questions on JavaScript Fundamentals.",
-      "summary": "This freeCodeCamp assessment tests JavaScript Fundamentals through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of JavaScript Fundamentals with a freeCodeCamp quiz.",
+      "summary": "The “JavaScript Fundamentals Quiz” assessment belongs to freeCodeCamp’s JavaScript curriculum. Review how types, expressions and branching work together in a short script.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – JavaScript Higher Order Functions Quiz",
       "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-higher-order-functions/quiz-javascript-higher-order-functions",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check JavaScript knowledge with 20 questions on JavaScript Higher Order Functions.",
-      "summary": "This freeCodeCamp assessment tests JavaScript Higher Order Functions through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of JavaScript Higher Order Functions with a freeCodeCamp quiz.",
+      "summary": "The “JavaScript Higher Order Functions Quiz” assessment belongs to freeCodeCamp’s JavaScript curriculum. Explain what a callback receives and which result the surrounding operation returns.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – DOM Manipulation and Click Events with JavaScript Quiz",
       "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-dom-manipulation-and-click-event-with-javascript/quiz-dom-manipulation-and-click-event-with-javascript",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check JavaScript knowledge with 20 questions on DOM Manipulation and Click Events with JavaScript.",
-      "summary": "This freeCodeCamp assessment tests DOM Manipulation and Click Events with JavaScript through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of DOM Manipulation and Click Events with JavaScript with a freeCodeCamp quiz.",
+      "summary": "The “DOM Manipulation and Click Events with JavaScript Quiz” assessment belongs to freeCodeCamp’s JavaScript curriculum. Trace a click from its target to the listener that changes the document.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Debugging JavaScript Quiz",
       "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-debugging-javascript/quiz-debugging-javascript",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check JavaScript knowledge with 20 questions on Debugging JavaScript.",
-      "summary": "This freeCodeCamp assessment tests Debugging JavaScript through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of Debugging JavaScript with a freeCodeCamp quiz.",
+      "summary": "The “Debugging JavaScript Quiz” assessment belongs to freeCodeCamp’s JavaScript curriculum. Use a small failing input to decide where to inspect the program’s state.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – JavaScript Regular Expressions Quiz",
       "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-regular-expressions/quiz-javascript-regular-expressions",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check JavaScript knowledge with 20 questions on JavaScript Regular Expressions.",
-      "summary": "This freeCodeCamp assessment tests JavaScript Regular Expressions through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of JavaScript Regular Expressions with a freeCodeCamp quiz.",
+      "summary": "The “JavaScript Regular Expressions Quiz” assessment belongs to freeCodeCamp’s JavaScript curriculum. Predict which part of a string a pattern matches and which characters it leaves out.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Form Validation with JavaScript Quiz",
       "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-form-validation-with-javascript/quiz-form-validation-with-javascript",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check JavaScript knowledge with 20 questions on Form Validation with JavaScript.",
-      "summary": "This freeCodeCamp assessment tests Form Validation with JavaScript through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of Form Validation with JavaScript with a freeCodeCamp quiz.",
+      "summary": "The “Form Validation with JavaScript Quiz” assessment belongs to freeCodeCamp’s JavaScript curriculum. Check when an invalid value should prevent a form submission and where feedback appears.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – JavaScript Dates Quiz",
       "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-dates/quiz-javascript-dates",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check JavaScript knowledge with 20 questions on JavaScript Dates.",
-      "summary": "This freeCodeCamp assessment tests JavaScript Dates through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of JavaScript Dates with a freeCodeCamp quiz.",
+      "summary": "The “JavaScript Dates Quiz” assessment belongs to freeCodeCamp’s JavaScript curriculum. Consider how month numbering and time zones affect the value displayed to a user.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – JavaScript Audio and Video Quiz",
       "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-audio-and-video/quiz-javascript-audio-and-video",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check JavaScript knowledge with 20 questions on JavaScript Audio and Video.",
-      "summary": "This freeCodeCamp assessment tests JavaScript Audio and Video through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of JavaScript Audio and Video with a freeCodeCamp quiz.",
+      "summary": "The “JavaScript Audio and Video Quiz” assessment belongs to freeCodeCamp’s JavaScript curriculum. Connect a media control to the event that tells the page playback has changed.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – JavaScript Maps and Sets Quiz",
       "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-maps-and-sets/quiz-javascript-maps-and-sets",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check JavaScript knowledge with 20 questions on JavaScript Maps and Sets.",
-      "summary": "This freeCodeCamp assessment tests JavaScript Maps and Sets through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of JavaScript Maps and Sets with a freeCodeCamp quiz.",
+      "summary": "The “JavaScript Maps and Sets Quiz” assessment belongs to freeCodeCamp’s JavaScript curriculum. Compare checking membership in a set with retrieving a value from a map.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Local Storage and CRUD Quiz",
       "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-local-storage-and-crud/quiz-local-storage-and-crud",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check JavaScript knowledge with 20 questions on Local Storage and CRUD.",
-      "summary": "This freeCodeCamp assessment tests Local Storage and CRUD through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of Local Storage and CRUD with a freeCodeCamp quiz.",
+      "summary": "The “Local Storage and CRUD Quiz” assessment belongs to freeCodeCamp’s JavaScript curriculum. Trace how a saved record changes after editing, reloading and deleting it.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Python Basics Quiz",
       "url": "https://www.freecodecamp.org/learn/python-v9/quiz-python-basics/quiz-python-basics",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check Python knowledge with 20 questions on Python Basics.",
-      "summary": "This freeCodeCamp assessment tests Python Basics through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of Python Basics with a freeCodeCamp quiz.",
+      "summary": "The “Python Basics Quiz” assessment belongs to freeCodeCamp’s Python curriculum. Check the relationships between Python values, variable names and expression results.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Loops and Sequences Quiz",
       "url": "https://www.freecodecamp.org/learn/python-v9/quiz-loops-and-sequences/quiz-loops-and-sequences",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check Python knowledge with 20 questions on Loops and Sequences.",
-      "summary": "This freeCodeCamp assessment tests Loops and Sequences through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of Loops and Sequences with a freeCodeCamp quiz.",
+      "summary": "The “Loops and Sequences Quiz” assessment belongs to freeCodeCamp’s Python curriculum. Track the elements visited by a loop and check the exclusive end of a slice.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Dictionaries and Sets Quiz",
       "url": "https://www.freecodecamp.org/learn/python-v9/quiz-dictionaries-and-sets/quiz-dictionaries-and-sets",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check Python knowledge with 20 questions on Dictionaries and Sets.",
-      "summary": "This freeCodeCamp assessment tests Dictionaries and Sets through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of Dictionaries and Sets with a freeCodeCamp quiz.",
+      "summary": "The “Dictionaries and Sets Quiz” assessment belongs to freeCodeCamp’s Python curriculum. Decide when you need unique values and when you need values associated with keys.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Object-Oriented Programming Quiz",
       "url": "https://www.freecodecamp.org/learn/python-v9/quiz-object-oriented-programming/quiz-object-oriented-programming",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check Python knowledge with 20 questions on Object-Oriented Programming.",
-      "summary": "This freeCodeCamp assessment tests Object-Oriented Programming through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of Object-Oriented Programming with a freeCodeCamp quiz.",
+      "summary": "The “Object-Oriented Programming Quiz” assessment belongs to freeCodeCamp’s Python curriculum. Consider how inheritance changes the method an object calls at runtime.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Data Structures Quiz",
       "url": "https://www.freecodecamp.org/learn/python-v9/quiz-data-structures/quiz-data-structures",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check Python knowledge with 20 questions on Data Structures.",
-      "summary": "This freeCodeCamp assessment tests Data Structures through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of Data Structures with a freeCodeCamp quiz.",
+      "summary": "The “Data Structures Quiz” assessment belongs to freeCodeCamp’s Python curriculum. Compare the order in which a stack and a queue return the same items.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Graphs and Trees Quiz",
       "url": "https://www.freecodecamp.org/learn/python-v9/quiz-graphs-and-trees/quiz-graphs-and-trees",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check Python knowledge with 20 questions on Graphs and Trees.",
-      "summary": "This freeCodeCamp assessment tests Graphs and Trees through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of Graphs and Trees with a freeCodeCamp quiz.",
+      "summary": "The “Graphs and Trees Quiz” assessment belongs to freeCodeCamp’s Python curriculum. Trace visits to neighboring vertices and identify where a traversal needs a visited set.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Basic HTML Quiz",
       "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-basic-html/quiz-basic-html",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check HTML and CSS knowledge with 80 questions on Basic HTML.",
-      "summary": "This freeCodeCamp assessment tests Basic HTML through 80 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of Basic HTML with a freeCodeCamp quiz.",
+      "summary": "The “Basic HTML Quiz” assessment belongs to freeCodeCamp’s Responsive Web Design curriculum. Check which elements can be nested together and how attributes affect their meaning.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Semantic HTML Quiz",
       "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-semantic-html/quiz-semantic-html",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check HTML and CSS knowledge with 60 questions on Semantic HTML.",
-      "summary": "This freeCodeCamp assessment tests Semantic HTML through 60 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of Semantic HTML with a freeCodeCamp quiz.",
+      "summary": "The “Semantic HTML Quiz” assessment belongs to freeCodeCamp’s Responsive Web Design curriculum. Choose an element by the role its content plays in the document.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – HTML Tables and Forms Quiz",
       "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-html-tables-and-forms/quiz-html-tables-and-forms",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check HTML and CSS knowledge with 40 questions on HTML Tables and Forms.",
-      "summary": "This freeCodeCamp assessment tests HTML Tables and Forms through 40 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of HTML Tables and Forms with a freeCodeCamp quiz.",
+      "summary": "The “HTML Tables and Forms Quiz” assessment belongs to freeCodeCamp’s Responsive Web Design curriculum. Match table headers to data cells and form labels to the inputs they describe.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – HTML Accessibility Quiz",
       "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-html-accessibility/quiz-html-accessibility",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check HTML and CSS knowledge with 20 questions on HTML Accessibility.",
-      "summary": "This freeCodeCamp assessment tests HTML Accessibility through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of HTML Accessibility with a freeCodeCamp quiz.",
+      "summary": "The “HTML Accessibility Quiz” assessment belongs to freeCodeCamp’s Responsive Web Design curriculum. Consider how a keyboard user or a screen reader can identify a page control.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Computer Basics Quiz",
       "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-computer-basics/quiz-computer-basics",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check HTML and CSS knowledge with 40 questions on Computer Basics.",
-      "summary": "This freeCodeCamp assessment tests Computer Basics through 40 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of Computer Basics with a freeCodeCamp quiz.",
+      "summary": "The “Computer Basics Quiz” assessment belongs to freeCodeCamp’s Responsive Web Design curriculum. Review how files, directories and programs relate when you open or save a document.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – CSS Fundamentals Quiz",
       "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-basic-css/quiz-basic-css",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check HTML and CSS knowledge with 40 questions on CSS Fundamentals.",
-      "summary": "This freeCodeCamp assessment tests CSS Fundamentals through 40 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of CSS Fundamentals with a freeCodeCamp quiz.",
+      "summary": "The “CSS Fundamentals Quiz” assessment belongs to freeCodeCamp’s Responsive Web Design curriculum. Trace competing selectors and decide which declaration determines the final style.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Lists, Links, Backgrounds and Borders Quiz",
       "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-css-backgrounds-and-borders/quiz-css-backgrounds-and-borders",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check HTML and CSS knowledge with 40 questions on Lists, Links, Backgrounds and Borders.",
-      "summary": "This freeCodeCamp assessment tests Lists, Links, Backgrounds and Borders through 40 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of Lists, Links, Backgrounds and Borders with a freeCodeCamp quiz.",
+      "summary": "The “Lists, Links, Backgrounds and Borders Quiz” assessment belongs to freeCodeCamp’s Responsive Web Design curriculum. Identify which property affects a list marker, a link state or a box boundary.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Design Fundamentals Quiz",
       "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-design-fundamentals/quiz-design-fundamentals",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check HTML and CSS knowledge with 40 questions on Design Fundamentals.",
-      "summary": "This freeCodeCamp assessment tests Design Fundamentals through 40 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of Design Fundamentals with a freeCodeCamp quiz.",
+      "summary": "The “Design Fundamentals Quiz” assessment belongs to freeCodeCamp’s Responsive Web Design curriculum. Compare hierarchy, spacing and contrast in two versions of a page layout.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – CSS Relative and Absolute Units Quiz",
       "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-css-relative-and-absolute-units/quiz-css-relative-and-absolute-units",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check HTML and CSS knowledge with 20 questions on CSS Relative and Absolute Units.",
-      "summary": "This freeCodeCamp assessment tests CSS Relative and Absolute Units through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of CSS Relative and Absolute Units with a freeCodeCamp quiz.",
+      "summary": "The “CSS Relative and Absolute Units Quiz” assessment belongs to freeCodeCamp’s Responsive Web Design curriculum. Work out which value changes when the viewport or parent font size changes.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – CSS Pseudo-classes Quiz",
       "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-css-pseudo-classes/quiz-css-pseudo-classes",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check HTML and CSS knowledge with 40 questions on CSS Pseudo-classes.",
-      "summary": "This freeCodeCamp assessment tests CSS Pseudo-classes through 40 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of CSS Pseudo-classes with a freeCodeCamp quiz.",
+      "summary": "The “CSS Pseudo-classes Quiz” assessment belongs to freeCodeCamp’s Responsive Web Design curriculum. Distinguish the state of a focused control from its state under a pointer.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – CSS Colors Quiz",
       "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-css-colors/quiz-css-colors",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check HTML and CSS knowledge with 40 questions on CSS Colors.",
-      "summary": "This freeCodeCamp assessment tests CSS Colors through 40 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of CSS Colors with a freeCodeCamp quiz.",
+      "summary": "The “CSS Colors Quiz” assessment belongs to freeCodeCamp’s Responsive Web Design curriculum. Compare color representations and the effect of changing the alpha component.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – CSS Layout and Effects Quiz",
       "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-css-layout-and-effects/quiz-css-layout-and-effects",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check HTML and CSS knowledge with 40 questions on CSS Layout and Effects.",
-      "summary": "This freeCodeCamp assessment tests CSS Layout and Effects through 40 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of CSS Layout and Effects with a freeCodeCamp quiz.",
+      "summary": "The “CSS Layout and Effects Quiz” assessment belongs to freeCodeCamp’s Responsive Web Design curriculum. Separate changes to the space an element occupies from effects painted around it.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – CSS Flexbox Quiz",
       "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-css-flexbox/quiz-css-flexbox",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check HTML and CSS knowledge with 40 questions on CSS Flexbox.",
-      "summary": "This freeCodeCamp assessment tests CSS Flexbox through 40 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of CSS Flexbox with a freeCodeCamp quiz.",
+      "summary": "The “CSS Flexbox Quiz” assessment belongs to freeCodeCamp’s Responsive Web Design curriculum. Identify the main and cross axes before predicting alignment inside a flex container.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – CSS Typography Quiz",
       "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-css-typography/quiz-css-typography",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check HTML and CSS knowledge with 40 questions on CSS Typography.",
-      "summary": "This freeCodeCamp assessment tests CSS Typography through 40 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of CSS Typography with a freeCodeCamp quiz.",
+      "summary": "The “CSS Typography Quiz” assessment belongs to freeCodeCamp’s Responsive Web Design curriculum. Check how font fallback, line height and text size affect readability.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – CSS Positioning Quiz",
       "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-css-positioning/quiz-css-positioning",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check HTML and CSS knowledge with 40 questions on CSS Positioning.",
-      "summary": "This freeCodeCamp assessment tests CSS Positioning through 40 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of CSS Positioning with a freeCodeCamp quiz.",
+      "summary": "The “CSS Positioning Quiz” assessment belongs to freeCodeCamp’s Responsive Web Design curriculum. Find the containing block that determines where an offset element appears.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Responsive Web Design Quiz",
       "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-responsive-web-design/quiz-responsive-web-design",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check HTML and CSS knowledge with 40 questions on Responsive Web Design.",
-      "summary": "This freeCodeCamp assessment tests Responsive Web Design through 40 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of Responsive Web Design with a freeCodeCamp quiz.",
+      "summary": "The “Responsive Web Design Quiz” assessment belongs to freeCodeCamp’s Responsive Web Design curriculum. Consider how a layout should adapt when available space crosses a media query breakpoint.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Bash Commands Quiz",
       "url": "https://www.freecodecamp.org/learn/relational-databases-v9/quiz-bash-commands/quiz-bash-commands",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check relational database development knowledge with 20 questions on Bash Commands.",
-      "summary": "This freeCodeCamp assessment tests Bash Commands through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of Bash Commands with a freeCodeCamp quiz.",
+      "summary": "The “Bash Commands Quiz” assessment belongs to freeCodeCamp’s Relational Databases curriculum. Trace how a working directory changes the meaning of a relative file path.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – SQL and PostgreSQL Quiz",
       "url": "https://www.freecodecamp.org/learn/relational-databases-v9/quiz-sql-and-postgresql/quiz-sql-and-postgresql",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check relational database development knowledge with 20 questions on SQL and PostgreSQL.",
-      "summary": "This freeCodeCamp assessment tests SQL and PostgreSQL through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of SQL and PostgreSQL with a freeCodeCamp quiz.",
+      "summary": "The “SQL and PostgreSQL Quiz” assessment belongs to freeCodeCamp’s Relational Databases curriculum. Review how table constraints and query conditions determine which rows are returned.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Bash Scripting Quiz",
       "url": "https://www.freecodecamp.org/learn/relational-databases-v9/quiz-bash-scripting/quiz-bash-scripting",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check relational database development knowledge with 20 questions on Bash Scripting.",
-      "summary": "This freeCodeCamp assessment tests Bash Scripting through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of Bash Scripting with a freeCodeCamp quiz.",
+      "summary": "The “Bash Scripting Quiz” assessment belongs to freeCodeCamp’s Relational Databases curriculum. Follow variable expansion, quoting and exit status through a short shell script.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Bash and SQL Quiz",
       "url": "https://www.freecodecamp.org/learn/relational-databases-v9/quiz-bash-and-sql/quiz-bash-and-sql",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check relational database development knowledge with 20 questions on Bash and SQL.",
-      "summary": "This freeCodeCamp assessment tests Bash and SQL through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of Bash and SQL with a freeCodeCamp quiz.",
+      "summary": "The “Bash and SQL Quiz” assessment belongs to freeCodeCamp’s Relational Databases curriculum. Think through how a shell script receives query output and uses it in a later step.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Git Quiz",
       "url": "https://www.freecodecamp.org/learn/relational-databases-v9/quiz-git/quiz-git",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check relational database development knowledge with 20 questions on Git.",
-      "summary": "This freeCodeCamp assessment tests Git through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of Git with a freeCodeCamp quiz.",
+      "summary": "The “Git Quiz” assessment belongs to freeCodeCamp’s Relational Databases curriculum. Distinguish changes in the working tree from staged changes and recorded commits.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – React Basics Quiz",
       "url": "https://www.freecodecamp.org/learn/front-end-development-libraries-v9/quiz-react-basics/quiz-react-basics",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check frontend libraries knowledge with 20 questions on React Basics.",
-      "summary": "This freeCodeCamp assessment tests React Basics through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of React Basics with a freeCodeCamp quiz.",
+      "summary": "The “React Basics Quiz” assessment belongs to freeCodeCamp’s Front End Development Libraries curriculum. Map a component’s inputs to the elements it returns through JSX.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – React State and Hooks Quiz",
       "url": "https://www.freecodecamp.org/learn/front-end-development-libraries-v9/quiz-react-state-and-hooks/quiz-react-state-and-hooks",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check frontend libraries knowledge with 20 questions on React State and Hooks.",
-      "summary": "This freeCodeCamp assessment tests React State and Hooks through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of React State and Hooks with a freeCodeCamp quiz.",
+      "summary": "The “React State and Hooks Quiz” assessment belongs to freeCodeCamp’s Front End Development Libraries curriculum. Predict when a state update schedules a render and when a hook runs again.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – React Forms, Data Fetching and Routing Quiz",
       "url": "https://www.freecodecamp.org/learn/front-end-development-libraries-v9/quiz-react-forms-data-fetching-and-routing/quiz-react-forms-data-fetching-and-routing",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check frontend libraries knowledge with 20 questions on React Forms, Data Fetching and Routing.",
-      "summary": "This freeCodeCamp assessment tests React Forms, Data Fetching and Routing through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of React Forms, Data Fetching and Routing with a freeCodeCamp quiz.",
+      "summary": "The “React Forms, Data Fetching and Routing Quiz” assessment belongs to freeCodeCamp’s Front End Development Libraries curriculum. Trace how a submitted field, a pending request and a route change affect the interface.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Web Performance Quiz",
       "url": "https://www.freecodecamp.org/learn/front-end-development-libraries-v9/quiz-web-performance/quiz-web-performance",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check frontend libraries knowledge with 20 questions on Web Performance.",
-      "summary": "This freeCodeCamp assessment tests Web Performance through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of Web Performance with a freeCodeCamp quiz.",
+      "summary": "The “Web Performance Quiz” assessment belongs to freeCodeCamp’s Front End Development Libraries curriculum. Identify which part of a page load delays the first useful interaction.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Testing Quiz",
       "url": "https://www.freecodecamp.org/learn/front-end-development-libraries-v9/quiz-testing/quiz-testing",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check frontend libraries knowledge with 20 questions on Testing.",
-      "summary": "This freeCodeCamp assessment tests Testing through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of Testing with a freeCodeCamp quiz.",
+      "summary": "The “Testing Quiz” assessment belongs to freeCodeCamp’s Front End Development Libraries curriculum. Compare the behavior under test with the result an assertion is meant to check.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – TypeScript Quiz",
       "url": "https://www.freecodecamp.org/learn/front-end-development-libraries-v9/quiz-typescript/quiz-typescript",
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
-      "description": "Check frontend libraries knowledge with 20 questions on TypeScript.",
-      "summary": "This freeCodeCamp assessment tests TypeScript through 20 questions. Predict the answer before submitting and use the result to identify what to revisit in the related lessons.",
-      "price": "free"
+      "description": "Test your understanding of TypeScript with a freeCodeCamp quiz.",
+      "summary": "The “TypeScript Quiz” assessment belongs to freeCodeCamp’s Front End Development Libraries curriculum. Decide how a type guard narrows the possible shapes of a value.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "Daniel Sjö Programming Quiz – Computer Science Quiz",
@@ -1562,342 +1766,494 @@
       "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-comparisons-and-conditionals/quiz-javascript-comparisons-and-conditionals",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Check JavaScript Comparisons and Conditionals with 10 questions.",
-      "summary": "freeCodeCamp – JavaScript Comparisons and Conditionals Quiz tests JavaScript Comparisons and Conditionals through 10 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
-      "price": "free"
+      "description": "Test your understanding of JavaScript Comparisons and Conditionals with a freeCodeCamp quiz.",
+      "summary": "The “JavaScript Comparisons and Conditionals Quiz” assessment belongs to freeCodeCamp’s JavaScript curriculum. Compare strict equality with a comparison that converts its inputs.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – JavaScript and Accessibility Quiz",
       "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-js-a11y/quiz-js-a11y",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Check JavaScript and Accessibility with 10 questions.",
-      "summary": "freeCodeCamp – JavaScript and Accessibility Quiz tests JavaScript and Accessibility through 10 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
-      "price": "free"
+      "description": "Test your understanding of JavaScript and Accessibility with a freeCodeCamp quiz.",
+      "summary": "The “JavaScript and Accessibility Quiz” assessment belongs to freeCodeCamp’s JavaScript curriculum. Check where keyboard focus belongs after an interactive element opens or closes.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – JavaScript Classes Quiz",
       "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-classes/quiz-javascript-classes",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Check JavaScript Classes with 20 questions.",
-      "summary": "freeCodeCamp – JavaScript Classes Quiz tests JavaScript Classes through 20 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
-      "price": "free"
+      "description": "Test your understanding of JavaScript Classes with a freeCodeCamp quiz.",
+      "summary": "The “JavaScript Classes Quiz” assessment belongs to freeCodeCamp’s JavaScript curriculum. Identify whether a method updates one instance or a value shared by the class.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Recursion Quiz",
       "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-recursion/quiz-recursion",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Check Recursion with 10 questions.",
-      "summary": "freeCodeCamp – Recursion Quiz tests Recursion through 10 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
-      "price": "free"
+      "description": "Test your understanding of Recursion with a freeCodeCamp quiz.",
+      "summary": "The “Recursion Quiz” assessment belongs to freeCodeCamp’s JavaScript curriculum. Trace which input ends the recursion and what each caller receives in return.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Searching and Sorting Algorithms Quiz",
       "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-searching-and-sorting-algorithms-js/quiz-searching-and-sorting-algorithms-js",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Check Searching and Sorting Algorithms with 10 questions.",
-      "summary": "freeCodeCamp – Searching and Sorting Algorithms Quiz tests Searching and Sorting Algorithms through 10 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
-      "price": "free"
+      "description": "Test your understanding of Searching and Sorting Algorithms with a freeCodeCamp quiz.",
+      "summary": "The “Searching and Sorting Algorithms Quiz” assessment belongs to freeCodeCamp’s JavaScript curriculum. Check the input assumptions of a search and the work required by each sorting pass.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Dynamic Programming Quiz",
       "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-dynamic-programming-js/quiz-dynamic-programming-js",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Check Dynamic Programming with 10 questions.",
-      "summary": "freeCodeCamp – Dynamic Programming Quiz tests Dynamic Programming through 10 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
-      "price": "free"
+      "description": "Test your understanding of Dynamic Programming with a freeCodeCamp quiz.",
+      "summary": "The “Dynamic Programming Quiz” assessment belongs to freeCodeCamp’s JavaScript curriculum. Identify repeated subproblems and the information needed to reuse their answers.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – JavaScript Functional Programming Quiz",
       "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-javascript-functional-programming/quiz-javascript-functional-programming",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Check JavaScript Functional Programming with 10 questions.",
-      "summary": "freeCodeCamp – JavaScript Functional Programming Quiz tests JavaScript Functional Programming through 10 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
-      "price": "free"
+      "description": "Test your understanding of JavaScript Functional Programming with a freeCodeCamp quiz.",
+      "summary": "The “JavaScript Functional Programming Quiz” assessment belongs to freeCodeCamp’s JavaScript curriculum. Compare a function that returns a new value with one that changes shared state.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Asynchronous JavaScript Quiz",
       "url": "https://www.freecodecamp.org/learn/javascript-v9/quiz-asynchronous-javascript/quiz-asynchronous-javascript",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Check Asynchronous JavaScript with 20 questions.",
-      "summary": "freeCodeCamp – Asynchronous JavaScript Quiz tests Asynchronous JavaScript through 20 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
-      "price": "free"
+      "description": "Test your understanding of Asynchronous JavaScript with a freeCodeCamp quiz.",
+      "summary": "The “Asynchronous JavaScript Quiz” assessment belongs to freeCodeCamp’s JavaScript curriculum. Predict when a promise settles relative to synchronous code and later callbacks.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Python Installation Quiz",
       "url": "https://www.freecodecamp.org/learn/python-v9/quiz-python-installation/quiz-python-installation",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Check Python Installation with 10 questions.",
-      "summary": "freeCodeCamp – Python Installation Quiz tests Python Installation through 10 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
-      "price": "free"
+      "description": "Test your understanding of Python Installation with a freeCodeCamp quiz.",
+      "summary": "The “Python Installation Quiz” assessment belongs to freeCodeCamp’s Python curriculum. Check how an interpreter, its version and an active environment affect script execution.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Error Handling Quiz",
       "url": "https://www.freecodecamp.org/learn/python-v9/quiz-error-handling/quiz-error-handling",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Check Error Handling with 10 questions.",
-      "summary": "freeCodeCamp – Error Handling Quiz tests Error Handling through 10 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
-      "price": "free"
+      "description": "Test your understanding of Error Handling with a freeCodeCamp quiz.",
+      "summary": "The “Error Handling Quiz” assessment belongs to freeCodeCamp’s Python curriculum. Trace which exception handler receives a failure and which cleanup steps still run.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Classes and Objects Quiz",
       "url": "https://www.freecodecamp.org/learn/python-v9/quiz-classes-and-objects/quiz-classes-and-objects",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Check Classes and Objects with 10 questions.",
-      "summary": "freeCodeCamp – Classes and Objects Quiz tests Classes and Objects through 10 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
-      "price": "free"
+      "description": "Test your understanding of Classes and Objects with a freeCodeCamp quiz.",
+      "summary": "The “Classes and Objects Quiz” assessment belongs to freeCodeCamp’s Python curriculum. Distinguish attributes initialized for one object from values defined on its class.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Styling Forms Quiz",
       "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-styling-forms/quiz-styling-forms",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Check Styling Forms with 10 questions.",
-      "summary": "freeCodeCamp – Styling Forms Quiz tests Styling Forms through 10 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
-      "price": "free"
+      "description": "Test your understanding of Styling Forms with a freeCodeCamp quiz.",
+      "summary": "The “Styling Forms Quiz” assessment belongs to freeCodeCamp’s Responsive Web Design curriculum. Connect input states and validation feedback to visible changes in a form.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – CSS Accessibility Quiz",
       "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-css-accessibility/quiz-css-accessibility",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Check CSS Accessibility with 10 questions.",
-      "summary": "freeCodeCamp – CSS Accessibility Quiz tests CSS Accessibility through 10 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
-      "price": "free"
+      "description": "Test your understanding of CSS Accessibility with a freeCodeCamp quiz.",
+      "summary": "The “CSS Accessibility Quiz” assessment belongs to freeCodeCamp’s Responsive Web Design curriculum. Check keyboard focus, readable contrast and the effects of reduced motion settings.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – CSS Attribute Selectors Quiz",
       "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-css-attribute-selectors/quiz-css-attribute-selectors",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Check CSS Attribute Selectors with 10 questions.",
-      "summary": "freeCodeCamp – CSS Attribute Selectors Quiz tests CSS Attribute Selectors through 10 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
-      "price": "free"
+      "description": "Test your understanding of CSS Attribute Selectors with a freeCodeCamp quiz.",
+      "summary": "The “CSS Attribute Selectors Quiz” assessment belongs to freeCodeCamp’s Responsive Web Design curriculum. Compare matching an exact attribute value with testing for a prefix or a word.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – CSS Variables Quiz",
       "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-css-variables/quiz-css-variables",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Check CSS Variables with 40 questions.",
-      "summary": "freeCodeCamp – CSS Variables Quiz tests CSS Variables through 40 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
-      "price": "free"
+      "description": "Test your understanding of CSS Variables with a freeCodeCamp quiz.",
+      "summary": "The “CSS Variables Quiz” assessment belongs to freeCodeCamp’s Responsive Web Design curriculum. Trace where a custom property gets its value and when a fallback applies.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – CSS Grid Quiz",
       "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-css-grid/quiz-css-grid",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Check CSS Grid with 40 questions.",
-      "summary": "freeCodeCamp – CSS Grid Quiz tests CSS Grid through 40 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
-      "price": "free"
+      "description": "Test your understanding of CSS Grid with a freeCodeCamp quiz.",
+      "summary": "The “CSS Grid Quiz” assessment belongs to freeCodeCamp’s Responsive Web Design curriculum. Work out the row and column lines an item spans in a grid layout.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – CSS Animations Quiz",
       "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-css-animations/quiz-css-animations",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Check CSS Animations with 40 questions.",
-      "summary": "freeCodeCamp – CSS Animations Quiz tests CSS Animations through 40 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
-      "price": "free"
+      "description": "Test your understanding of CSS Animations with a freeCodeCamp quiz.",
+      "summary": "The “CSS Animations Quiz” assessment belongs to freeCodeCamp’s Responsive Web Design curriculum. Consider how duration, timing and keyframes combine to control a transition between states.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – CSS Libraries and Frameworks Quiz",
       "url": "https://www.freecodecamp.org/learn/front-end-development-libraries-v9/quiz-css-libraries-and-frameworks/quiz-css-libraries-and-frameworks",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Check CSS Libraries and Frameworks with 10 questions.",
-      "summary": "freeCodeCamp – CSS Libraries and Frameworks Quiz tests CSS Libraries and Frameworks through 10 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
-      "price": "free"
+      "description": "Test your understanding of CSS Libraries and Frameworks with a freeCodeCamp quiz.",
+      "summary": "The “CSS Libraries and Frameworks Quiz” assessment belongs to freeCodeCamp’s Front End Development Libraries curriculum. Review how reusable classes interact with custom CSS and the cascade.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
-      "name": "freeCodeCamp – NodeJS Intro Quiz",
+      "name": "freeCodeCamp – Node.js Intro Quiz",
       "url": "https://www.freecodecamp.org/learn/back-end-development-and-apis-v9/quiz-node-js-intro/quiz-node-js-intro",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Check NodeJS Intro with 10 questions.",
-      "summary": "freeCodeCamp – NodeJS Intro Quiz tests NodeJS Intro through 10 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
-      "price": "free"
+      "description": "Test your understanding of Node.js Intro with a freeCodeCamp quiz.",
+      "summary": "The “Node.js Intro Quiz” assessment belongs to freeCodeCamp’s Back End Development and APIs curriculum. Compare the capabilities of a Node.js process with those of a browser script.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
-      "name": "freeCodeCamp – NodeJS Core Modules Quiz",
+      "name": "freeCodeCamp – Node.js Core Modules Quiz",
       "url": "https://www.freecodecamp.org/learn/back-end-development-and-apis-v9/quiz-node-js-core-modules/quiz-node-js-core-modules",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Check NodeJS Core Modules with 20 questions.",
-      "summary": "freeCodeCamp – NodeJS Core Modules Quiz tests NodeJS Core Modules through 20 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
-      "price": "free"
+      "description": "Test your understanding of Node.js Core Modules with a freeCodeCamp quiz.",
+      "summary": "The “Node.js Core Modules Quiz” assessment belongs to freeCodeCamp’s Back End Development and APIs curriculum. Choose the appropriate built-in module for file paths, events or file operations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
-      "name": "freeCodeCamp – NPM Quiz",
+      "name": "freeCodeCamp – npm Quiz",
       "url": "https://www.freecodecamp.org/learn/back-end-development-and-apis-v9/quiz-npm/quiz-npm",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Check NPM with 20 questions.",
-      "summary": "freeCodeCamp – NPM Quiz tests NPM through 20 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
-      "price": "free"
+      "description": "Test your understanding of npm with a freeCodeCamp quiz.",
+      "summary": "The “npm Quiz” assessment belongs to freeCodeCamp’s Back End Development and APIs curriculum. Identify how a manifest, a lockfile and a package script contribute to a project.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – HTTP and the Web Standards Model Quiz",
       "url": "https://www.freecodecamp.org/learn/back-end-development-and-apis-v9/quiz-http-and-the-web-standards-model/quiz-http-and-the-web-standards-model",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Check HTTP and the Web Standards Model with 20 questions.",
-      "summary": "freeCodeCamp – HTTP and the Web Standards Model Quiz tests HTTP and the Web Standards Model through 20 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
-      "price": "free"
+      "description": "Test your understanding of HTTP and the Web Standards Model with a freeCodeCamp quiz.",
+      "summary": "The “HTTP and the Web Standards Model Quiz” assessment belongs to freeCodeCamp’s Back End Development and APIs curriculum. Match a request method and a response status to the intended web interaction.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Introduction to Express Quiz",
       "url": "https://www.freecodecamp.org/learn/back-end-development-and-apis-v9/quiz-introduction-to-express/quiz-introduction-to-express",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Check Introduction to Express with 20 questions.",
-      "summary": "freeCodeCamp – Introduction to Express Quiz tests Introduction to Express through 20 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
-      "price": "free"
+      "description": "Test your understanding of Introduction to Express with a freeCodeCamp quiz.",
+      "summary": "The “Introduction to Express Quiz” assessment belongs to freeCodeCamp’s Back End Development and APIs curriculum. Follow an incoming request to the route that sends its response.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Express Middleware Quiz",
       "url": "https://www.freecodecamp.org/learn/back-end-development-and-apis-v9/quiz-express-middleware/quiz-express-middleware",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Check Express Middleware with 20 questions.",
-      "summary": "freeCodeCamp – Express Middleware Quiz tests Express Middleware through 20 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
-      "price": "free"
+      "description": "Test your understanding of Express Middleware with a freeCodeCamp quiz.",
+      "summary": "The “Express Middleware Quiz” assessment belongs to freeCodeCamp’s Back End Development and APIs curriculum. Check whether a handler ends the request or passes control to the next middleware.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – REST API and Web Services Quiz",
       "url": "https://www.freecodecamp.org/learn/back-end-development-and-apis-v9/quiz-rest-api-and-web-services/quiz-rest-api-and-web-services",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Check REST API and Web Services with 10 questions.",
-      "summary": "freeCodeCamp – REST API and Web Services Quiz tests REST API and Web Services through 10 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
-      "price": "free"
+      "description": "Test your understanding of REST API and Web Services with a freeCodeCamp quiz.",
+      "summary": "The “REST API and Web Services Quiz” assessment belongs to freeCodeCamp’s Back End Development and APIs curriculum. Compare the meaning of reading, creating and updating a resource through a web API.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Error Handling in Express Quiz",
       "url": "https://www.freecodecamp.org/learn/back-end-development-and-apis-v9/quiz-error-handling-in-express/quiz-error-handling-in-express",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Check Error Handling in Express with 20 questions.",
-      "summary": "freeCodeCamp – Error Handling in Express Quiz tests Error Handling in Express through 20 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
-      "price": "free"
+      "description": "Test your understanding of Error Handling in Express with a freeCodeCamp quiz.",
+      "summary": "The “Error Handling in Express Quiz” assessment belongs to freeCodeCamp’s Back End Development and APIs curriculum. Trace how an error reaches the handler that decides what a client sees.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – WebSockets Quiz",
       "url": "https://www.freecodecamp.org/learn/back-end-development-and-apis-v9/quiz-websockets/quiz-websockets",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Check WebSockets with 20 questions.",
-      "summary": "freeCodeCamp – WebSockets Quiz tests WebSockets through 20 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
-      "price": "free"
+      "description": "Test your understanding of WebSockets with a freeCodeCamp quiz.",
+      "summary": "The “WebSockets Quiz” assessment belongs to freeCodeCamp’s Back End Development and APIs curriculum. Distinguish opening a persistent connection from sending messages over an existing one.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Security and Privacy Quiz",
       "url": "https://www.freecodecamp.org/learn/back-end-development-and-apis-v9/quiz-security-and-privacy/quiz-security-and-privacy",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Check Security and Privacy with 20 questions.",
-      "summary": "freeCodeCamp – Security and Privacy Quiz tests Security and Privacy through 20 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
-      "price": "free"
+      "description": "Test your understanding of Security and Privacy with a freeCodeCamp quiz.",
+      "summary": "The “Security and Privacy Quiz” assessment belongs to freeCodeCamp’s Back End Development and APIs curriculum. Identify which information a service needs and which details it can leave uncollected.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "freeCodeCamp – Authentication and Authorization Quiz",
       "url": "https://www.freecodecamp.org/learn/back-end-development-and-apis-v9/quiz-authentication-and-authorization/quiz-authentication-and-authorization",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Check Authentication and Authorization with 20 questions.",
-      "summary": "freeCodeCamp – Authentication and Authorization Quiz tests Authentication and Authorization through 20 questions. Predict the answers independently, submit the check, and use the score and feedback to decide which related lesson to revisit.",
-      "price": "free"
+      "description": "Test your understanding of Authentication and Authorization with a freeCodeCamp quiz.",
+      "summary": "The “Authentication and Authorization Quiz” assessment belongs to freeCodeCamp’s Back End Development and APIs curriculum. Distinguish proving who a user is from checking which actions they may perform.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SQLZoo: Tutorial Quizzes",
       "url": "https://sqlzoo.net/wiki/Tutorial_Quizzes",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice Tutorial Quizzes with guided SQL tasks and example data.",
-      "summary": "Practice Tutorial Quizzes with guided SQL tasks and example data. The exercise page includes prompts on Not logged in; Page actions; User page tools.",
-      "price": "free"
+      "description": "Find SQLZoo quizzes by the SQL operation you want to practice.",
+      "summary": "Choose a topic such as SELECT, aggregation or joins from this quiz index. Open the corresponding questions, predict the rows a statement will return and check your reasoning against the alternatives.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SQLZoo: BBC QUIZ",
       "url": "https://sqlzoo.net/wiki/BBC_QUIZ",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice BBC QUIZ with guided SQL tasks and example data.",
-      "summary": "Practice BBC QUIZ with guided SQL tasks and example data. The exercise page includes prompts on Not logged in; Page actions; User page tools.",
-      "price": "free"
+      "description": "Choose the SQL that filters rows from the world table.",
+      "summary": "Use the world table to compare candidate SELECT statements for country names and populations. Predict which rows a condition keeps before choosing a query.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SQLZoo: Nobel Quiz",
       "url": "https://sqlzoo.net/wiki/Nobel_Quiz",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice Nobel Quiz with guided SQL tasks and example data.",
-      "summary": "Practice Nobel Quiz with guided SQL tasks and example data. The exercise page includes prompts on Not logged in; Page actions; User page tools.",
-      "price": "free"
+      "description": "Filter a table of Nobel prizes by year, subject and recipient.",
+      "summary": "Choose a statement that returns the requested winners from the Nobel table. Check how combining conditions changes the set of years and subjects included in a result.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SQLZoo: Nested SELECT Quiz",
       "url": "https://sqlzoo.net/wiki/Nested_SELECT_Quiz",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice Nested SELECT Quiz with guided SQL tasks and example data.",
-      "summary": "Practice Nested SELECT Quiz with guided SQL tasks and example data. The exercise page includes prompts on Not logged in; Page actions; User page tools.",
-      "price": "free"
+      "description": "Trace subqueries before evaluating the outer SELECT.",
+      "summary": "Read each inner SELECT in isolation and decide whether it returns a single value or a set. Use that result to compare the conditions in the proposed outer queries.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SQLZoo: SUM and COUNT Quiz",
       "url": "https://sqlzoo.net/wiki/SUM_and_COUNT_Quiz",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice SUM and COUNT Quiz with guided SQL tasks and example data.",
-      "summary": "Practice SUM and COUNT Quiz with guided SQL tasks and example data. The exercise page includes prompts on Not logged in; Page actions; User page tools.",
-      "price": "free"
+      "description": "Compare totals and row counts in SQL aggregate queries.",
+      "summary": "Use country and population records to distinguish summing values from counting records. Check which rows pass a regional filter before deciding what an aggregate will return.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SQLZoo: JOIN Quiz",
       "url": "https://sqlzoo.net/wiki/JOIN_Quiz",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice JOIN Quiz with guided SQL tasks and example data.",
-      "summary": "Practice JOIN Quiz with guided SQL tasks and example data. The exercise page includes prompts on Not logged in; Page actions; User page tools.",
-      "price": "free"
+      "description": "Match goals with games using the football tables in SQLZoo.",
+      "summary": "Identify the keys that link a goal to a game, then compare the rows returned by different join conditions. Check whether the match, scorer and team still refer to the same event.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SQLZoo: JOIN Quiz 2",
       "url": "https://sqlzoo.net/wiki/JOIN_Quiz_2",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice JOIN Quiz 2 with guided SQL tasks and example data.",
-      "summary": "Practice JOIN Quiz 2 with guided SQL tasks and example data. The exercise page includes prompts on Not logged in; Page actions; User page tools.",
-      "price": "free"
+      "description": "Practice joins across actors, casting records and movies.",
+      "summary": "Follow the relationship between actor and movie through the casting table. Compare queries that join on a director with queries that count film appearances for a performer.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SQLZoo: Using Null Quiz",
       "url": "https://sqlzoo.net/wiki/Using_Null_Quiz",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice Using Null Quiz with guided SQL tasks and example data.",
-      "summary": "Practice Using Null Quiz with guided SQL tasks and example data. The exercise page includes prompts on Not logged in; Page actions; User page tools.",
-      "price": "free"
+      "description": "Check how missing values change the result of a SQL join.",
+      "summary": "Use teacher and department records to compare inner and outer joins. Look at which teachers remain in the result when their department reference is missing.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "SQLZoo: Self join Quiz",
       "url": "https://sqlzoo.net/wiki/Self_join_Quiz",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Practice Self join Quiz with guided SQL tasks and example data.",
-      "summary": "Practice Self join Quiz with guided SQL tasks and example data. The exercise page includes prompts on Not logged in; Page actions; User page tools.",
-      "price": "free"
+      "description": "Use table aliases to trace connections between bus stops.",
+      "summary": "Read the stops and route tables and look for pairs of stops served by the same bus. Trace the two aliases for a route separately before choosing a self join condition.",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-17"
+      }
     },
     {
       "name": "JavaScript MCQs (Free Online JavaScript Quiz Test)",

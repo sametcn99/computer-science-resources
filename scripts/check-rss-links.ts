@@ -14,6 +14,7 @@ process.env.CSBUDDY_STORAGE = root
 process.env.CSBUDDY_OUTBOUND_DB = root + '/outbound.sqlite'
 const { openStore, publish } = await import('../worker/rss/store')
 const { relatedPosts, publisherPosts, learningResources } = await import('../web/app/rss/article')
+const { resourceFeeds } = await import('../web/app/rss/resource-feeds')
 const { resourcePosts, resourcePublishers } = await import('../web/app/rss/resource-posts')
 const { buildFeed } = await import('../worker/rss/search-index')
 const { identify } = await import('../worker/rss/permalinks')
@@ -31,6 +32,11 @@ const sources = [
 ]
 let db = openStore(root, sources, now)
 try {
+  // A discovered feed must have succeeded, even when it has no current posts.
+  expect(resourceFeeds(db).has(url)).toBe(false)
+  db.run('UPDATE feeds SET success=?', [now])
+  expect(resourceFeeds(db).has(url)).toBe(true)
+  db.run('UPDATE feeds SET success=0')
   queue.ingest(db)
   const post = {
     title: 'Indexes',

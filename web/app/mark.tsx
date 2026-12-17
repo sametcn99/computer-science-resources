@@ -8,7 +8,13 @@ const brandClasses = 'flex-none size-[32px] max-700:[.list_&]:size-[23px]'
 
 const shades = ['#77d7ca', '#ffbb78', '#a1baff', '#cea4ff', '#f99db3']
 
-export function Mark({ row }: { row: Pick<Entry, 'name' | 'url'> }) {
+export function Mark({
+  row,
+  local = false
+}: {
+  local?: boolean
+  row: Pick<Entry, 'name' | 'url'>
+}) {
   const [failed, setFailed] = useState<string>()
   const { hostname: host, origin: publisher } = new URL(row.url)
   const brand = host.replace(/^www\./, '').split('.')[0]
@@ -19,7 +25,7 @@ export function Mark({ row }: { row: Pick<Entry, 'name' | 'url'> }) {
       </svg>
     )
   const src = publisher === origin ? siteLogoPath : '/site-icon/' + host
-  if (src !== failed)
+  if (!local && src !== failed)
     return (
       <img
         className={`brand favicon [.brand&]:object-contain [.brand&]:rounded-[7px] ${brandClasses}`}

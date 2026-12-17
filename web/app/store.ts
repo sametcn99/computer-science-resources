@@ -1,13 +1,12 @@
-import moves from '../../data/resource-moves.json'
+import { storage } from './profile/storage'
+import { resourcePatch } from './profile/store-schema'
+import { migrateSaved, migrateSnapshots } from './profile/moves'
+export { migrateSaved } from './profile/moves'
 import type { Entry } from './shared'
 import { notify } from './notice'
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-const migrated = new Map(moves.map((move) => [move.previous, move.current]))
-export function migrateSaved(saved: string[]) {
-  return [...new Set(saved.map((url) => migrated.get(url) ?? url))]
-}
 type Preferences = {
   saved: string[]
   pins: { href: string; label: string }[]
@@ -75,13 +74,20 @@ export const usePreferences = create<Preferences>()(
     }),
     {
       name: 'cs-resources',
+      storage: storage<Preferences>(resourcePatch, 2),
       skipHydration: true,
       version: 2,
+      merge: (stored, current) => {
+        const data = { ...current, ...(stored as Partial<Preferences>) }
+        return {
+          ...data,
+          saved: migrateSaved(data.saved),
+          snapshots: migrateSnapshots(data.snapshots)
+        }
+      },
       migrate: (stored) => {
         const preferences = { ...(stored as Preferences & { animate?: boolean }) }
         delete preferences.animate
-        preferences.saved = migrateSaved(preferences.saved ?? [])
-        for (const previous of migrated.keys()) delete preferences.snapshots?.[previous]
         return preferences
       }
     }

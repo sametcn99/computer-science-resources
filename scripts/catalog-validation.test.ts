@@ -1,7 +1,15 @@
 import { mkdtempSync, mkdirSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { expect, test } from 'bun:test'
-import { editorialWarnings, validateFile, validateSummaries } from './catalog-validation'
+import {
+  editorialWarnings,
+  validateFile,
+  validateSummaries,
+  validateFacts,
+  validateMoves
+} from './catalog-validation'
+import { slugFor } from '../shared/resource-slug'
+import type { AccessCheck } from '../shared/resources'
 
 function topic(url: string, id = 'video-courses') {
   validateFile(
@@ -86,6 +94,32 @@ test('require a real UTC addition time shared by repeated listings', () => {
       'example.json'
     )
   ).toThrow('addedAt')
+})
+
+test('prices and dated access checks agree across all listings', () => {
+  const row = {
+    url: 'https://example.org/',
+    addedBy: 'csbuddy',
+    addedAt: '2026-05-16T21:47:34Z',
+    summary: 'Summary',
+    description: 'Learn',
+    price: 'free'
+  }
+  const checked = { ...row, accessCheck: { status: 'reviewed' as const, date: '2026-05-17' } }
+  expect(validateSummaries([checked, checked]).size).toBe(1)
+  for (const date of ['2026-02-29', '2999-01-01', '2026-2-10', 'not a date'])
+    expect(() =>
+      validateSummaries([{ ...checked, accessCheck: { ...checked.accessCheck, date } }])
+    ).toThrow('Invalid accessCheck date')
+  for (const other of [
+    row,
+    { ...row, accessCheck: { ...checked.accessCheck, date: '2026-05-18' } },
+    { ...row, accessCheck: { ...checked.accessCheck, status: 'unconfirmed' as const } }
+  ]) {
+    expect(() => validateSummaries([checked, other])).toThrow('Conflicting accessCheck')
+    expect(() => validateSummaries([other, checked])).toThrow('Conflicting accessCheck')
+  }
+  expect(() => validateSummaries([row, { ...row, price: 'paid' }])).toThrow('Conflicting price')
 })
 
 test('an optional exercise must agree across every topic for one URL', () => {
@@ -236,4 +270,31 @@ test('editorial triage counts unique URLs without rejecting claims', () => {
   expect(warnings.claims).toEqual([rows[0].url])
   expect(warnings.repeated[0].urls.length).toBe(5)
   expect(editorialWarnings([...rows.slice(1), rows[1]]).repeated).toHaveLength(0)
+})
+
+test('account labels require a reviewed listing, even for a free resource', () => {
+  const url = 'https://example.org/public-demo'
+  const catalog = new Map<string, AccessCheck | undefined>([[url, undefined]])
+  const run = () => validateFacts({ [url]: { access: 'Account required' } }, catalog)
+  expect(run).toThrow('reviewed accessCheck')
+  catalog.set(url, { status: 'unconfirmed', date: '2026-05-17' })
+  expect(run).toThrow('reviewed accessCheck')
+  validateFacts({ [url]: { format: ['Course'] } }, catalog)
+  catalog.set(url, { status: 'reviewed', date: '2026-05-17' })
+  run()
+})
+
+test('resource moves must connect exact paths directly to an active catalog entry', () => {
+  const previous = 'https://example.org/old?id=first'
+  const current = 'https://example.org/'
+  const pair = { previous, current, fromSlug: slugFor(previous), toSlug: 'example.org' }
+  const urls = new Set([current])
+  validateMoves([pair], urls)
+  expect(() => validateMoves([pair, pair], urls)).toThrow('Duplicate resource')
+  expect(() =>
+    validateMoves([{ ...pair, previous: 'https://example.org/old?id=second' }], urls)
+  ).toThrow('slug')
+  expect(() => validateMoves([{ ...pair, toSlug: 'example.com' }], urls)).toThrow('slug')
+  expect(() => validateMoves([pair], new Set([previous, current]))).toThrow('Invalid resource move')
+  expect(() => validateMoves([pair], new Set())).toThrow('Invalid resource move')
 })

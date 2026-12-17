@@ -12,6 +12,7 @@ export type ResourceMetadata = ResourceCredit & {
   productRelatedFeed?: boolean
 }
 export type Entry = {
+  labels?: string[]
   addedAt: string
   exercise?: string
   accessCheck?: AccessCheck
