@@ -30,6 +30,7 @@ import { change, useProfile } from './state'
 import { Follow } from './follow'
 import { Controls } from './content-controls'
 import { featureBanner } from '../feature-banner'
+import { SpotlightWave } from '../spotlight-wave'
 import { Studio } from './studio'
 import type { Writer, Material } from './model'
 import { Personal, personal, PersonalLinks } from './personal'
@@ -725,6 +726,7 @@ export default function Profile() {
   return (
     <div className="my-profile">
       <div className={`profile-banner ${featureBanner}`}>
+        <SpotlightWave />
         <Studio />
         <div className="flex flex-1 flex-col justify-between">
           <div className="local-badge">

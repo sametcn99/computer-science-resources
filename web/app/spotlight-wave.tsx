@@ -7,7 +7,12 @@ export function SpotlightWave() {
         [.feed-sponsor-art_&]:stroke-[1.15] [.feed-sponsor-art_&]:opacity-[0.42] [.feed-sponsor-art_&]:size-full
         motion-safe:[.feed-sponsor-art_&]:[transition:transform_450ms_ease,opacity_320ms_ease]
         motion-safe:[.feed-sponsor-link:is(:hover,:focus-visible)_&]:transform-[translateX(-5%)_scale(1.06)]
-        motion-safe:[.feed-sponsor-link:is(:hover,:focus-visible)_&]:opacity-[0.68]"
+        motion-safe:[.feed-sponsor-link:is(:hover,:focus-visible)_&]:opacity-[0.68]
+        [.profile-banner_&]:pointer-events-none [.profile-banner_&]:absolute [.profile-banner_&]:inset-y-0 [.profile-banner_&]:right-0
+        [.profile-banner_&]:-z-2 [.profile-banner_&]:h-full [.profile-banner_&]:w-[85%] [.profile-banner_&]:stroke-[#93e5cf]
+        [.profile-banner_&]:stroke-[0.85] [.profile-banner_&]:opacity-[0.36]
+        [.profile-banner_&]:mask-[linear-gradient(90deg,transparent,#000_36%,#000_70%,transparent)]
+        @max-[680px]/profile:[.profile-banner_&]:opacity-[0.2]"
       aria-hidden="true"
       viewBox="0 0 640 240"
       preserveAspectRatio="none"

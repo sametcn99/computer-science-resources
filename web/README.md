@@ -40,7 +40,7 @@ Use `bun run build` for a validated production build and `bun run start` to serv
 
 ## Browser profile
 
-The [profile banner illustration](app/profile/studio.tsx) uses CSS animations from [tailwind.css](tailwind.css) when motion is allowed. Its pause control affects only the current page and stores no preference.
+The profile banner shares the [wave background](app/spotlight-wave.tsx) with Popular picks and the RSS sponsor card. The [desk illustration](app/profile/studio.tsx) uses CSS animations from [tailwind.css](tailwind.css) when motion is allowed. Its pause control affects only the current page and stores no preference.
 
 The [profile](app/profile/page.tsx) shares the resource and RSS stores. Publisher follows, collections and reading preferences use browser storage. Public catalog and publisher data are loaded as needed. Following requests chronological slices of the public feed only while reading followed posts. [Collections](app/profile/collections.tsx) use saved references until catalog search or a shared link needs the directory. The [offline viewer](public/offline-library.html) reads saved data directly in the browser. The [service worker](public/library-worker.js) caches only that viewer and its script. The browser applies personal filters locally. See [My profile](../docs/reader.md#my-profile).
 
