@@ -35,7 +35,20 @@ try {
   expect((await page.request.get('/discover')).status()).toBe(404)
   await profile()
   await shot('profile-empty')
+  // Wide screens expose page-specific width caps hidden at laptop sizes.
+  await page.setViewportSize({ width: 1920, height: 940 })
+  const edges = (selector: string) =>
+    page
+      .locator(selector)
+      .first()
+      .evaluate((node) => {
+        const { left, right } = node.getBoundingClientRect()
+        return [left, right]
+      })
+  const profileEdges = await edges('.profile-banner')
   await page.goto('/resources')
+  expect(profileEdges).toEqual(await edges('main .results'))
+  await page.setViewportSize({ width: 1380, height: 940 })
   await page.locator('.card .bookmark').first().click()
   await page.locator('.card .bookmark[aria-pressed=true]').first().waitFor()
   await page.goto('/rss')
