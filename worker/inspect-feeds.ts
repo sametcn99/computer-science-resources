@@ -6,7 +6,7 @@ import {
 } from '../shared/inspection'
 import { domain } from '../shared/public-destination'
 import { download, HttpError, type InspectionGuard } from './download'
-import { commonPaths, feedDocument, scanPage } from './rss/feeds'
+import { commonPaths, feedDocument, htmlPage, scanPage } from './rss/feeds'
 
 class DuplicateFeed extends Error {}
 type Review = (url: URL) => Promise<Inspection>
@@ -37,6 +37,7 @@ export async function findFeeds(
     signal.addEventListener('abort', () => reject(signal.reason), { once: true })
   )
   const feeds: FeedCandidate[] = []
+  const pages: string[] = []
   const visited = new Set<string>()
   const origin = domain(page)
   const resolved = new Set<string>()
@@ -99,7 +100,10 @@ export async function findFeeds(
       const { url, linkHeader } = result
       visited.add(url.href)
       const body = decoder.decode(result.bytes)
-      if (/<(?:rss|feed|rdf:rdf)\b/i.test(body.slice(0, 4096))) {
+      if (
+        body.trimStart().startsWith('{') ||
+        /<(?:rss|feed|rdf:rdf)\b/i.test(body.slice(0, 4096))
+      ) {
         try {
           const doc = feedDocument(body, url)
           resolved.add(url.href)
@@ -114,7 +118,15 @@ export async function findFeeds(
         }
       }
       if (advertised) item.status = 'invalid'
-      if (kind === 'page') return { url, ...scanPage(body, url, linkHeader, true) }
+      if (kind === 'page' || htmlPage(body)) {
+        const scan = scanPage(body, url, linkHeader, true)
+        if (kind === 'page') return { url, ...scan }
+        if (scan.links.some((href) => inspectionUrl(href))) {
+          if (advertised) feeds.pop()
+          pages.push(target.href)
+          return { url, ...scan }
+        }
+      }
     } catch (error) {
       if (error instanceof DuplicateFeed) {
         if (advertised) feeds.pop()
@@ -136,11 +148,26 @@ export async function findFeeds(
   if (!result.links.length && archive && !visited.has(archive.href) && !stopped) {
     result = (await inspect(archive, 'page')) ?? result
   }
-  if (result.links.length > 8) partial = true
-  for (const href of result.links.slice(0, 8)) {
-    const link = inspectionUrl(href)
-    if (link) await inspect(link, 'link', result.formats.get(href))
+  let candidates = 0
+  async function follow(scan: ReturnType<typeof scanPage>, nested = false) {
+    const children: ReturnType<typeof scanPage>[] = []
+    for (const href of scan.links) {
+      const link = inspectionUrl(href)
+      if (!link || visited.has(link.href)) continue
+      if (candidates >= 8) {
+        partial = true
+        break
+      }
+      candidates++
+      const child = await inspect(link, 'link', scan.formats.get(href))
+      if (child) {
+        if (!nested) children.push(child)
+        else if (child.links.some((h) => !visited.has(h))) partial = true
+      }
+    }
+    for (const child of children) await follow(child, true)
   }
+  await follow(result)
   // Never report a guessed URL as a feed without parsing its XML.
   const root = new URL(result.url)
   if (
@@ -151,10 +178,15 @@ export async function findFeeds(
       /\/(blog|news|articles|posts|research|engineering)\/?$/i.test(root.pathname))
   ) {
     root.pathname = root.pathname.replace(/\/?$/, '/')
-    for (const path of commonPaths.slice(0, 4)) {
+    for (const path of [...commonPaths.slice(0, 4), 'feed.json']) {
       if (stopped || signal.aborted || remaining <= 0) break
-      await inspect(new URL(path, root), 'guess')
+      const child = await inspect(new URL(path, root), 'guess')
+      if (child) await follow(child, true)
     }
   }
-  return { feeds, state: partial || stopped || signal.aborted ? 'partial' : 'complete' }
+  return {
+    feeds,
+    ...(pages.length ? { pages } : {}),
+    state: partial || stopped || signal.aborted ? 'partial' : 'complete'
+  }
 }

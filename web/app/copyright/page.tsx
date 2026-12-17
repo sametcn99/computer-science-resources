@@ -32,8 +32,8 @@ export default function Copyright() {
             </li>
             <li>
               Specify the change you want and its scope. Examples include correcting a credit,
-              hiding an excerpt, limiting distribution, removing one post, stopping RSS &amp; Atom
-              indexing or removing a catalog listing too.
+              hiding an excerpt, limiting distribution, removing one post, stopping RSS, Atom and
+              JSON Feed indexing or removing a catalog listing too.
             </li>
             <li>
               Provide a reply address. A message from the publication’s domain can help us verify

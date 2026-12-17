@@ -2,7 +2,7 @@ import { CheckCircle2, CircleSlash, CircleHelp, Rss } from 'lucide-react'
 import type { Discovery } from '../../../shared/inspection'
 
 const messages = {
-  complete: 'No RSS or Atom feed found in the links and common paths checked.',
+  complete: 'No RSS, Atom or JSON Feed found in the links and common paths checked.',
   blocked: 'Discovery blocked. CSBuddyBot did not download this page.',
   busy: 'Discovery is busy. Try again in a minute.',
   partial: 'The search was incomplete. Some links could not be checked within the request limits.',
@@ -26,7 +26,7 @@ export function FeedResults({
     <div className="space-y-3 border-t border-(--line) pt-4">
       <h3 className="flex items-center gap-2 font-semibold">
         <Rss aria-hidden="true" size={17} />
-        RSS &amp; Atom feeds
+        RSS, Atom &amp; JSON Feed
       </h3>
       {result.feeds.length > 0 && (
         <>
@@ -66,7 +66,9 @@ export function FeedResults({
                     </a>
                   </div>
                   <div>
-                    {states[feed.status]}
+                    {feed.status === 'verified' && feed.format === 'JSON Feed'
+                      ? 'Verified JSON Feed'
+                      : states[feed.status]}
                     {feed.reason && <> · {feed.reason}</>}
                   </div>
                   <button
@@ -81,6 +83,20 @@ export function FeedResults({
             })}
           </ul>
         </>
+      )}
+      {!!result.pages?.length && (
+        <div className="space-y-2 text-sm">
+          <h4 className="font-semibold">Subscription pages</h4>
+          <p>These pages link to feeds. They are not feeds themselves.</p>
+          {result.pages.map((url) => (
+            <div key={url} className="wrap-anywhere">
+              Allowed ·{' '}
+              <a href={url} target="_blank" rel="noreferrer">
+                {url}
+              </a>
+            </div>
+          ))}
+        </div>
       )}
       {(!result.feeds.length || result.state !== 'complete') && (
         <p className="text-sm">{messages[result.state]}</p>

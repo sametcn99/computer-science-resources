@@ -33,12 +33,12 @@ body:
   - type: input
     id: current-feed
     attributes:
-      label: RSS & Atom — current public feed URL (if known)
+      label: RSS, Atom & JSON Feed — current public feed URL (if known)
       description: Leave this blank if you only know the article or catalog page.
   - type: input
     id: proposed-feed
     attributes:
-      label: RSS & Atom — suggested public feed or section URL (optional)
+      label: RSS, Atom & JSON Feed — suggested public feed or section URL (optional)
       placeholder: https://example.org/engineering/feed.xml
   - type: textarea
     id: evidence

@@ -99,11 +99,11 @@ function pinnedFetch(
               : mode === 'ranks'
                 ? 'text/plain, text/csv'
                 : feed
-                  ? 'application/rss+xml, application/atom+xml, application/xml, text/xml'
+                  ? 'application/rss+xml, application/atom+xml, application/feed+json, application/json, application/xml, text/xml, text/html;q=0.5'
                   : image
                     ? 'image/*'
                     : mode === 'discovery'
-                      ? 'text/html, application/rss+xml, application/atom+xml, application/xml, text/xml'
+                      ? 'text/html, application/rss+xml, application/atom+xml, application/feed+json, application/json, application/xml, text/xml'
                       : 'text/html'
         }
       }),
@@ -157,7 +157,7 @@ export async function download(
   const feed =
     mode === 'feed' ||
     (discovery &&
-      /^(?:application\/(?:rss\+|atom\+|rdf\+)?|text\/)xml\b/i.test(
+      /^(?:application\/(?:feed\+)?json|(?:application\/(?:rss\+|atom\+|rdf\+)?|text\/)xml)\b/i.test(
         response.headers.get('content-type') ?? ''
       ))
   const limit = feed ? 3 * 1024 * 1024 : image || discovery ? 512 * 1024 : 192 * 1024

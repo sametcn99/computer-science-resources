@@ -78,7 +78,7 @@ function Report({
                 Listed URL · <code>{r.entry.url}</code>
               </div>
               <div className="mt-3 border-t border-(--line) pt-3 font-semibold">
-                {r.isIndex ? 'Article index' : 'RSS & Atom'} ·{' '}
+                {r.isIndex ? 'Article index' : 'RSS, Atom & JSON Feed'} ·{' '}
                 {r.mapped === null
                   ? r.feedUrl
                     ? 'Configured'
@@ -173,7 +173,7 @@ function Report({
                   : 'Both feed discovery and previews are blocked here.'}
           </div>
           <dl className="grid gap-3 sm:grid-cols-2">
-            <Access label="RSS & Atom discovery" allowed={p.rss} />
+            <Access label="RSS, Atom & JSON Feed discovery" allowed={p.rss} />
             <Access label="Page previews" allowed={p.previews} />
           </dl>
           <div className="space-y-1 text-sm">
@@ -309,9 +309,9 @@ export function Checker() {
           </button>
         </div>
         <p id="check-help" className="mt-3 text-sm">
-          Use public URLs only. We refresh robots.txt and look for RSS &amp; Atom feeds on the page
-          and common paths on the same site. Checks can take about 20 seconds. Results are reused
-          for up to a minute. No feed is added automatically.
+          Use public URLs only. We refresh robots.txt and look for RSS, Atom and JSON Feed links on
+          the page, subscription pages and common paths on the same site. Checks can take about 20
+          seconds. Results are reused for up to a minute. No feed is added automatically.
         </p>
         <div aria-live="polite" aria-busy={pending}>
           {result &&

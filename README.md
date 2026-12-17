@@ -39,7 +39,7 @@ Numbered pages show up to 24 cards or stacks in editorial order, with at most 96
 
 - [Read RSS](https://csbuddy.dev/rss) in the browser. **New resource** posts announce catalog additions. Resource cards show **NEW** for seven days.
 - [Follow the official Telegram channel](https://t.me/CSBuddy_feed) for grouped posts and [Most Read reports](docs/telegram.md#most-read-reports).
-- [Check a public URL](https://csbuddy.dev/bot#check) for catalog membership, RSS & Atom feed discovery, per-feed permissions and resource suggestions.
+- [Check a public URL](https://csbuddy.dev/bot#check) for catalog membership, RSS, Atom and JSON Feed discovery, per-feed permissions and resource suggestions.
 - [Add CSBuddy to Discord](https://csbuddy.dev/#discord-bot) and run `/csbuddy subscribe` in each destination. [Choose channels, filters and reports](docs/discord.md).
 - [Create a personal feed or webhook](docs/rss-connections.md) for your own reader or app. Hosted runs continuously and its delivery service can decrypt provider credentials. [Private](docs/private-connections.md) keeps credentials on your device and requires a running client.
 
@@ -149,7 +149,7 @@ Sponsorship helps cover hosting, archive maintenance and the RSS reader. Support
 
 ## Publisher and reader policies
 
-CSBuddyBot checks [robots.txt rules](https://csbuddy.dev/bot#robots) before fetching RSS & Atom feeds, pages and icons. Publishers can [build their own rules](https://csbuddy.dev/bot#preferences), [verify Ed25519 request signatures](https://csbuddy.dev/bot#verify) and see [seven-day totals](https://csbuddy.dev/bot/status.json). Run `bun run audit:crawler` for an offline impact assessment using local mappings and cached rules.
+CSBuddyBot checks [robots.txt rules](https://csbuddy.dev/bot#robots) before fetching RSS, Atom and JSON Feed sources, pages and icons. Publishers can [build their own rules](https://csbuddy.dev/bot#preferences), [verify Ed25519 request signatures](https://csbuddy.dev/bot#verify) and see [seven-day totals](https://csbuddy.dev/bot/status.json). Run `bun run audit:crawler` for an offline impact assessment using local mappings and cached rules.
 
 [For publishers](https://csbuddy.dev/publishers) · [CSBuddyBot](https://csbuddy.dev/bot) · [Copyright and private removal requests](https://csbuddy.dev/copyright) · [Privacy](https://csbuddy.dev/privacy) · [Terms](https://csbuddy.dev/terms)
 

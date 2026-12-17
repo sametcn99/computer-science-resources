@@ -26,7 +26,7 @@ export function Preferences() {
       <legend className="px-2 font-semibold">Build your robots.txt group</legend>
       {(
         [
-          ['RSS & Atom discovery and updates', rss, setRss],
+          ['RSS, Atom & JSON Feed discovery and updates', rss, setRss],
           ['Page previews and icons', previews, setPreviews],
           ['Article excerpts', excerpts, setExcerpts]
         ] as const

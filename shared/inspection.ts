@@ -30,14 +30,16 @@ export function inspectionUrl(input: unknown) {
     if (/^(utm_|gclid$|fbclid$)/i.test(k)) url.searchParams.delete(k)
   if (url.href.length <= 2048) return url
 }
+export type FeedFormat = 'RSS' | 'Atom' | 'JSON Feed'
 export type FeedCandidate = {
   url: string
-  format?: 'Atom' | 'RSS'
+  format?: FeedFormat
   access: 'allowed' | 'blocked' | 'unknown'
   status: 'verified' | 'linked' | 'invalid' | 'unavailable'
   reason?: string
 }
 export type Discovery = {
+  pages?: string[]
   feeds: FeedCandidate[]
   state: 'complete' | 'partial' | 'unavailable' | 'blocked' | 'busy'
 }

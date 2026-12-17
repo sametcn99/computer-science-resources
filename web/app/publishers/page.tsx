@@ -13,9 +13,9 @@ export default function Publishers() {
             <p>
               You can <a href="/bot#preferences">manage crawler and excerpt preferences</a> on your
               own host. For other requests, tell us the publication, the affected URLs and the
-              change you want. You can keep a catalog listing while opting out of RSS &amp; Atom,
-              request links without excerpts, limit excerpts to the reader or correct a byline. We
-              review requests privately.
+              change you want. You can keep a catalog listing while opting out of RSS, Atom and JSON
+              Feed, request links without excerpts, limit excerpts to the reader or correct a
+              byline. We review requests privately.
             </p>
             <p>
               <Contact />
@@ -30,8 +30,8 @@ export default function Publishers() {
           'discovery',
           'How we find articles',
           <p key="discovery">
-            We start with public catalog pages, follow advertised RSS &amp; Atom feeds and use
-            selected feed addresses. For some sections we read linked headlines and dates from
+            We start with public catalog pages, follow advertised RSS, Atom and JSON Feed links and
+            use selected feed addresses. For some sections we read linked headlines and dates from
             public HTML indexes. We do not download full articles for the reader. Catalog previews
             and icons are collected separately.
           </p>

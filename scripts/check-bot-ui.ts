@@ -33,8 +33,16 @@ const fixture = Bun.serve({
       await guard(url)
       const content =
         mode === 'discovery'
-          ? '<link rel="alternate" type="application/rss+xml" href="/posts.xml"><link rel="alternate" type="application/atom+xml" href="/private/hidden.xml">'
-          : '<rss version="2.0"><channel><item><title>Example</title><link>https://publisher.example.org/story</link></item></channel></rss>'
+          ? '<link rel="alternate" type="application/rss+xml" href="/posts.xml"><link rel="alternate" type="application/atom+xml" href="/private/hidden.xml"><a href="/rss">RSS</a>'
+          : url.pathname === '/rss'
+            ? '<html><a href="/feed.json">JSON Feed</a><a href="/posts.xml">RSS</a></html>'
+            : url.pathname === '/feed.json'
+              ? JSON.stringify({
+                  version: 'https://jsonfeed.org/version/1.1',
+                  title: 'Journal',
+                  items: []
+                })
+              : '<rss version="2.0"><channel><item><title>Example</title><link>https://publisher.example.org/story</link></item></channel></rss>'
       return { url, bytes: new TextEncoder().encode(content) }
     }
   )
@@ -137,14 +145,16 @@ try {
     await check('publisher.example.org/private/test', 'Blocked')
     expect(await suggest.count()).toBe(0)
     await check('publisher.example.org/private/public', 'Suggest this resource')
+    await page.getByText('Subscription pages', { exact: true }).waitFor()
+    await page.getByText('Verified JSON Feed', { exact: false }).first().waitFor()
     await page.getByText('Verified XML', { exact: false }).first().waitFor()
     await page.getByText('Advertised · not downloaded', { exact: false }).first().waitFor()
     await page
       .getByLabel('Feed to include in the suggestion')
-      .selectOption('https://publisher.example.org/posts.xml')
+      .selectOption('https://publisher.example.org/feed.json')
     const issue = new URL((await suggest.getAttribute('href'))!)
     expect(issue.searchParams.get('url')).toBe('https://publisher.example.org/private/public')
-    expect(issue.searchParams.get('feed')).toBe('https://publisher.example.org/posts.xml')
+    expect(issue.searchParams.get('feed')).toBe('https://publisher.example.org/feed.json')
     expect(issue.searchParams.get('template')).toBe('resource.yml')
     const url = new URL('https://publisher.example.org/blog?topic=web&lang=en')
     const h = signedHeaders(url)

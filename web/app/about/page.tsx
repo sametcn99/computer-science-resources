@@ -192,7 +192,7 @@ export default function About() {
           {[
             [
               'Suggest a resource',
-              'Share an English-language blog, course or exercise. We support RSS & Atom feeds.',
+              'Share an English-language blog, course or exercise. We support RSS, Atom and JSON Feed sources.',
               repo + '/issues/new?template=resource.yml'
             ],
             [

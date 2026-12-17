@@ -150,6 +150,41 @@ expect(
   'https://example.org/api/stream'
 ])
 
+const jsonFeed = JSON.stringify({
+  version: 'https://jsonfeed.org/version/1.1',
+  title: 'Journal',
+  items: [
+    {
+      id: 'one',
+      url: 'https://example.org/articles/news',
+      title: 'A practical example',
+      date_published: '2025-02-03T00:00:00Z',
+      authors: [{ name: 'Author' }],
+      content_html: '<p>Summary</p><script>hidden</script>'
+    },
+    { id: 'unsafe', url: 'javascript:alert(1)', title: 'Unsafe' }
+  ]
+})
+for (const data of [jsonFeed, jsonFeed.replace('version/1.1', 'version/1')]) {
+  expect(parseFeed(data, base)).toEqual([
+    {
+      url: 'https://example.org/articles/news',
+      title: 'A practical example',
+      published: '2025-02-03T00:00:00.000Z',
+      author: 'Author',
+      summary: 'Summary'
+    }
+  ])
+}
+expect(() => parseFeed('{"title":"Not a feed","items":[]}', base)).toThrow('Unknown JSON Feed')
+expect(discover('', base, '</updates>; rel=alternate; type="application/feed+json"')).toEqual([
+  'https://example.org/updates'
+])
+
+expect(discover('<a href="/stream">Open JSON Feed</a>', base)).toEqual([
+  'https://example.org/stream'
+])
+
 // Mocked transport has no wall-clock delay. check-pacing.ts exercises the real queue.
 const pause = spyOn(Bun, 'sleep').mockResolvedValue(undefined)
 const dns = spyOn(Bun.dns, 'lookup').mockResolvedValue([{ address: '8.8.8.8', family: 4, ttl: 60 }])
@@ -193,6 +228,12 @@ try {
       async (address: Parameters<typeof fetch>[0]) => {
         const path = new URL(String(address)).pathname
         paths.push(path)
+        if (path === '/landing') return new Response('<a href="/subscribe">Subscribe</a>')
+        if (path === '/subscribe')
+          return new Response(
+            '<html><link rel="alternate" type="application/feed+json" href="/updates"><a href="/updates">RSS</a><a href="/private/feed.json">JSON Feed</a></html>'
+          )
+        if (path === '/updates') return new Response(jsonFeed)
         if (path === '/collection')
           return new Response(
             `
@@ -244,6 +285,17 @@ try {
   expect((await inspect('/atom.xml'))?.feeds[0]?.format).toBe('Atom')
   expect(await inspect('/empty')).toEqual({ state: 'complete', feeds: [] })
   expect((await inspect('/'))?.feeds.map((f) => f.format)).toEqual(['RSS', 'Atom'])
+  const nested = await inspect('/landing')
+  expect(nested?.pages).toEqual(['https://discover.example.org/subscribe'])
+  expect(nested?.feeds.map((f) => [f.format, f.access, f.status])).toEqual([
+    ['JSON Feed', 'allowed', 'verified'],
+    [undefined, 'blocked', 'linked']
+  ])
+  expect(paths.slice(-3)).toEqual(['/landing', '/subscribe', '/updates'])
+  expect((await inspect('/updates'))?.feeds[0]?.format).toBe('JSON Feed')
+  expect((await discoverFeed('https://journal.example.org/landing', false))?.link).toBe(
+    'https://journal.example.org/updates'
+  )
   expect((await inspect('/limit'))?.state).toBe('partial')
   expect(paths.at(-1)).toBe('/limit.xml')
 } finally {
@@ -252,4 +304,4 @@ try {
   pause.mockRestore()
 }
 
-console.log('Verified RSS and Atom parsing and feed URL validation.')
+console.log('Verified RSS, Atom and JSON Feed parsing and feed URL validation.')

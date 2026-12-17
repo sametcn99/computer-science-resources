@@ -71,10 +71,10 @@ export default function Bot() {
           'What we fetch',
           <>
             <p>
-              CSBuddyBot reads public catalog pages to find RSS &amp; Atom feeds. It also checks
-              selected HTML indexes for headlines, links and dates. The reader shows article titles,
-              links, dates, available bylines and up to 240 characters of feed text. We don’t fetch
-              full articles to build reader pages.
+              CSBuddyBot reads public catalog pages to find RSS, Atom and JSON Feed links. It also
+              checks selected HTML indexes for headlines, links and dates. The reader shows article
+              titles, links, dates, available bylines and up to 240 characters of feed text. We
+              don’t fetch full articles to build reader pages.
             </p>
             <p>
               Separate requests collect catalog previews and site icons. See{' '}
@@ -173,7 +173,7 @@ export default function Bot() {
             <p>
               To request a change privately, send us your publication and the affected public URLs.
               Tell us whether you want to stop feed checks, preview requests or both. You can opt
-              out of RSS &amp; Atom and keep your catalog listing.
+              out of RSS, Atom and JSON Feed and keep your catalog listing.
             </p>
             <p>
               <Contact />

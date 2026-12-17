@@ -21,10 +21,10 @@ export default function Privacy() {
           <p key="url-check">
             The <a href="/bot#check">URL checker</a> sends the address to CSBuddy for catalog and
             access checks. We may request robots.txt from the site and its feed hosts, then read
-            permitted public pages and RSS or Atom feeds to discover and verify links. We cache
-            search results for up to one minute and may retain host-level timing and rules. Use
-            public addresses only. Opening the suggestion link shares the checked address and any
-            selected feed URL with GitHub.
+            permitted public pages and RSS, Atom or JSON Feed documents to discover and verify
+            links. We cache search results for up to one minute and may retain host-level timing and
+            rules. Use public addresses only. Opening the suggestion link shares the checked address
+            and any selected feed URL with GitHub.
           </p>
         ],
         [

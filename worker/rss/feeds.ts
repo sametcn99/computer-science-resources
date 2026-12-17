@@ -1,3 +1,4 @@
+import type { FeedFormat } from '../../shared/inspection'
 import { rules } from './rules'
 import { cleanSummary, differentLanguage, eligible, inSection, revisionTarget } from './quality'
 import { sectionLinks, datedPosts } from './indexes'
@@ -33,13 +34,21 @@ function articleUrl(value: string | undefined, base: URL) {
   return safeUrl(value, base)
 }
 
-const feedType = /^application\/(?:rss|atom|rdf)\+xml\b/i
+const feedType = /^application\/(?:(?:rss|atom|rdf)\+xml|feed\+json)\b/i
 const feedPath =
-  /(?:\/(?:(?:feed|rss2?|atom)(?:\.xml)?|index\.xml)\/?|\.(?:atom|rss)|[.-](?:rss|atom|feed)\.xml)$/i
-const label = /^\s*(?:(?:subscribe(?: to)?|follow|full text|news)\s+)?(?:rss2?|atom)(?:\s|$|[-:])/i
+  /(?:\/(?:(?:feed|rss2?|atom)(?:\.xml)?|index\.xml|feed\.json|subscribe|feeds)\/?|\.(?:atom|rss)|[.-](?:rss|atom|feed)\.xml)$/i
+const label =
+  /^\s*(?:(?:subscribe(?: to)?|open|follow|full text|news)\s+)?(?:rss2?|atom|json\s+feed)(?:\s|$|[-:])/i
+
+export function htmlPage(body: string) {
+  return (
+    !body.trimStart().startsWith('{') &&
+    /^(?:\s|<!--[\s\S]*?-->)*<(?:html|head|body|!doctype html|link|a)\b/i.test(body.slice(0, 4096))
+  )
+}
 
 export function scanPage(html: string, page: URL, header = '', inspection = false) {
-  const formats = new Map<string, 'RSS' | 'Atom'>()
+  const formats = new Map<string, FeedFormat>()
   const pageDomain = domain(page)
   const advertised = new Set<string>()
   const linked = new Set<string>()
@@ -55,7 +64,8 @@ export function scanPage(html: string, page: URL, header = '', inspection = fals
       return
     link.hash = ''
     if (link.href === page.href || (!inspection && rules.blocked(link.href))) return
-    if (typed && inspection) formats.set(link.href, /atom/i.test(type) ? 'Atom' : 'RSS')
+    if (typed && inspection)
+      formats.set(link.href, /json/i.test(type) ? 'JSON Feed' : /atom/i.test(type) ? 'Atom' : 'RSS')
     if (alternate && typed) advertised.add(link.href)
     else if (
       typed ||
@@ -103,7 +113,7 @@ export function scanPage(html: string, page: URL, header = '', inspection = fals
       // Avoid constructing URLs for the hundreds of unrelated anchors in large pages.
       if (
         label.test(text) ||
-        /(?:feed|rss|atom|index\.xml|blog|news|articles|posts|engineering)/i.test(href)
+        /(?:subscribe|feed|rss|atom|index\.xml|blog|news|articles|posts|engineering)/i.test(href)
       )
         consider(href, text, '', false)
     }
@@ -148,14 +158,14 @@ export function parseFeed(xml: string, base: URL, section?: Set<string>): FeedPo
 }
 
 export function feedDocument(xml: string, base: URL, section?: Set<string>) {
+  if (xml.trimStart().startsWith('{')) return jsonDocument(xml, base, section)
   let format: 'RSS' | 'Atom' = 'RSS'
   const elements = rules.summaries.get(base.hostname)?.literalElements
   const literal = elements && new RegExp('<(?=(?:' + elements.join('|') + ')>)', 'gi')
   let categories: string[] = []
-  let usable = false
+  const { record, finish } = collector(base, section)
   const parser = new SaxesParser()
   const stack: { name: string; url: URL }[] = []
-  const posts = new Map<string, FeedPosts[number]>()
   let item: Record<string, string | undefined> | undefined
   let depth = 0
   let entries = 0
@@ -256,6 +266,24 @@ export function feedDocument(xml: string, base: URL, section?: Set<string>) {
     )
     const comments = item.comments
     item = undefined
+    record(title, url, date, plain(description, 8192), author, categories, comments)
+  })
+  parser.write(xml).close()
+  return finish(format)
+}
+
+function collector(base: URL, section?: Set<string>) {
+  let usable = false
+  const posts = new Map<string, FeedPosts[number]>()
+  function record(
+    title: string,
+    url: URL | undefined,
+    date: number,
+    description: string,
+    author: string,
+    categories: string[],
+    comments?: string
+  ) {
     if (!title || !url || url.href === base.href || date > Date.now()) return
     usable = true
     if (
@@ -281,7 +309,7 @@ export function feedDocument(xml: string, base: URL, section?: Set<string>) {
       title,
       url: url.href,
       published,
-      summary: plain(description, 8192),
+      summary: description,
       ...(author && !/@|https?:|mailto:/i.test(author) ? { author } : {}),
       ...(publisherUrl !== url.href ? { publisherUrl } : {})
     }
@@ -289,19 +317,71 @@ export function feedDocument(xml: string, base: URL, section?: Set<string>) {
     if (differentLanguage(base.hostname, record)) return
     const previous = posts.get(record.url)
     if (!previous || (previous.published ?? '') < (published ?? '')) posts.set(record.url, record)
-  })
-  parser.write(xml).close()
-  return {
-    format: format as 'RSS' | 'Atom',
-    usable,
-    posts: [...posts.values()]
-      .sort((a, b) => (b.published ?? '').localeCompare(a.published ?? ''))
-      .slice(0, 20)
   }
+  function finish(format: FeedFormat) {
+    return {
+      format,
+      usable,
+      posts: [...posts.values()]
+        .sort((a, b) => (b.published ?? '').localeCompare(a.published ?? ''))
+        .slice(0, 20)
+    }
+  }
+
+  return { record, finish }
 }
 
-export async function fetchFeed(href: string, previous?: Validators, signal?: AbortSignal) {
-  const { bytes, url, validators, unchanged } = await download(
+function jsonDocument(body: string, base: URL, section?: Set<string>) {
+  const feed = JSON.parse(body)
+  const text = (value: unknown) => (typeof value === 'string' ? value.trim() : '')
+  if (
+    !['https://jsonfeed.org/version/1', 'https://jsonfeed.org/version/1.1'].includes(
+      feed?.version
+    ) ||
+    !text(feed.title) ||
+    !Array.isArray(feed.items)
+  )
+    throw Error('Unknown JSON Feed')
+  if (feed.items.length > 2048) throw Error('Too many feed entries')
+  const { record, finish } = collector(base, section)
+  for (const entry of feed.items) {
+    if (!text(entry?.id)) continue
+    const href =
+      text(entry.url) ||
+      text(entry.external_url) ||
+      (/^https?:\/\//i.test(entry.id) ? entry.id : '')
+    const date = Date.parse(text(entry.date_published) || text(entry.date_modified))
+    const summary =
+      text(entry.summary) || text(entry.content_text) || plain(text(entry.content_html), 8192)
+    const authors = entry.authors ?? [entry.author]
+    const author = Array.isArray(authors)
+      ? authors
+          .slice(0, 8)
+          .map((a) => text(a?.name))
+          .filter(Boolean)
+          .join(', ')
+          .slice(0, 120)
+      : ''
+    const tags = Array.isArray(entry.tags) ? entry.tags.slice(0, 64).map(text) : []
+    record(
+      text(entry.title).slice(0, 300),
+      articleUrl(href, base),
+      date,
+      summary.slice(0, 8192),
+      author,
+      tags
+    )
+  }
+  return finish('JSON Feed')
+}
+
+export async function fetchFeed(
+  href: string,
+  previous?: Validators,
+  signal?: AbortSignal,
+  subscription?: (links: string[]) => void
+) {
+  const { bytes, url, validators, unchanged, linkHeader } = await download(
     new URL(href),
     'feed',
     3,
@@ -312,6 +392,10 @@ export async function fetchFeed(href: string, previous?: Validators, signal?: Ab
   if (unchanged) return { validators, posts: undefined }
   const body = new TextDecoder().decode(bytes)
   const adapter = rules.adapters.get(href)
+  if (subscription && !adapter && htmlPage(body)) {
+    subscription(scanPage(body, url, linkHeader).links)
+    return { validators, posts: undefined }
+  }
   if (adapter?.datedIndex) return { validators, posts: datedPosts(body, href, adapter.datedIndex) }
   const section = adapter?.sectionIndex
   let allowed: Set<string> | undefined
@@ -342,7 +426,8 @@ export const commonPaths = [
   'rss/',
   'feed/',
   'feeds/posts/default',
-  'blog/rss.xml'
+  'blog/rss.xml',
+  'feed.json'
 ]
 
 export async function discoverFeed(
@@ -360,7 +445,8 @@ export async function discoverFeed(
   let probes = 0
   let temporary: unknown
 
-  async function tryLinks(links: string[]) {
+  async function tryLinks(links: string[], nested = false): Promise<Match | undefined> {
+    const children: string[] = []
     for (const link of links) {
       if (visited.has(link) || rules.blocked(link)) continue
       visited.add(link)
@@ -370,7 +456,12 @@ export async function discoverFeed(
       deadline.throwIfAborted()
       probes++
       try {
-        const result = await fetchFeed(link, undefined, signal())
+        const result = await fetchFeed(
+          link,
+          undefined,
+          signal(),
+          nested ? undefined : (urls) => children.push(...urls)
+        )
         if (result.posts?.some((post) => post.published))
           return { link, posts: result.posts, validators: result.validators }
       } catch (error) {
@@ -382,6 +473,7 @@ export async function discoverFeed(
           temporary = error
       }
     }
+    if (children.length && probes < 6) return tryLinks(children, true)
   }
 
   // Metadata often saw the publisher's alternate link before this job was due.
@@ -399,7 +491,10 @@ export async function discoverFeed(
     if (rules.blocked(url.href)) return { url, found: undefined, archive: undefined }
     visited.add(url.href)
     const content = new TextDecoder().decode(bytes)
-    if (/<(?:rss|feed|rdf:rdf)\b/i.test(content.slice(0, 1024))) {
+    if (
+      content.trimStart().startsWith('{') ||
+      /<(?:rss|feed|rdf:rdf)\b/i.test(content.slice(0, 1024))
+    ) {
       try {
         const posts = parseFeed(content, url)
         if (posts.some((post) => post.published))
@@ -433,7 +528,7 @@ export async function discoverFeed(
   ) {
     const root = new URL(base)
     root.pathname = root.pathname.replace(/\/?$/, '/')
-    const start = ((options.misses ?? 0) * 4) % commonPaths.length
+    const start = ((options.misses ?? 0) % Math.ceil(commonPaths.length / 4)) * 4
     const found = await tryLinks(
       commonPaths.slice(start, start + 4).map((path) => new URL(path, root).href)
     )
