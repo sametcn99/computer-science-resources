@@ -84,6 +84,15 @@ function Report({
                   <code>{r.feedUrl}</code>
                 </div>
               )}
+              {r.feedAccess && (
+                <div className="font-semibold">
+                  {r.feedAccess === 'allowed'
+                    ? 'Feed access allowed by current rules.'
+                    : r.feedAccess === 'blocked'
+                      ? 'Feed access blocked. CSBuddyBot will skip the feed while this restriction applies.'
+                      : 'Feed access unknown. We could not confirm the current feed rules.'}
+                </div>
+              )}
               {r.feedStatus && (
                 <div>
                   {r.feedStatus.success ? (
@@ -166,10 +175,13 @@ function Report({
             {p.excluded && <div>CSBuddy excludes this address from feed discovery.</div>}
             {p.rssOptOut && <div>Publisher preference · CSBuddy-RSS: no</div>}
             {p.previewOptOut && <div>Publisher preference · CSBuddy-Previews: no</div>}
+            <div>
+              {p.synced ? 'Worker rules updated' : 'Rules checked'} · {stamp(p.checked)}
+            </div>
             <div>Minimum delay · {p.delay / 1000} s between requests</div>
             {p.rss && <div>Excerpts · {p.links ? 'Links only' : 'Permitted by these rules'}</div>}
             <div>
-              Rules cached until {stamp(p.expires)} ·{' '}
+              Rules expire by {stamp(p.expires)} ·{' '}
               <a href={new URL('/robots.txt', r.url).href} target="_blank" rel="noreferrer">
                 View robots.txt
               </a>
@@ -270,8 +282,10 @@ export function Checker() {
           </button>
         </div>
         <p id="check-help" className="mt-3 text-sm">
-          Use public URLs only. We check the catalog and robots.txt, without downloading the page.
-          Permission does not guarantee a working page or feed.
+          Use public URLs only. Checking a listed source refreshes the worker’s robots.txt rules for
+          its host and connected feed. Checks on the same host share results for one minute. We
+          don’t download the page or feed here. Permission does not guarantee a working page or
+          feed.
         </p>
         <div aria-live="polite" aria-busy={pending}>
           {result &&

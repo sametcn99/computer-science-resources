@@ -80,30 +80,34 @@ export async function inspect(input: string) {
     ? pins.find((row) => row.url === entry.url && (!mapped || mapped.feed === row.feedUrl))
     : undefined
   const related = rows.filter((row) => row !== entry)
-  let policy: Inspection | undefined
-  let busy = false
-  try {
-    const service = process.env.CRAWLER_INSPECTOR
-    if (service) {
-      const response = await fetch(service + '/inspect', {
-        method: 'POST',
-        body: url.href,
-        cache: 'no-store',
-        redirect: 'error',
-        signal: AbortSignal.timeout(22000)
-      })
-      busy = response.status === 429
-      if (response.ok) policy = await response.json()
-    }
-  } catch {
-    /* Catalog results remain useful if the worker is offline. */
-  }
+  // Only follow the worker's own mapping for a matching resource. Never
+  // refresh an arbitrary sibling's feed just because it shares this site.
+  const matched = covered && (!siteMatch || !!parent || rows.length === 1)
+  const connected = !!mapped?.feed && matched
+  const endpoint = connected ? inspectionUrl(mapped?.feed) : undefined
+  const listed = matched && entry ? inspectionUrl(entry.url) : undefined
+  const check = lookup(url)
+  const [page, feedCheck] = await Promise.all([
+    check,
+    endpoint ? (endpoint.href === url.href ? check : lookup(endpoint)) : undefined,
+    listed && listed.origin !== url.origin && listed.origin !== endpoint?.origin
+      ? lookup(listed)
+      : undefined
+  ])
+  const { policy, busy } = page
   return {
     url: url.href,
     host: site(url),
     siteMatch,
     entry: entry ? link(entry) : null,
     feedMatch: !!feed && !direct,
+    feedAccess: connected
+      ? feedCheck?.policy?.synced
+        ? feedCheck.policy.rss
+          ? 'allowed'
+          : 'blocked'
+        : 'unknown'
+      : null,
     feedStatus: mapped?.feed
       ? { checked: mapped.checked, success: mapped.success, failures: mapped.failures }
       : null,
@@ -119,4 +123,25 @@ export async function inspect(input: string) {
         ? repo + '/issues/new?' + new URLSearchParams({ template: 'resource.yml', url: url.href })
         : null
   }
+}
+
+async function lookup(url: URL): Promise<{ policy?: Inspection; busy: boolean }> {
+  const service = process.env.CRAWLER_INSPECTOR
+  if (service)
+    try {
+      const response = await fetch(service + '/inspect', {
+        method: 'POST',
+        body: url.href,
+        cache: 'no-store',
+        redirect: 'error',
+        signal: AbortSignal.timeout(22000)
+      })
+      return {
+        busy: response.status === 429,
+        policy: response.ok ? await response.json() : undefined
+      }
+    } catch {
+      /* Keep catalog matches visible during a worker outage. */
+    }
+  return { busy: false }
 }

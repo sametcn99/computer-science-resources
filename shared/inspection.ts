@@ -31,6 +31,8 @@ export function inspectionUrl(input: unknown) {
   if (url.href.length <= 2048) return url
 }
 export type Inspection = {
+  synced: boolean
+  checked: number
   rss: boolean
   excluded: boolean
   rssOptOut: boolean

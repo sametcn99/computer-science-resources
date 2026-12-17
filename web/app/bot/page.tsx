@@ -155,9 +155,10 @@ export default function Bot() {
             <p className="mt-4">
               The CSBuddy fields are specific to this crawler. Replace previous settings for our
               group to restore defaults. Apply them separately on each host. We learn about changes
-              at the next rules check after the cache expires. Turning off downloads does not remove
-              existing posts. Turning off excerpts hides them on the next publication after
-              detection. Already delivered copies may remain.
+              at the next rules check. Use <a href="#check">Check a URL</a> to refresh a listed site
+              sooner. Turning off downloads does not remove existing posts. Turning off excerpts
+              hides them on the next publication after detection. Already delivered copies may
+              remain.
             </p>
           </div>
         ],

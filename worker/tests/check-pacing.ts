@@ -1,4 +1,5 @@
-import { expect } from 'bun:test'
+import { inspector } from '../inspector'
+import { expect, spyOn } from 'bun:test'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { openRuntime } from '../runtime'
@@ -116,6 +117,70 @@ try {
   save('sample.example.org', 'Allow: /')
   expect(sourceAccess(db, now + 31000)?.blocked).toBe(1)
   expect(sourceAccess(db, now + 61000)).toEqual({ blocked: 0, evaluated: 0, total: 8 })
+  const origin = 'https://refresh.example.org'
+  const page = origin + '/blog'
+  const rss = origin + '/rss'
+  const targetURL = new URL(rss)
+  const later = Date.now() + 3600000
+  db.run("INSERT INTO feeds(url,posts,due) VALUES(?,'[]',?)", [rss, later])
+  db.run('INSERT INTO sources VALUES(?,?,?)', [page, rss, later])
+  const unchanged = async () => {
+    throw Error('Unexpected worker fetch')
+  }
+  await checkRobots(targetURL, async () => 'User-agent: *\nAllow: /')
+  let calls = 0
+  let next = 'User-agent: *\nDisallow: /rss\nCSBuddy-Excerpts: no\nCrawl-delay: 7'
+  const inspect = inspector(async (url) => {
+    calls++
+    expect(url.pathname).toBe('/robots.txt')
+    if (!next) throw Error('Timeout')
+    return parseRobots(next)
+  })
+  const submit = (address: string) =>
+    inspect(new Request('http://worker/inspect', { method: 'POST', body: address }))
+  const clock = spyOn(Date, 'now').mockReturnValue(now)
+  try {
+    const [a, b] = await Promise.all([submit(page), submit(rss)])
+    expect(await a.json()).toMatchObject({ synced: true, rss: true, links: true, delay: 7000 })
+    expect(await b.json()).toMatchObject({ synced: true, rss: false })
+    expect(calls).toBe(1)
+    await expect(checkRobots(targetURL, unchanged)).rejects.toThrow('Disallowed')
+    db.run("UPDATE feeds SET error='Error: Disallowed by robots.txt', failures=1 WHERE url=?", [
+      rss
+    ])
+    expect(
+      db.query('SELECT host FROM crawler_links WHERE host=?').get(targetURL.hostname)
+    ).toBeTruthy()
+    expect(await (await submit(rss)).json()).toMatchObject({ rss: false })
+    expect(calls).toBe(1)
+    clock.mockReturnValue(now + 61000)
+    next = ''
+    expect((await submit(page)).status).toBe(503)
+    await expect(checkRobots(targetURL, unchanged)).rejects.toThrow('Disallowed')
+    clock.mockReturnValue(now + 122000)
+    next = 'User-agent: *\nAllow: /'
+    expect(await (await submit(page)).json()).toMatchObject({ synced: true, links: false })
+    await checkRobots(targetURL, unchanged)
+    expect(
+      db.query('SELECT host FROM crawler_links WHERE host=?').get(targetURL.hostname)
+    ).toBeNull()
+    expect(db.query('SELECT due,failures FROM feeds WHERE url=?').get(rss)).toEqual({
+      due: now + 122000,
+      failures: 1
+    })
+    const saved = db
+      .query<{ policy: string }, [string]>('SELECT policy FROM crawler_rules WHERE host=?')
+      .get(targetURL.hostname)!
+    expect(allowed(targetURL, JSON.parse(saved.policy), 'feed')).toBeTrue()
+    expect(await (await submit('https://unlisted.example.org/')).json()).toMatchObject({
+      synced: false
+    })
+    expect(
+      db.query("SELECT 1 FROM crawler_rules WHERE host='unlisted.example.org'").get()
+    ).toBeNull()
+  } finally {
+    clock.mockRestore()
+  }
   console.log('Verified pacing, shared cooldown, publisher preferences and public counters.')
 } finally {
   db.close()

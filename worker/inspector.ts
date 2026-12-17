@@ -2,7 +2,7 @@ import { inspectionUrl, type Inspection } from '../shared/inspection'
 import { publicDestination } from '../shared/public-destination'
 import { crawlerDB } from './crawler-state'
 import { readRobots } from './download'
-import { allowed, matchingRule, parseRobots, type Robots } from './robots'
+import { allowed, matchingRule, parseRobots, refreshRobots, type Robots } from './robots'
 import { rules } from './rss/rules'
 import { fingerprint } from '../shared/rss/rights'
 
@@ -11,10 +11,13 @@ async function lookup(url: URL) {
   return parseRobots(await readRobots(url, address, true))
 }
 
-type Saved = { policy: Robots | null; expires: number }
+type Saved = { policy: Robots | null; expires: number; checked: number; synced: boolean }
 export function inspector(read = lookup) {
   const recent = new Map<string, Saved>()
-  const active = new Set<string>()
+  let bytes = 0
+  const size = (entry: Saved) =>
+    entry.policy?.rules.reduce((sum, r) => sum + r.pattern.length * 2 + 96, 256) ?? 256
+  const active = new Map<string, Promise<Saved>>()
   let start = 0
   let checks = 0
   return async (request: Request) => {
@@ -30,27 +33,56 @@ export function inspector(read = lookup) {
       checks = 0
     }
     if (++checks > 60) return fail(429)
-    const stored = db
-      ?.query<{ policy: string; expires: number }, [string, number]>(
-        'SELECT policy,expires FROM crawler_rules WHERE host=? AND expires>?'
-      )
-      .get(host, now)
-    let saved: Saved | undefined = stored
-      ? { policy: JSON.parse(stored.policy), expires: stored.expires }
-      : recent.get(host)
-    if (!saved || saved.expires <= now) {
-      if (active.size >= 3 || active.has(host)) return fail(429)
-      active.add(host)
-      // Keep user-initiated checks out of the publisher preference and feed tables.
-      try {
-        saved = { policy: await read(new URL('/robots.txt', url)), expires: Date.now() + 300000 }
-      } catch {
-        saved = { policy: null, expires: Date.now() + 60000 }
-      } finally {
-        active.delete(host)
+    // The caller supplies a URL only. Persist publisher rules only for hosts
+    // already present in the catalog or in an active feed mapping.
+    const registered = !!db
+      ?.query(`
+      SELECT 1 FROM sources WHERE url IN (?1,?2) OR url GLOB ?3 OR url GLOB ?4 OR feed = ?1 OR feed GLOB ?3
+      UNION ALL SELECT 1 FROM resource_dates WHERE url IN (?1,?2) OR url GLOB ?3 OR url GLOB ?4 LIMIT 1
+    `)
+      .get(url.origin, 'http://' + host, url.origin + '/*', 'http://' + host + '/*')
+    const cached = recent.get(host)
+    const reuse =
+      cached && cached.synced === registered && cached.expires > now && now - cached.checked < 60000
+    let saved: Saved
+    if (reuse) saved = cached
+    else {
+      let task = active.get(host)
+      if (!task) {
+        if (active.size >= 3) return fail(429)
+        const fetchRules = () => read(new URL('/robots.txt', url))
+        task = (async () => {
+          try {
+            if (registered) {
+              const policy = await refreshRobots(url, fetchRules)
+              return { policy, expires: policy.expires, checked: Date.now(), synced: true }
+            }
+            const policy = await fetchRules()
+            return { policy, expires: Date.now() + 60000, checked: Date.now(), synced: false }
+          } catch {
+            return {
+              policy: null,
+              expires: Date.now() + 60000,
+              checked: Date.now(),
+              synced: registered
+            }
+          }
+        })().finally(() => active.delete(host))
+        active.set(host, task)
       }
-      recent.set(host, saved)
-      if (recent.size > 32) recent.delete(recent.keys().next().value!)
+      saved = await task
+      if (recent.get(host) !== saved) {
+        const previous = recent.get(host)
+        if (previous) bytes -= size(previous)
+        recent.delete(host)
+        recent.set(host, saved)
+        bytes += size(saved)
+        while (recent.size > 64 || bytes > 8 * 1024 * 1024) {
+          const oldest = recent.keys().next().value!
+          bytes -= size(recent.get(oldest)!)
+          recent.delete(oldest)
+        }
+      }
     }
     const policy = saved.policy
     if (!policy) return fail(503)
@@ -67,6 +99,8 @@ export function inspector(read = lookup) {
       (rule.allow ? 'Allow: ' : 'Disallow: ') +
       (rule.pattern.length > 240 ? rule.pattern.slice(0, 240) + '…' : rule.pattern)
     return Response.json({
+      synced: saved.synced,
+      checked: saved.checked,
       excluded,
       rssOptOut: !policy.rss,
       previewOptOut: !policy.previews,

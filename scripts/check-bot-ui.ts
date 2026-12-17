@@ -84,7 +84,21 @@ try {
     }
     const suggest = page.getByRole('link', { name: 'Suggest this resource' })
     await check('http://127.0.0.1', 'Enter a public HTTPS')
+    db.run("INSERT INTO feeds(url,posts,due) VALUES('https://feeds.example.org/private/go','[]',0)")
+    db.run(
+      "INSERT INTO sources(url,feed,discovery) VALUES('https://go.dev/blog/','https://feeds.example.org/private/go',0)"
+    )
     await check('go.dev/blog?utm_source=test#top', 'Already in the catalog')
+    await page.getByText('Feed access blocked.', { exact: false }).waitFor()
+    await page.getByText('Worker rules updated', { exact: false }).waitFor()
+    expect(await page.locator('#check').textContent()).not.toContain('feeds.example.org')
+    expect(
+      db
+        .query(
+          "SELECT count(*) AS n FROM crawler_rules WHERE host IN ('feeds.example.org','go.dev')"
+        )
+        .get()
+    ).toEqual({ n: 2 })
     expect(await page.locator('#check li a').first().isVisible()).toBeTrue()
     expect(await page.locator('#check details a[href^="/resource/"]').count()).toBe(0)
     expect(await suggest.count()).toBe(0)
