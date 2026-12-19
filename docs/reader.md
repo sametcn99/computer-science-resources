@@ -29,7 +29,7 @@ For example, choosing Databases and another subject with one publisher still res
 | Control | What happens |
 | --- | --- |
 | Article title | Opens the publisher for an external article. A **New resource** announcement leads to a catalog entry. |
-| **Details** | Opens a CSBuddy page with the available excerpt, related posts and learning resources. Some publishers restrict excerpts. |
+| **Details** | Shows opens, saves and shares since publication, the available excerpt, related posts and learning resources. Some publishers restrict excerpts. |
 | **Mark all as read** | Applies to the matching set, including posts beyond the first batch. **Undo** reverses the changes while preserving earlier reads and later visits. |
 | **Load more** | Fetches another batch. Turn on **Infinite scroll** to load as you approach the end. **Stop after this batch** pauses it until you resume or leave. |
 | **Most Opened** | Ranks articles by recorded opens over 24 hours or seven days. Opening Details and then following its tracked publisher link contributes two opens. Shares and saves have separate counts. |

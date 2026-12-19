@@ -546,11 +546,14 @@ try {
       .locator('strong')
       .allTextContents()
       .then((values) => values.map((v) => Number(v.replaceAll(',', ''))))
-  const [saves, shares] = await totals()
+  await page.locator('html[data-rss-events="view"]').waitFor()
+  const [opens, saves, shares] = await totals()
+  expect(opens).toBeGreaterThanOrEqual(1)
+  expect(await activity.innerText()).toContain(opens === 1 ? 'open' : 'opens')
   await page.getByRole('button', { name: 'Save', exact: true }).click()
   await page.getByRole('button', { name: 'Saved', exact: true }).click()
   await page.getByRole('button', { name: 'Undo', exact: true }).click()
-  expect(await totals()).toEqual([saves + 1, shares])
+  expect(await totals()).toEqual([opens, saves + 1, shares])
   const share = page.getByRole('button', { name: /^Share / })
   await page.evaluate(() =>
     Object.defineProperty(navigator, 'share', {
@@ -589,7 +592,15 @@ try {
   await share.click()
   await page.locator('[data-notice=success]').filter({ hasText: 'Article link copied' }).waitFor()
   expect(await page.locator('html').getAttribute('data-rss-events')).toBe('view,save,share,share')
-  expect(await totals()).toEqual([saves + 1, shares + 2])
+  expect(await totals()).toEqual([opens, saves + 1, shares + 2])
+  // Keep the publisher request local. The redirect already counts this open.
+  const originalLink = page.getByRole('link', { name: 'Read original article' })
+  await originalLink.evaluate((link) =>
+    link.addEventListener('click', (event) => event.preventDefault(), { once: true })
+  )
+  await originalLink.click()
+  expect(await totals()).toEqual([opens + 1, saves + 1, shares + 2])
+  expect(await page.locator('html').getAttribute('data-rss-events')).toBe('view,save,share,share')
   // Each recommendation credits its destination once, including across full page navigations.
   const viewed = [path.split('/').at(-1)!]
   for (const area of ['aside', 'section']) {

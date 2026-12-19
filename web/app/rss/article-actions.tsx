@@ -1,8 +1,16 @@
 'use client'
 import { Organize, articleReference } from '../profile/organize'
 import { Follow } from '../profile/follow'
-import { useEffect, useRef, useState } from 'react'
-import { Library, ArrowRight, Share2, Link2, Bookmark, ArrowUpRight } from 'lucide-react'
+import { useEffect, useReducer, useRef, useState } from 'react'
+import {
+  Library,
+  ChartNoAxesColumn,
+  ArrowRight,
+  Share2,
+  Link2,
+  Bookmark,
+  ArrowUpRight
+} from 'lucide-react'
 import type { Post } from '../../../shared/rss/posts'
 import { origin } from '../shared'
 import { useReader } from './state'
@@ -76,12 +84,13 @@ export function Actions({
 }: {
   resourceHref: string | undefined
   post: Post
-  initialActivity: { saves: number; shares: number } | null
+  initialActivity: { opens: number; saves: number; shares: number } | null
 }) {
-  const [activity, setActivity] = useState(initialActivity)
-  function increment(key: 'saves' | 'shares') {
-    setActivity((current) => current && { ...current, [key]: current[key] + 1 })
-  }
+  const [activity, increment] = useReducer(
+    (current: typeof initialActivity, key: 'opens' | 'saves' | 'shares') =>
+      current && { ...current, [key]: current[key] + 1 },
+    initialActivity
+  )
   const { saved, save, mark } = useReader()
   const [ready, setReady] = useState(false)
   const viewed = useRef('')
@@ -91,6 +100,7 @@ export function Actions({
     if (viewed.current !== post.url) {
       viewed.current = post.url
       report(post, 'view')
+      increment('opens')
     }
   }, [post])
   const marked = ready && saved.some((p) => p.url === post.url)
@@ -103,6 +113,13 @@ export function Actions({
           aria-atomic="true"
           className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-(--soft) tabular-nums"
         >
+          <span className="inline-flex items-center gap-1.5">
+            <ChartNoAxesColumn aria-hidden="true" className="size-[15px]! stroke-[2.5]!" />
+            <strong className="text-(--slate-12) font-semibold">
+              {activity.opens.toLocaleString('en-US')}
+            </strong>
+            {activity.opens === 1 ? 'open' : 'opens'}
+          </span>
           <span className="inline-flex items-center gap-1.5">
             <Bookmark aria-hidden="true" className="size-[15px]!" />
             <strong className="text-(--slate-12) font-semibold">
@@ -123,7 +140,13 @@ export function Actions({
       <div className="grid grid-cols-[1fr_1fr_auto] [&>a]:col-span-full [&>a]:justify-center @min-[620px]:flex @min-[620px]:flex-wrap items-center gap-2 text-[13px] font-medium [&_button]:min-h-[44px] [&_button]:px-2 @min-[620px]:[&_button]:px-3 [&_button]:rounded-lg [&_button]:[border:1px_solid_var(--line)] [&_button:hover]:bg-(--slate-3)">
         <a
           href={'/go/' + post.articleId + '?via=detail'}
-          onClick={() => mark([post.url], true)}
+          onClick={() => {
+            mark([post.url], true)
+            increment('opens')
+          }}
+          onAuxClick={(event) => {
+            if (event.button === 1) increment('opens')
+          }}
           target="_blank"
           rel="noopener"
           className="inline-flex items-center gap-2 rounded-lg bg-(--accent) px-4 py-3 min-h-[44px] font-semibold text-(--slate-1)! hover:brightness-110"

@@ -98,8 +98,9 @@ export function ranking(window: string, now = Date.now()) {
 export function articleActivity(id: string, now = Date.now()) {
   try {
     return counters()
-      .query<{ saves: number; shares: number }, [string, number]>(`
-      SELECT coalesce(sum(n) FILTER (WHERE event='save'),0) AS saves,
+      .query<{ opens: number; saves: number; shares: number }, [string, number]>(`
+      SELECT coalesce(sum(n) FILTER (WHERE event IN ('open','view')),0) AS opens,
+             coalesce(sum(n) FILTER (WHERE event='save'),0) AS saves,
              coalesce(sum(n) FILTER (WHERE event='share'),0) AS shares
       FROM counts WHERE article=? AND expires>?`)
       .get(id, now)
