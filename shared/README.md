@@ -2,6 +2,8 @@
 
 These modules define data formats and behavior used across CSBuddy services. Keep them independent of service entry points. Check the importing environments before adding Bun or SQLite dependencies to code used in the browser.
 
+[Catalog collections](catalog.ts) expose counts and canonical links for alternative prices. [Page revisions](page-revisions.ts) track these values on the first price page where the comparison appears.
+
 ## Find a shared contract
 
 [public-destination.ts](public-destination.ts) validates HTTPS destinations and pins public IPv4 addresses for the crawler and webhook clients. It has no worker dependencies.

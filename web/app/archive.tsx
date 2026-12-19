@@ -306,6 +306,7 @@ export default function Archive({
   const group = c.topics?.find((t) => t.id === (c.parent?.id ?? c.topic ?? singleTopic))
   const topicBase = '/resources/' + c.category + '/' + (c.topic ?? singleTopic)
   const unfiltered = singleTopic ? '/resources/' + c.category : topicBase
+  const { pricePaths, priceCounts, availablePrices } = c
   const canonicalBase =
     c.price && c.pricePaths
       ? c.pricePaths[c.price]
@@ -604,6 +605,9 @@ export default function Archive({
           Compare coding exercises, courses and labs by goal and cost.
         </p>
       )}
+      {!term && c.category && !c.price && active === 1 && (
+        <p className="collection-intro text-(--soft) max-w-[82ch] mt-[8px]">{c.description}</p>
+      )}
       {!local && active === 1 && c.guide && (
         <section aria-label="Practice path" className="mt-3 text-sm leading-relaxed text-(--soft)">
           <h2 className="font-semibold text-(--slate-12)">{c.guide.title}</h2>
@@ -643,10 +647,33 @@ export default function Archive({
               </li>
             ))}
           </ol>
+          {c.base === '/resources/interactive/sql-practice' && (
+            <SiteLink
+              className="mt-3 inline-block text-(--accent) hover:underline"
+              href="/resources/interactive/sql-practice/free"
+            >
+              Practice SELECT, joins and window functions for free
+            </SiteLink>
+          )}
+          {c.topic === 'personal-blogs/ai' && (
+            <p className="mt-3">
+              To follow a writer, open their resource page and look for{' '}
+              <strong>Open original feed</strong> in the RSS section.
+            </p>
+          )}
+          {c.topic === 'personal-blogs' && (
+            <p className="mt-3">
+              Follow a publisher with an original feed, then{' '}
+              <SiteLink
+                className="text-(--accent) hover:underline"
+                href="/docs/reader#export-followed-publishers-as-opml"
+              >
+                export your subscriptions as OPML
+              </SiteLink>{' '}
+              to read them in another app.
+            </p>
+          )}
         </section>
-      )}
-      {!term && c.category && !c.price && !c.guide && active === 1 && (
-        <p className="collection-intro text-(--soft) max-w-[82ch] mt-[8px]">{c.description}</p>
       )}
       {term && (
         <div
@@ -823,15 +850,33 @@ export default function Archive({
           {waiting ? 'Checking availability…' : 'No longer listed. Your bookmark is still saved.'}
         </p>
       )}
-      {!local && c.price && rowCount <= 3 && c.availablePrices?.length !== 1 && (
-        <p className="mb-4 text-sm text-(--soft)">
-          Comparing {label(c.price).toLowerCase()} options for {c.title}?{' '}
-          <SiteLink className="text-(--accent) hover:underline" href={unfiltered}>
-            See {c.title} across all prices
-          </SiteLink>{' '}
-          to compare access and exercises.
-        </p>
-      )}
+      {!local &&
+        active === 1 &&
+        c.price &&
+        priceCounts &&
+        pricePaths &&
+        availablePrices &&
+        availablePrices.length > 1 && (
+          <aside aria-label="Compare access options" className="mb-4 text-sm text-(--soft)">
+            <p>
+              {c.price === 'free'
+                ? 'These resources offer free access. Some may still require an account.'
+                : c.price === 'freemium'
+                  ? 'Check which lessons, articles or tools require payment before you start.'
+                  : 'Check the current price and access period with the publisher before paying.'}
+            </p>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 [&_a]:text-(--accent) [&_a]:hover:underline">
+              {availablePrices
+                .filter((p) => p !== c.price)
+                .map((p) => (
+                  <SiteLink key={p} href={pricePaths[p]}>
+                    {label(p)} {c.title} ({priceCounts[p]})
+                  </SiteLink>
+                ))}
+              <SiteLink href={unfiltered}>See {c.title} across all prices</SiteLink>
+            </div>
+          </aside>
+        )}
       {!local && !flat && !continuous && count > 1 && (
         <nav
           aria-label="Browse results"
@@ -846,7 +891,7 @@ export default function Archive({
               {continuation && active === page ? 'Continue with ' + continuation : 'Next'} →
             </SiteLink>
           )}
-          {[-10, -5, 5, 10].map((delta) => {
+          {[-50, -10, -5, 5, 10, 50].map((delta) => {
             const to = active + delta
             return (
               to > 1 &&

@@ -130,6 +130,9 @@ async function checkPage(url: URL) {
     })
     .transform(html)
   if (url.pathname === '/api-reference') {
+    expect(html).toContain('<html lang="en">')
+    expect(html).toContain(`property="og:url" content="${url.href}"`)
+    expect(html).toContain('name="twitter:card" content="summary_large_image"')
     expect(html).toContain('<h1>CSBuddy Public API Reference</h1>')
     expect(html).toContain('href="/openapi.json"')
     expect(html).not.toContain('<header')

@@ -12,7 +12,7 @@ I kept running into a problem of my own. I could search for a specific error, bu
 
 I made that collection public so you could find a writer you’d never heard of, explore their archives and follow what they publish next. That’s where more of my work on CSBuddy is going these days. If there’s a blog you keep coming back to, [I’d love to hear about it](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml).
 
-The community also maintains a collection of English-language courses, exercises, labs, interview practice and projects. Each listing includes a summary, pricing, topics and related resources.
+The community also maintains a collection of English-language courses, exercises, labs, interview practice and projects. Each listing includes a summary, pricing, topics and related resources. Try the reading paths for [AI and machine learning](https://csbuddy.dev/resources/articles-research/personal-blogs/ai) or [web development](https://csbuddy.dev/resources/articles-research/personal-blogs/web) to choose a first article.
 
 [Reader guide](docs/reader.md) · [Run locally](#run-locally) · [Contribute](#contribute) · [All project guides](#project-guides)
 

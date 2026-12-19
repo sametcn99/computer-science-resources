@@ -54,6 +54,9 @@ export function revisions(
         c.title,
         c.searchTitle,
         page === 1 ? [c.description, c.guide] : null,
+        ...(page === 1 && c.price && (c.availablePrices?.length ?? 0) > 1
+          ? [c.priceCounts, c.pricePaths]
+          : []),
         rows.map((r) => [r.url, r.name, r.price, r.description, r.accessCheck])
       ])
     )

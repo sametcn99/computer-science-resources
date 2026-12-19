@@ -148,7 +148,7 @@
       "price": "free",
       "accessCheck": {
         "status": "unconfirmed",
-        "date": "2026-12-17"
+        "date": "2026-12-19"
       }
     },
     {
@@ -394,7 +394,7 @@
       "price": "paid",
       "accessCheck": {
         "status": "unconfirmed",
-        "date": "2026-12-17"
+        "date": "2026-12-19"
       }
     },
     {
@@ -922,7 +922,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "A playable game based on programming challenges.",
-      "summary": "Code Hero asks players to use code or programmable logic to reach the objectives. Run your solution and use what happens in the simulation to decide which instructions should change.",
+      "summary": "Code Hero asks players to use code or programmable logic to reach the objectives. Predict how a short code change affects the next action and compare it with the game’s feedback.",
       "price": "free"
     },
     {
@@ -931,7 +931,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "A playable game based on programming challenges.",
-      "summary": "Minecraft Hour of Code asks players to use code or programmable logic to reach the objectives. Run your solution and use what happens in the simulation to decide which instructions should change.",
+      "summary": "Minecraft Hour of Code asks players to use code or programmable logic to reach the objectives. Plan a route on paper and replace a repeated movement pattern with a loop.",
       "price": "free"
     },
     {
@@ -985,7 +985,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "Codemancer is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "Codemancer is a game built around programs and rule sequences. Trace the order of two programmed actions and predict what happens if their order changes.",
       "price": "free"
     },
     {
@@ -994,7 +994,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "maelstrom.exe is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "maelstrom.exe is a game built around programs and rule sequences. Record the state after each instruction to isolate the first unexpected transition.",
       "price": "free"
     },
     {
@@ -1003,7 +1003,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programmable movement and actions.",
-      "summary": "Golem Quest is a game built around programmable movement and actions. Run a sequence of instructions, watch how the character or machine responds, and refine the program around the level’s constraints.",
+      "summary": "Golem Quest is a game built around programmable movement and actions. Break a route into movement and turning steps, then test the shortest useful sequence.",
       "price": "free"
     },
     {
@@ -1012,7 +1012,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using logic circuits.",
-      "summary": "CHIPCODE is a game built around logic circuits. Connect the components and test the circuit with different signals to check whether its outputs match the level objective.",
+      "summary": "CHIPCODE is a game built around logic circuits. Write the expected circuit output for each input pair before connecting the components.",
       "price": "free"
     },
     {
@@ -1021,7 +1021,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "Path of Aratron is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "Path of Aratron is a game built around programs and rule sequences. Look for repeated rule sequences and compare a compact solution with a longer one.",
       "price": "free"
     },
     {
@@ -1030,7 +1030,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programmable movement and actions.",
-      "summary": "Semi-Automated Shipping Company is a game built around programmable movement and actions. Run a sequence of instructions, watch how the character or machine responds, and refine the program around the level’s constraints.",
+      "summary": "Semi-Automated Shipping Company is a game built around programmable movement and actions. Trace an item’s route and count how many programmed movements it takes to arrive.",
       "price": "free"
     },
     {
@@ -1039,7 +1039,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "AUTOMATON is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "AUTOMATON is a game built around programs and rule sequences. Test a rule sequence on the simplest starting state and then change one input.",
       "price": "free"
     },
     {
@@ -1048,7 +1048,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using logic circuits.",
-      "summary": "HI, Robot is a game built around logic circuits. Connect the components and test the circuit with different signals to check whether its outputs match the level objective.",
+      "summary": "HI, Robot is a game built around logic circuits. Predict the result of changing one robot instruction while leaving the rest fixed.",
       "price": "free"
     },
     {
@@ -1057,7 +1057,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "Graphomata is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "Graphomata is a game built around programs and rule sequences. Draw the transitions between states and identify a route that reaches the goal.",
       "price": "free"
     },
     {
@@ -1066,7 +1066,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using assembly-style instructions.",
-      "summary": "Foundry-5 is a game built around assembly-style instructions. Trace how the instructions change the program state, then revise the sequence until the output meets the puzzle goal.",
+      "summary": "Foundry-5 is a game built around assembly-style instructions. Keep a small register table and update it after each assembly-style instruction.",
       "price": "free"
     },
     {
@@ -1075,7 +1075,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "Basic Replicator is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "Basic Replicator is a game built around programs and rule sequences. Check the minimum information needed to reproduce the target output.",
       "price": "free"
     },
     {
@@ -1084,7 +1084,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "JAM: gsh is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "JAM: gsh is a game built around programs and rule sequences. Compare the intermediate outputs of two command sequences that reach the same goal.",
       "price": "free"
     },
     {
@@ -1093,7 +1093,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "the Sequence is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "the Sequence is a game built around programs and rule sequences. Find a repeated group of actions and determine whether it can safely be reused.",
       "price": "free"
     },
     {
@@ -1102,7 +1102,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using assembly-style instructions.",
-      "summary": "Subleq( ) is a game built around assembly-style instructions. Trace how the instructions change the program state, then revise the sequence until the output meets the puzzle goal.",
+      "summary": "Subleq( ) is a game built around assembly-style instructions. Trace a subtraction and mark the condition that sends execution to a different instruction.",
       "price": "free"
     },
     {
@@ -1111,7 +1111,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "Polynomials: Enterprise Edition is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "Polynomials: Enterprise Edition is a game built around programs and rule sequences. Evaluate a small example manually before attempting to shorten the calculation.",
       "price": "free"
     },
     {
@@ -1120,7 +1120,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "Just Push the Button is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "Just Push the Button is a game built around programs and rule sequences. Work backward from the desired response to the action that should immediately precede it.",
       "price": "free"
     },
     {
@@ -1129,7 +1129,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "Principia Alchemia is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "Principia Alchemia is a game built around programs and rule sequences. Sketch the required transformations and test each stage independently.",
       "price": "free"
     },
     {
@@ -1138,7 +1138,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "Code Crasher is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "Code Crasher is a game built around programs and rule sequences. Identify the first instruction whose output disagrees with your written prediction.",
       "price": "free"
     },
     {
@@ -1147,7 +1147,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using assembly-style instructions.",
-      "summary": "SokoCode is a game built around assembly-style instructions. Trace how the instructions change the program state, then revise the sequence until the output meets the puzzle goal.",
+      "summary": "SokoCode is a game built around assembly-style instructions. Predict the result of a push before committing to a movement sequence.",
       "price": "free"
     },
     {
@@ -1156,7 +1156,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using assembly-style instructions.",
-      "summary": "Some Reassembly Required is a game built around assembly-style instructions. Trace how the instructions change the program state, then revise the sequence until the output meets the puzzle goal.",
+      "summary": "Some Reassembly Required is a game built around assembly-style instructions. Record which values survive a branch and which must be recomputed.",
       "price": "free"
     },
     {
@@ -1165,7 +1165,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programmable movement and actions.",
-      "summary": "Cognimatica is a game built around programmable movement and actions. Run a sequence of instructions, watch how the character or machine responds, and refine the program around the level’s constraints.",
+      "summary": "Cognimatica is a game built around programmable movement and actions. Compare two rule sets using the same starting arrangement and final condition.",
       "price": "free"
     },
     {
@@ -1174,7 +1174,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using assembly-style instructions.",
-      "summary": "Corewar is a game built around assembly-style instructions. Trace how the instructions change the program state, then revise the sequence until the output meets the puzzle goal.",
+      "summary": "Corewar is a game built around assembly-style instructions. Use a paper trace to follow instruction order and changes to the model’s state.",
       "price": "free"
     },
     {
@@ -1183,7 +1183,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "YENDOR is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "YENDOR is a game built around programs and rule sequences. Mark intermediate goals on a route and test whether earlier choices block a later step.",
       "price": "free"
     },
     {
@@ -1192,7 +1192,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "Cal & Bomba is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "Cal & Bomba is a game built around programs and rule sequences. Trace the effect of alternating two actions instead of repeating one action twice.",
       "price": "free"
     },
     {
@@ -1201,7 +1201,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "PrintScript is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "PrintScript is a game built around programs and rule sequences. Write the intended output first and compare it with the program one character at a time.",
       "price": "free"
     },
     {
@@ -1210,7 +1210,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "gigabead is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "gigabead is a game built around programs and rule sequences. Build up a longer pattern from the smallest repeating unit you can find.",
       "price": "free"
     },
     {
@@ -1219,7 +1219,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "SORT.SYS is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "SORT.SYS is a game built around programs and rule sequences. Test a sorting idea on a reversed sequence and on a sequence containing equal values.",
       "price": "free"
     },
     {
@@ -1228,7 +1228,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "Out Of Control Flow is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "Out Of Control Flow is a game built around programs and rule sequences. Draw where control passes after every conditional choice and look for an unintended loop.",
       "price": "free"
     },
     {
@@ -1237,7 +1237,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "Frog Squash is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "Frog Squash is a game built around programs and rule sequences. Count the steps between the start and the first incorrect movement.",
       "price": "free"
     },
     {
@@ -1246,7 +1246,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "Deadlock OS - Beta is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "Deadlock OS - Beta is a game built around programs and rule sequences. Sketch which tasks are waiting for one another and identify a circular dependency.",
       "price": "free"
     },
     {
@@ -1255,7 +1255,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using logic circuits.",
-      "summary": "WaxWire: Program the Hive is a game built around logic circuits. Connect the components and test the circuit with different signals to check whether its outputs match the level objective.",
+      "summary": "WaxWire: Program the Hive is a game built around logic circuits. Trace how a local rule changes the behavior of neighboring elements over time.",
       "price": "free"
     },
     {
@@ -1264,7 +1264,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "OCTOPTICOM 3D is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "OCTOPTICOM 3D is a game built around programs and rule sequences. Follow a signal across layers and check which connection changes its destination.",
       "price": "free"
     },
     {
@@ -1273,7 +1273,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using assembly-style instructions.",
-      "summary": "Sputnik-1 is a game built around assembly-style instructions. Trace how the instructions change the program state, then revise the sequence until the output meets the puzzle goal.",
+      "summary": "Sputnik-1 is a game built around assembly-style instructions. Write a short instruction trace and identify the state just before the final action.",
       "price": "free"
     },
     {
@@ -1282,7 +1282,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using logic circuits.",
-      "summary": "Tiny Logic: Free Edition is a game built around logic circuits. Connect the components and test the circuit with different signals to check whether its outputs match the level objective.",
+      "summary": "Tiny Logic: Free Edition is a game built around logic circuits. Build a truth table for a small circuit and compare each row with its observed output.",
       "price": "free"
     },
     {
@@ -1291,7 +1291,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "Regex Adventure Browser is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "Regex Adventure Browser is a game built around programs and rule sequences. Test the same expression on a matching string and a nearly identical nonmatch.",
       "price": "free"
     },
     {
@@ -1300,7 +1300,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using assembly-style instructions.",
-      "summary": "LANE-4 is a game built around assembly-style instructions. Trace how the instructions change the program state, then revise the sequence until the output meets the puzzle goal.",
+      "summary": "LANE-4 is a game built around assembly-style instructions. Track the input and output of each lane separately before combining results.",
       "price": "free"
     },
     {
@@ -1309,7 +1309,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "FRACTRAN is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "FRACTRAN is a game built around programs and rule sequences. Trace a short run with small whole numbers and identify which rule applies first.",
       "price": "free"
     },
     {
@@ -1318,7 +1318,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "LawaK: Prompt & Pray is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "LawaK: Prompt & Pray is a game built around programs and rule sequences. Keep a success criterion fixed while changing the wording of one instruction.",
       "price": "free"
     },
     {
@@ -1327,7 +1327,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "Punch corp is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "Punch corp is a game built around programs and rule sequences. Count repeated operations and check whether reordering them changes the result.",
       "price": "free"
     },
     {
@@ -1336,7 +1336,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "CLI: Conveyor Line Interface is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "CLI: Conveyor Line Interface is a game built around programs and rule sequences. Trace an item through a sequence of conveyor actions and locate an unnecessary wait.",
       "price": "free"
     },
     {
@@ -1345,7 +1345,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "MonkeyVM is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "MonkeyVM is a game built around programs and rule sequences. List the machine state before and after one operation and check the instruction pointer.",
       "price": "free"
     },
     {
@@ -1354,7 +1354,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "10x Sprint Master is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "10x Sprint Master is a game built around programs and rule sequences. Compare two task orders and identify which dependency limits progress.",
       "price": "free"
     },
     {
@@ -1363,7 +1363,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "CPUBalls is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "CPUBalls is a game built around programs and rule sequences. Follow the movement of one value through the simulated processor.",
       "price": "free"
     },
     {
@@ -1372,7 +1372,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using assembly-style instructions.",
-      "summary": "CORE DUMP is a game built around assembly-style instructions. Trace how the instructions change the program state, then revise the sequence until the output meets the puzzle goal.",
+      "summary": "CORE DUMP is a game built around assembly-style instructions. Locate the earliest mismatch in a recorded sequence of machine states.",
       "price": "free"
     },
     {
@@ -1381,7 +1381,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "Decodation is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "Decodation is a game built around programs and rule sequences. Break the target output into small patterns and check each transformation in order.",
       "price": "free"
     },
     {
@@ -1390,7 +1390,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "Debug the Monolith is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "Debug the Monolith is a game built around programs and rule sequences. Reduce a failing example to the smallest sequence that still gives an unexpected result.",
       "price": "free"
     },
     {
@@ -1399,7 +1399,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programmable movement and actions.",
-      "summary": "A Halting Problem is a game built around programmable movement and actions. Run a sequence of instructions, watch how the character or machine responds, and refine the program around the level’s constraints.",
+      "summary": "A Halting Problem is a game built around programmable movement and actions. Trace a repeating movement and state the condition that should stop it.",
       "price": "free"
     },
     {
@@ -1408,7 +1408,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Solve programming puzzles using programs and rule sequences.",
-      "summary": "CPU: Computing Potatoes Unlimited is a game built around programs and rule sequences. Choose instructions, run the solution and use the outcome to change your plan for the next attempt.",
+      "summary": "CPU: Computing Potatoes Unlimited is a game built around programs and rule sequences. Compare a direct solution with a shorter rule sequence and verify the final count.",
       "price": "free"
     },
     {

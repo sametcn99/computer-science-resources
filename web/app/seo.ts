@@ -52,7 +52,8 @@ export function resourceCopy(row: Entry, summary: string) {
 export function collectionCopy(c: Collection, page: number, window: CatalogPage['window']) {
   const home = c.base === '/'
   const price = c.price ? priceLabels[c.price] + ' ' : ''
-  const subject = c.guide?.title ?? (home ? fullName : price + (c.searchTitle ?? c.title))
+  // A study path is one example inside a larger collection.
+  const subject = home ? fullName : price + (c.searchTitle ?? c.title)
   const suffix = page > 1 ? ' – Page ' + page : ''
   const name = subject + suffix
   const title = home ? name + ' | ' + siteName : branded(name)
@@ -80,7 +81,7 @@ export function collectionCopy(c: Collection, page: number, window: CatalogPage[
       if (specific.length <= 165) description = specific
     }
   }
-  if (page === 1 && c.guide) description = c.guide.description
+  if (page === 1 && c.price && rows.length && c.guide) description = c.guide.description
   return { name, title, description, rows }
 }
 

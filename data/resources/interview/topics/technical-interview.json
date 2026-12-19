@@ -95,7 +95,7 @@
       "price": "free",
       "accessCheck": {
         "status": "unconfirmed",
-        "date": "2026-12-17"
+        "date": "2026-12-19"
       }
     },
     {
@@ -766,19 +766,6 @@
       "price": "free"
     },
     {
-      "name": "Codility Coding Challenges Practice",
-      "url": "https://github.com/AlbatrossRepresent/codility-coding-challenges",
-      "addedAt": "2026-12-10T01:36:19Z",
-      "addedBy": "csbuddy",
-      "description": "Rehearse technical interview questions with coding exercises organized for assessment preparation.",
-      "summary": "Codility Coding Challenges Practice provides learning material on coding exercises organized for assessment preparation. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
-      "price": "free",
-      "accessCheck": {
-        "status": "unconfirmed",
-        "date": "2026-12-17"
-      }
-    },
-    {
       "name": "NumPy Interview Preparation",
       "url": "https://github.com/rohanmistry231/Numpy-Interview-Preparation",
       "addedAt": "2026-12-10T01:36:19Z",
@@ -820,7 +807,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Role-based technical interview questions. Machine Learning.",
-      "summary": "Exponent – Machine Learning is a question set organized for a particular technical interview. Filter to prompts that match your role and practice explaining a solution before comparing your reasoning with any available answer.",
+      "summary": "Explain how you would choose a metric for a model with rare positive examples. Exponent – Machine Learning is a question set organized for a particular technical interview.",
       "price": "freemium"
     },
     {
@@ -829,7 +816,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Role-based technical interview questions. Data Engineering.",
-      "summary": "Exponent – Data Engineering is a question set organized for a particular technical interview. Filter to prompts that match your role and practice explaining a solution before comparing your reasoning with any available answer.",
+      "summary": "Rehearse a pipeline design that handles late events and repeated deliveries. Exponent – Data Engineering is a question set organized for a particular technical interview.",
       "price": "freemium"
     },
     {
@@ -838,7 +825,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Role-based technical interview questions. Software Engineer.",
-      "summary": "Exponent – Software Engineer is a question set organized for a particular technical interview. Filter to prompts that match your role and practice explaining a solution before comparing your reasoning with any available answer.",
+      "summary": "Practice explaining both the complexity of a solution and its behavior on empty input. Exponent – Software Engineer is a question set organized for a particular technical interview.",
       "price": "freemium"
     },
     {
@@ -847,7 +834,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Role-based technical interview questions. Machine Learning Engineer.",
-      "summary": "Exponent – Machine Learning Engineer is a question set organized for a particular technical interview. Filter to prompts that match your role and practice explaining a solution before comparing your reasoning with any available answer.",
+      "summary": "Describe how you would detect a change in model performance after deployment. Exponent – Machine Learning Engineer is a question set organized for a particular technical interview.",
       "price": "freemium"
     },
     {
@@ -856,7 +843,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Role-based technical interview questions. Data Engineer.",
-      "summary": "Exponent – Data Engineer is a question set organized for a particular technical interview. Filter to prompts that match your role and practice explaining a solution before comparing your reasoning with any available answer.",
+      "summary": "Prepare a concrete example of debugging an incorrect aggregate in a production dataset. Exponent – Data Engineer is a question set organized for a particular technical interview.",
       "price": "freemium"
     },
     {
@@ -865,7 +852,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Role-based technical interview questions. Engineering Manager.",
-      "summary": "Exponent – Engineering Manager is a question set organized for a particular technical interview. Filter to prompts that match your role and practice explaining a solution before comparing your reasoning with any available answer.",
+      "summary": "Rehearse a management decision involving competing priorities and explain its impact on the team. Exponent – Engineering Manager is a question set organized for a particular technical interview.",
       "price": "freemium"
     },
     {
@@ -874,7 +861,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Role-based technical interview questions. Forward Deployed Engineering Interview Questions.",
-      "summary": "Exponent – Forward Deployed Engineering Interview Questions is a question set organized for a particular technical interview. Filter to prompts that match your role and practice explaining a solution before comparing your reasoning with any available answer.",
+      "summary": "Turn a customer’s ambiguous request into a prototype with measurable acceptance criteria. Exponent – Forward Deployed Engineering Interview Questions is a question set organized for a particular technical interview.",
       "price": "freemium"
     },
     {
@@ -883,7 +870,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Role-based technical interview questions. Data Science Interview Questions.",
-      "summary": "Exponent – Data Science Interview Questions is a question set organized for a particular technical interview. Filter to prompts that match your role and practice explaining a solution before comparing your reasoning with any available answer.",
+      "summary": "Explain how selection bias could change your interpretation of an experiment. Exponent – Data Science Interview Questions is a question set organized for a particular technical interview.",
       "price": "freemium"
     },
     {
@@ -1460,7 +1447,8 @@
       "addedBy": "csbuddy",
       "description": "Prepare for a technical interview with Technical Interview Handbook’s written material on Coding interview study plan - what to study and practice based on time left.",
       "summary": "Prepare for a technical interview with Technical Interview Handbook’s written material on Coding interview study plan - what to study and practice based on time left. Read through the worked examples or answer the questions first. Use the explanations to check whether your answer addresses the behavior, constraints and trade-offs raised in the prompt.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Coding Interview Study Plans by Time Available"
     },
     {
       "name": "Technical Interview Handbook – Top techniques to approach and solve coding interview questions",
@@ -1478,7 +1466,8 @@
       "addedBy": "csbuddy",
       "description": "Prepare for a technical interview with Technical Interview Handbook’s written material on How candidates are evaluated in coding interviews at top tech companies.",
       "summary": "Prepare for a technical interview with Technical Interview Handbook’s written material on How candidates are evaluated in coding interviews at top tech companies. Read through the worked examples or answer the questions first. Use the explanations to check whether your answer addresses the behavior, constraints and trade-offs raised in the prompt.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "How Tech Companies Evaluate Coding Interviews"
     },
     {
       "name": "SkillVeris – Interview Questions Categories",
@@ -2110,7 +2099,8 @@
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with JavaScript Interview Questions (Machine Coding) for Front End Interviews.",
       "summary": "Prepare for technical interviews with JavaScript Interview Questions (Machine Coding) for Front End Interviews. Work through the written prompts and check your answers against the provided examples or explanations. Practice explaining the assumptions and trade-offs you used.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "JavaScript Coding Questions for Frontend Interviews"
     },
     {
       "name": "Frontend Interview Handbook – User Interface Interview Questions (Machine Coding) in Front End Interviews",
@@ -2119,7 +2109,8 @@
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with User Interface Interview Questions (Machine Coding) in Front End Interviews.",
       "summary": "Prepare for technical interviews with User Interface Interview Questions (Machine Coding) in Front End Interviews. Work through the written prompts and check your answers against the provided examples or explanations. Practice explaining the assumptions and trade-offs you used.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "UI Coding Questions for Frontend Interviews"
     },
     {
       "name": "Frontend Interview Handbook – Algorithms Interview Questions (Machine Coding) in Front End Interviews",
@@ -2128,7 +2119,8 @@
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with Algorithms Interview Questions (Machine Coding) in Front End Interviews.",
       "summary": "Prepare for technical interviews with Algorithms Interview Questions (Machine Coding) in Front End Interviews. Work through the written prompts and check your answers against the provided examples or explanations. Practice explaining the assumptions and trade-offs you used.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Algorithm Coding Questions for Frontend Interviews"
     },
     {
       "name": "Fullstack Interview Questions & Answers",
@@ -2136,7 +2128,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with Fullstack Interview Questions & Answers.",
-      "summary": "Prepare for technical interviews with Fullstack Interview Questions & Answers. Work through the written prompts and check your answers against the provided examples or explanations. Practice explaining the assumptions and trade-offs you used.",
+      "summary": "Trace a slow interaction from the frontend through an API to the database. Use the full-stack questions to practice explaining a decision across application layers.",
       "price": "free"
     },
     {
@@ -2153,8 +2145,8 @@
       "url": "https://github.com/DopplerHQ/awesome-interview-questions",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Prepare for technical interviews with :octocat: A curated awesome list of lists of interview questions. Feel free to contribute! · GitHub.",
-      "summary": "Prepare for technical interviews with :octocat: A curated awesome list of lists of interview questions. Feel free to contribute! · GitHub. Work through the written prompts and check your answers against the provided examples or explanations. Practice explaining the assumptions and trade-offs you used.",
+      "description": "This GitHub list groups interview question collections by technology.",
+      "summary": "Choose one role from the linked question collections and assemble a timed mock interview. This GitHub list groups interview question collections by technology.",
       "price": "free"
     },
     {
@@ -2163,7 +2155,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with Android Interview Questions · GitHub.",
-      "summary": "Prepare for technical interviews with Android Interview Questions · GitHub. Work through the written prompts and check your answers against the provided examples or explanations. Practice explaining the assumptions and trade-offs you used.",
+      "summary": "Practice explaining how Android preserves screen state when the activity is recreated. Use the Android questions to rehearse lifecycle and state management scenarios.",
       "price": "free"
     },
     {
@@ -2189,8 +2181,8 @@
       "url": "https://github.com/dpetrovics/coding-exercises",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Prepare for technical interviews with Coding exercises in Clojure, handy practice for technical interview questions. · GitHub.",
-      "summary": "Prepare for technical interviews with Coding exercises in Clojure, handy practice for technical interview questions. · GitHub. Work through the written prompts and check your answers against the provided examples or explanations. Practice explaining the assumptions and trade-offs you used.",
+      "description": "The repository collects short Clojure coding exercises for interview practice.",
+      "summary": "Solve a sequence transformation in Clojure and explain when a lazy result gets evaluated. The repository collects short Clojure coding exercises for interview practice.",
       "price": "free"
     },
     {
@@ -2392,7 +2384,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with 55+ Top React Interview Questions and Answers to Prepare For.",
-      "summary": "Prepare for technical interviews with 55+ Top React Interview Questions and Answers to Prepare For. Work through the written prompts and check your answers against the provided examples or explanations. Practice explaining the assumptions and trade-offs you used.",
+      "summary": "Explain what triggers a React render and when a component preserves its state. Use the React questions and answers to check the assumptions behind your explanation.",
       "price": "free"
     },
     {
@@ -2428,7 +2420,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Prepare for technical interviews with Daily Interview Pro.",
-      "summary": "Prepare for technical interviews with Daily Interview Pro. Work through the written prompts and check your answers against the provided examples or explanations. Practice explaining the assumptions and trade-offs you used.",
+      "summary": "Answer a prompt under a short time limit, then identify the assumption you forgot to state. Daily Interview Pro offers short prompts for a regular interview practice routine.",
       "price": "free"
     },
     {
@@ -2455,7 +2447,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Technical interview practice. When do you consider a design review completed?.",
-      "summary": "Aced – When do you consider a design review completed? presents a technical interview practice. Use it to read the written question, sketch or implement an answer, and use the sample constraints or explanation to structure an interview response.",
+      "summary": "Define the decisions, owners and unresolved risks that belong in a completed design review. Aced – When do you consider a design review completed? is an interview rehearsal prompt.",
       "price": "freemium"
     },
     {
@@ -2464,7 +2456,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Technical interview practice. What experience do you have with user-facing projects?.",
-      "summary": "Aced – What experience do you have with user-facing projects? presents a technical interview practice. Use it to read the written question, sketch or implement an answer, and use the sample constraints or explanation to structure an interview response.",
+      "summary": "Prepare a user-facing project story that connects a design choice to feedback from actual users. Aced – What experience do you have with user-facing projects? is an interview rehearsal prompt.",
       "price": "freemium"
     },
     {
@@ -2473,7 +2465,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Technical interview practice. What technical contributions have you made to a project?.",
-      "summary": "Aced – What technical contributions have you made to a project? presents a technical interview practice. Use it to read the written question, sketch or implement an answer, and use the sample constraints or explanation to structure an interview response.",
+      "summary": "Separate your personal implementation work from the wider team’s contribution and quantify its effect. Aced – What technical contributions have you made to a project? is an interview rehearsal prompt.",
       "price": "freemium"
     }
   ]

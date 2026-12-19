@@ -1164,7 +1164,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "UIUC course materials for Systems Programming (Spring 2016).",
-      "summary": "UIUC – Systems Programming (Spring 2016) covers system organization and component behavior. Use the published assignments, exams, and project or lab work to follow the curriculum independently.",
+      "summary": "UIUC – Systems Programming (Spring 2016) covers system organization and component behavior. Trace how a systems program passes data between memory, a file descriptor and the operating system.",
       "price": "free"
     },
     {
@@ -1182,7 +1182,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Cornell course materials for Unix Tools & Scripting.",
-      "summary": "Cornell – Unix Tools & Scripting provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "Cornell – Unix Tools & Scripting provides assignments for independent study. Compose a Unix pipeline that counts matching lines and test filenames containing spaces.",
       "price": "free"
     },
     {
@@ -1200,7 +1200,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Cornell course materials for Operating Systems.",
-      "summary": "Cornell – Operating Systems provides assignments and exams for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "Cornell – Operating Systems provides assignments and exams for independent study. Draw a process state diagram showing where a program blocks while waiting for I/O.",
       "price": "free"
     },
     {
@@ -1227,7 +1227,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "SUNY University at Buffalo, NY course materials for Introduction to Operating Systems.",
-      "summary": "SUNY University at Buffalo, NY – Introduction to Operating Systems provides assignments, exams, and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "SUNY University at Buffalo, NY – Introduction to Operating Systems provides assignments, exams, and project or lab work for independent study. Compare a context switch with an ordinary function call by listing the state each preserves.",
       "price": "free"
     },
     {
@@ -1236,7 +1236,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "ETH-Zurich course materials for Principles of Distributed Computing.",
-      "summary": "ETH-Zurich – Principles of Distributed Computing provides lecture notes or slides for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "summary": "ETH-Zurich – Principles of Distributed Computing provides lecture notes or slides for independent study. Describe which facts a distributed participant can know before a delayed message arrives.",
       "price": "free"
     },
     {
@@ -1245,7 +1245,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Univ of Washington course materials for Parallelism and Concurrency.",
-      "summary": "Univ of Washington – Parallelism and Concurrency provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "summary": "Univ of Washington – Parallelism and Concurrency provides lecture notes or slides, assignments, and exams for independent study. Trace two interleavings of a shared counter and identify where synchronization matters.",
       "price": "free"
     },
     {
@@ -1254,7 +1254,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT course materials for Operating Systems.",
-      "summary": "MIT – Operating Systems provides assignments and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "MIT – Operating Systems provides assignments and project or lab work for independent study. Compare the page references produced by sequential and scattered memory access.",
       "price": "free"
     },
     {
@@ -1263,7 +1263,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Carnegie-Mellon University course materials for Distributed Systems.",
-      "summary": "Carnegie-Mellon University – Distributed Systems covers system organization and component behavior. Use the published assignments, exams, and project or lab work to follow the curriculum independently.",
+      "summary": "Carnegie-Mellon University – Distributed Systems covers system organization and component behavior. Predict what two replicas can report while an update is still in transit.",
       "price": "free"
     },
     {
@@ -1290,7 +1290,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "UPenn course materials for Rust Programming.",
-      "summary": "UPenn – Rust Programming provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "UPenn – Rust Programming provides assignments for independent study. Model ownership of a Rust value as it moves between a caller and a function.",
       "price": "free"
     },
     {
@@ -1299,7 +1299,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Princeton course materials for Functional Programming.",
-      "summary": "Princeton – Functional Programming provides assignments, exams, and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "Princeton – Functional Programming provides assignments, exams, and project or lab work for independent study. Replace mutation in a list transformation with a recursive definition and a base case.",
       "price": "free"
     },
     {
@@ -1326,7 +1326,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "UIUC course materials for Programming Languages and Compilers.",
-      "summary": "UIUC – Programming Languages and Compilers covers language constructs and program behavior. Use the published assignments and exams to follow the curriculum independently.",
+      "summary": "UIUC – Programming Languages and Compilers covers language constructs and program behavior. Follow a language construct from parsing through type checking to code generation.",
       "price": "free"
     },
     {
@@ -1344,7 +1344,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Cornell course materials for Introduction to Compilers.",
-      "summary": "Cornell – Introduction to Compilers provides lecture notes or slides and assignments for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "summary": "Cornell – Introduction to Compilers provides lecture notes or slides and assignments for independent study. Tokenize an arithmetic expression and check whether its syntax tree respects precedence.",
       "price": "free"
     },
     {
@@ -1353,7 +1353,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Cornell course materials for Scripting Languages.",
-      "summary": "Cornell – Scripting Languages covers language constructs and program behavior. Use the published assignments and exams to follow the curriculum independently.",
+      "summary": "Cornell – Scripting Languages covers language constructs and program behavior. Compare two scripting approaches to extracting structured fields from a text file.",
       "price": "free"
     },
     {
@@ -1371,7 +1371,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Cornell course materials for Types and Semantics.",
-      "summary": "Cornell – Types and Semantics provides assignments and exams for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "Cornell – Types and Semantics provides assignments and exams for independent study. Write a type judgment for a small expression and compare it with its evaluation.",
       "price": "free"
     },
     {
@@ -1380,7 +1380,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Wheaton College course materials for Discrete Mathematics and Functional Programming.",
-      "summary": "Wheaton College – Discrete Mathematics and Functional Programming provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "Wheaton College – Discrete Mathematics and Functional Programming provides assignments for independent study. Connect a recursive function on lists with a proof by structural induction.",
       "price": "free"
     },
     {
@@ -1389,7 +1389,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT course materials for Adventures in Advanced Symbolic Programming.",
-      "summary": "MIT – Adventures in Advanced Symbolic Programming provides assignments and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "MIT – Adventures in Advanced Symbolic Programming provides assignments and project or lab work for independent study. Represent a symbolic expression as a tree and implement a single rewrite rule.",
       "price": "free"
     },
     {
@@ -1398,7 +1398,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "University of Cambridge course materials for Advanced Functional Programming.",
-      "summary": "University of Cambridge – Advanced Functional Programming provides assignments and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "University of Cambridge – Advanced Functional Programming provides assignments and project or lab work for independent study. Use higher-order functions to separate a traversal from the computation performed at each node.",
       "price": "free"
     },
     {
@@ -1416,7 +1416,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "University of Virginia course materials for Program & Data Representation.",
-      "summary": "University of Virginia – Program & Data Representation provides assignments, exams, and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "University of Virginia – Program & Data Representation provides assignments, exams, and project or lab work for independent study. Draw the byte layout of a record and explain where alignment introduces padding.",
       "price": "free"
     },
     {
@@ -1434,7 +1434,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Stony Brook University course materials for Analysis of Algorithms.",
-      "summary": "Stony Brook University – Analysis of Algorithms covers algorithm design. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
+      "summary": "Stony Brook University – Analysis of Algorithms covers algorithm design. Count operations on a small input before describing how the count grows.",
       "price": "free"
     },
     {
@@ -1443,7 +1443,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "UC Davis course materials for Algorithm Design and Analysis.",
-      "summary": "UC Davis – Algorithm Design and Analysis covers algorithm design, time complexity, and correctness arguments. Use the published assignments and exams to follow the curriculum independently.",
+      "summary": "UC Davis – Algorithm Design and Analysis covers algorithm design, time complexity, and correctness arguments. Compare a greedy algorithm with an exhaustive solution on a tiny instance.",
       "price": "free"
     },
     {
@@ -1452,7 +1452,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "UC Davis course materials for Graduate Level Algorithm Design and Analysis.",
-      "summary": "UC Davis – Graduate Level Algorithm Design and Analysis covers algorithm design, time complexity, and correctness arguments. Use the published assignments and exams to follow the curriculum independently.",
+      "summary": "UC Davis – Graduate Level Algorithm Design and Analysis covers algorithm design, time complexity, and correctness arguments. State the invariant behind an algorithm and justify the bound on its worst-case work.",
       "price": "free"
     },
     {
@@ -1492,7 +1492,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Univ of Illinois Urbana-Champaign course materials for Discrete Structures.",
-      "summary": "Univ of Illinois Urbana-Champaign – Discrete Structures provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "Univ of Illinois Urbana-Champaign – Discrete Structures provides assignments for independent study. Translate a relation into a directed graph and test it for transitivity.",
       "price": "free"
     },
     {
@@ -1501,7 +1501,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Cornell course materials for Introduction to Scientific Computing.",
-      "summary": "Cornell – Introduction to Scientific Computing provides assignments, exams, and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "Cornell – Introduction to Scientific Computing provides assignments, exams, and project or lab work for independent study. Compare a numerical approximation with a known answer as the step size changes.",
       "price": "free"
     },
     {
@@ -1510,7 +1510,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Cornell course materials for Introduction to Theory of Computing.",
-      "summary": "Cornell – Introduction to Theory of Computing provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "Cornell – Introduction to Theory of Computing provides assignments for independent study. Design a finite automaton for a simple language and trace an accepted word.",
       "price": "free"
     },
     {
@@ -1519,7 +1519,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Cornell course materials for Theory of Computing.",
-      "summary": "Cornell – Theory of Computing provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "Cornell – Theory of Computing provides assignments for independent study. Classify a sample language by the memory needed to recognize its strings.",
       "price": "free"
     },
     {
@@ -1528,7 +1528,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "UC Berkeley course materials for Structure & Interpretation of Computer Programs [Racket].",
-      "summary": "UC Berkeley – Structure & Interpretation of Computer Programs [Racket] provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "UC Berkeley – Structure & Interpretation of Computer Programs [Racket] provides assignments for independent study. Use a Racket procedure to connect recursive structure with the evaluation of nested expressions.",
       "price": "free"
     },
     {
@@ -1537,7 +1537,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT course materials for Software Construction, Fall 2016.",
-      "summary": "MIT – Software Construction, Fall 2016 provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "MIT – Software Construction, Fall 2016 provides assignments for independent study. Turn a method specification into tests for valid inputs and exceptional conditions.",
       "price": "free"
     },
     {
@@ -1546,7 +1546,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Stanford course materials for Tensorflow for Deep Learning Research.",
-      "summary": "Stanford – Tensorflow for Deep Learning Research provides lecture notes or slides and assignments for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "summary": "Stanford – Tensorflow for Deep Learning Research provides lecture notes or slides and assignments for independent study. Track the tensor shapes in a research model and identify where gradients are computed.",
       "price": "free"
     },
     {
@@ -1564,7 +1564,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Caltech course materials for Learning from Data.",
-      "summary": "Caltech – Learning from Data provides assignments and exams for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "Caltech – Learning from Data provides assignments and exams for independent study. Explain why fitting training examples perfectly can still leave a large prediction error.",
       "price": "free"
     },
     {
@@ -1573,7 +1573,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Stanford course materials for Deep Learning for Natural Language Processing.",
-      "summary": "Stanford – Deep Learning for Natural Language Processing covers language constructs and program behavior. Use the published assignments, exams, and project or lab work to follow the curriculum independently.",
+      "summary": "Stanford – Deep Learning for Natural Language Processing covers language constructs and program behavior. Compare two sentence representations on examples where word order changes the meaning.",
       "price": "free"
     },
     {
@@ -1582,7 +1582,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "UC Berkeley course materials for Advanced Robotics.",
-      "summary": "UC Berkeley – Advanced Robotics covers control and robotic decision-making. Use the published assignments to follow the curriculum independently.",
+      "summary": "UC Berkeley – Advanced Robotics covers control and robotic decision-making. Describe how uncertainty in a simulated robot’s position affects its planned trajectory.",
       "price": "free"
     },
     {
@@ -1609,7 +1609,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Carnegie Mellon course materials for Probabilistic Graphical Models.",
-      "summary": "Carnegie Mellon – Probabilistic Graphical Models provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "Carnegie Mellon – Probabilistic Graphical Models provides assignments for independent study. Draw conditional dependencies among three variables and check what observing one tells you.",
       "price": "free"
     },
     {
@@ -1618,7 +1618,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Stanford course materials for Information Retrieval and Web Search.",
-      "summary": "Stanford – Information Retrieval and Web Search provides assignments, exams, and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "Stanford – Information Retrieval and Web Search provides assignments, exams, and project or lab work for independent study. Compare rankings for a short query before and after weighting rare terms more heavily.",
       "price": "free"
     },
     {
@@ -1627,7 +1627,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Yandex SDA course materials for Reinforcement Learning in the Wild.",
-      "summary": "Yandex SDA – Reinforcement Learning in the Wild provides lecture notes or slides and assignments for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "summary": "Yandex SDA – Reinforcement Learning in the Wild provides lecture notes or slides and assignments for independent study. Identify the difference between an agent’s immediate reward and its longer-term objective.",
       "price": "free"
     },
     {
@@ -1690,7 +1690,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Harvard course materials for Monte Carlo Methods and Stochastic Optimization.",
-      "summary": "Harvard – Monte Carlo Methods and Stochastic Optimization provides assignments and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "Harvard – Monte Carlo Methods and Stochastic Optimization provides assignments and project or lab work for independent study. Repeat a sampling experiment and estimate how much its result varies between runs.",
       "price": "free"
     },
     {
@@ -1699,7 +1699,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "UC Riverside course materials for Open Source Software Construction.",
-      "summary": "UC Riverside – Open Source Software Construction provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "UC Riverside – Open Source Software Construction provides assignments for independent study. Follow an open source change from its issue description through tests and review.",
       "price": "free"
     },
     {
@@ -1708,7 +1708,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Stanford course materials for Object Oriented System Design.",
-      "summary": "Stanford – Object Oriented System Design provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "Stanford – Object Oriented System Design provides assignments for independent study. Draw the responsibilities of interacting objects before assigning behavior to individual classes.",
       "price": "free"
     },
     {
@@ -1717,7 +1717,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Stanford course materials for Android App Development, Spring 2016.",
-      "summary": "Stanford – Android App Development, Spring 2016 provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "Stanford – Android App Development, Spring 2016 provides assignments for independent study. Compare the Android lifecycle shown in the archived examples with the needs of a rotating screen.",
       "price": "free"
     },
     {
@@ -1735,7 +1735,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Cornell course materials for Quantum Information Processing.",
-      "summary": "Cornell – Quantum Information Processing provides assignments and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "Cornell – Quantum Information Processing provides assignments and project or lab work for independent study. Follow a single qubit through a simple circuit and compare predicted measurement probabilities.",
       "price": "free"
     },
     {
@@ -1744,7 +1744,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "University of Hawaii course materials for Software Engineering.",
-      "summary": "University of Hawaii – Software Engineering provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "University of Hawaii – Software Engineering provides assignments for independent study. Connect one requirement to a design decision and an acceptance test a teammate can reproduce.",
       "price": "free"
     },
     {
@@ -1753,7 +1753,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Smith College course materials for Applied Regression Methods.",
-      "summary": "Smith College – Applied Regression Methods provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "Smith College – Applied Regression Methods provides assignments for independent study. Fit a regression line and use residuals to check whether the linear model is suitable.",
       "price": "free"
     },
     {
@@ -1762,7 +1762,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Software Construction.",
-      "summary": "MIT OpenCourseWare – Software Construction provides assignments, exams, and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "MIT OpenCourseWare – Software Construction provides assignments, exams, and project or lab work for independent study. Define a representation invariant and check it after each operation on a mutable object.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -1775,7 +1775,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Signals, Systems and Inference.",
-      "summary": "MIT OpenCourseWare – Signals, Systems and Inference covers signal representations, signal analysis, and system behavior. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
+      "summary": "MIT OpenCourseWare – Signals, Systems and Inference covers signal representations, signal analysis, and system behavior. Compare a signal estimate with noisy observations and identify assumptions about the noise.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -1801,7 +1801,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Automata, Computability, and Complexity.",
-      "summary": "MIT OpenCourseWare – Automata, Computability, and Complexity provides lecture notes or slides and assignments for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "summary": "MIT OpenCourseWare – Automata, Computability, and Complexity provides lecture notes or slides and assignments for independent study. Compare the languages recognized by finite automata and machines with an auxiliary stack.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -1827,7 +1827,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Introduction to Electronics, Signals, and Measurement.",
-      "summary": "MIT OpenCourseWare – Introduction to Electronics, Signals, and Measurement covers signal representations, signal analysis, and system behavior. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
+      "summary": "MIT OpenCourseWare – Introduction to Electronics, Signals, and Measurement covers signal representations, signal analysis, and system behavior. Relate the sampling interval of a measurement to the changes visible in the resulting signal.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -1840,7 +1840,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Introduction to Convex Optimization.",
-      "summary": "MIT OpenCourseWare – Introduction to Convex Optimization provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "summary": "MIT OpenCourseWare – Introduction to Convex Optimization provides lecture notes or slides, assignments, and exams for independent study. Sketch the feasible region of a small optimization problem and locate a minimizing point.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -1853,7 +1853,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Great Ideas in Theoretical Computer Science.",
-      "summary": "MIT OpenCourseWare – Great Ideas in Theoretical Computer Science provides lecture notes or slides and assignments for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "summary": "MIT OpenCourseWare – Great Ideas in Theoretical Computer Science provides lecture notes or slides and assignments for independent study. Connect a formal model of computation with an example of a question it can express.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -1866,7 +1866,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Practical Programming in C.",
-      "summary": "MIT OpenCourseWare – Practical Programming in C provides lecture notes or slides, assignments, and project or lab work for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "summary": "MIT OpenCourseWare – Practical Programming in C provides lecture notes or slides, assignments, and project or lab work for independent study. Trace how a C function reads and updates an array through a pointer.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -1879,7 +1879,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Building Programming Experience: A Lead-In to 6.001.",
-      "summary": "MIT OpenCourseWare – Building Programming Experience: A Lead-In to 6.001 provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "summary": "MIT OpenCourseWare – Building Programming Experience: A Lead-In to 6.001 provides lecture notes or slides, assignments, and exams for independent study. Start with a small procedure and test how combining two procedures changes the result.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -1892,7 +1892,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Introduction to Programming in Java.",
-      "summary": "MIT OpenCourseWare – Introduction to Programming in Java provides lecture notes or slides, assignments, and project or lab work for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "summary": "MIT OpenCourseWare – Introduction to Programming in Java provides lecture notes or slides, assignments, and project or lab work for independent study. Represent a simple problem with Java classes and test the public methods separately.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -1905,7 +1905,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Introductory Digital Systems Laboratory.",
-      "summary": "MIT OpenCourseWare – Introductory Digital Systems Laboratory covers system organization and engineering trade-offs. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
+      "summary": "MIT OpenCourseWare – Introductory Digital Systems Laboratory covers system organization and engineering trade-offs. Convert a truth table into a circuit and compare the predicted outputs with the lab results.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -1918,7 +1918,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Software Studio.",
-      "summary": "MIT OpenCourseWare – Software Studio provides lecture notes or slides for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "summary": "MIT OpenCourseWare – Software Studio provides lecture notes or slides for independent study. Sketch the interactions in a small software feature before building a prototype.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -1931,7 +1931,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Software Engineering for Web Applications.",
-      "summary": "MIT OpenCourseWare – Software Engineering for Web Applications provides assignments and exams for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "MIT OpenCourseWare – Software Engineering for Web Applications provides assignments and exams for independent study. Trace one web request through validation, storage and the rendered response.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -1957,7 +1957,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for A Gentle Introduction to Programming Using Python.",
-      "summary": "MIT OpenCourseWare – A Gentle Introduction to Programming Using Python provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "summary": "MIT OpenCourseWare – A Gentle Introduction to Programming Using Python provides lecture notes or slides, assignments, and exams for independent study. Use a Python loop to count occurrences in a list and inspect every intermediate value.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -1970,7 +1970,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Dynamic Programming and Stochastic Control.",
-      "summary": "MIT OpenCourseWare – Dynamic Programming and Stochastic Control provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "summary": "MIT OpenCourseWare – Dynamic Programming and Stochastic Control provides lecture notes or slides, assignments, and exams for independent study. Write the states, decisions and future costs for a two-stage planning problem.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -1983,7 +1983,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Dynamic Systems and Control.",
-      "summary": "MIT OpenCourseWare – Dynamic Systems and Control covers system organization and engineering trade-offs. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
+      "summary": "MIT OpenCourseWare – Dynamic Systems and Control covers system organization and engineering trade-offs. Compare the response of a simulated system before and after adding feedback.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -1996,7 +1996,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Dynamics of Nonlinear Systems.",
-      "summary": "MIT OpenCourseWare – Dynamics of Nonlinear Systems covers system organization and engineering trade-offs. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
+      "summary": "MIT OpenCourseWare – Dynamics of Nonlinear Systems covers system organization and engineering trade-offs. Plot two trajectories starting near an equilibrium and compare their long-term behavior.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2009,7 +2009,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Multivariable Control Systems.",
-      "summary": "MIT OpenCourseWare – Multivariable Control Systems covers system organization and engineering trade-offs. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
+      "summary": "MIT OpenCourseWare – Multivariable Control Systems covers system organization and engineering trade-offs. Identify how changing one control input affects several outputs at the same time.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2022,7 +2022,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Introduction to Mathematical Programming.",
-      "summary": "MIT OpenCourseWare – Introduction to Mathematical Programming provides lecture notes or slides and assignments for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "summary": "MIT OpenCourseWare – Introduction to Mathematical Programming provides lecture notes or slides and assignments for independent study. Turn a resource allocation question into variables, constraints and an objective.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2035,7 +2035,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Nonlinear Programming.",
-      "summary": "MIT OpenCourseWare – Nonlinear Programming provides lecture notes or slides and assignments for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "summary": "MIT OpenCourseWare – Nonlinear Programming provides lecture notes or slides and assignments for independent study. Compare a local minimum with other feasible points on a nonlinear objective.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2048,7 +2048,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Convex Analysis and Optimization.",
-      "summary": "MIT OpenCourseWare – Convex Analysis and Optimization provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "summary": "MIT OpenCourseWare – Convex Analysis and Optimization provides lecture notes or slides, assignments, and exams for independent study. Check whether the line segment between two feasible points remains inside a proposed set.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2100,7 +2100,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Discrete-Time Signal Processing.",
-      "summary": "MIT OpenCourseWare – Discrete-Time Signal Processing covers signal representations, signal analysis, and system behavior. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
+      "summary": "MIT OpenCourseWare – Discrete-Time Signal Processing covers signal representations, signal analysis, and system behavior. Inspect how a discrete filter changes the frequency content of a sampled sequence.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2113,7 +2113,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Analysis and Design of Digital Integrated Circuits.",
-      "summary": "MIT OpenCourseWare – Analysis and Design of Digital Integrated Circuits provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "summary": "MIT OpenCourseWare – Analysis and Design of Digital Integrated Circuits provides lecture notes or slides, assignments, and exams for independent study. Trace a logic transition and identify which circuit elements contribute to propagation delay.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2126,7 +2126,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Stochastic Processes, Detection, and Estimation.",
-      "summary": "MIT OpenCourseWare – Stochastic Processes, Detection, and Estimation provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "MIT OpenCourseWare – Stochastic Processes, Detection, and Estimation provides assignments for independent study. Choose an estimator for a noisy observation and explain how its error is measured.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2139,7 +2139,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for System Identification.",
-      "summary": "MIT OpenCourseWare – System Identification covers system organization, component behavior, and engineering trade-offs. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
+      "summary": "MIT OpenCourseWare – System Identification covers system organization, component behavior, and engineering trade-offs. Fit a simple dynamic model to input and output records and evaluate it on a separate trace.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2152,7 +2152,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Algorithms for Inference.",
-      "summary": "MIT OpenCourseWare – Algorithms for Inference covers algorithm design. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
+      "summary": "MIT OpenCourseWare – Algorithms for Inference covers algorithm design. Follow a message between nodes in a small graphical model and update a marginal probability.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2165,7 +2165,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Principles of Digital Communication I.",
-      "summary": "MIT OpenCourseWare – Principles of Digital Communication I provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "summary": "MIT OpenCourseWare – Principles of Digital Communication I provides lecture notes or slides, assignments, and exams for independent study. Relate a transmitted symbol to its received observation in a noisy channel model.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2204,7 +2204,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Seminar in Electric Power Systems.",
-      "summary": "MIT OpenCourseWare – Seminar in Electric Power Systems covers system organization, component behavior, and engineering trade-offs. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
+      "summary": "MIT OpenCourseWare – Seminar in Electric Power Systems covers system organization, component behavior, and engineering trade-offs. Identify the modeling assumptions behind a published power systems result before discussing its implications.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2217,7 +2217,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Machine Vision.",
-      "summary": "MIT OpenCourseWare – Machine Vision provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "summary": "MIT OpenCourseWare – Machine Vision provides lecture notes or slides, assignments, and exams for independent study. Connect edges in a sample image to the shapes a vision algorithm is expected to recover.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2243,7 +2243,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Programming Languages.",
-      "summary": "MIT OpenCourseWare – Programming Languages covers language constructs and program behavior. Use the published assignments, exams, and project or lab work to follow the curriculum independently.",
+      "summary": "MIT OpenCourseWare – Programming Languages covers language constructs and program behavior. Compare two evaluation strategies on an expression that contains a nested function call.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2256,7 +2256,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Computer System Architecture.",
-      "summary": "MIT OpenCourseWare – Computer System Architecture covers system organization and engineering trade-offs. Use the published lecture notes or slides, assignments, and exams to follow the curriculum independently.",
+      "summary": "MIT OpenCourseWare – Computer System Architecture covers system organization and engineering trade-offs. Trace an instruction through a processor pipeline and locate a dependency between successive instructions.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2269,7 +2269,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Distributed Computer Systems Engineering.",
-      "summary": "MIT OpenCourseWare – Distributed Computer Systems Engineering covers system organization and engineering trade-offs. Use the published lecture notes or slides, exams, and project or lab work to follow the curriculum independently.",
+      "summary": "MIT OpenCourseWare – Distributed Computer Systems Engineering covers system organization and engineering trade-offs. Explain how a client retry affects a distributed operation that has already taken effect.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2282,7 +2282,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Techniques in Artificial Intelligence (SMA 5504).",
-      "summary": "MIT OpenCourseWare – Techniques in Artificial Intelligence (SMA 5504) provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "summary": "MIT OpenCourseWare – Techniques in Artificial Intelligence (SMA 5504) provides lecture notes or slides, assignments, and exams for independent study. Compare two search strategies on a small state space and count expanded nodes.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2295,7 +2295,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Principles of Computer Systems.",
-      "summary": "MIT OpenCourseWare – Principles of Computer Systems covers system organization, component behavior, and engineering trade-offs. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
+      "summary": "MIT OpenCourseWare – Principles of Computer Systems covers system organization, component behavior, and engineering trade-offs. Follow a request across system boundaries and identify where failures can be isolated.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2347,7 +2347,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Computability Theory of and with Scheme.",
-      "summary": "MIT OpenCourseWare – Computability Theory of and with Scheme provides assignments for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "MIT OpenCourseWare – Computability Theory of and with Scheme provides assignments for independent study. Use a Scheme procedure to illustrate the difference between returning a result and running indefinitely.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2360,7 +2360,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Distributed Algorithms.",
-      "summary": "MIT OpenCourseWare – Distributed Algorithms covers algorithm design. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
+      "summary": "MIT OpenCourseWare – Distributed Algorithms covers algorithm design. Write down the local state of each process after one round of message exchanges.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2373,7 +2373,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Randomized Algorithms.",
-      "summary": "MIT OpenCourseWare – Randomized Algorithms covers algorithm design. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
+      "summary": "MIT OpenCourseWare – Randomized Algorithms covers algorithm design. Compare expected running time with the range observed across different random choices.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2438,7 +2438,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Knowledge-Based Applications Systems.",
-      "summary": "MIT OpenCourseWare – Knowledge-Based Applications Systems covers system organization and engineering trade-offs. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
+      "summary": "MIT OpenCourseWare – Knowledge-Based Applications Systems covers system organization and engineering trade-offs. Represent a short chain of expert rules and trace how a new fact changes the conclusion.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2477,7 +2477,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Representation and Modeling for Image Analysis.",
-      "summary": "MIT OpenCourseWare – Representation and Modeling for Image Analysis provides lecture notes or slides for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "summary": "MIT OpenCourseWare – Representation and Modeling for Image Analysis provides lecture notes or slides for independent study. Choose a representation for an image region and explain which variations it should tolerate.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2490,7 +2490,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Pervasive Human Centric Computing (SMA 5508).",
-      "summary": "MIT OpenCourseWare – Pervasive Human Centric Computing (SMA 5508) provides lecture notes or slides, assignments, and exams for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "summary": "MIT OpenCourseWare – Pervasive Human Centric Computing (SMA 5508) provides lecture notes or slides, assignments, and exams for independent study. Identify which contextual signals a device needs and where user consent enters the design.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2503,7 +2503,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Complex Digital Systems.",
-      "summary": "MIT OpenCourseWare – Complex Digital Systems covers system organization and engineering trade-offs. Use the published lecture notes or slides, exams, and project or lab work to follow the curriculum independently.",
+      "summary": "MIT OpenCourseWare – Complex Digital Systems covers system organization and engineering trade-offs. Trace a timing dependency between two digital components and explain how it affects the clock period.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2516,7 +2516,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Computational Models of Discourse.",
-      "summary": "MIT OpenCourseWare – Computational Models of Discourse provides lecture notes or slides for independent study. Work through the teaching material in topic order and use the schedule to connect the units.",
+      "summary": "MIT OpenCourseWare – Computational Models of Discourse provides lecture notes or slides for independent study. Follow a pronoun through a short dialogue and identify the context needed to resolve it.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2529,7 +2529,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Theory of Parallel Systems (SMA 5509).",
-      "summary": "MIT OpenCourseWare – Theory of Parallel Systems (SMA 5509) covers system organization and engineering trade-offs. Use the published lecture notes or slides and assignments to follow the curriculum independently.",
+      "summary": "MIT OpenCourseWare – Theory of Parallel Systems (SMA 5509) covers system organization and engineering trade-offs. Draw a computation graph and compare its total work with its critical path.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2555,7 +2555,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "MIT OpenCourseWare course materials for Adventures in Advanced Symbolic Programming.",
-      "summary": "MIT OpenCourseWare – Adventures in Advanced Symbolic Programming provides assignments and project or lab work for independent study. Try the assignments after studying the corresponding units, and use the syllabus to choose a route through the course.",
+      "summary": "MIT OpenCourseWare – Adventures in Advanced Symbolic Programming provides assignments and project or lab work for independent study. Use symbolic pattern matching to simplify an expression and record which rules can be applied twice.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2614,7 +2614,8 @@
       "addedBy": "csbuddy",
       "description": "Study Department of Computer Science and Technology: Past exam papers: Semantics of Programming Languages with the published exam and lab materials.",
       "summary": "Study Department of Computer Science and Technology: Past exam papers: Semantics of Programming Languages with the published exam and lab materials. The posted materials include Past exam papers, Wheeler Lectures, Lab technical reports.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Cambridge Programming Language Semantics Exam Papers"
     },
     {
       "name": "University of Cambridge — Department of Computer Science and Technology: Women in Computer Science Programme",
@@ -2623,7 +2624,8 @@
       "addedBy": "csbuddy",
       "description": "Study Department of Computer Science and Technology: Women in Computer Science Programme with the published exam and lecture materials.",
       "summary": "Study Department of Computer Science and Technology: Women in Computer Science Programme with the published exam and lecture materials. The posted materials include Wheeler lectures, Reading lists, Preparing Tripos exam questions in LaTeX.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Women in Computer Science Programme | Cambridge"
     },
     {
       "name": "University of Cambridge — Department of Computer Science and Technology: Women in Computer Science seminar series",
@@ -2632,7 +2634,8 @@
       "addedBy": "csbuddy",
       "description": "Study Department of Computer Science and Technology: Women in Computer Science seminar series with the published exam and lecture materials.",
       "summary": "Study Department of Computer Science and Technology: Women in Computer Science seminar series with the published exam and lecture materials. The posted materials include Wheeler lectures, Reading lists, Preparing Tripos exam questions in LaTeX.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Women in Computer Science Seminars | Cambridge"
     },
     {
       "name": "University of Cambridge — Department of Computer Science and Technology: Examinations Data Retention Policy",
@@ -2641,7 +2644,8 @@
       "addedBy": "csbuddy",
       "description": "Study Department of Computer Science and Technology: Examinations Data Retention Policy with the published exam and lecture materials.",
       "summary": "Study Department of Computer Science and Technology: Examinations Data Retention Policy with the published exam and lecture materials. The posted materials include Wheeler lectures, Reading lists, Preparing Tripos exam questions in LaTeX, Past exam papers.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Cambridge Computer Science Exam Data Retention Policy"
     },
     {
       "name": "University of Cambridge — Department of Computer Science and Technology: Network Access",
@@ -2659,7 +2663,8 @@
       "addedBy": "csbuddy",
       "description": "Study Department of Computer Science and Technology: SSH access to the Department with the published exam and lab materials.",
       "summary": "Study Department of Computer Science and Technology: SSH access to the Department with the published exam and lab materials. The posted materials include Exam fire alarms, Preparing Tripos exam questions in LaTeX, Computer Science Tripos.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Cambridge Computer Science Department SSH Access"
     },
     {
       "name": "University of Oxford — Quantum Processes and Computation: 2026-2027",
@@ -2685,7 +2690,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from University of Virginia on Operating Systems.",
-      "summary": "University of Virginia – Operating Systems provides assignments and exam materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "University of Virginia – Operating Systems provides assignments and exam materials for independent study. Compare two scheduling policies on a set of tasks with different arrival times.",
       "price": "free"
     },
     {
@@ -2694,7 +2699,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from Univ of Illinois, Urbana-Champaign on Fundamental Algorithms.",
-      "summary": "Univ of Illinois, Urbana-Champaign – Fundamental Algorithms provides written teaching materials, assignments and course readings for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "Univ of Illinois, Urbana-Champaign – Fundamental Algorithms provides written teaching materials, assignments and course readings for independent study. Trace a sorting routine and state the condition that stays true after every iteration.",
       "price": "free"
     },
     {
@@ -2703,7 +2708,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from University of Illinois Urbana-Champaign on Algorithms & Models of Computation (Fall 2014).",
-      "summary": "University of Illinois Urbana-Champaign – Algorithms & Models of Computation (Fall 2014) provides written teaching materials, assignments and exam materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "University of Illinois Urbana-Champaign – Algorithms & Models of Computation (Fall 2014) provides written teaching materials, assignments and exam materials for independent study. Describe the operations a computational model permits before counting the cost of an algorithm.",
       "price": "free"
     },
     {
@@ -2721,7 +2726,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from KAIST on Programming Practice Using Scala.",
-      "summary": "KAIST – Programming Practice Using Scala provides written teaching materials, assignments and exam materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "KAIST – Programming Practice Using Scala provides written teaching materials, assignments and exam materials for independent study. Use Scala pattern matching to process nested records and handle the empty case.",
       "price": "free"
     },
     {
@@ -2730,8 +2735,9 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from Cornell University on Introduction to Computational Science and Engineering Using Matlab Graphical User Interfaces.",
-      "summary": "Cornell University – Introduction to Computational Science and Engineering Using Matlab Graphical User Interfaces provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
-      "price": "free"
+      "summary": "Cornell University – Introduction to Computational Science and Engineering Using Matlab Graphical User Interfaces provides written teaching materials for independent study. Connect a MATLAB interface control to a numerical parameter and plot the result of changing it.",
+      "price": "free",
+      "searchTitle": "Computational Science and Engineering with MATLAB GUIs"
     },
     {
       "name": "Cornell University – Object-Oriented Programming and Data Structures",
@@ -2739,7 +2745,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from Cornell University on Object-Oriented Programming and Data Structures.",
-      "summary": "Cornell University – Object-Oriented Programming and Data Structures provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "Cornell University – Object-Oriented Programming and Data Structures provides written teaching materials and assignments for independent study. Implement the same collection interface with two structures and compare insertion costs.",
       "price": "free"
     },
     {
@@ -2748,7 +2754,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from Cornell University on Machine Learning.",
-      "summary": "Cornell University – Machine Learning provides assignments and course readings for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "Cornell University – Machine Learning provides assignments and course readings for independent study. Choose a model and check its prediction errors on a validation set.",
       "price": "free"
     },
     {
@@ -2757,7 +2763,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from Cornell University on Machine Learning for Data Science.",
-      "summary": "Cornell University – Machine Learning for Data Science provides assignments and course readings for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "Cornell University – Machine Learning for Data Science provides assignments and course readings for independent study. Document a feature transformation and test whether it improves an out-of-sample metric.",
       "price": "free"
     },
     {
@@ -2766,7 +2772,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from Cornell University on System Security.",
-      "summary": "Cornell University – System Security provides assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "Cornell University – System Security provides assignments for independent study. Map the trust boundaries of a small system and identify which data each component protects.",
       "price": "free"
     },
     {
@@ -2775,7 +2781,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from Rensselaer Polytechnic Institute on Malware Analysis.",
-      "summary": "Rensselaer Polytechnic Institute – Malware Analysis provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "Rensselaer Polytechnic Institute – Malware Analysis provides written teaching materials for independent study. Use the reading list to understand incident terminology and the responsibilities of a defensive analyst.",
       "price": "free"
     },
     {
@@ -2784,7 +2790,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from Cornell University on Foundations of Artificial Intelligence.",
-      "summary": "Cornell University – Foundations of Artificial Intelligence provides written teaching materials, assignments and exam materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "Cornell University – Foundations of Artificial Intelligence provides written teaching materials, assignments and exam materials for independent study. Describe a search problem by its initial state, legal actions and goal condition.",
       "price": "free"
     },
     {
@@ -2793,7 +2799,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from Cornell University on Advanced Artificial Intelligence.",
-      "summary": "Cornell University – Advanced Artificial Intelligence provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "Cornell University – Advanced Artificial Intelligence provides written teaching materials for independent study. Compare two approaches to decision making when observations are incomplete.",
       "price": "free"
     },
     {
@@ -2802,7 +2808,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from Cornell University on Introduction to Computer Graphics.",
-      "summary": "Cornell University – Introduction to Computer Graphics provides written teaching materials, assignments and exam materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "Cornell University – Introduction to Computer Graphics provides written teaching materials, assignments and exam materials for independent study. Project a three-dimensional scene onto a viewing plane and check which surfaces remain visible.",
       "price": "free"
     },
     {
@@ -2811,7 +2817,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from Cornell University on Introduction to Computer Vision.",
-      "summary": "Cornell University – Introduction to Computer Vision provides assignments and course readings for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "Cornell University – Introduction to Computer Vision provides assignments and course readings for independent study. Compare a pair of images and identify points that should correspond across viewpoints.",
       "price": "free"
     },
     {
@@ -2820,7 +2826,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from Cornell University on Applied Logic.",
-      "summary": "Cornell University – Applied Logic provides assignments and exam materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "Cornell University – Applied Logic provides assignments and exam materials for independent study. Formalize a short argument and separate its premises from the conclusion it entails.",
       "price": "free"
     },
     {
@@ -2829,7 +2835,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from Cornell University on Computational Photography.",
-      "summary": "Cornell University – Computational Photography provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "Cornell University – Computational Photography provides written teaching materials and assignments for independent study. Compare multiple exposures of a scene and explain how they could be aligned before blending.",
       "price": "free"
     },
     {
@@ -2838,7 +2844,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from Cornell University on Computational Motion.",
-      "summary": "Cornell University – Computational Motion provides assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "Cornell University – Computational Motion provides assignments for independent study. Represent a moving point as a sequence of positions and estimate its velocity.",
       "price": "free"
     },
     {
@@ -2847,7 +2853,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from Cornell University on Algorithmic Game Theory.",
-      "summary": "Cornell University – Algorithmic Game Theory provides assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "Cornell University – Algorithmic Game Theory provides assignments for independent study. Consider a game where individual incentives produce a different outcome from the group optimum.",
       "price": "free"
     },
     {
@@ -2856,7 +2862,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Introduction to Computers and Engineering Problem Solving.",
-      "summary": "MIT OpenCourseWare – Introduction to Computers and Engineering Problem Solving provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Introduction to Computers and Engineering Problem Solving provides written teaching materials and assignments for independent study. Convert a small engineering calculation into an algorithm with explicit inputs and units.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2869,7 +2875,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Information Technology and the Labor Market.",
-      "summary": "MIT OpenCourseWare – Information Technology and the Labor Market provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Information Technology and the Labor Market provides written teaching materials and assignments for independent study. Compare evidence for changes in job tasks with evidence for changes in employment levels.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2882,7 +2888,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Information and Communication Technologies in Community Development.",
-      "summary": "MIT OpenCourseWare – Information and Communication Technologies in Community Development provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Information and Communication Technologies in Community Development provides written teaching materials for independent study. Identify who can use a proposed community technology and which barriers remain after installation.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2895,7 +2901,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Probability and Statistics in Engineering.",
-      "summary": "MIT OpenCourseWare – Probability and Statistics in Engineering provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Probability and Statistics in Engineering provides written teaching materials and assignments for independent study. Choose a probability model for a measured quantity and compare predicted and observed frequencies.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2908,7 +2914,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on A Workshop on Geographic Information Systems.",
-      "summary": "MIT OpenCourseWare – A Workshop on Geographic Information Systems provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – A Workshop on Geographic Information Systems provides written teaching materials and assignments for independent study. Combine two geographic layers and confirm that they use compatible coordinate systems.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2921,7 +2927,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Research Seminar on Urban Information Systems.",
-      "summary": "MIT OpenCourseWare – Research Seminar on Urban Information Systems provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Research Seminar on Urban Information Systems provides written teaching materials for independent study. Identify how a city dataset was collected before drawing conclusions about neighborhoods.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2934,7 +2940,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Computational Methods of Scientific Programming.",
-      "summary": "MIT OpenCourseWare – Computational Methods of Scientific Programming provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Computational Methods of Scientific Programming provides written teaching materials and assignments for independent study. Estimate numerical error by solving the same scientific problem at two resolutions.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2947,7 +2953,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Computer Algorithms in Systems Engineering.",
-      "summary": "MIT OpenCourseWare – Computer Algorithms in Systems Engineering provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Computer Algorithms in Systems Engineering provides written teaching materials and assignments for independent study. Translate a resource scheduling problem into a graph and compare feasible plans.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2960,7 +2966,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Analytical Techniques for Studying Environmental and Geologic Samples.",
-      "summary": "MIT OpenCourseWare – Analytical Techniques for Studying Environmental and Geologic Samples provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Analytical Techniques for Studying Environmental and Geologic Samples provides written teaching materials and assignments for independent study. Trace how measurement uncertainty propagates from a collected sample to the reported result.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2973,7 +2979,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Parallel Programming for Multicore Machines Using OpenMP and MPI.",
-      "summary": "MIT OpenCourseWare – Parallel Programming for Multicore Machines Using OpenMP and MPI provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Parallel Programming for Multicore Machines Using OpenMP and MPI provides written teaching materials and assignments for independent study. Compare a shared-memory loop with a message-passing decomposition of the same computation.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2986,7 +2992,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Strategy and Information.",
-      "summary": "MIT OpenCourseWare – Strategy and Information provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Strategy and Information provides written teaching materials for independent study. Describe how a participant’s choice changes after receiving new information about another player.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -2999,7 +3005,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Integer Programming and Combinatorial Optimization.",
-      "summary": "MIT OpenCourseWare – Integer Programming and Combinatorial Optimization provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Integer Programming and Combinatorial Optimization provides written teaching materials and assignments for independent study. Express a selection problem with binary variables and compare it with its continuous relaxation.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3012,7 +3018,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Prediction: Machine Learning and Statistics.",
-      "summary": "MIT OpenCourseWare – Prediction: Machine Learning and Statistics provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Prediction: Machine Learning and Statistics provides written teaching materials for independent study. Compare a statistical baseline with a machine learning model using the same held-out observations.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3025,7 +3031,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Information Technology Essentials.",
-      "summary": "MIT OpenCourseWare – Information Technology Essentials provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Information Technology Essentials provides written teaching materials and assignments for independent study. Map an organization’s information needs to the systems that store and exchange its records.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3038,7 +3044,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Practical Information Technology Management.",
-      "summary": "MIT OpenCourseWare – Practical Information Technology Management provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Practical Information Technology Management provides written teaching materials for independent study. Make a service change plan that balances cost, reliability and staff responsibilities.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3051,7 +3057,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Generating Business Value from Information Technology.",
-      "summary": "MIT OpenCourseWare – Generating Business Value from Information Technology provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Generating Business Value from Information Technology provides written teaching materials for independent study. Connect a technology investment to a measurable business outcome and a plausible alternative explanation.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3064,7 +3070,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Software Engineering Concepts.",
-      "summary": "MIT OpenCourseWare – Software Engineering Concepts provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Software Engineering Concepts provides written teaching materials for independent study. Trace a requested feature through design, implementation, testing and maintenance.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3077,12 +3083,13 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on New Global Agenda: Exploring 21st Century Challenges through Innovations in Information Technologies.",
-      "summary": "MIT OpenCourseWare – New Global Agenda: Exploring 21st Century Challenges through Innovations in Information Technologies provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – New Global Agenda: Exploring 21st Century Challenges through Innovations in Information Technologies provides written teaching materials for independent study. Compare two proposed technology interventions by the populations they reach and the evidence of impact.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
         "date": "2026-12-17"
-      }
+      },
+      "searchTitle": "IT Innovation and Global Challenges | New Global Agenda"
     },
     {
       "name": "MIT OpenCourseWare – Undergraduate Seminar in Discrete Mathematics",
@@ -3090,7 +3097,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Undergraduate Seminar in Discrete Mathematics.",
-      "summary": "MIT OpenCourseWare – Undergraduate Seminar in Discrete Mathematics provides assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Undergraduate Seminar in Discrete Mathematics provides assignments for independent study. Prepare a short proof and a counterexample showing why one hypothesis is necessary.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3103,7 +3110,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Parallel Computing.",
-      "summary": "MIT OpenCourseWare – Parallel Computing provides assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Parallel Computing provides assignments for independent study. Measure how communication costs affect the speedup of a parallel computation.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3116,7 +3123,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Algorithmic Aspects of Machine Learning.",
-      "summary": "MIT OpenCourseWare – Algorithmic Aspects of Machine Learning provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Algorithmic Aspects of Machine Learning provides written teaching materials and assignments for independent study. Relate a model’s training cost to the number of examples and features in the data.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3129,7 +3136,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Statistics for Applications.",
-      "summary": "MIT OpenCourseWare – Statistics for Applications provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Statistics for Applications provides written teaching materials and assignments for independent study. Choose a statistical test and check the assumptions it makes about the observations.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3142,7 +3149,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Topics in Statistics: Statistical Learning Theory.",
-      "summary": "MIT OpenCourseWare – Topics in Statistics: Statistical Learning Theory provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Topics in Statistics: Statistical Learning Theory provides written teaching materials and assignments for independent study. Compare the prediction error on training data with a bound on generalization.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3155,7 +3162,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Mathematical Statistics.",
-      "summary": "MIT OpenCourseWare – Mathematical Statistics provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Mathematical Statistics provides written teaching materials and assignments for independent study. Derive an estimator for a small sample and examine how its variance changes with sample size.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3168,7 +3175,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Mathematics of Machine Learning.",
-      "summary": "MIT OpenCourseWare – Mathematics of Machine Learning provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Mathematics of Machine Learning provides written teaching materials and assignments for independent study. Track the dimensions of a matrix expression used to compute a model prediction.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3181,7 +3188,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Environmental Engineering Applications of Geographic Information Systems.",
-      "summary": "MIT OpenCourseWare – Environmental Engineering Applications of Geographic Information Systems provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Environmental Engineering Applications of Geographic Information Systems provides written teaching materials for independent study. Overlay environmental measurements on a map and inspect how spatial resolution affects interpretation.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3194,7 +3201,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Design of Electromechanical Robotic Systems.",
-      "summary": "MIT OpenCourseWare – Design of Electromechanical Robotic Systems provides written teaching materials, assignments and course readings for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Design of Electromechanical Robotic Systems provides written teaching materials, assignments and course readings for independent study. Map a simulated robotic mechanism to its sensors, actuators and feedback signals.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3207,7 +3214,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Numerical Computation for Mechanical Engineers.",
-      "summary": "MIT OpenCourseWare – Numerical Computation for Mechanical Engineers provides assignments and course readings for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Numerical Computation for Mechanical Engineers provides assignments and course readings for independent study. Check a numerical solution against a mechanical system with a known analytical result.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3233,7 +3240,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Signal Processing: Continuous and Discrete.",
-      "summary": "MIT OpenCourseWare – Signal Processing: Continuous and Discrete provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Signal Processing: Continuous and Discrete provides written teaching materials and assignments for independent study. Sample a continuous waveform at different rates and compare the discrete representations.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3246,7 +3253,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Logic I.",
-      "summary": "MIT OpenCourseWare – Logic I provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Logic I provides written teaching materials and assignments for independent study. Translate everyday statements into propositions and verify a claim using a truth table.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3259,7 +3266,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Logic II.",
-      "summary": "MIT OpenCourseWare – Logic II provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Logic II provides written teaching materials and assignments for independent study. Use quantified statements to distinguish a valid inference from one with a counterexample.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3272,7 +3279,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Modal Logic.",
-      "summary": "MIT OpenCourseWare – Modal Logic provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Modal Logic provides written teaching materials and assignments for independent study. Compare what is possible and what is necessary across a small set of related worlds.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3285,7 +3292,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Introduction to Design Computing.",
-      "summary": "MIT OpenCourseWare – Introduction to Design Computing provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Introduction to Design Computing provides written teaching materials for independent study. Describe a design using parameters and observe how one constraint limits the generated forms.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3298,7 +3305,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Introduction to C Memory Management and C++ Object-Oriented Programming.",
-      "summary": "MIT OpenCourseWare – Introduction to C Memory Management and C++ Object-Oriented Programming provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Introduction to C Memory Management and C++ Object-Oriented Programming provides written teaching materials and assignments for independent study. Track allocation and release in C, then compare the lifetime of a C++ object.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3311,7 +3318,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Information Theory.",
-      "summary": "MIT OpenCourseWare – Information Theory provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Information Theory provides written teaching materials and assignments for independent study. Compare the uncertainty of two discrete sources whose outcomes have different probabilities.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3324,7 +3331,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Theory of Parallel Hardware (SMA 5511).",
-      "summary": "MIT OpenCourseWare – Theory of Parallel Hardware (SMA 5511) provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Theory of Parallel Hardware (SMA 5511) provides written teaching materials and assignments for independent study. Compare the communication patterns of two parallel hardware layouts for a shared task.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3337,7 +3344,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Algorithm Engineering.",
-      "summary": "MIT OpenCourseWare – Algorithm Engineering provides written teaching materials for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Algorithm Engineering provides written teaching materials for independent study. Benchmark two implementations of the same algorithm and explain the effect of memory locality.",
       "price": "free"
     },
     {
@@ -3346,7 +3353,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Introduction to Probability and Statistics.",
-      "summary": "MIT OpenCourseWare – Introduction to Probability and Statistics provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Introduction to Probability and Statistics provides written teaching materials and assignments for independent study. Compute a sample mean and interval estimate and interpret the uncertainty in plain language.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3359,7 +3366,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Topics in Theoretical Computer Science: Probabilistically Checkable Proofs.",
-      "summary": "MIT OpenCourseWare – Topics in Theoretical Computer Science: Probabilistically Checkable Proofs provides written teaching materials and assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Topics in Theoretical Computer Science: Probabilistically Checkable Proofs provides written teaching materials and assignments for independent study. Review the seminar prerequisites and distinguish the roles of a verifier and a proof.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3372,7 +3379,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Introduction to Computer Science and Programming.",
-      "summary": "MIT OpenCourseWare – Introduction to Computer Science and Programming provides assignments for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Introduction to Computer Science and Programming provides assignments for independent study. Break a small programming problem into functions and give each a testable contract.",
       "price": "free"
     },
     {
@@ -3381,7 +3388,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Open course materials from MIT OpenCourseWare on Information and Entropy.",
-      "summary": "MIT OpenCourseWare – Information and Entropy provides assignments and course readings for independent study. Use the public course outline to order the topics and work through the available examples or problems to check your understanding.",
+      "summary": "MIT OpenCourseWare – Information and Entropy provides assignments and course readings for independent study. Compare two probability distributions and explain which source carries more information per observation.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",

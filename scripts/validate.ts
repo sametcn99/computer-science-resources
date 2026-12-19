@@ -41,9 +41,18 @@ for (const [url, articles] of Object.entries(reading)) {
   }
 }
 const warnings = editorialWarnings(entries)
-if (warnings.repeated.length || warnings.claims.length)
+if (
+  warnings.repeated.length ||
+  warnings.claims.length ||
+  warnings.templates.length ||
+  warnings.repeatedTitles.length
+)
   console.warn(
     'Editorial review recommended for',
+    warnings.templates.flat().length,
+    'URLs sharing a summary template,',
+    warnings.repeatedTitles.length,
+    'URLs with repeated quoted titles,',
     warnings.repeated.length,
     'repeated sentences and',
     warnings.claims.length,

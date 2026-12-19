@@ -90,7 +90,11 @@ export default async function Detail(props: Props) {
   const { row, topics, host, summary } = resource
   const metadata = detailMetadata.get(row.url)
   const task = row.exercise
-  const steps = topics.flatMap((topic) => pages.get(topic.path)?.collection.guide?.steps ?? [])
+  const steps =
+    topics
+      .flatMap(({ path }) => [path + '/' + row.price, path])
+      .map((path) => pages.get(path)?.collection.guide?.steps)
+      .find((steps) => steps?.some((item) => item.slug === row.slug)) ?? []
   const step = steps.findIndex((item) => item.slug === row.slug)
   const followUp = step === -1 ? [] : steps.slice(step + 1, step + 3)
   const matches = similarResources(resource, 7)

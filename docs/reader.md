@@ -6,6 +6,8 @@ Use [Resources](/resources) to find a course, exercise or blog. Open the [RSS re
 
 Try [SQL practice without signup](/resources?q=SQL+practice+without+signup). **More filters** lets you choose a level, format, environment, account requirement or other available attributes. Remove a chip to widen the search. Specific filters omit unknowns. Labels come from catalog annotations and text matches. Check the source for current terms. In **Learning details and access**, review the available information, compare up to four resources or report a broken link. The report opens a draft on GitHub for you to review.
 
+Start with [free SQL exercises](/resources/interactive/sql-practice/free) for a guided sequence. On the first page of a price filter, look below the results to compare other available prices and resource counts.
+
 ## Follow a subject
 
 1. Open [Personal Blogs](/resources/articles-research/personal-blogs) and choose **Databases**. Open a resource to see its summary, related resources and any recent posts. **Visit website** takes you to the original site.
@@ -85,6 +87,10 @@ Choose a file up to 20 MB and review the preview before confirming. A full resto
 If current records cannot be read, choose a complete v3 or v4 file or a valid local version. Review **Download damaged records** for a raw copy. Keep it private. This file is for manual repair. **Confirm recovery** saves a local recovery copy and replaces the three stores. Cancelling leaves them alone. If local storage changes during the preview, choose the file again.
 
 CSBuddy applies reviewed [catalog moves](../data/resource-moves.json) when opening a library or importing a backup. Favorites, resource notes and collections follow the new address. Separate notes at both addresses remain visible under **Personal notes**. Personal links and article URLs keep their original addresses.
+
+### Export followed publishers as OPML
+
+Open [Interconnects AI](/resource/www.interconnects.ai) from the [AI reading path](/resources/articles-research/personal-blogs/ai). Check **Open original feed** in the RSS section and choose **Follow** on the resource. In **Profile → Import & export**, select **Export OPML**. The button shows how many followed publishers can be exported. Import the downloaded `csbuddy.opml` into your RSS reader.
 
 OPML exports followed publishers with an **Open original feed** link, including automatically discovered feeds. Byline rules are local. Imported subscriptions merge by feed or website URL. When pages share a feed, CSBuddy uses the matching website URL to restore the original follow. The browser skips unknown feeds without fetching them. No automatic synchronization runs.
 

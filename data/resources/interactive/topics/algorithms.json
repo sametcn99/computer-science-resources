@@ -69,7 +69,7 @@
       "price": "freemium",
       "accessCheck": {
         "status": "unconfirmed",
-        "date": "2026-12-17"
+        "date": "2026-12-19"
       }
     },
     {
@@ -158,7 +158,7 @@
       "price": "free",
       "accessCheck": {
         "status": "unconfirmed",
-        "date": "2026-12-17"
+        "date": "2026-12-19"
       }
     },
     {
@@ -2605,7 +2605,8 @@
       "addedBy": "csbuddy",
       "description": "Practice Data Structures: free university-level course with animated visualizers with interactive visualization.",
       "summary": "Practice Data Structures: free university-level course with animated visualizers with interactive visualization. Sections include Foundations & Lists, Data Structures — Part 1: Efficiency and Array-Based Lists, Trees, Heaps & Beyond.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Data Structures Course with Animated Visualizations"
     },
     {
       "name": "Pagkypries Computer Science – Data Structures — Part 1: Foundations and array-based lists",
@@ -2668,7 +2669,8 @@
       "addedBy": "csbuddy",
       "description": "Practice Algorithms — Part 2: Number algorithms, backtracking and dynamic programming with interactive visualization.",
       "summary": "Practice Algorithms — Part 2: Number algorithms, backtracking and dynamic programming with interactive visualization. Sections include 3 Algorithms with Numbers, 4 Backtracking and Dynamic Programming, Πώς γράφω απαντήσεις;.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Algorithms 2 – Number Algorithms and Dynamic Programming"
     },
     {
       "name": "Pagkypries Computer Science – Algorithms — Part 3: Greedy algorithms and graph search",
@@ -2704,7 +2706,8 @@
       "addedBy": "csbuddy",
       "description": "Practice Competitive Programming: free algorithm lessons with animated visualizers with interactive visualization.",
       "summary": "Practice Competitive Programming: free algorithm lessons with animated visualizers with interactive visualization. Sections include Foundations & Data Structures, Problem-Solving Paradigms, Competitive Programming — Part 4: Dynamic Programming.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Competitive Programming Lessons with Animated Algorithms"
     },
     {
       "name": "Pagkypries Computer Science – Competitive Programming — Part 1: Getting Started, Arrays, Sorting and Stacks",
@@ -2713,7 +2716,8 @@
       "addedBy": "csbuddy",
       "description": "Practice Competitive Programming — Part 1: Getting Started, Arrays, Sorting and Stacks with interactive visualization.",
       "summary": "Practice Competitive Programming — Part 1: Getting Started, Arrays, Sorting and Stacks with interactive visualization. Sections include 1 Getting Started, 2 Data Structures, Πώς γράφω απαντήσεις;.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Competitive Programming 1 – Arrays, Sorting and Stacks"
     },
     {
       "name": "Pagkypries Computer Science – Competitive Programming — Part 2: Heaps, Hashing, Trees, Union-Find and Segment Trees",
@@ -2722,7 +2726,8 @@
       "addedBy": "csbuddy",
       "description": "Practice Competitive Programming — Part 2: Heaps, Hashing, Trees, Union-Find and Segment Trees with interactive visualization.",
       "summary": "Practice Competitive Programming — Part 2: Heaps, Hashing, Trees, Union-Find and Segment Trees with interactive visualization. Sections include 2 Data Structures, Πώς γράφω απαντήσεις;.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Competitive Programming 2 – Heaps, Hashing and Trees"
     },
     {
       "name": "Pagkypries Computer Science – Competitive Programming — Part 3: Complete Search, Binary Search and Greedy",
@@ -2731,7 +2736,8 @@
       "addedBy": "csbuddy",
       "description": "Practice Competitive Programming — Part 3: Complete Search, Binary Search and Greedy with interactive visualization.",
       "summary": "Practice Competitive Programming — Part 3: Complete Search, Binary Search and Greedy with interactive visualization. Sections include 3 Problem-Solving Paradigms, Πώς γράφω απαντήσεις;.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Competitive Programming 3 – Binary Search and Greedy Methods"
     },
     {
       "name": "Pagkypries Computer Science – Competitive Programming — Part 4: Dynamic Programming",
@@ -2758,7 +2764,8 @@
       "addedBy": "csbuddy",
       "description": "Practice Competitive Programming — Part 6: Shortest Paths, DAGs, Trees and Matching with interactive visualization.",
       "summary": "Practice Competitive Programming — Part 6: Shortest Paths, DAGs, Trees and Matching with interactive visualization. Sections include 4 Graph Algorithms, Πώς γράφω απαντήσεις;.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Competitive Programming 6 – Shortest Paths, DAGs and Matching"
     },
     {
       "name": "Pagkypries Computer Science – ERP Part 4: Governance, Finance, Industries and Product Qualities",
@@ -3645,7 +3652,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Submask Enumeration.",
-      "summary": "Algorithms for Competitive Programming – Submask Enumeration connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "List the submasks of a four-bit mask and verify that each output uses only allowed positions. Use the worked algorithm in “Submask Enumeration” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3658,7 +3665,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Balanced Ternary.",
-      "summary": "Algorithms for Competitive Programming – Balanced Ternary connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Represent a negative number with the digits −1, 0 and 1 and reconstruct its value. Use the worked algorithm in “Balanced Ternary” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3671,7 +3678,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Arbitrary-Precision Arithmetic.",
-      "summary": "Algorithms for Competitive Programming – Arbitrary-Precision Arithmetic connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Add two long decimal strings and trace a carry across several storage blocks. Use the worked algorithm in “Arbitrary-Precision Arithmetic” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3684,7 +3691,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Binary Exponentiation.",
-      "summary": "Algorithms for Competitive Programming – Binary Exponentiation connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Count multiplications when evaluating a small power by repeated squaring and by direct multiplication. Use the worked algorithm in “Binary Exponentiation” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3697,7 +3704,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Bit manipulation.",
-      "summary": "Algorithms for Competitive Programming – Bit manipulation connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Set, clear and toggle one flag without disturbing its neighbors. Use the worked algorithm in “Bit manipulation” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3710,7 +3717,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Chinese Remainder Theorem.",
-      "summary": "Algorithms for Competitive Programming – Chinese Remainder Theorem connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Use two repeating calendars to distinguish a shared date from an incompatible schedule. Use the worked algorithm in “Chinese Remainder Theorem” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3723,7 +3730,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Continued fractions.",
-      "summary": "Algorithms for Competitive Programming – Continued fractions connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Compare successive rational approximations of a familiar decimal and record the approximation error. Use the worked algorithm in “Continued fractions” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3736,7 +3743,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Discrete Logarithm.",
-      "summary": "Algorithms for Competitive Programming – Discrete Logarithm connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Check the notation and prerequisites before choosing this competitive programming reference. Use the worked algorithm in “Discrete Logarithm” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3749,7 +3756,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Discrete Root.",
-      "summary": "Algorithms for Competitive Programming – Discrete Root connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Review the problem statement and the conventions used for its modular equations before studying the examples. Use the worked algorithm in “Discrete Root” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3762,7 +3769,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Number of divisors / sum of divisors.",
-      "summary": "Algorithms for Competitive Programming – Number of divisors / sum of divisors connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "List the positive divisors of twelve and check both their count and sum. Use the worked algorithm in “Number of divisors / sum of divisors” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3775,12 +3782,13 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Euclidean algorithm for computing the greatest common divisor.",
-      "summary": "Algorithms for Competitive Programming – Euclidean algorithm for computing the greatest common divisor connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Use the greatest common divisor to simplify a fraction or divide a rectangle into equal square tiles. Use the worked algorithm in “Euclidean algorithm for computing the greatest common divisor” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
         "date": "2026-12-17"
-      }
+      },
+      "searchTitle": "Euclidean Algorithm for Greatest Common Divisors"
     },
     {
       "name": "Algorithms for Competitive Programming – Extended Euclidean Algorithm",
@@ -3788,7 +3796,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Extended Euclidean Algorithm.",
-      "summary": "Algorithms for Competitive Programming – Extended Euclidean Algorithm connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Connect the coefficients in Bézout’s identity with integer solutions of a linear equation. Use the worked algorithm in “Extended Euclidean Algorithm” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3801,7 +3809,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Integer factorization.",
-      "summary": "Algorithms for Competitive Programming – Integer factorization connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Review the terminology in the article before selecting a number theory exercise. Use the worked algorithm in “Integer factorization” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3814,7 +3822,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Fibonacci Numbers.",
-      "summary": "Algorithms for Competitive Programming – Fibonacci Numbers connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Compare a recursive call tree with a table that stores each term once. Use the worked algorithm in “Fibonacci Numbers” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3827,7 +3835,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Gray code.",
-      "summary": "Algorithms for Competitive Programming – Gray code connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Draw the three-bit sequence and verify that consecutive entries differ in one position. Use the worked algorithm in “Gray code” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3840,7 +3848,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Linear Diophantine Equation.",
-      "summary": "Algorithms for Competitive Programming – Linear Diophantine Equation connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Graph a line with integer coefficients and identify lattice points that satisfy the equation. Use the worked algorithm in “Linear Diophantine Equation” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3853,7 +3861,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Modular Multiplicative Inverse.",
-      "summary": "Algorithms for Competitive Programming – Modular Multiplicative Inverse connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Review when division makes sense in modular arithmetic and how the article denotes an inverse. Use the worked algorithm in “Modular Multiplicative Inverse” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3866,7 +3874,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Euler's totient function.",
-      "summary": "Algorithms for Competitive Programming – Euler's totient function connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Count the reduced fractions with a fixed small denominator and compare the answer with the totient. Use the worked algorithm in “Euler's totient function” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3879,7 +3887,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Primality tests.",
-      "summary": "Algorithms for Competitive Programming – Primality tests connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Check the distinction between a definition of primality and a test for it. Use the worked algorithm in “Primality tests” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3892,7 +3900,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Sieve of Eratosthenes.",
-      "summary": "Algorithms for Competitive Programming – Sieve of Eratosthenes connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Draw a table of small integers and mark multiples to see which entries survive. Use the worked algorithm in “Sieve of Eratosthenes” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3905,7 +3913,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Binomial Coefficients.",
-      "summary": "Algorithms for Competitive Programming – Binomial Coefficients connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Build a row of Pascal’s triangle and relate each entry to a choice of positions. Use the worked algorithm in “Binomial Coefficients” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3918,7 +3926,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Burnside's lemma / Pólya enumeration theorem.",
-      "summary": "Algorithms for Competitive Programming – Burnside's lemma / Pólya enumeration theorem connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Count bead colorings before and after identifying arrangements related by rotation. Use the worked algorithm in “Burnside's lemma / Pólya enumeration theorem” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3931,7 +3939,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Catalan Numbers.",
-      "summary": "Algorithms for Competitive Programming – Catalan Numbers connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Compare balanced parentheses with binary tree shapes for the same small input size. Use the worked algorithm in “Catalan Numbers” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3944,7 +3952,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. The Inclusion-Exclusion Principle.",
-      "summary": "Algorithms for Competitive Programming – The Inclusion-Exclusion Principle connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Draw three overlapping sets and check how many times each region contributes to the union. Use the worked algorithm in “The Inclusion-Exclusion Principle” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3957,7 +3965,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Stars and bars.",
-      "summary": "Algorithms for Competitive Programming – Stars and bars connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Distribute identical objects among labeled boxes and then require each box to be nonempty. Use the worked algorithm in “Stars and bars” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3970,7 +3978,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Fenwick Tree.",
-      "summary": "Algorithms for Competitive Programming – Fenwick Tree connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Trace a point update and mark the partial sums used for a prefix query. Use the worked algorithm in “Fenwick Tree” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3983,7 +3991,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Segment Tree.",
-      "summary": "Algorithms for Competitive Programming – Segment Tree connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Compare the tree nodes visited by an aligned range and a range crossing the midpoint. Use the worked algorithm in “Segment Tree” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3996,7 +4004,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Sparse Table.",
-      "summary": "Algorithms for Competitive Programming – Sparse Table connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Precompute interval minima and explain why overlapping blocks work for a minimum query. Use the worked algorithm in “Sparse Table” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4009,7 +4017,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Sqrt Decomposition.",
-      "summary": "Algorithms for Competitive Programming – Sqrt Decomposition connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Choose a block size and count complete blocks and individual elements in a range query. Use the worked algorithm in “Sqrt Decomposition” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4022,7 +4030,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Minimum stack / Minimum queue.",
-      "summary": "Algorithms for Competitive Programming – Minimum stack / Minimum queue connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Push two equal minima and verify that removing one leaves the other available. Use the worked algorithm in “Minimum stack / Minimum queue” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4035,7 +4043,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Treap (Cartesian tree).",
-      "summary": "Algorithms for Competitive Programming – Treap (Cartesian tree) connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Track both the key order and the heap priority through a split and a merge. Use the worked algorithm in “Treap (Cartesian tree)” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4048,7 +4056,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Divide and Conquer DP.",
-      "summary": "Algorithms for Competitive Programming – Divide and Conquer DP connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Tabulate optimal split positions for a small recurrence and check whether they move monotonically. Use the worked algorithm in “Divide and Conquer DP” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4061,7 +4069,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Introduction to Dynamic Programming.",
-      "summary": "Algorithms for Competitive Programming – Introduction to Dynamic Programming connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Turn overlapping recursive calls into a table and state what each entry represents. Use the worked algorithm in “Introduction to Dynamic Programming” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4074,7 +4082,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Knuth's Optimization.",
-      "summary": "Algorithms for Competitive Programming – Knuth's Optimization connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Compare the candidate split bounds of neighboring intervals before applying the optimization. Use the worked algorithm in “Knuth's Optimization” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4087,7 +4095,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Longest increasing subsequence.",
-      "summary": "Algorithms for Competitive Programming – Longest increasing subsequence connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Trace the smallest possible tail at each subsequence length when an input value repeats. Use the worked algorithm in “Longest increasing subsequence” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4100,7 +4108,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Dynamic Programming on Broken Profile. Problem \"Parquet\".",
-      "summary": "Algorithms for Competitive Programming – Dynamic Programming on Broken Profile. Problem \"Parquet\" connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Encode the unfinished edge of a tiled board and list legal transitions for the next column. Use the worked algorithm in “Dynamic Programming on Broken Profile. Problem \"Parquet\"” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4113,7 +4121,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Sprague-Grundy theorem. Nim.",
-      "summary": "Algorithms for Competitive Programming – Sprague-Grundy theorem. Nim connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Calculate small game positions and compare the outcomes when two independent piles are combined. Use the worked algorithm in “Sprague-Grundy theorem. Nim” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4126,7 +4134,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Check if two segments intersect.",
-      "summary": "Algorithms for Competitive Programming – Check if two segments intersect connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Test crossing segments, a shared endpoint and two collinear segments that do not overlap. Use the worked algorithm in “Check if two segments intersect” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4139,7 +4147,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Circle-Circle Intersection.",
-      "summary": "Algorithms for Competitive Programming – Circle-Circle Intersection connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Distinguish separate, tangent and intersecting circles using center distance and radii. Use the worked algorithm in “Circle-Circle Intersection” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4152,7 +4160,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Circle-Line Intersection.",
-      "summary": "Algorithms for Competitive Programming – Circle-Line Intersection connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Project a circle’s center onto a line and use the distance to predict the number of intersections. Use the worked algorithm in “Circle-Line Intersection” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4165,7 +4173,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Convex Hull construction.",
-      "summary": "Algorithms for Competitive Programming – Convex Hull construction connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Trace the turn test on points with several collinear candidates along a hull edge. Use the worked algorithm in “Convex Hull construction” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4178,7 +4186,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Minimum Enclosing Circle.",
-      "summary": "Algorithms for Competitive Programming – Minimum Enclosing Circle connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Find a tiny point set where two boundary points determine the circle and another requiring three. Use the worked algorithm in “Minimum Enclosing Circle” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4191,7 +4199,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Half-plane intersection.",
-      "summary": "Algorithms for Competitive Programming – Half-plane intersection connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Sketch successive linear constraints and identify when their common region becomes empty. Use the worked algorithm in “Half-plane intersection” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4204,7 +4212,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Finding the nearest pair of points.",
-      "summary": "Algorithms for Competitive Programming – Finding the nearest pair of points connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Compare distances within each half of a point set with pairs crossing the dividing line. Use the worked algorithm in “Finding the nearest pair of points” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4217,7 +4225,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Oriented area of a triangle.",
-      "summary": "Algorithms for Competitive Programming – Oriented area of a triangle connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Swap two vertices and observe how the sign of the area changes while its magnitude stays fixed. Use the worked algorithm in “Oriented area of a triangle” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4230,7 +4238,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. -1 BFS.",
-      "summary": "Algorithms for Competitive Programming – -1 BFS connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Trace the deque after following a zero-cost edge and then a unit-cost edge. Use the worked algorithm in “-1 BFS” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4243,7 +4251,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Floyd-Warshall Algorithm.",
-      "summary": "Algorithms for Competitive Programming – Floyd-Warshall Algorithm connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Update a small distance matrix one intermediate vertex at a time. Use the worked algorithm in “Floyd-Warshall Algorithm” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4256,7 +4264,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Check whether a graph is bipartite.",
-      "summary": "Algorithms for Competitive Programming – Check whether a graph is bipartite connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Try alternating colors on a square and then add a diagonal to expose an odd cycle. Use the worked algorithm in “Check whether a graph is bipartite” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4269,7 +4277,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Breadth-first search.",
-      "summary": "Algorithms for Competitive Programming – Breadth-first search connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Draw successive layers from a starting vertex and reconstruct a shortest unweighted path. Use the worked algorithm in “Breadth-first search” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4282,7 +4290,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Finding bridges in a graph in $O(N+M)$.",
-      "summary": "Algorithms for Competitive Programming – Finding bridges in a graph in $O(N+M)$ connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Remove a single edge from a cycle with an attached branch and count connected components. Use the worked algorithm in “Finding bridges in a graph in $O(N+M)$” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4295,7 +4303,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Centroid Decomposition.",
-      "summary": "Algorithms for Competitive Programming – Centroid Decomposition connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Choose a tree vertex whose removal leaves no component larger than half the original tree. Use the worked algorithm in “Centroid Decomposition” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4308,7 +4316,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Finding articulation points in a graph in $O(N+M)$.",
-      "summary": "Algorithms for Competitive Programming – Finding articulation points in a graph in $O(N+M)$ connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Compare removing the central vertex of two joined cycles with removing one peripheral vertex. Use the worked algorithm in “Finding articulation points in a graph in $O(N+M)$” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4321,7 +4329,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Depth First Search.",
-      "summary": "Algorithms for Competitive Programming – Depth First Search connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Record discovery and finishing times and use them to identify descendants. Use the worked algorithm in “Depth First Search” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4334,7 +4342,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Dijkstra Algorithm.",
-      "summary": "Algorithms for Competitive Programming – Dijkstra Algorithm connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Relax outgoing edges on a graph with nonnegative weights and trace the next vertex selected. Use the worked algorithm in “Dijkstra Algorithm” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4347,7 +4355,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Maximum flow - Dinic's algorithm.",
-      "summary": "Algorithms for Competitive Programming – Maximum flow - Dinic's algorithm connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Draw the level graph and mark which paths disappear after a blocking flow. Use the worked algorithm in “Maximum flow - Dinic's algorithm” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4360,7 +4368,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Maximum flow - Ford-Fulkerson and Edmonds-Karp.",
-      "summary": "Algorithms for Competitive Programming – Maximum flow - Ford-Fulkerson and Edmonds-Karp connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Compare two choices of augmenting path and follow the reverse edges in the residual graph. Use the worked algorithm in “Maximum flow - Ford-Fulkerson and Edmonds-Karp” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4373,7 +4381,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Finding the Eulerian path in $O(M)$.",
-      "summary": "Algorithms for Competitive Programming – Finding the Eulerian path in $O(M)$ connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Count odd-degree vertices before trying to walk each edge exactly once. Use the worked algorithm in “Finding the Eulerian path in $O(M)$” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4386,12 +4394,13 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Checking a graph for acyclicity and finding a cycle in $O(M)$.",
-      "summary": "Algorithms for Competitive Programming – Checking a graph for acyclicity and finding a cycle in $O(M)$ connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Track active vertices during a traversal and reconstruct a cycle from a back edge. Use the worked algorithm in “Checking a graph for acyclicity and finding a cycle in $O(M)$” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
         "date": "2026-12-17"
-      }
+      },
+      "searchTitle": "Finding Cycles in a Graph in Linear Time"
     },
     {
       "name": "Algorithms for Competitive Programming – Finding a negative cycle in the graph",
@@ -4399,7 +4408,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Finding a negative cycle in the graph.",
-      "summary": "Algorithms for Competitive Programming – Finding a negative cycle in the graph connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Test a weighted triangle whose total weight is negative and inspect its distance updates. Use the worked algorithm in “Finding a negative cycle in the graph” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4412,7 +4421,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Hungarian algorithm for solving the assignment problem.",
-      "summary": "Algorithms for Competitive Programming – Hungarian algorithm for solving the assignment problem connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Assign three workers to three tasks and compare total cost with a greedy assignment. Use the worked algorithm in “Hungarian algorithm for solving the assignment problem” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4425,7 +4434,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Kirchhoff's theorem. Finding the number of spanning trees.",
-      "summary": "Algorithms for Competitive Programming – Kirchhoff's theorem. Finding the number of spanning trees connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Build the Laplacian of a small graph and check the tree count by direct enumeration. Use the worked algorithm in “Kirchhoff's theorem. Finding the number of spanning trees” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4438,7 +4447,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Kuhn's Algorithm for Maximum Bipartite Matching.",
-      "summary": "Algorithms for Competitive Programming – Kuhn's Algorithm for Maximum Bipartite Matching connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Trace how an alternating path lets a previously unmatched vertex acquire a partner. Use the worked algorithm in “Kuhn's Algorithm for Maximum Bipartite Matching” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4451,7 +4460,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Lowest Common Ancestor - Binary Lifting.",
-      "summary": "Algorithms for Competitive Programming – Lowest Common Ancestor - Binary Lifting connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Draw the ancestor table for a small tree and bring two vertices to the same depth. Use the worked algorithm in “Lowest Common Ancestor - Binary Lifting” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4464,7 +4473,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Minimum-cost flow - Successive shortest path algorithm.",
-      "summary": "Algorithms for Competitive Programming – Minimum-cost flow - Successive shortest path algorithm connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Compare two routes with different unit costs and capacities before sending an additional flow. Use the worked algorithm in “Minimum-cost flow - Successive shortest path algorithm” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4477,7 +4486,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Minimum spanning tree - Kruskal's algorithm.",
-      "summary": "Algorithms for Competitive Programming – Minimum spanning tree - Kruskal's algorithm connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Sort edges by weight and explain each rejection that would close a cycle. Use the worked algorithm in “Minimum spanning tree - Kruskal's algorithm” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4490,7 +4499,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Minimum spanning tree - Kruskal with Disjoint Set Union.",
-      "summary": "Algorithms for Competitive Programming – Minimum spanning tree - Kruskal with Disjoint Set Union connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Track component representatives as each candidate edge joins or fails to join two trees. Use the worked algorithm in “Minimum spanning tree - Kruskal with Disjoint Set Union” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4503,7 +4512,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Prüfer code.",
-      "summary": "Algorithms for Competitive Programming – Prüfer code connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Encode a labeled tree by removing leaves and reconstruct its edges from the sequence. Use the worked algorithm in “Prüfer code” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4516,7 +4525,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Search for connected components in a graph.",
-      "summary": "Algorithms for Competitive Programming – Search for connected components in a graph connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Start a new traversal at each unseen vertex and count isolated vertices separately. Use the worked algorithm in “Search for connected components in a graph” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4529,7 +4538,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Strong Orientation.",
-      "summary": "Algorithms for Competitive Programming – Strong Orientation connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Decide whether every edge of a small undirected graph can be oriented for mutual reachability. Use the worked algorithm in “Strong Orientation” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4542,7 +4551,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Strongly connected components and the condensation graph.",
-      "summary": "Algorithms for Competitive Programming – Strongly connected components and the condensation graph connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Collapse each mutually reachable group and check that the resulting directed graph is acyclic. Use the worked algorithm in “Strongly connected components and the condensation graph” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4555,7 +4564,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Topological Sorting.",
-      "summary": "Algorithms for Competitive Programming – Topological Sorting connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Order tasks by prerequisite and test how a circular dependency affects the result. Use the worked algorithm in “Topological Sorting” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4568,7 +4577,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Calculating the determinant of a matrix by Gauss.",
-      "summary": "Algorithms for Competitive Programming – Calculating the determinant of a matrix by Gauss connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Track row exchanges and their effect on the determinant during elimination. Use the worked algorithm in “Calculating the determinant of a matrix by Gauss” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4581,7 +4590,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Gauss method for solving system of linear equations.",
-      "summary": "Algorithms for Competitive Programming – Gauss method for solving system of linear equations connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Compare a system with a unique solution to one containing a redundant equation. Use the worked algorithm in “Gauss method for solving system of linear equations” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4594,7 +4603,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Newton's method for finding roots.",
-      "summary": "Algorithms for Competitive Programming – Newton's method for finding roots connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Draw tangent lines for two starting guesses and compare how quickly the estimates change. Use the worked algorithm in “Newton's method for finding roots” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4607,7 +4616,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Integration by Simpson's formula.",
-      "summary": "Algorithms for Competitive Programming – Integration by Simpson's formula connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Approximate the area under a quadratic and compare the result with its known integral. Use the worked algorithm in “Integration by Simpson's formula” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4620,7 +4629,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Ternary Search.",
-      "summary": "Algorithms for Competitive Programming – Ternary Search connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Compare the two interior evaluations on a unimodal curve and justify the discarded interval. Use the worked algorithm in “Ternary Search” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4633,7 +4642,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Puzzle Game: Existence Of The Solution.",
-      "summary": "Algorithms for Competitive Programming – Puzzle Game: Existence Of The Solution connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Swap two numbered tiles and check how the inversion count affects reachability. Use the worked algorithm in “Puzzle Game: Existence Of The Solution” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4646,7 +4655,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Prefix function. Knuth–Morris–Pratt algorithm.",
-      "summary": "Algorithms for Competitive Programming – Prefix function. Knuth–Morris–Pratt algorithm connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Trace the longest border of each prefix and reuse it after a pattern mismatch. Use the worked algorithm in “Prefix function. Knuth–Morris–Pratt algorithm” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4659,7 +4668,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Rabin-Karp Algorithm for string matching.",
-      "summary": "Algorithms for Competitive Programming – Rabin-Karp Algorithm for string matching connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Slide a fixed-length window across a short text and confirm candidate matches character by character. Use the worked algorithm in “Rabin-Karp Algorithm for string matching” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4672,7 +4681,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. String Hashing.",
-      "summary": "Algorithms for Competitive Programming – String Hashing connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Compare equal substrings at different offsets after accounting for their positions. Use the worked algorithm in “String Hashing” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4685,7 +4694,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Suffix Array.",
-      "summary": "Algorithms for Competitive Programming – Suffix Array connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Sort every suffix of a short word by hand and compare the resulting start indices. Use the worked algorithm in “Suffix Array” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4698,7 +4707,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Suffix Automaton.",
-      "summary": "Algorithms for Competitive Programming – Suffix Automaton connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Trace repeated substrings and group those with the same possible ending positions. Use the worked algorithm in “Suffix Automaton” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4711,7 +4720,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Suffix Tree. Ukkonen's Algorithm.",
-      "summary": "Algorithms for Competitive Programming – Suffix Tree. Ukkonen's Algorithm connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Add characters one at a time and mark where a compressed tree edge must split. Use the worked algorithm in “Suffix Tree. Ukkonen's Algorithm” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4724,7 +4733,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Algorithm explanation and practice problems. Z-function and its calculation.",
-      "summary": "Algorithms for Competitive Programming – Z-function and its calculation connects a worked algorithm to practice problems. Read the reasoning, test your own implementation on small inputs, and move on to the linked judge problems to check its behavior under contest constraints.",
+      "summary": "Compute the common prefix length at each starting position of a repetitive string. Use the worked algorithm in “Z-function and its calculation” to check your reasoning.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -4737,7 +4746,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Interactive animation for studying binary search trees.",
-      "summary": "VisuAlgo – Binary search trees provides an interactive view of how operations update an example. Step through the animation, then choose a different operation or input and predict the next state before advancing.",
+      "summary": "Insert sorted keys and compare the resulting search path with a more balanced insertion order. Pause the VisuAlgo animation for binary search trees to check each intermediate step.",
       "price": "free"
     },
     {
@@ -4746,7 +4755,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Interactive animation for studying binary heaps.",
-      "summary": "VisuAlgo – Binary heaps provides an interactive view of how operations update an example. Step through the animation, then choose a different operation or input and predict the next state before advancing.",
+      "summary": "Animate removal of the top element and predict which child moves up next. Pause the VisuAlgo animation for binary heaps to check each intermediate step.",
       "price": "free"
     },
     {
@@ -4755,7 +4764,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Interactive animation for studying sorting algorithms.",
-      "summary": "VisuAlgo – Sorting algorithms provides an interactive view of how operations update an example. Step through the animation, then choose a different operation or input and predict the next state before advancing.",
+      "summary": "Use a nearly sorted input to compare the number of swaps across sorting methods. Pause the VisuAlgo animation for sorting algorithms to check each intermediate step.",
       "price": "free"
     },
     {
@@ -4764,7 +4773,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Interactive animation for studying bit masks.",
-      "summary": "VisuAlgo – Bit masks provides an interactive view of how operations update an example. Step through the animation, then choose a different operation or input and predict the next state before advancing.",
+      "summary": "Toggle individual bits in a small set and observe the corresponding integer after each operation. Pause the VisuAlgo animation for bit masks to check each intermediate step.",
       "price": "free"
     },
     {
@@ -4773,7 +4782,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Interactive animation for studying graph representations.",
-      "summary": "VisuAlgo – Graph representations provides an interactive view of how operations update an example. Step through the animation, then choose a different operation or input and predict the next state before advancing.",
+      "summary": "Switch between an adjacency list and a matrix to compare space on a sparse graph. Pause the VisuAlgo animation for graph representations to check each intermediate step.",
       "price": "free"
     },
     {
@@ -4782,7 +4791,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Interactive animation for studying graph traversal.",
-      "summary": "VisuAlgo – Graph traversal provides an interactive view of how operations update an example. Step through the animation, then choose a different operation or input and predict the next state before advancing.",
+      "summary": "Run breadth-first and depth-first traversals from the same start and compare visit order. Pause the VisuAlgo animation for graph traversal to check each intermediate step.",
       "price": "free"
     },
     {
@@ -4791,7 +4800,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Interactive animation for studying minimum spanning trees.",
-      "summary": "VisuAlgo – Minimum spanning trees provides an interactive view of how operations update an example. Step through the animation, then choose a different operation or input and predict the next state before advancing.",
+      "summary": "Compare two spanning tree constructions on a graph with equal-weight edges. Pause the VisuAlgo animation for minimum spanning trees to check each intermediate step.",
       "price": "free"
     },
     {
@@ -4800,7 +4809,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Interactive animation for studying maximum flow.",
-      "summary": "VisuAlgo – Maximum flow provides an interactive view of how operations update an example. Step through the animation, then choose a different operation or input and predict the next state before advancing.",
+      "summary": "Change one edge capacity and observe whether the network bottleneck moves. Pause the VisuAlgo animation for maximum flow to check each intermediate step.",
       "price": "free"
     },
     {
@@ -4809,7 +4818,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Interactive animation for studying bipartite matching.",
-      "summary": "VisuAlgo – Bipartite matching provides an interactive view of how operations update an example. Step through the animation, then choose a different operation or input and predict the next state before advancing.",
+      "summary": "Follow a reassignment that increases the number of matched pairs. Pause the VisuAlgo animation for bipartite matching to check each intermediate step.",
       "price": "free"
     },
     {
@@ -4818,7 +4827,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Interactive animation for studying suffix arrays.",
-      "summary": "VisuAlgo – Suffix arrays provides an interactive view of how operations update an example. Step through the animation, then choose a different operation or input and predict the next state before advancing.",
+      "summary": "Inspect the sorted suffixes and locate the interval sharing a given prefix. Pause the VisuAlgo animation for suffix arrays to check each intermediate step.",
       "price": "free"
     },
     {
@@ -4827,7 +4836,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Interactive animation for studying segment trees.",
-      "summary": "VisuAlgo – Segment trees provides an interactive view of how operations update an example. Step through the animation, then choose a different operation or input and predict the next state before advancing.",
+      "summary": "Animate a range query and highlight the disjoint intervals that contribute to its answer. Pause the VisuAlgo animation for segment trees to check each intermediate step.",
       "price": "free"
     },
     {
@@ -4836,7 +4845,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Interactive animation for studying fenwick trees.",
-      "summary": "VisuAlgo – Fenwick trees provides an interactive view of how operations update an example. Step through the animation, then choose a different operation or input and predict the next state before advancing.",
+      "summary": "Change one value and watch which cumulative counters are updated. Pause the VisuAlgo animation for fenwick trees to check each intermediate step.",
       "price": "free"
     },
     {
@@ -4845,7 +4854,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Interactive animation for studying disjoint set union.",
-      "summary": "VisuAlgo – Disjoint set union provides an interactive view of how operations update an example. Step through the animation, then choose a different operation or input and predict the next state before advancing.",
+      "summary": "Compare parent pointers before and after an operation that compresses a path. Pause the VisuAlgo animation for disjoint set union to check each intermediate step.",
       "price": "free"
     },
     {
@@ -4854,7 +4863,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Interactive animation for studying linked lists and stacks.",
-      "summary": "VisuAlgo – Linked lists and stacks provides an interactive view of how operations update an example. Step through the animation, then choose a different operation or input and predict the next state before advancing.",
+      "summary": "Follow links after removing the first node and relate that change to popping a stack. Pause the VisuAlgo animation for linked lists and stacks to check each intermediate step.",
       "price": "free"
     },
     {
@@ -4863,7 +4872,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Interactive animation for studying recursion trees.",
-      "summary": "VisuAlgo – Recursion trees provides an interactive view of how operations update an example. Step through the animation, then choose a different operation or input and predict the next state before advancing.",
+      "summary": "Count the calls at each level and identify repeated work in neighboring branches. Pause the VisuAlgo animation for recursion trees to check each intermediate step.",
       "price": "free"
     },
     {
@@ -4872,7 +4881,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Interactive animation for studying cycle detection.",
-      "summary": "VisuAlgo – Cycle detection provides an interactive view of how operations update an example. Step through the animation, then choose a different operation or input and predict the next state before advancing.",
+      "summary": "Trace two pointers moving at different speeds until they meet or reach the end. Pause the VisuAlgo animation for cycle detection to check each intermediate step.",
       "price": "free"
     },
     {
@@ -4881,7 +4890,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Interactive animation for studying polygon operations.",
-      "summary": "VisuAlgo – Polygon operations provides an interactive view of how operations update an example. Step through the animation, then choose a different operation or input and predict the next state before advancing.",
+      "summary": "Reverse the vertex order and compare the polygon’s orientation and measured area. Pause the VisuAlgo animation for polygon operations to check each intermediate step.",
       "price": "free"
     },
     {
@@ -4890,7 +4899,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Interactive animation for studying traveling salesperson.",
-      "summary": "VisuAlgo – Traveling salesperson provides an interactive view of how operations update an example. Step through the animation, then choose a different operation or input and predict the next state before advancing.",
+      "summary": "Compare two candidate tours through four cities and include the return leg in each total. Pause the VisuAlgo animation for traveling salesperson to check each intermediate step.",
       "price": "free"
     },
     {
@@ -4899,7 +4908,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Classroom programming assignment on Image Compression.",
-      "summary": "SIGCSE Nifty Assignments – Image Compression gives learners a written programming assignment. Use the supplied brief to design the solution, implement it and test its behavior against the examples or requirements.",
+      "summary": "Compare file size and visible detail as you change the compression level of a sample image. SIGCSE Nifty Assignments – Image Compression gives learners a written programming assignment.",
       "price": "free"
     },
     {
@@ -4908,7 +4917,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Classroom programming assignment on Recursion to the Rescue.",
-      "summary": "SIGCSE Nifty Assignments – Recursion to the Rescue gives learners a written programming assignment. Use the supplied brief to design the solution, implement it and test its behavior against the examples or requirements.",
+      "summary": "Identify a base case and trace how a larger input is reduced to smaller calls. SIGCSE Nifty Assignments – Recursion to the Rescue gives learners a written programming assignment.",
       "price": "free"
     }
   ]

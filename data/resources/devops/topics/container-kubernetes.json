@@ -35,7 +35,7 @@
       "price": "free",
       "accessCheck": {
         "status": "unconfirmed",
-        "date": "2026-12-17"
+        "date": "2026-12-19"
       }
     },
     {
@@ -456,7 +456,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Introduction to Istio.",
-      "summary": "Linux Foundation – Introduction to Istio (LFS144) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Trace how Istio applies traffic policies to requests between two services. Linux Foundation – Introduction to Istio (LFS144) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -465,7 +465,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Introduction to Cilium.",
-      "summary": "Linux Foundation – Introduction to Cilium (LFS146) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Connect Cilium’s workload identities to the network policies protecting a sample service. Linux Foundation – Introduction to Cilium (LFS146) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -474,7 +474,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Introduction to Serverless on Kubernetes.",
-      "summary": "Linux Foundation – Introduction to Serverless on Kubernetes (LFS157) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Compare a function triggered by an event with a continuously running Kubernetes deployment. Linux Foundation – Introduction to Serverless on Kubernetes (LFS157) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -483,7 +483,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Cloud Native Logging with Fluentd and Fluent Bit.",
-      "summary": "Linux Foundation – Cloud Native Logging with Fluentd and Fluent Bit (LFS242) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Follow a container log from a Fluent Bit collector to its destination through Fluentd. Linux Foundation – Cloud Native Logging with Fluentd and Fluent Bit (LFS242) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -492,7 +492,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Managing Kubernetes Applications with Helm.",
-      "summary": "Linux Foundation – Managing Kubernetes Applications with Helm (LFS244) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Compare the rendered Kubernetes manifests before and after changing a Helm value. Linux Foundation – Managing Kubernetes Applications with Helm (LFS244) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -501,7 +501,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Service Mesh Fundamentals.",
-      "summary": "Linux Foundation – Service Mesh Fundamentals (LFS243) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Separate the service mesh control plane from the path followed by application requests. Linux Foundation – Service Mesh Fundamentals (LFS243) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -510,7 +510,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Kubernetes Security Essentials.",
-      "summary": "Linux Foundation – Kubernetes Security Essentials (LFS260) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Identify which Kubernetes workload permissions can be narrowed without interrupting a service. Linux Foundation – Kubernetes Security Essentials (LFS260) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -519,7 +519,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Mastering Kubernetes Security with Kyverno.",
-      "summary": "Linux Foundation – Mastering Kubernetes Security with Kyverno (LFS255) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Write a policy expectation for required resource limits and compare two sample manifests. Linux Foundation – Mastering Kubernetes Security with Kyverno (LFS255) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -528,7 +528,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Mastering Kubernetes Event-Driven Autoscaling with KEDA.",
-      "summary": "Linux Foundation – Mastering Kubernetes Event-Driven Autoscaling with KEDA (LFS257) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Relate the length of a work queue to the number of replicas requested by KEDA. Linux Foundation – Mastering Kubernetes Event-Driven Autoscaling with KEDA (LFS257) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -537,7 +537,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Istio Service Mesh Essentials.",
-      "summary": "Linux Foundation – Istio Service Mesh Essentials (LFS245) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Compare the intended traffic split in Istio with the routing observed by two service versions. Linux Foundation – Istio Service Mesh Essentials (LFS245) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -546,7 +546,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Kubernetes Security Fundamentals.",
-      "summary": "Linux Foundation – Kubernetes Security Fundamentals (LFS460) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Review a pod specification against a checklist for least privilege and workload isolation. Linux Foundation – Kubernetes Security Fundamentals (LFS460) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -728,7 +728,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Hands-on lab in Linux or container operation.",
-      "summary": "iximiuz Labs – How Container Filesystem Works: Building a Docker-like Container From Scratch guides you through a practical exercise. Follow the worked example and repeat the commands in the online environment or on a matching local setup.",
+      "summary": "Trace which files belong to a container image and which belong to its writable layer. iximiuz Labs – How Container Filesystem Works: Building a Docker-like Container From Scratch guides you through a practical exercise.",
       "price": "freemium"
     },
     {
@@ -737,7 +737,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Hands-on lab in Linux or container operation.",
-      "summary": "iximiuz Labs – How Kubernetes Reinvented Virtual Machines - In a Good Sense guides you through a practical exercise. Follow the worked example and repeat the commands in the online environment or on a matching local setup.",
+      "summary": "Compare pod-level isolation and resource scheduling with familiar virtual machine concepts. iximiuz Labs – How Kubernetes Reinvented Virtual Machines - In a Good Sense guides you through a practical exercise.",
       "price": "freemium"
     },
     {
@@ -746,7 +746,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Hands-on lab in Linux or container operation.",
-      "summary": "iximiuz Labs – Kubernetes: Runtime Class guides you through a practical exercise. Follow the worked example and repeat the commands in the online environment or on a matching local setup.",
+      "summary": "Match a workload’s runtime requirements to a Kubernetes RuntimeClass and eligible nodes. iximiuz Labs – Kubernetes: Runtime Class guides you through a practical exercise.",
       "price": "freemium"
     },
     {
@@ -755,7 +755,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Hands-on lab in Linux or container operation.",
-      "summary": "iximiuz Labs – An Introduction to Docker Security guides you through a practical exercise. Follow the worked example and repeat the commands in the online environment or on a matching local setup.",
+      "summary": "Check the user, capabilities and filesystem permissions needed by a sample Docker application. iximiuz Labs – An Introduction to Docker Security guides you through a practical exercise.",
       "price": "freemium"
     },
     {
@@ -764,7 +764,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Hands-on lab in Linux or container operation.",
-      "summary": "iximiuz Labs – How Kubernetes Operators Work: Building a Controller From Scratch guides you through a practical exercise. Follow the worked example and repeat the commands in the online environment or on a matching local setup.",
+      "summary": "Follow a controller from an observed state change to the reconciliation of a desired resource. iximiuz Labs – How Kubernetes Operators Work: Building a Controller From Scratch guides you through a practical exercise.",
       "price": "freemium"
     },
     {
@@ -773,7 +773,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Hands-on lab in Linux or container operation.",
-      "summary": "iximiuz Labs – Podman Configuration: Registries, Runtimes and Containers Without a Restart guides you through a practical exercise. Follow the worked example and repeat the commands in the online environment or on a matching local setup.",
+      "summary": "Locate Podman configuration for registries and runtimes and distinguish global settings from user settings. iximiuz Labs – Podman Configuration: Registries, Runtimes and Containers Without a Restart guides you through a practical exercise.",
       "price": "freemium"
     },
     {
@@ -782,7 +782,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Hands-on lab in Linux or container operation.",
-      "summary": "iximiuz Labs – Getting Started with VictoriaMetrics on Kubernetes guides you through a practical exercise. Follow the worked example and repeat the commands in the online environment or on a matching local setup.",
+      "summary": "Identify the source of a Kubernetes metric and follow it into VictoriaMetrics. iximiuz Labs – Getting Started with VictoriaMetrics on Kubernetes guides you through a practical exercise.",
       "price": "freemium"
     },
     {
@@ -791,7 +791,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Hands-on lab in Linux or container operation.",
-      "summary": "iximiuz Labs – Connect a Local Container Registry to a kind Cluster guides you through a practical exercise. Inspect the available state, use the terminal to attempt the challenge and verify that the environment now meets the stated goal.",
+      "summary": "Trace the image name a local kind node uses to locate a development registry. iximiuz Labs – Connect a Local Container Registry to a kind Cluster guides you through a practical exercise.",
       "price": "freemium"
     },
     {
@@ -800,7 +800,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Hands-on lab in Linux or container operation.",
-      "summary": "iximiuz Labs – Kube Mysteries: The Invisible Pod guides you through a practical exercise. Inspect the available state, use the terminal to attempt the challenge and verify that the environment now meets the stated goal.",
+      "summary": "Compare the expected pod location with the selected cluster context and namespace. iximiuz Labs – Kube Mysteries: The Invisible Pod guides you through a practical exercise.",
       "price": "freemium"
     },
     {
@@ -809,7 +809,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Hands-on lab in Linux or container operation.",
-      "summary": "iximiuz Labs – Move Docker Data to a Separate Disk With LVM guides you through a practical exercise. Inspect the available state, use the terminal to attempt the challenge and verify that the environment now meets the stated goal.",
+      "summary": "Plan a Docker storage migration with capacity checks and a verified rollback copy. iximiuz Labs – Move Docker Data to a Separate Disk With LVM guides you through a practical exercise.",
       "price": "freemium"
     },
     {
@@ -872,7 +872,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
-      "summary": "Kubernetes Tutorial – Create a Cluster offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "summary": "Identify the control plane and worker nodes needed for a first Kubernetes cluster. Kubernetes Tutorial – Create a Cluster offers a practical walkthrough with setup and operational steps.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -885,7 +885,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
-      "summary": "Kubernetes Tutorial – Using Minikube to Create a Cluster offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "summary": "Create a local Minikube environment and verify its context before deploying a sample. Kubernetes Tutorial – Using Minikube to Create a Cluster offers a practical walkthrough with setup and operational steps.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -898,7 +898,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
-      "summary": "Kubernetes Tutorial – Using kubectl to Create a Deployment offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "summary": "Compare a Deployment’s requested replica count with the pods created by its controller. Kubernetes Tutorial – Using kubectl to Create a Deployment offers a practical walkthrough with setup and operational steps.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -911,7 +911,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
-      "summary": "Kubernetes Tutorial – Using a Service to Expose Your App offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "summary": "Match a Service selector to pod labels and confirm the intended backend endpoints. Kubernetes Tutorial – Using a Service to Expose Your App offers a practical walkthrough with setup and operational steps.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -924,7 +924,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
-      "summary": "Kubernetes Tutorial – Adopting Sidecar Containers offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "summary": "Compare a sidecar’s lifecycle with the main application’s startup and shutdown needs. Kubernetes Tutorial – Adopting Sidecar Containers offers a practical walkthrough with setup and operational steps.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -937,7 +937,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
-      "summary": "Kubernetes Tutorial – Configure a Pod to Use a PersistentVolume for Storage offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "summary": "Follow a storage claim from the requesting pod to the volume that satisfies it. Kubernetes Tutorial – Configure a Pod to Use a PersistentVolume for Storage offers a practical walkthrough with setup and operational steps.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -950,7 +950,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
-      "summary": "Kubernetes Tutorial – Apply Pod Security Standards at the Cluster Level offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "summary": "Compare cluster-wide pod security defaults with the requirements of an example workload. Kubernetes Tutorial – Apply Pod Security Standards at the Cluster Level offers a practical walkthrough with setup and operational steps.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -963,7 +963,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
-      "summary": "Kubernetes Tutorial – Apply Pod Security Standards at the Namespace Level offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "summary": "Review how namespace labels select an enforcement level for newly created pods. Kubernetes Tutorial – Apply Pod Security Standards at the Namespace Level offers a practical walkthrough with setup and operational steps.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -976,7 +976,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
-      "summary": "Kubernetes Tutorial – Restrict a Container's Access to Resources with AppArmor offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "summary": "Identify the filesystem operations an application needs before selecting an AppArmor profile. Kubernetes Tutorial – Restrict a Container's Access to Resources with AppArmor offers a practical walkthrough with setup and operational steps.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -989,7 +989,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
-      "summary": "Kubernetes Tutorial – Deploy a Release Using a Canary Deployment offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "summary": "Choose a canary traffic share and a measurable condition for reverting the release. Kubernetes Tutorial – Deploy a Release Using a Canary Deployment offers a practical walkthrough with setup and operational steps.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -1002,7 +1002,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
-      "summary": "Kubernetes Tutorial – Exposing an External IP Address to Access an Application in a Cluster offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "summary": "Trace how a load balancer address maps to a Service and its target port. Kubernetes Tutorial – Exposing an External IP Address to Access an Application in a Cluster offers a practical walkthrough with setup and operational steps.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -1015,7 +1015,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
-      "summary": "Kubernetes Tutorial – Example: Deploying PHP Guestbook application with Redis offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "summary": "Follow a guestbook entry from the PHP frontend to Redis and back to a reader. Kubernetes Tutorial – Example: Deploying PHP Guestbook application with Redis offers a practical walkthrough with setup and operational steps.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -1028,7 +1028,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
-      "summary": "Kubernetes Tutorial – Example: Deploying WordPress and MySQL with Persistent Volumes offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "summary": "Identify which WordPress files and MySQL data need to survive pod replacement. Kubernetes Tutorial – Example: Deploying WordPress and MySQL with Persistent Volumes offers a practical walkthrough with setup and operational steps.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -1041,7 +1041,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
-      "summary": "Kubernetes Tutorial – Example: Deploying Cassandra with a StatefulSet offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "summary": "Connect each Cassandra replica’s stable identity with the volume holding its data. Kubernetes Tutorial – Example: Deploying Cassandra with a StatefulSet offers a practical walkthrough with setup and operational steps.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -1054,7 +1054,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
-      "summary": "Kubernetes Tutorial – Use Pod-Level Resources with kubelet Resource Managers offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "summary": "Compare a pod-wide budget with individual container requests when planning node capacity. Kubernetes Tutorial – Use Pod-Level Resources with kubelet Resource Managers offers a practical walkthrough with setup and operational steps.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -1067,7 +1067,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
-      "summary": "Kubernetes Tutorial – Connecting Applications with Services offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "summary": "Trace service discovery from the client’s DNS lookup to a selected application pod. Kubernetes Tutorial – Connecting Applications with Services offers a practical walkthrough with setup and operational steps.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -1080,7 +1080,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Hands-on tutorial to reproduce a guided cluster or system task.",
-      "summary": "Kubernetes Tutorial – Explore Termination Behavior for Pods And Their Endpoints offers a practical walkthrough with setup and operational steps. Run the examples in a training environment and inspect how their configuration changes the system.",
+      "summary": "Observe when a terminating pod stops receiving new requests through a Service. Kubernetes Tutorial – Explore Termination Behavior for Pods And Their Endpoints offers a practical walkthrough with setup and operational steps.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -1237,7 +1237,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Guided Google Cloud lab. Deploy a basic \"Google Translate\" app on Python 2 Cloud Run (Docker).",
-      "summary": "Google Codelabs – Deploy a basic \"Google Translate\" app on Python 2 Cloud Run (Docker) is a practical lab with steps such as “Deploy the service” and “Google Cloud Run”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "summary": "Study the historical Python 2 container example and note which dependencies need updating today. Google Codelabs – Deploy a basic \"Google Translate\" app on Python 2 Cloud Run (Docker) is a practical lab with steps such as “Deploy the service” and “Google Cloud Run”.",
       "price": "freemium"
     },
     {
@@ -1256,7 +1256,8 @@
       "addedBy": "csbuddy",
       "description": "Guided Google Cloud lab. Deploy a basic \"Google Translate\" Express.js app on App Engine, Cloud Functions, and Cloud Run.",
       "summary": "Google Codelabs – Deploy a basic \"Google Translate\" Express.js app on App Engine, Cloud Functions, and Cloud Run is a practical lab with steps such as “OPTION 1: Run the service locally” and “Create service account key-pair and download credentials file”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "Deploy an Express Translation App on Three Google Cloud Services"
     },
     {
       "name": "Google Codelabs – Deploy a Micronaut application containerized with Jib to Google Kubernetes Engine",
@@ -2474,7 +2475,8 @@
       "addedBy": "csbuddy",
       "description": "Practice Automate data transfer from Cloud Storage to a Hyperdisk ML volume using GKE Volume Populator in a guided exercise from Google Cloud.",
       "summary": "Practice Automate data transfer from Cloud Storage to a Hyperdisk ML volume using GKE Volume Populator in a guided exercise from Google Cloud. The walkthrough includes steps to create your GKE cluster and create your compute class.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Load Hyperdisk ML from Cloud Storage with GKE Volume Populator"
     },
     {
       "name": "Google Cloud – Using the Compute Engine persistent disk CSI Driver",
@@ -3197,7 +3199,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. How Container Networking Works: Building a Bridge Network From Scratch.",
-      "summary": "iximiuz Labs – How Container Networking Works: Building a Bridge Network From Scratch provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
+      "summary": "Draw how a virtual interface pair connects a container to a software bridge. iximiuz Labs – How Container Networking Works: Building a Bridge Network From Scratch provides practice in Containers and Kubernetes.",
       "price": "free"
     },
     {
@@ -3206,7 +3208,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Move a Multi-Container Application Off the Host Network.",
-      "summary": "iximiuz Labs – Move a Multi-Container Application Off the Host Network provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
+      "summary": "List which application ports require publishing once the containers use their own network. iximiuz Labs – Move a Multi-Container Application Off the Host Network provides practice in Containers and Kubernetes.",
       "price": "free"
     },
     {
@@ -3215,7 +3217,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Recover a Deleted Secret from a Docker Image.",
-      "summary": "iximiuz Labs – Recover a Deleted Secret from a Docker Image provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
+      "summary": "Review why deleting a file in a later image layer cannot replace proper secret management. iximiuz Labs – Recover a Deleted Secret from a Docker Image provides practice in Containers and Kubernetes.",
       "price": "free"
     },
     {
@@ -3224,7 +3226,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Deploy an App.",
-      "summary": "Kubernetes – Deploy an App provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
+      "summary": "Deploy a sample workload and match its desired state with the resulting Kubernetes objects. Kubernetes – Deploy an App provides practice in Containers and Kubernetes.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3237,7 +3239,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Explore Your App.",
-      "summary": "Kubernetes – Explore Your App provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
+      "summary": "Read the logs and status of a pod to explain what the deployed application is doing. Kubernetes – Explore Your App provides practice in Containers and Kubernetes.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3263,7 +3265,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Expose Your App Publicly.",
-      "summary": "Kubernetes – Expose Your App Publicly provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
+      "summary": "Distinguish the address seen by an external client from the application’s internal port. Kubernetes – Expose Your App Publicly provides practice in Containers and Kubernetes.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3276,7 +3278,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Scale Your App.",
-      "summary": "Kubernetes – Scale Your App provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
+      "summary": "Increase the desired replicas and compare the set of available endpoints before and after. Kubernetes – Scale Your App provides practice in Containers and Kubernetes.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3302,7 +3304,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Update Your App.",
-      "summary": "Kubernetes – Update Your App provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
+      "summary": "Change an application image and track which version each pod runs during the transition. Kubernetes – Update Your App provides practice in Containers and Kubernetes.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3315,7 +3317,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Performing a Rolling Update.",
-      "summary": "Kubernetes – Performing a Rolling Update provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
+      "summary": "Follow the replacement of old replicas and decide when a stalled rollout needs intervention. Kubernetes – Performing a Rolling Update provides practice in Containers and Kubernetes.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3328,7 +3330,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Updating Configuration via a ConfigMap.",
-      "summary": "Kubernetes – Updating Configuration via a ConfigMap provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
+      "summary": "Compare a mounted ConfigMap file with a value passed through an environment variable. Kubernetes – Updating Configuration via a ConfigMap provides practice in Containers and Kubernetes.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3341,7 +3343,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Configuring Redis using a ConfigMap.",
-      "summary": "Kubernetes – Configuring Redis using a ConfigMap provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
+      "summary": "Identify the Redis setting supplied by the ConfigMap and verify it in the running service. Kubernetes – Configuring Redis using a ConfigMap provides practice in Containers and Kubernetes.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3380,7 +3382,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Configuring swap memory on Kubernetes nodes.",
-      "summary": "Kubernetes – Configuring swap memory on Kubernetes nodes provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
+      "summary": "Review how node swap settings interact with memory limits and workload scheduling. Kubernetes – Configuring swap memory on Kubernetes nodes provides practice in Containers and Kubernetes.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3419,7 +3421,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Using Source IP.",
-      "summary": "Kubernetes – Using Source IP provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
+      "summary": "Trace the client address observed by a backend under different Service traffic policies. Kubernetes – Using Source IP provides practice in Containers and Kubernetes.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3432,7 +3434,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. IBM Kubernetes Tutorials and Labs.",
-      "summary": "IBM Kubernetes Tutorials and Labs provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
+      "summary": "Choose an IBM cluster lab and record which steps depend on the cloud provider. IBM Kubernetes Tutorials and Labs provides practice in Containers and Kubernetes.",
       "price": "free"
     },
     {
@@ -3450,7 +3452,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Optimize Costs for Google Kubernetes Engine.",
-      "summary": "Google Skills – Optimize Costs for Google Kubernetes Engine provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
+      "summary": "Compare requested CPU with observed use before changing the size of a GKE node pool. Google Skills – Optimize Costs for Google Kubernetes Engine provides practice in Containers and Kubernetes.",
       "price": "freemium"
     },
     {
@@ -3459,7 +3461,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Kubernetes in Google Cloud.",
-      "summary": "Google Skills – Kubernetes in Google Cloud provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
+      "summary": "Map familiar Kubernetes resources to the parts of a GKE cluster that Google manages. Google Skills – Kubernetes in Google Cloud provides practice in Containers and Kubernetes.",
       "price": "freemium"
     },
     {
@@ -3468,7 +3470,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Deploy Kubernetes Applications on Google Cloud.",
-      "summary": "Google Skills – Deploy Kubernetes Applications on Google Cloud provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
+      "summary": "Package a sample application and check that its GKE deployment serves the expected version. Google Skills – Deploy Kubernetes Applications on Google Cloud provides practice in Containers and Kubernetes.",
       "price": "freemium"
     },
     {
@@ -3477,7 +3479,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Google Kubernetes Engine Best Practices: Security.",
-      "summary": "Google Skills – Google Kubernetes Engine Best Practices: Security provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
+      "summary": "Review GKE service identities and narrow permissions to the resources each workload uses. Google Skills – Google Kubernetes Engine Best Practices: Security provides practice in Containers and Kubernetes.",
       "price": "freemium"
     },
     {
@@ -3486,7 +3488,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Manage Kubernetes in Google Cloud.",
-      "summary": "Google Skills – Manage Kubernetes in Google Cloud provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
+      "summary": "Plan a GKE maintenance window and check how workloads tolerate a node replacement. Google Skills – Manage Kubernetes in Google Cloud provides practice in Containers and Kubernetes.",
       "price": "freemium"
     },
     {
@@ -3495,7 +3497,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Manage Scalable Workloads in GKE.",
-      "summary": "Google Skills – Manage Scalable Workloads in GKE provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
+      "summary": "Choose an autoscaling signal and predict how the GKE workload responds to a short spike. Google Skills – Manage Scalable Workloads in GKE provides practice in Containers and Kubernetes.",
       "price": "freemium"
     },
     {
@@ -3504,7 +3506,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Configure Google Kubernetes Engine Networking.",
-      "summary": "Google Skills – Configure Google Kubernetes Engine Networking provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
+      "summary": "Distinguish the address ranges used by GKE nodes, pods and Services. Google Skills – Configure Google Kubernetes Engine Networking provides practice in Containers and Kubernetes.",
       "price": "freemium"
     },
     {
@@ -3513,7 +3515,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Containers and Kubernetes. Architecting with Google Kubernetes Engine: Workloads.",
-      "summary": "Google Skills – Architecting with Google Kubernetes Engine: Workloads provides practice in Containers and Kubernetes. Apply the steps in a test environment and inspect how the resources or workloads behave after each change.",
+      "summary": "Choose a Deployment, StatefulSet or Job for a workload based on its lifetime and storage. Google Skills – Architecting with Google Kubernetes Engine: Workloads provides practice in Containers and Kubernetes.",
       "price": "freemium"
     },
     {
@@ -3541,7 +3543,8 @@
       "addedBy": "csbuddy",
       "description": "Use a step-by-step Google codelab to practice Agent Gateway for Google Kubernetes Engine (GKE) Governance featuring Agents and LLMs.",
       "summary": "Use a step-by-step Google codelab to practice Agent Gateway for Google Kubernetes Engine (GKE) Governance featuring Agents and LLMs. The walkthrough has sections on Deploy Gemma 4 (CPU) & agents.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "GKE Agent Gateway for AI Governance"
     },
     {
       "name": "Google Codelabs – GKE Autopilot clusters with TPUs, GKE managed DRANET and Gemma 4",
@@ -3568,7 +3571,8 @@
       "addedBy": "csbuddy",
       "description": "Use a step-by-step Google codelab to practice Investigate a GKE outage with Antigravity CLI and SRE Extension and build a beautiful Post Mortem.",
       "summary": "Use a step-by-step Google codelab to practice Investigate a GKE outage with Antigravity CLI and SRE Extension and build a beautiful Post Mortem. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "GKE Outage Analysis with Antigravity CLI and SRE Extension"
     },
     {
       "name": "Google Codelabs – Deploy your containerized agent on Agent Runtime",

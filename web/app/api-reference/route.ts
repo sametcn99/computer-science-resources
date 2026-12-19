@@ -1,10 +1,11 @@
 import { ApiReference } from '@scalar/nextjs-api-reference'
-import { origin, siteLogoPath } from '../shared'
+import { origin, siteLogoPath, siteName } from '../shared'
+import { apiCard, socialImages } from '../social'
 
 export const dynamic = 'force-static'
 const reference = ApiReference(
   {
-    pageTitle: 'CSBuddy Public API Reference',
+    pageTitle: apiCard.title,
     url: '/openapi.json',
     cdn: '/api-reference/scalar.js',
     theme: 'default',
@@ -55,13 +56,15 @@ const reference = ApiReference(
 
 export async function GET() {
   const response = await reference()
-  const description =
-    'Explore the catalog, RSS reader, webhook connections, private feeds, exports and agent protocols.'
+  const { title, description } = apiCard
+  const image = socialImages('/api-reference', title)[0]
   const url = origin + '/api-reference'
   const schema = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
-    headline: 'CSBuddy Public API Reference',
+    headline: title,
+    inLanguage: 'en',
+    image: image.url,
     url,
     description
   }).replaceAll('<', '\\u003c')
@@ -80,7 +83,31 @@ export async function GET() {
       if (document.querySelector('#app a, #app button')) intro.remove()
     }, 5000)
   </script>`
+  const tags = {
+    'og:type': 'website',
+    'og:site_name': siteName,
+    'og:url': url,
+    'og:title': title,
+    'og:description': description,
+    'og:image': image.url,
+    'og:image:alt': image.alt,
+    'og:image:width': image.width,
+    'og:image:height': image.height,
+    'twitter:card': 'summary_large_image',
+    'twitter:title': title,
+    'twitter:description': description,
+    'twitter:image': image.url,
+    'twitter:image:alt': image.alt
+  }
+  const social = Object.entries(tags)
+    .map(
+      ([key, value]) =>
+        `<meta ${key.startsWith('og:') ? 'property' : 'name'}="${key}" content="${Bun.escapeHTML(String(value))}">`
+    )
+    .join('')
   const html = (await response.text())
+    .replace('<html>', '<html lang="en">')
+    .replace('</head>', social + '</head>')
     .replace(/<body[^>]*>/, '$&' + intro)
     .replace(
       '</head>',

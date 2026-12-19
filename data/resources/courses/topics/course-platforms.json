@@ -898,7 +898,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Building a RISC-V CPU Core (LFD111x).",
-      "summary": "Linux Foundation – Building a RISC-V CPU Core (LFD111x) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Trace one RISC-V instruction from decode to a register write and sketch the datapath it needs. Linux Foundation – Building a RISC-V CPU Core (LFD111x) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -907,7 +907,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Foundations of RISC-V Assembly Programming (LFD117x).",
-      "summary": "Linux Foundation – Foundations of RISC-V Assembly Programming (LFD117x) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Translate a small loop into RISC-V assembly and mark the registers changed on each iteration. Linux Foundation – Foundations of RISC-V Assembly Programming (LFD117x) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -916,7 +916,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Computer Architecture with an Industrial RISC-V Core [RVfpga] (LFD119x).",
-      "summary": "Linux Foundation – Computer Architecture with an Industrial RISC-V Core [RVfpga] (LFD119x) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Connect an instruction trace on the FPGA-based core to the processor stages that handle it. Linux Foundation – Computer Architecture with an Industrial RISC-V Core [RVfpga] (LFD119x) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -925,7 +925,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in PyTorch in Practice: An Applications-First Approach.",
-      "summary": "Linux Foundation – PyTorch in Practice: An Applications-First Approach (LFD473) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Build a small PyTorch experiment and inspect how the loss changes after an optimizer step. Linux Foundation – PyTorch in Practice: An Applications-First Approach (LFD473) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -934,7 +934,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Ethics for Open Source Development.",
-      "summary": "Linux Foundation – Ethics for Open Source Development (LFC104) is a structured Linux Foundation course. Follow the published curriculum to identify the required background and examine the goals of the individual modules.",
+      "summary": "Discuss a case where a maintainer must weigh contributor privacy against public project history. Linux Foundation – Ethics for Open Source Development (LFC104) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -943,7 +943,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Open Source Technical Documentation Essentials.",
-      "summary": "Linux Foundation – Open Source Technical Documentation Essentials (LFC111) is a structured Linux Foundation course. Follow the published curriculum to identify the required background and examine the goals of the individual modules.",
+      "summary": "Write a quick start for a fresh installation and test it in a clean directory. Linux Foundation – Open Source Technical Documentation Essentials (LFC111) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -952,7 +952,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Creating Effective Documentation for Developers.",
-      "summary": "Linux Foundation – Creating Effective Documentation for Developers (LFC112) is a structured Linux Foundation course. Follow the published curriculum to identify the required background and examine the goals of the individual modules.",
+      "summary": "Turn an undocumented function into a reference entry with parameters and a working example. Linux Foundation – Creating Effective Documentation for Developers (LFC112) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -961,7 +961,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Introduction to RISC-V.",
-      "summary": "Linux Foundation – Introduction to RISC-V (LFD110) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Compare the base RISC-V instruction set with the extensions required by an example program. Linux Foundation – Introduction to RISC-V (LFD110) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -970,7 +970,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in GitHub for Open Standards Development.",
-      "summary": "Linux Foundation – GitHub for Open Standards Development (LFD140) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Trace a standards proposal from an issue to a reviewed change in the specification. Linux Foundation – GitHub for Open Standards Development (LFD140) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -979,7 +979,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Introduction to free5GC.",
-      "summary": "Linux Foundation – Introduction to free5GC (LFS114) is a structured Linux Foundation course. Follow the published curriculum to identify the required background and examine the goals of the individual modules.",
+      "summary": "Diagram the roles of the core network functions involved in a new mobile connection. Linux Foundation – Introduction to free5GC (LFS114) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -988,7 +988,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in PyTorch and Deep Learning for Decision Makers.",
-      "summary": "Linux Foundation – PyTorch and Deep Learning for Decision Makers (LFS116) is a structured Linux Foundation course. Follow the published curriculum to identify the required background and examine the goals of the individual modules.",
+      "summary": "Compare the cost of a mistaken prediction with the benefit of automating the decision. Linux Foundation – PyTorch and Deep Learning for Decision Makers (LFS116) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -997,7 +997,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Feature Flagging with OpenFeature.",
-      "summary": "Linux Foundation – Feature Flagging with OpenFeature (LFS140) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Use an OpenFeature flag to vary a feature in a test environment and check its fallback value. Linux Foundation – Feature Flagging with OpenFeature (LFS140) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -1006,7 +1006,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Introduction to AI/ML Toolkits with Kubeflow.",
-      "summary": "Linux Foundation – Introduction to AI/ML Toolkits with Kubeflow (LFS147) is a structured Linux Foundation course. Follow the published curriculum to identify the required background and examine the goals of the individual modules.",
+      "summary": "Sketch a Kubeflow pipeline and identify the artifact passed between training and evaluation. Linux Foundation – Introduction to AI/ML Toolkits with Kubeflow (LFS147) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -1015,7 +1015,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Getting Started with OpenTelemetry.",
-      "summary": "Linux Foundation – Getting Started with OpenTelemetry (LFS148) is a structured Linux Foundation course. Follow the published curriculum to identify the required background and examine the goals of the individual modules.",
+      "summary": "Follow a request across two services and connect its spans with a shared trace identifier. Linux Foundation – Getting Started with OpenTelemetry (LFS148) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -1024,7 +1024,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Introduction to DevOps and Site Reliability Engineering.",
-      "summary": "Linux Foundation – Introduction to DevOps and Site Reliability Engineering (LFS162) is a structured Linux Foundation course. Follow the published curriculum to identify the required background and examine the goals of the individual modules.",
+      "summary": "Define a service objective and calculate the error budget for a sample reporting period. Linux Foundation – Introduction to DevOps and Site Reliability Engineering (LFS162) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -1033,7 +1033,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Porting Software to RISC-V.",
-      "summary": "Linux Foundation – Porting Software to RISC-V (LFD114) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Identify architecture assumptions in a program before compiling and testing it for RISC-V. Linux Foundation – Porting Software to RISC-V (LFD114) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -1042,7 +1042,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in IT Specification Basics for New Developers.",
-      "summary": "Linux Foundation – IT Specification Basics for New Developers (LFD141) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Rewrite an ambiguous requirement as an observable behavior with a clear acceptance test. Linux Foundation – IT Specification Basics for New Developers (LFD141) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -1051,7 +1051,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Open Source RT-Thread RTOS on RISC-V.",
-      "summary": "Linux Foundation – Open Source RT-Thread RTOS on RISC-V (LFD123) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Trace how two RT-Thread tasks share processor time on a RISC-V board. Linux Foundation – Open Source RT-Thread RTOS on RISC-V (LFD123) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -1060,7 +1060,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Conversational AI: Ensuring Compliance and Mitigating Risks.",
-      "summary": "Linux Foundation – Conversational AI: Ensuring Compliance and Mitigating Risks (LFS120) is a structured Linux Foundation course. Follow the published curriculum to identify the required background and examine the goals of the individual modules.",
+      "summary": "Map which conversational inputs need consent, redaction or a retention limit. Linux Foundation – Conversational AI: Ensuring Compliance and Mitigating Risks (LFS120) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -1069,7 +1069,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Programming in Rust.",
-      "summary": "Linux Foundation – Programming in Rust (LFD480) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Compare borrowing and moving values through a Rust function and explain the compiler feedback. Linux Foundation – Programming in Rust (LFD480) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -1078,7 +1078,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Introduction to Fluxnova.",
-      "summary": "Linux Foundation – Introduction to Fluxnova (LFS126) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Model a small approval process and identify the point where it waits for a human decision. Linux Foundation – Introduction to Fluxnova (LFS126) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -1087,7 +1087,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Finding and Fixing Vulnerabilities Using AI.",
-      "summary": "Linux Foundation – Finding and Fixing Vulnerabilities Using AI (LFD126) is a structured Linux Foundation course. Follow the published curriculum to identify the required background and examine the goals of the individual modules.",
+      "summary": "Review a suggested code fix against a defensive regression test and document its remaining assumptions. Linux Foundation – Finding and Fixing Vulnerabilities Using AI (LFD126) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -1096,7 +1096,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Monitoring Systems and Services with Prometheus.",
-      "summary": "Linux Foundation – Monitoring Systems and Services with Prometheus (LFS241) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Choose a counter and a gauge for a service and describe what each graph measures. Linux Foundation – Monitoring Systems and Services with Prometheus (LFS241) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -1105,7 +1105,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in DevOps and SRE Fundamentals: Implementing Continuous Delivery.",
-      "summary": "Linux Foundation – DevOps and SRE Fundamentals: Implementing Continuous Delivery (LFS261) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Map a proposed change from commit to release and identify a safe rollback point. Linux Foundation – DevOps and SRE Fundamentals: Implementing Continuous Delivery (LFS261) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -1181,7 +1181,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Ethereum Developer Bootcamp.",
-      "summary": "Ethereum Developer Bootcamp provides a public course outline and self-paced material. Use its table of contents to follow the material in order or revisit a specific part of the subject.",
+      "summary": "Trace a sample transaction through a local development network and identify the state that changes. Ethereum Developer Bootcamp provides a public course outline and self-paced material.",
       "price": "free"
     },
     {
@@ -1190,7 +1190,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Programming Basics with C#.",
-      "summary": "Programming Basics with C# is a self-paced resource for <a id=\"csharp\"></a>C\\ study. Use the exercises alongside the lessons to check whether you can apply each concept.",
+      "summary": "Programming Basics with C# introduces variables, branching and loops through short exercises. Trace a simple console program and test what happens at the boundary between two conditions.",
       "price": "free"
     },
     {
@@ -1208,7 +1208,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Introduction to Cloud.",
-      "summary": "Cognitive Class – Introduction to Cloud provides a public course outline and self-paced material. Use its table of contents to follow the material in order or revisit a specific part of the subject.",
+      "summary": "Compare hosted infrastructure and managed applications by listing which tasks the customer owns. Cognitive Class – Introduction to Cloud provides a public course outline and self-paced material.",
       "price": "free"
     },
     {
@@ -1217,7 +1217,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for An Introduction to IBM Cloud Satellite.",
-      "summary": "Cognitive Class – An Introduction to IBM Cloud Satellite provides a public course outline and self-paced material. Use its table of contents to follow the material in order or revisit a specific part of the subject.",
+      "summary": "Draw how a Satellite location connects local infrastructure to the IBM Cloud control plane. Cognitive Class – An Introduction to IBM Cloud Satellite provides a public course outline and self-paced material.",
       "price": "free"
     },
     {
@@ -1226,7 +1226,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Applied Data Science with Python.",
-      "summary": "Cognitive Class – Applied Data Science with Python is a self-paced resource for Data Science study. Use its table of contents to follow the material in order or revisit a specific part of the subject.",
+      "summary": "Use Python to compare two groups after documenting which records have missing values. Cognitive Class – Applied Data Science with Python is a self-paced resource for Data Science study.",
       "price": "free"
     },
     {
@@ -1235,7 +1235,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for CS250: Python for Data Science.",
-      "summary": "Saylor Academy – CS250: Python for Data Science provides a public course outline and self-paced material. Run or adapt the code examples as you read to test the behavior each lesson describes.",
+      "summary": "Load a table into Python and check inferred column types before computing summary statistics. Saylor Academy – CS250: Python for Data Science provides a public course outline and self-paced material.",
       "price": "free"
     },
     {
@@ -1244,7 +1244,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Data Science Fundamentals.",
-      "summary": "Cognitive Class – Data Science Fundamentals is a self-paced resource for Data Science study. Use its table of contents to follow the material in order or revisit a specific part of the subject.",
+      "summary": "Frame a measurable question and identify which observations would support an answer. Cognitive Class – Data Science Fundamentals is a self-paced resource for Data Science study.",
       "price": "free"
     },
     {
@@ -1253,7 +1253,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Data Science Methodology.",
-      "summary": "Cognitive Class – Data Science Methodology provides a public course outline and self-paced material. Use its table of contents to follow the material in order or revisit a specific part of the subject.",
+      "summary": "Connect each stage of a data project to a concrete output that another analyst can review. Cognitive Class – Data Science Methodology provides a public course outline and self-paced material.",
       "price": "free"
     },
     {
@@ -1262,7 +1262,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Introduction to Data Science.",
-      "summary": "Alison – Introduction to Data Science is a self-paced resource for Data Science study. Use its table of contents to follow the material in order or revisit a specific part of the subject.",
+      "summary": "Distinguish categorical and numerical fields before choosing a chart for a small dataset. Alison – Introduction to Data Science is a self-paced resource for Data Science study.",
       "price": "freemium"
     },
     {
@@ -1280,7 +1280,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Introduction to Federated Learning with NVIDIA FLARE.",
-      "summary": "NVIDIA DLI – Introduction to Federated Learning with NVIDIA FLARE is a self-paced resource for Data Science study. Use its table of contents to follow the material in order or revisit a specific part of the subject.",
+      "summary": "Sketch which model updates travel between participating sites and which observations stay local. NVIDIA DLI – Introduction to Federated Learning with NVIDIA FLARE is a self-paced resource for Data Science study.",
       "price": "free"
     },
     {
@@ -1289,7 +1289,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for NICO 101 - Introduction to Programming for Big Data.",
-      "summary": "NICO 101 - Introduction to Programming for Big Data is a self-paced resource for Data Science study. Use its table of contents to follow the material in order or revisit a specific part of the subject.",
+      "summary": "Compare loading an entire dataset with processing one batch of records at a time. NICO 101 - Introduction to Programming for Big Data is a self-paced resource for Data Science study.",
       "price": "free"
     },
     {
@@ -1298,7 +1298,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for DML Server Administration.",
-      "summary": "Alison – DML Server Administration is a self-paced resource for Databases study. Use its table of contents to follow the material in order or revisit a specific part of the subject.",
+      "summary": "List the routine checks needed before and after changing a server configuration. Alison – DML Server Administration is a self-paced resource for Databases study.",
       "price": "freemium"
     },
     {
@@ -1307,7 +1307,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Introduction to the Fundamentals of Databases.",
-      "summary": "Introduction to the Fundamentals of Databases is a self-paced resource for Databases study. Use its table of contents to follow the material in order or revisit a specific part of the subject.",
+      "summary": "Design two related tables and decide which constraints prevent inconsistent records. Introduction to the Fundamentals of Databases is a self-paced resource for Databases study.",
       "price": "free"
     },
     {
@@ -1325,7 +1325,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Deep Multi-Task and Meta Learning.",
-      "summary": "Deep Multi-Task and Meta Learning is a self-paced resource for Deep Learning study. Use the exercises alongside the lessons to check whether you can apply each concept.",
+      "summary": "Compare shared representations across tasks with adaptation to a new task from a few examples. Deep Multi-Task and Meta Learning is a self-paced resource for Deep Learning study.",
       "price": "free"
     },
     {
@@ -1352,7 +1352,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for GIT for beginners.",
-      "summary": "GIT for beginners provides a public course outline and self-paced material. Run or adapt the code examples as you read to test the behavior each lesson describes.",
+      "summary": "Create two Git branches, change different lines and inspect the merged history. GIT for beginners provides a public course outline and self-paced material.",
       "price": "free"
     },
     {
@@ -1361,7 +1361,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for CSS Grid.",
-      "summary": "CSS Grid is a self-paced resource for HTML and CSS study. Use its table of contents to follow the material in order or revisit a specific part of the subject.",
+      "summary": "Place cards on named CSS grid tracks and check the result at a narrow viewport. CSS Grid is a self-paced resource for HTML and CSS study.",
       "price": "free"
     },
     {
@@ -1370,7 +1370,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Flexbox in 30 Days.",
-      "summary": "Flexbox in 30 Days is a self-paced resource for HTML and CSS study. Run or adapt the code examples as you read to test the behavior each lesson describes.",
+      "summary": "Compare how available space is distributed along the main and cross axes of a flex container. Flexbox in 30 Days is a self-paced resource for HTML and CSS study.",
       "price": "free"
     },
     {
@@ -1379,7 +1379,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Free HTML Course for Beginners.",
-      "summary": "Free HTML Course for Beginners is a self-paced resource for HTML and CSS study. Run or adapt the code examples as you read to test the behavior each lesson describes.",
+      "summary": "Create a basic HTML page with descriptive link text and a meaningful heading hierarchy. Free HTML Course for Beginners is a self-paced resource for HTML and CSS study.",
       "price": "free"
     },
     {
@@ -1414,7 +1414,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Learn HTML and CSS.",
-      "summary": "Learn HTML and CSS is a self-paced resource for HTML and CSS study. Run or adapt the code examples as you read to test the behavior each lesson describes.",
+      "summary": "Build a profile card and separate the document structure from the rules controlling its layout. Learn HTML and CSS is a self-paced resource for HTML and CSS study.",
       "price": "free"
     },
     {
@@ -1423,7 +1423,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Learn to style HTML using CSS.",
-      "summary": "Learn to style HTML using CSS is a self-paced resource for HTML and CSS study. Run or adapt the code examples as you read to test the behavior each lesson describes.",
+      "summary": "Compare two CSS selectors that set the same property and predict which declaration wins. Learn to style HTML using CSS is a self-paced resource for HTML and CSS study.",
       "price": "free"
     },
     {
@@ -1432,7 +1432,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Structuring the web with HTML.",
-      "summary": "Structuring the web with HTML is a self-paced resource for HTML and CSS study. Run or adapt the code examples as you read to test the behavior each lesson describes.",
+      "summary": "Structure a page with navigation, main content and a footer before adding presentation styles. Structuring the web with HTML is a self-paced resource for HTML and CSS study.",
       "price": "free"
     },
     {
@@ -1454,7 +1454,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Java Programming.",
-      "summary": "Java Programming is a self-paced resource for Java study. Use the exercises alongside the lessons to check whether you can apply each concept.",
+      "summary": "Write a Java class with a constructor and test its behavior with two independent instances. Java Programming is a self-paced resource for Java study.",
       "price": "free"
     },
     {
@@ -1476,7 +1476,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Object-Oriented programming with Java, part I.",
-      "summary": "Object-Oriented programming with Java, part I is a self-paced resource for Java study. Use the exercises alongside the lessons to check whether you can apply each concept.",
+      "summary": "Model a small collection in Java and decide which operations belong to each object. Object-Oriented programming with Java, part I is a self-paced resource for Java study.",
       "price": "free"
     },
     {
@@ -1485,7 +1485,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Object-Oriented programming with Java, part II.",
-      "summary": "Object-Oriented programming with Java, part II is a self-paced resource for Java study. Use the exercises alongside the lessons to check whether you can apply each concept.",
+      "summary": "Give two Java classes a common interface and process both through the same caller. Object-Oriented programming with Java, part II is a self-paced resource for Java study.",
       "price": "free"
     },
     {
@@ -1494,7 +1494,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Software Construction in Java.",
-      "summary": "Software Construction in Java is a self-paced resource for Java study. Use the exercises alongside the lessons to check whether you can apply each concept.",
+      "summary": "Specify the expected behavior of a Java method and write tests for its boundary cases. Software Construction in Java is a self-paced resource for Java study.",
       "price": "free"
     },
     {
@@ -1503,7 +1503,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Frontend Armory: React Fundamentals.",
-      "summary": "Frontend Armory: React Fundamentals is a self-paced resource for React study. Use the exercises alongside the lessons to check whether you can apply each concept.",
+      "summary": "Break a React view into components and decide which values should arrive through props. Frontend Armory: React Fundamentals is a self-paced resource for React study.",
       "price": "free"
     },
     {
@@ -1512,7 +1512,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Introduction to React.",
-      "summary": "Introduction to React is a self-paced resource for React study. Use the exercises alongside the lessons to check whether you can apply each concept.",
+      "summary": "Update one piece of React state and identify which rendered text depends on it. Introduction to React is a self-paced resource for React study.",
       "price": "free"
     },
     {
@@ -1556,7 +1556,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Teach Computer Science with Kotlin.",
-      "summary": "Teach Computer Science with Kotlin provides a public course outline and self-paced material. Use the exercises alongside the lessons to check whether you can apply each concept.",
+      "summary": "Design a Kotlin exercise that introduces a loop and lets learners inspect its changing state. Teach Computer Science with Kotlin provides a public course outline and self-paced material.",
       "price": "free"
     },
     {
@@ -1591,7 +1591,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Deep Learning Fundamentals.",
-      "summary": "Cognitive Class – Deep Learning Fundamentals provides a public course outline and self-paced material. Use its table of contents to follow the material in order or revisit a specific part of the subject.",
+      "summary": "Trace a training example from the input layer through a prediction to a loss value. Cognitive Class – Deep Learning Fundamentals provides a public course outline and self-paced material.",
       "price": "free"
     },
     {
@@ -1600,7 +1600,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Machine Learning with Python.",
-      "summary": "Cognitive Class – Machine Learning with Python provides a public course outline and self-paced material. Run or adapt the code examples as you read to test the behavior each lesson describes.",
+      "summary": "Fit a simple model in Python and compare its validation error with a constant predictor. Cognitive Class – Machine Learning with Python provides a public course outline and self-paced material.",
       "price": "free"
     },
     {
@@ -1609,7 +1609,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Stanford SEE 229 - Machine Learning.",
-      "summary": "Stanford SEE 229 - Machine Learning provides a public course outline and self-paced material. Use the exercises alongside the lessons to check whether you can apply each concept.",
+      "summary": "Connect the objective of a learning algorithm to the assumptions behind the chosen model. Stanford SEE 229 - Machine Learning provides a public course outline and self-paced material.",
       "price": "free"
     },
     {
@@ -1627,7 +1627,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Learn Top Ten Frameworks In PHP By Building Projects.",
-      "summary": "Learn Top Ten Frameworks In PHP By Building Projects provides a public course outline and self-paced material. Run or adapt the code examples as you read to test the behavior each lesson describes.",
+      "summary": "Implement the same route in two PHP frameworks and compare their handling of request data. Learn Top Ten Frameworks In PHP By Building Projects provides a public course outline and self-paced material.",
       "price": "free"
     },
     {
@@ -1654,7 +1654,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Fork Python.",
-      "summary": "Fork Python is a self-paced resource for Python study. Use the exercises alongside the lessons to check whether you can apply each concept.",
+      "summary": "Solve a small Python exercise twice, first with a loop and then with a comprehension. Fork Python is a self-paced resource for Python study.",
       "price": "free"
     },
     {
@@ -1676,7 +1676,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Google's Python Course.",
-      "summary": "Google's Python Course is a self-paced resource for Python study. Use the exercises alongside the lessons to check whether you can apply each concept.",
+      "summary": "Use a text file to practice Python string operations, dictionaries and sorting. Google's Python Course is a self-paced resource for Python study.",
       "price": "free"
     },
     {
@@ -1698,7 +1698,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Practical Python: An Immersive Python Course.",
-      "summary": "Practical Python: An Immersive Python Course is a self-paced resource for Python study. Use its table of contents to follow the material in order or revisit a specific part of the subject.",
+      "summary": "Convert a manual task into a Python script and test an empty input file. Practical Python: An Immersive Python Course is a self-paced resource for Python study.",
       "price": "free"
     },
     {
@@ -1707,7 +1707,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Practical Python Programming.",
-      "summary": "Practical Python Programming is a self-paced resource for Python study. Use the exercises alongside the lessons to check whether you can apply each concept.",
+      "summary": "Read a CSV file into Python records and separate parsing from reporting logic. Practical Python Programming is a self-paced resource for Python study.",
       "price": "free"
     },
     {
@@ -1716,7 +1716,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Python & Data Analysis Course.",
-      "summary": "Python & Data Analysis Course is a self-paced resource for Python study. Use its table of contents to follow the material in order or revisit a specific part of the subject.",
+      "summary": "Summarize one numeric column in Python and plot its distribution before interpreting the mean. Python & Data Analysis Course is a self-paced resource for Python study.",
       "price": "free"
     },
     {
@@ -1725,7 +1725,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Python Course.",
-      "summary": "Python Course is a self-paced resource for Python study. Use the exercises alongside the lessons to check whether you can apply each concept.",
+      "summary": "Use a Python function to validate and convert a sequence of text inputs. Python Course is a self-paced resource for Python study.",
       "price": "free"
     },
     {
@@ -1734,7 +1734,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Python Essentials 1.",
-      "summary": "Python Essentials 1 provides a public course outline and self-paced material. Use its table of contents to follow the material in order or revisit a specific part of the subject.",
+      "summary": "Trace Python expressions involving integers, strings and booleans before running them. Python Essentials 1 provides a public course outline and self-paced material.",
       "price": "free"
     },
     {
@@ -1743,7 +1743,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Python for Beginners.",
-      "summary": "Alison – Python for Beginners is a self-paced resource for Python study. Use its table of contents to follow the material in order or revisit a specific part of the subject.",
+      "summary": "Turn a repeated calculation into a Python function and explain how arguments reach the result. Alison – Python for Beginners is a self-paced resource for Python study.",
       "price": "freemium"
     },
     {
@@ -1752,7 +1752,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Python Pandas For Your Grandpa.",
-      "summary": "Python Pandas For Your Grandpa is a self-paced resource for Python study. Use its table of contents to follow the material in order or revisit a specific part of the subject.",
+      "summary": "Compare selecting rows by index with filtering a pandas table by a column value. Python Pandas For Your Grandpa is a self-paced resource for Python study.",
       "price": "free"
     },
     {
@@ -1788,7 +1788,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Learn Rust from scratch.",
-      "summary": "Learn Rust from scratch is a self-paced resource for Rust study. Use the exercises alongside the lessons to check whether you can apply each concept.",
+      "summary": "Build a small Rust command-line program and handle invalid input with a Result. Learn Rust from scratch is a self-paced resource for Rust study.",
       "price": "freemium"
     },
     {
@@ -1797,7 +1797,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Learn Rust Programming.",
-      "summary": "Learn Rust Programming is a self-paced resource for Rust study. Use the exercises alongside the lessons to check whether you can apply each concept.",
+      "summary": "Represent a Rust collection with an iterator and compare borrowing its entries with consuming them. Learn Rust Programming is a self-paced resource for Rust study.",
       "price": "freemium"
     },
     {
@@ -1815,7 +1815,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Flask(A Python Microframework) Tutorial.",
-      "summary": "Flask(A Python Microframework) Tutorial is a self-paced resource for Web Development study. Run or adapt the code examples as you read to test the behavior each lesson describes.",
+      "summary": "Connect a Flask URL rule to a view and return different results for valid and missing records. Flask(A Python Microframework) Tutorial is a self-paced resource for Web Development study.",
       "price": "free"
     },
     {
@@ -1824,7 +1824,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Introduction to Professional Web Development in JavaScript.",
-      "summary": "Introduction to Professional Web Development in JavaScript is a self-paced resource for Web Development study. Use the exercises alongside the lessons to check whether you can apply each concept.",
+      "summary": "Take a JavaScript form from input validation through submission and show a recoverable error. Introduction to Professional Web Development in JavaScript is a self-paced resource for Web Development study.",
       "price": "free"
     },
     {
@@ -1833,7 +1833,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Java Web Development.",
-      "summary": "Java Web Development is a self-paced resource for Web Development study. Use the exercises alongside the lessons to check whether you can apply each concept.",
+      "summary": "Trace an HTTP request through a Java handler to the data it returns. Java Web Development is a self-paced resource for Web Development study.",
       "price": "free"
     },
     {
@@ -1842,7 +1842,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Learn web development.",
-      "summary": "Learn web development is a self-paced resource for Web Development study. Run or adapt the code examples as you read to test the behavior each lesson describes.",
+      "summary": "Reproduce a simple page using semantic HTML, responsive CSS and one accessible interaction. Learn web development is a self-paced resource for Web Development study.",
       "price": "free"
     },
     {
@@ -1851,7 +1851,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Web Development Course.",
-      "summary": "Web Development Course provides a public course outline and self-paced material. Use its table of contents to follow the material in order or revisit a specific part of the subject.",
+      "summary": "Make a small web form and check its layout and keyboard behavior on a narrow screen. Web Development Course provides a public course outline and self-paced material.",
       "price": "free"
     },
     {
@@ -1860,7 +1860,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Structured lessons and practice for Web Development for Beginners - A Curriculum.",
-      "summary": "Web Development for Beginners - A Curriculum is a self-paced resource for Web Development study. Use the exercises alongside the lessons to check whether you can apply each concept.",
+      "summary": "Follow a browser project from its initial markup to an interactive page with saved state. Web Development for Beginners - A Curriculum is a self-paced resource for Web Development study.",
       "price": "free"
     },
     {
@@ -2004,7 +2004,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Written learning modules on Privacy.",
-      "summary": "web.dev – Privacy is a structured learning path for developers. Read the modules alongside their examples and test changes in a small web project to check your understanding.",
+      "summary": "Inventory what a web form collects and remove a field the application does not need. web.dev – Privacy is a structured learning path for developers.",
       "price": "free"
     },
     {
@@ -2013,7 +2013,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Written learning modules on Testing.",
-      "summary": "web.dev – Testing is a structured learning path for developers. Read the modules alongside their examples and test changes in a small web project to check your understanding.",
+      "summary": "Choose a browser interaction and decide which parts need unit tests and which need a real page. web.dev – Testing is a structured learning path for developers.",
       "price": "free"
     },
     {
@@ -2563,7 +2563,8 @@
       "addedBy": "csbuddy",
       "description": "Study GTx: Introduction to Object-Oriented Programming with Java II: Object-Oriented Programming and Algorithms in a structured edX course.",
       "summary": "Study GTx: Introduction to Object-Oriented Programming with Java II: Object-Oriented Programming and Algorithms in a structured edX course. Its syllabus organizes the material around programming languages.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "Georgia Tech Java II – Objects and Algorithms"
     },
     {
       "name": "edX – GTx: Introduction to Object-Oriented Programming with Java III: Exceptions, Data Structures, Recursion, and GUIs",
@@ -2572,7 +2573,8 @@
       "addedBy": "csbuddy",
       "description": "Study GTx: Introduction to Object-Oriented Programming with Java III: Exceptions, Data Structures, Recursion, and GUIs in a structured edX course.",
       "summary": "Study GTx: Introduction to Object-Oriented Programming with Java III: Exceptions, Data Structures, Recursion, and GUIs in a structured edX course. Its syllabus organizes the material around programming languages.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "Georgia Tech Java III – Exceptions, Recursion and GUIs"
     },
     {
       "name": "edX – GTx: Generative AI Coding Readiness Check (Java)",
@@ -3469,7 +3471,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice AI School.",
-      "summary": "AI School provides short exercises or coding questions. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Compare a model prediction with a rule-based solution to the same small classification problem. AI School provides short exercises or coding questions.",
       "price": "free"
     },
     {
@@ -3478,7 +3480,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Array.",
-      "summary": "Array provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Trace how inserting an element near the start of an array moves the remaining entries. Array combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -3487,7 +3489,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Singly Linked List.",
-      "summary": "Singly Linked List provides short exercises or coding questions. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Draw the links before and after removing the first node from a singly linked list. Singly Linked List provides short exercises or coding questions.",
       "price": "free"
     },
     {
@@ -3496,7 +3498,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Android Performance.",
-      "summary": "Android Performance provides short exercises or coding questions. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Measure frame timing while scrolling an Android screen and identify a slow operation. Android Performance provides short exercises or coding questions.",
       "price": "free"
     },
     {
@@ -3505,7 +3507,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Firebase Analytics: Android.",
-      "summary": "Firebase Analytics: Android provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Design an Android event for a completed action and check that retries do not double count it. Firebase Analytics: Android combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -3514,7 +3516,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Firebase in a Weekend: Android.",
-      "summary": "Firebase in a Weekend: Android provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Trace an Android data update from Firebase to the screen that displays it. Firebase in a Weekend: Android combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -3523,7 +3525,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Gradle for Android and Java.",
-      "summary": "Gradle for Android and Java provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Map a Gradle task to its inputs and outputs and check which changes trigger a rebuild. Gradle for Android and Java combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -3532,7 +3534,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Programming Mobile Applications for Android Handheld Systems pt. 2.",
-      "summary": "Coursera – Programming Mobile Applications for Android Handheld Systems pt. 2 provides short exercises or coding questions. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Track the state an Android screen needs to restore after the activity is recreated. Coursera – Programming Mobile Applications for Android Handheld Systems pt. 2 provides short exercises or coding questions.",
       "price": "freemium"
     },
     {
@@ -3541,7 +3543,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice APL Course.",
-      "summary": "APL Course provides short exercises or coding questions. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Express a table calculation with APL array operations and check the resulting dimensions. APL Course provides short exercises or coding questions.",
       "price": "free"
     },
     {
@@ -3550,7 +3552,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice AI Engineering.",
-      "summary": "AI Engineering provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Define an evaluation case for an AI feature and decide when it should defer to a person. AI Engineering combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -3559,7 +3561,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice AI Fundamentals.",
-      "summary": "AI Fundamentals provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Distinguish the inputs, training examples and outputs of a familiar AI application. AI Fundamentals combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -3568,7 +3570,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Augment your LLM Using Retrieval Augmented Generation.",
-      "summary": "Augment your LLM Using Retrieval Augmented Generation provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Compare an answer with and without retrieved passages and mark each supported claim. Augment your LLM Using Retrieval Augmented Generation combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -3577,7 +3579,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Building RAG Agents with LLMs.",
-      "summary": "Building RAG Agents with LLMs provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Trace a retrieval agent’s choice of documents before evaluating its final answer. Building RAG Agents with LLMs combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -3595,7 +3597,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice MCP Course.",
-      "summary": "MCP Course provides short exercises or coding questions. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Describe a read-only MCP tool with its input schema and an example response. MCP Course provides short exercises or coding questions.",
       "price": "free"
     },
     {
@@ -3604,7 +3606,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Getting Started with NVIDIA Tools for Generative AI in Digital Health.",
-      "summary": "Getting Started with NVIDIA Tools for Generative AI in Digital Health provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Use a fictional workflow to identify where generated text needs professional review. Getting Started with NVIDIA Tools for Generative AI in Digital Health combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -3613,7 +3615,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Retrieval Augmented Generation for Production with LangChain & LlamaIndex.",
-      "summary": "Retrieval Augmented Generation for Production with LangChain & LlamaIndex provides short exercises or coding questions. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Compare retrieval quality and response latency for two document chunk sizes. Retrieval Augmented Generation for Production with LangChain & LlamaIndex provides short exercises or coding questions.",
       "price": "free"
     },
     {
@@ -3622,7 +3624,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Training & Fine-Tuning LLMs for Production.",
-      "summary": "Training & Fine-Tuning LLMs for Production provides short exercises or coding questions. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Separate fine-tuning examples from evaluation prompts and record the baseline model’s behavior. Training & Fine-Tuning LLMs for Production provides short exercises or coding questions.",
       "price": "free"
     },
     {
@@ -3640,7 +3642,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice C++ For Programmers.",
-      "summary": "C++ For Programmers provides short exercises or coding questions. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Contrast automatic storage duration and explicit ownership in a small C++ program. C++ For Programmers provides short exercises or coding questions.",
       "price": "free"
     },
     {
@@ -3649,7 +3651,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Google's C++ Course.",
-      "summary": "Google's C++ Course provides short exercises or coding questions. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Use C++ standard containers to count words and print the most frequent entries. Google's C++ Course provides short exercises or coding questions.",
       "price": "free"
     },
     {
@@ -3658,7 +3660,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Introduction to C++.",
-      "summary": "Introduction to C++ provides short exercises or coding questions. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Compile a short C++ program and follow the types of its intermediate expressions. Introduction to C++ provides short exercises or coding questions.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -3671,7 +3673,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Building AI-Powered Material Generation for Omniverse With DGX Cloud.",
-      "summary": "Building AI-Powered Material Generation for Omniverse With DGX Cloud provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Compare a material under two lighting setups and describe which surface details remain visible. Building AI-Powered Material Generation for Omniverse With DGX Cloud combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -3680,7 +3682,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Design of Computer Programs.",
-      "summary": "Design of Computer Programs provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Break a programming problem into representations, functions and tests for each assumption. Design of Computer Programs combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -3702,7 +3704,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Accelerate Data Science Workflows with Zero Code Changes.",
-      "summary": "Accelerate Data Science Workflows with Zero Code Changes provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Time an existing data operation before and after acceleration and compare the resulting tables. Accelerate Data Science Workflows with Zero Code Changes combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -3711,7 +3713,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Data Analysis and Visualization.",
-      "summary": "Data Analysis and Visualization provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Choose a chart that reveals a trend hidden by a single aggregate statistic. Data Analysis and Visualization combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -3720,7 +3722,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Data Analysis with R.",
-      "summary": "Data Analysis with R provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Group an R data frame by category and compare the group summaries with the whole sample. Data Analysis with R combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -3738,7 +3740,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Intro to Data Analysis.",
-      "summary": "Intro to Data Analysis provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Identify duplicates and missing values before calculating a summary from raw records. Intro to Data Analysis combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -3765,7 +3767,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Jenkins Tutorial.",
-      "summary": "Jenkins Tutorial provides short exercises or coding questions. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Create a Jenkins pipeline with separate build and test stages and inspect a failed test run. Jenkins Tutorial provides short exercises or coding questions.",
       "price": "free"
     },
     {
@@ -3774,7 +3776,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Docker Course.",
-      "summary": "Docker Course provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Run an application in a container and check which files survive container replacement. Docker Course combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -3783,7 +3785,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Docker Essentials.",
-      "summary": "Docker Essentials provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Compare an image layer with a running container’s writable changes using a local example. Docker Essentials combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -3792,7 +3794,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Graph Theory.",
-      "summary": "Graph Theory provides short exercises or coding questions. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Translate a route map into vertices and edges and identify its connected components. Graph Theory provides short exercises or coding questions.",
       "price": "freemium"
     },
     {
@@ -3801,7 +3803,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Advanced Functional Programming in Haskell.",
-      "summary": "Advanced Functional Programming in Haskell provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Compare a pure Haskell transformation with a computation that carries an explicit context. Advanced Functional Programming in Haskell combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -3810,7 +3812,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Learn Bootstrap 4 in this free 10-part course.",
-      "summary": "Learn Bootstrap 4 in this free 10-part course provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Build a Bootstrap 4 grid and trace how columns rearrange at each breakpoint. Learn Bootstrap 4 in this free 10-part course combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -3819,7 +3821,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice AppCoda Complete iOS Tutorial.",
-      "summary": "AppCoda Complete iOS Tutorial provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Connect an iOS control to its action and test the visible state after repeated taps. AppCoda Complete iOS Tutorial combines examples with guided reading.",
       "price": "freemium"
     },
     {
@@ -3828,7 +3830,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Java Programming Basics.",
-      "summary": "Java Programming Basics provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Trace Java variable types through a conditional expression and a loop. Java Programming Basics combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -3837,7 +3839,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Java Tutorial For Beginners.",
-      "summary": "Java Tutorial For Beginners provides short exercises or coding questions. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Convert a console input into a Java object and check how invalid values are handled. Java Tutorial For Beginners provides short exercises or coding questions.",
       "price": "free"
     },
     {
@@ -3846,7 +3848,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice JavaScript Course.",
-      "summary": "JavaScript Course provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Attach a JavaScript event listener and inspect the value passed to its callback. JavaScript Course combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -3855,7 +3857,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Object-Oriented JavaScript.",
-      "summary": "Object-Oriented JavaScript provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Create two JavaScript instances and distinguish their own properties from shared prototype methods. Object-Oriented JavaScript combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -3864,7 +3866,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Offline Web Applications.",
-      "summary": "Offline Web Applications provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Test a cached page offline and decide how to signal that its data may be stale. Offline Web Applications combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -3899,7 +3901,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Introduction to JQuery.",
-      "summary": "Introduction to JQuery provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Update a short list through a jQuery selector and check which nodes received the change. Introduction to JQuery combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -3908,7 +3910,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Mastering Next.js.",
-      "summary": "Mastering Next.js provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Compare data fetched during page rendering with a request made after a user interaction. Mastering Next.js combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -3917,7 +3919,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Data brokering with Node.js: Process data at the speed of technology.",
-      "summary": "Data brokering with Node.js: Process data at the speed of technology provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Measure the behavior of a Node.js data pipeline when a consumer processes records slowly. Data brokering with Node.js: Process data at the speed of technology combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -3926,7 +3928,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Advanced Android with Kotlin.",
-      "summary": "Advanced Android with Kotlin provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Trace a Kotlin background operation through a configuration change in an Android app. Advanced Android with Kotlin combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -3935,7 +3937,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Developing Android Apps with Kotlin.",
-      "summary": "Developing Android Apps with Kotlin provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Build an Android screen in Kotlin and check how it displays loading and empty states. Developing Android Apps with Kotlin combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -3944,7 +3946,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Kotlin Bootcamp for Programmers.",
-      "summary": "Kotlin Bootcamp for Programmers provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Rewrite a familiar function using Kotlin nullable types and safe calls. Kotlin Bootcamp for Programmers combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -3953,7 +3955,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice AWS Machine Learning Foundations Course.",
-      "summary": "AWS Machine Learning Foundations Course provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Identify which steps of a sample machine learning workflow need storage, compute and deployment. AWS Machine Learning Foundations Course combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -3962,7 +3964,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Intro to Machine Learning Udacity.",
-      "summary": "Intro to Machine Learning Udacity provides short exercises or coding questions. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Compare a classifier’s training accuracy with its performance on held-out samples. Intro to Machine Learning Udacity provides short exercises or coding questions.",
       "price": "free"
     },
     {
@@ -3971,7 +3973,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Intro to Machine Learning using Microsoft Azure.",
-      "summary": "Intro to Machine Learning using Microsoft Azure provides short exercises or coding questions. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Trace a training run in Azure from its input data to the recorded model metrics. Intro to Machine Learning using Microsoft Azure provides short exercises or coding questions.",
       "price": "free"
     },
     {
@@ -3980,7 +3982,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Intro to Self-Driving Cars Nanodegree.",
-      "summary": "Intro to Self-Driving Cars Nanodegree provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Use a simulated road scene to relate sensor observations to an estimated vehicle position. Intro to Self-Driving Cars Nanodegree combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -3989,7 +3991,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Introduction to Machine Learning.",
-      "summary": "Introduction to Machine Learning provides short exercises or coding questions. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Distinguish a regression target from a classification label using the same dataset. Introduction to Machine Learning provides short exercises or coding questions.",
       "price": "free"
     },
     {
@@ -4007,7 +4009,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice MATLAB Onramp.",
-      "summary": "MATLAB Onramp provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Import a small MATLAB array, select a range of values and plot it against time. MATLAB Onramp combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -4016,7 +4018,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Circuit Simulation Onramp.",
-      "summary": "Circuit Simulation Onramp provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Vary one circuit component in a simulation and compare the voltage traces. Circuit Simulation Onramp combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -4025,7 +4027,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Simulink Fundamentals.",
-      "summary": "Simulink Fundamentals provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Map a block diagram to its input and output signals and choose a simulation interval. Simulink Fundamentals combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -4034,7 +4036,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Simulink Onramp.",
-      "summary": "Simulink Onramp provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Connect a source to a scope and inspect the first signal produced by the Simulink model. Simulink Onramp combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -4043,7 +4045,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice An Introduction to Developing With NVIDIA Omniverse.",
-      "summary": "An Introduction to Developing With NVIDIA Omniverse provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Find which Omniverse components handle scene data, application behavior and rendering. An Introduction to Developing With NVIDIA Omniverse combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -4052,7 +4054,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Assembling Your First Digital Twin With Omniverse and OpenUSD.",
-      "summary": "Assembling Your First Digital Twin With Omniverse and OpenUSD provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Combine two OpenUSD assets and check the scale and coordinate system of the resulting scene. Assembling Your First Digital Twin With Omniverse and OpenUSD combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -4061,7 +4063,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Computer Graphics.",
-      "summary": "Computer Graphics provides short exercises or coding questions. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Follow a point from model coordinates to its projected position on a screen. Computer Graphics provides short exercises or coding questions.",
       "price": "freemium"
     },
     {
@@ -4070,7 +4072,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Creating an Omniverse Extension With Python.",
-      "summary": "Creating an Omniverse Extension With Python provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Add a Python action to Omniverse and verify that disabling the extension removes its interface. Creating an Omniverse Extension With Python combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -4079,7 +4081,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Develop, Customize, and Publish in Omniverse With Extensions.",
-      "summary": "Develop, Customize, and Publish in Omniverse With Extensions provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Define extension dependencies and check a clean installation of a packaged Omniverse extension. Develop, Customize, and Publish in Omniverse With Extensions combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -4088,7 +4090,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Extend Omniverse Kit Applications for Building Digital Twins.",
-      "summary": "Extend Omniverse Kit Applications for Building Digital Twins provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Choose a digital twin property and connect it to an editable Omniverse Kit control. Extend Omniverse Kit Applications for Building Digital Twins combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -4097,7 +4099,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Fundamentals of Working With OpenUSD.",
-      "summary": "Fundamentals of Working With OpenUSD provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Compare two OpenUSD layers that set different values for the same property. Fundamentals of Working With OpenUSD combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -4106,7 +4108,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Getting Started with AI on Jetson Nano.",
-      "summary": "Getting Started with AI on Jetson Nano provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Measure inference time for a sample input on Jetson Nano and record the model configuration. Getting Started with AI on Jetson Nano combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -4115,7 +4117,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Introduction to NVIDIA NIM™ Microservices.",
-      "summary": "Introduction to NVIDIA NIM™ Microservices provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Compare the input and response formats of a model served through a NIM endpoint. Introduction to NVIDIA NIM™ Microservices combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -4124,7 +4126,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Objective-C for Swift Developers.",
-      "summary": "Objective-C for Swift Developers provides short exercises or coding questions. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Translate a Swift method call into Objective-C and compare parameter labels and nullability. Objective-C for Swift Developers provides short exercises or coding questions.",
       "price": "free"
     },
     {
@@ -4133,7 +4135,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Introduction to Python Programming.",
-      "summary": "Introduction to Python Programming provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Write a Python function that summarizes a collection and returns a sensible empty result. Introduction to Python Programming combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -4151,7 +4153,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice An Introduction to AI-Based Robot Development With Isaac ROS.",
-      "summary": "An Introduction to AI-Based Robot Development With Isaac ROS provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Sketch the ROS nodes that pass a simulated camera frame to a perception component. An Introduction to AI-Based Robot Development With Isaac ROS combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -4160,7 +4162,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice An Introduction to Robot Learning and Isaac Lab.",
-      "summary": "An Introduction to Robot Learning and Isaac Lab provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Identify the observation, action and reward in a simple simulated robot task. An Introduction to Robot Learning and Isaac Lab combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -4169,7 +4171,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Develop, Simulate, and Deploy Robot Intelligence With Scaled Foundations.",
-      "summary": "Develop, Simulate, and Deploy Robot Intelligence With Scaled Foundations provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Compare the behavior of two control policies in the same simulated scene. Develop, Simulate, and Deploy Robot Intelligence With Scaled Foundations combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -4178,7 +4180,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Developing Robots With Software-in-the-Loop (SIL) In Isaac Sim.",
-      "summary": "Developing Robots With Software-in-the-Loop (SIL) In Isaac Sim provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Run the same simulated task twice and distinguish controller timing from simulator timing. Developing Robots With Software-in-the-Loop (SIL) In Isaac Sim combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -4187,7 +4189,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Generating High-Quality Motion Data for Robotics With MobilityGen.",
-      "summary": "Generating High-Quality Motion Data for Robotics With MobilityGen provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Check a simulated motion dataset for gaps in coverage across starting poses. Generating High-Quality Motion Data for Robotics With MobilityGen combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -4196,7 +4198,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Getting Started: Simulating Your First Robot in Isaac Sim.",
-      "summary": "Getting Started: Simulating Your First Robot in Isaac Sim provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Place a robot in a virtual scene and inspect its joint states after a small simulated movement. Getting Started: Simulating Your First Robot in Isaac Sim combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -4205,7 +4207,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Leveraging ROS 2 and Hardware-in-the-Loop (HIL) in Isaac Sim.",
-      "summary": "Leveraging ROS 2 and Hardware-in-the-Loop (HIL) in Isaac Sim provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Map the ROS 2 messages exchanged between a simulator and a test controller. Leveraging ROS 2 and Hardware-in-the-Loop (HIL) in Isaac Sim combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -4214,7 +4216,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Synthetic Data Generation for Perception Model Training in Isaac Sim.",
-      "summary": "Synthetic Data Generation for Perception Model Training in Isaac Sim provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Vary lighting in a virtual scene and compare the resulting images with their object labels. Synthetic Data Generation for Perception Model Training in Isaac Sim combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -4223,7 +4225,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Train Your First Robot in Isaac Lab.",
-      "summary": "Train Your First Robot in Isaac Lab provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Track how the reward changes across training iterations in a simulated robotics task. Train Your First Robot in Isaac Lab combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -4232,7 +4234,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Train Your Second Robot in Isaac Lab.",
-      "summary": "Train Your Second Robot in Isaac Lab provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Compare the second simulated training environment with the first and identify changed observations. Train Your Second Robot in Isaac Lab combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -4241,7 +4243,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Training Healthcare Robotics From Scratch Using Isaac for Healthcare.",
-      "summary": "Training Healthcare Robotics From Scratch Using Isaac for Healthcare provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Identify where simulation data and human evaluation enter a healthcare robotics training example. Training Healthcare Robotics From Scratch Using Isaac for Healthcare combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -4250,7 +4252,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Transferring Robot Learning Policies From Simulation to Reality.",
-      "summary": "Transferring Robot Learning Policies From Simulation to Reality provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "List differences between a simulated scene and its physical counterpart that could affect a policy. Transferring Robot Learning Policies From Simulation to Reality combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -4259,7 +4261,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Getting Started with Rust (LFEL1002).",
-      "summary": "Getting Started with Rust (LFEL1002) provides short exercises or coding questions. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Use the Rust compiler’s feedback to correct a small ownership error. Getting Started with Rust (LFEL1002) provides short exercises or coding questions.",
       "price": "free"
     },
     {
@@ -4268,7 +4270,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Learn Spark.",
-      "summary": "Learn Spark provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Compare a Spark transformation with an action and identify when computation begins. Learn Spark combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -4277,7 +4279,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Functional Programming in Scala Specialization.",
-      "summary": "Coursera – Functional Programming in Scala Specialization provides short exercises or coding questions. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Refactor a Scala collection operation into pure functions that compose without shared state. Coursera – Functional Programming in Scala Specialization provides short exercises or coding questions.",
       "price": "freemium"
     },
     {
@@ -4286,7 +4288,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Introduction to Information Security.",
-      "summary": "Introduction to Information Security provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Classify the information a small application stores and decide who should have access. Introduction to Information Security combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -4295,7 +4297,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Data Structures and Algorithms in Swift.",
-      "summary": "Data Structures and Algorithms in Swift provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Compare searching a Swift array with looking up the same key in a dictionary. Data Structures and Algorithms in Swift combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -4304,7 +4306,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Server-Side Swift.",
-      "summary": "Server-Side Swift provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Implement a Swift request handler and test a missing parameter with a local client. Server-Side Swift combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -4313,7 +4315,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Intro to Theoretical Computer Science.",
-      "summary": "Intro to Theoretical Computer Science provides short exercises or coding questions. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Describe a decision problem by its inputs and the conditions for accepting an instance. Intro to Theoretical Computer Science provides short exercises or coding questions.",
       "price": "free"
     },
     {
@@ -4335,7 +4337,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice Full Stack Foundations.",
-      "summary": "Full Stack Foundations provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Follow a form submission from a browser through a server route to a database record. Full Stack Foundations combines examples with guided reading.",
       "price": "free"
     },
     {
@@ -4344,7 +4346,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Study or practice WordPress Development.",
-      "summary": "WordPress Development provides a structured sequence of examples and readings. Work through the material in lesson order, run or adapt the examples, and use the supplied checks or related exercises to identify what to revisit.",
+      "summary": "Identify which WordPress changes belong in a theme and which should survive a theme switch. WordPress Development combines examples with guided reading.",
       "price": "free"
     },
     {

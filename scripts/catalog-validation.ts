@@ -184,11 +184,21 @@ export function validateSummaries(
 
 // Triage signals for editors. Legitimate claims and teaching prompts need context.
 export function editorialWarnings(
-  entries: Iterable<{ url: string; summary: string; description: string }>
+  entries: Iterable<{ name?: string; url: string; summary: string; description: string }>
 ) {
   const repeatedSentences = new Map<string, Set<string>>()
   const claims = new Set<string>()
-  for (const { url, summary, description } of entries) {
+  const templates = new Map<string, Set<string>>()
+  const repeatedTitles = new Set<string>()
+  for (const { name, url, summary, description } of entries) {
+    if (name?.trim()) {
+      const key = summary.toLowerCase().replaceAll(name.toLowerCase(), '…')
+      const pages = templates.get(key) ?? new Set<string>()
+      pages.add(url)
+      templates.set(key, pages)
+    }
+    const quoted = Array.from(summary.matchAll(/“([^”]+)”/gu), (match) => match[1])
+    if (new Set(quoted).size < quoted.length) repeatedTitles.add(url)
     const sentences = summary.trim().split(/(?<=[.!?])\s+/)
     for (const sentence of sentences) {
       const normalized = sentence.toLowerCase()
@@ -206,6 +216,8 @@ export function editorialWarnings(
       claims.add(url)
   }
   return {
+    templates: [...templates.values()].filter((urls) => urls.size > 1).map((urls) => [...urls]),
+    repeatedTitles: [...repeatedTitles],
     repeated: [...repeatedSentences]
       .filter(([, urls]) => urls.size >= 5)
       .map(([sentence, urls]) => ({ sentence, urls: [...urls] })),

@@ -2,6 +2,8 @@
 
 The Next.js app serves the resource archive, RSS reader and public APIs. It combines a compiled [editorial catalog](../data/README.md) with read-only access to the [worker](../worker/README.md) database.
 
+[Collection metadata](app/seo.ts) uses the editorial search title across numbered pages. The [archive](app/archive.tsx) renders study steps and price comparisons on the first page. Run `bun run check:seo` against a local preview with the offline fixture to check those links and titles.
+
 ## Run locally
 
 From the repository root, install dependencies and compile the catalog before starting Next.js.

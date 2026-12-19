@@ -1068,8 +1068,9 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Trace an Ethernet Link and MAC Learning.",
-      "summary": "The Lineman – Trace an Ethernet Link and MAC Learning provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
-      "price": "free"
+      "summary": "Follow two hosts through a single switch and trace how the switch learns which address belongs to each port.",
+      "price": "free",
+      "exercise": "Predict the first forwarding decision. Send a reply, then match both source MAC addresses to their ports in the forwarding table."
     },
     {
       "name": "The Lineman – Restore a Shutdown Access Interface",
@@ -1077,8 +1078,9 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Restore a Shutdown Access Interface.",
-      "summary": "The Lineman – Restore a Shutdown Access Interface provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
-      "price": "free"
+      "summary": "Repair a workstation link by distinguishing a disabled switch port from a host with the wrong network settings.",
+      "price": "free",
+      "exercise": "Check the interface state before changing any addresses. Enable the port and verify both the link and a ping to the peer."
     },
     {
       "name": "The Lineman – Commission a Workstation Access Link",
@@ -1086,8 +1088,9 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Commission a Workstation Access Link.",
-      "summary": "The Lineman – Commission a Workstation Access Link provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
-      "price": "free"
+      "summary": "Bring a new workstation onto an access switch and work out which checks belong on the host and which belong on the switch.",
+      "price": "free",
+      "exercise": "Write down the assigned port and VLAN. Confirm the host address appears on that port and test a second machine in the same VLAN."
     },
     {
       "name": "The Lineman – VLAN Guided Lab",
@@ -1095,8 +1098,9 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. VLAN Guided Lab.",
-      "summary": "The Lineman – VLAN Guided Lab provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
-      "price": "free"
+      "summary": "Use VLANs to divide a physical switch into separate groups of hosts and reason about the reach of a broadcast.",
+      "price": "free",
+      "exercise": "Sketch two groups of ports. Predict which hosts will see an address request from the first group, then compare your sketch with the port assignments."
     },
     {
       "name": "The Lineman – Repair a Workstation in the Wrong VLAN",
@@ -1104,8 +1108,9 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Repair a Workstation in the Wrong VLAN.",
-      "summary": "The Lineman – Repair a Workstation in the Wrong VLAN provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
-      "price": "free"
+      "summary": "A working Ethernet link can still put a workstation in the wrong broadcast domain. Check the assigned segment against the intended department.",
+      "price": "free",
+      "exercise": "Compare the affected port with a working neighbor in the same department. Correct the membership and test both a local peer and the gateway."
     },
     {
       "name": "The Lineman – Provision Departmental Access Ports",
@@ -1113,8 +1118,9 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Provision Departmental Access Ports.",
-      "summary": "The Lineman – Provision Departmental Access Ports provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
-      "price": "free"
+      "summary": "Translate a department plan into access port assignments while keeping an inventory of which devices belong together.",
+      "price": "free",
+      "exercise": "Build a port-to-department table and check it against the VLAN listing. Test one host pair in each department."
     },
     {
       "name": "The Lineman – Add a Third Department without Breaking Existing VLANs",
@@ -1122,8 +1128,9 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Add a Third Department without Breaking Existing VLANs.",
-      "summary": "The Lineman – Add a Third Department without Breaking Existing VLANs provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
-      "price": "free"
+      "summary": "Expand an existing switched network to serve another department while preserving connectivity for the first two groups.",
+      "price": "free",
+      "exercise": "Save one successful test per existing VLAN. Add the new department, repeat the tests, and verify a pair of its own hosts can communicate."
     },
     {
       "name": "The Lineman – Build and Inspect an 802.1Q Trunk",
@@ -1131,8 +1138,9 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Build and Inspect an 802.1Q Trunk.",
-      "summary": "The Lineman – Build and Inspect an 802.1Q Trunk provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
-      "price": "free"
+      "summary": "Carry several broadcast domains across a shared Ethernet link and examine how a VLAN tag identifies each one.",
+      "price": "free",
+      "exercise": "Trace a frame from an access port through the trunk to the far switch. Mark where the tag appears and where the receiving host sees an untagged frame."
     },
     {
       "name": "The Lineman – Restore a VLAN Missing from a Trunk",
@@ -1140,8 +1148,9 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Restore a VLAN Missing from a Trunk.",
-      "summary": "The Lineman – Restore a VLAN Missing from a Trunk provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
-      "price": "free"
+      "summary": "Investigate why traffic in one VLAN stops between switches even though another VLAN crosses the same trunk successfully.",
+      "price": "free",
+      "exercise": "Compare the allowed and active VLAN sets at both ends. Restore the missing segment and repeat the working VLAN’s test as a control."
     },
     {
       "name": "The Lineman – Diagnose a Native VLAN Mismatch",
@@ -1149,8 +1158,9 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Diagnose a Native VLAN Mismatch.",
-      "summary": "The Lineman – Diagnose a Native VLAN Mismatch provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
-      "price": "free"
+      "summary": "Determine how two switches can assign different meanings to an untagged frame when their native VLANs disagree.",
+      "price": "free",
+      "exercise": "Record the native VLAN on each side. Predict the receiving VLAN for an untagged frame, align both settings, then check the result."
     },
     {
       "name": "The Lineman – Carry Selected VLANs through Three Switches",
@@ -1158,8 +1168,9 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Carry Selected VLANs through Three Switches.",
-      "summary": "The Lineman – Carry Selected VLANs through Three Switches provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
-      "price": "free"
+      "summary": "Plan which VLANs must traverse each of two trunks in a three-switch path and which should stay local to one switch.",
+      "price": "free",
+      "exercise": "Make a two-column list of required VLANs. Test one end-to-end pair and verify that a local-only VLAN is absent from the unnecessary trunk."
     },
     {
       "name": "The Lineman – Read Root, Designated and Alternate STP Ports",
@@ -1167,8 +1178,9 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Read Root, Designated and Alternate STP Ports.",
-      "summary": "The Lineman – Read Root, Designated and Alternate STP Ports provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
-      "price": "free"
+      "summary": "Interpret spanning tree output on a redundant topology and explain why one link can remain connected without forwarding frames.",
+      "price": "free",
+      "exercise": "Mark the root bridge, then label each segment’s designated port. Predict which alternate port could take over after a failure."
     },
     {
       "name": "The Lineman – Choose Primary and Secondary STP Roots",
@@ -1176,8 +1188,9 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Choose Primary and Secondary STP Roots.",
-      "summary": "The Lineman – Choose Primary and Secondary STP Roots provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
-      "price": "free"
+      "summary": "Control which switches anchor the spanning tree by choosing priorities for a preferred root and a backup switch.",
+      "price": "free",
+      "exercise": "Compare bridge IDs before and after the change. Remove the preferred root in the lab and check which switch wins the next election."
     },
     {
       "name": "The Lineman – Repair an Unintended STP Root Election",
@@ -1185,8 +1198,9 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Repair an Unintended STP Root Election.",
-      "summary": "The Lineman – Repair an Unintended STP Root Election provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
-      "price": "free"
+      "summary": "Trace an unexpected root election back to bridge priority and the identifier used to break a tie between switches.",
+      "price": "free",
+      "exercise": "Rank the candidate bridge IDs and compare the lowest with the observed root. Change the intended root’s priority and inspect the new tree."
     },
     {
       "name": "The Lineman – Design a Redundant Rapid-PVST Campus",
@@ -1194,8 +1208,9 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Design a Redundant Rapid-PVST Campus.",
-      "summary": "The Lineman – Design a Redundant Rapid-PVST Campus provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
-      "price": "free"
+      "summary": "Design redundant campus paths with Rapid PVST, where each VLAN can choose a different root and forwarding path.",
+      "price": "free",
+      "exercise": "Draw the active links for two VLANs separately. Disable a shared uplink in the simulation and verify both paths still reach their gateways."
     },
     {
       "name": "The Lineman – Bundle Two Uplinks with LACP",
@@ -1203,8 +1218,9 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Bundle Two Uplinks with LACP.",
-      "summary": "The Lineman – Bundle Two Uplinks with LACP provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
-      "price": "free"
+      "summary": "Combine two physical uplinks into a logical interface and distinguish a negotiated LACP member from a standalone link.",
+      "price": "free",
+      "exercise": "Check the partner and member states. Disconnect one member and verify traffic still crosses the remaining member."
     },
     {
       "name": "The Lineman – Repair a Passive-Passive LACP Bundle",
@@ -1212,8 +1228,9 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Repair a Passive-Passive LACP Bundle.",
-      "summary": "The Lineman – Repair a Passive-Passive LACP Bundle provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
-      "price": "free"
+      "summary": "Diagnose an aggregation group whose two ends both wait for the other side to initiate LACP negotiation.",
+      "price": "free",
+      "exercise": "Compare both negotiation modes. Change one end to active and check that the intended ports join the same logical channel."
     },
     {
       "name": "The Lineman – Extend a Trunk Port-Channel for Staff",
@@ -1221,8 +1238,9 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Extend a Trunk Port-Channel for Staff.",
-      "summary": "The Lineman – Extend a Trunk Port-Channel for Staff provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
-      "price": "free"
+      "summary": "Extend a trunk carried by a port channel so that staff traffic reaches the remote switch without disturbing other VLANs.",
+      "price": "free",
+      "exercise": "Inspect the VLAN list on the logical interface. Test staff connectivity and confirm the existing member ports remain bundled."
     },
     {
       "name": "The Lineman – Address Hosts inside a /26 Subnet",
@@ -1230,8 +1248,9 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Address Hosts inside a /26 Subnet.",
-      "summary": "The Lineman – Address Hosts inside a /26 Subnet provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
-      "price": "free"
+      "summary": "Work out the network boundary and usable host range of a /26 before assigning addresses to devices on one LAN.",
+      "price": "free",
+      "exercise": "Divide a /24 into four equal blocks. Pick the second block and identify its network, first host, last host and broadcast address."
     },
     {
       "name": "The Lineman – Repair a Host Address and Subnet Mask",
@@ -1239,8 +1258,9 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Repair a Host Address and Subnet Mask.",
-      "summary": "The Lineman – Repair a Host Address and Subnet Mask provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
-      "price": "free"
+      "summary": "Diagnose a host that makes the wrong local routing decision because its address or network mask differs from the LAN plan.",
+      "price": "free",
+      "exercise": "Compute the network on the host and on its gateway. Correct the mismatch and check which destinations now use the gateway."
     },
     {
       "name": "The Lineman – Apply a VLSM Plan to Two Routed LANs",
@@ -1248,8 +1268,9 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Apply a VLSM Plan to Two Routed LANs.",
-      "summary": "The Lineman – Apply a VLSM Plan to Two Routed LANs provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
-      "price": "free"
+      "summary": "Allocate unequal address ranges to two routed LANs and reserve enough usable host addresses in each subnet.",
+      "price": "free",
+      "exercise": "Place the larger subnet first. Calculate both broadcast addresses and confirm the two gateway addresses lie in separate, non-overlapping ranges."
     },
     {
       "name": "The Lineman – Repair an Incorrect Default Gateway",
@@ -1257,8 +1278,9 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Repair an Incorrect Default Gateway.",
-      "summary": "The Lineman – Repair an Incorrect Default Gateway provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
-      "price": "free"
+      "summary": "Investigate a workstation that can reach a local neighbor but cannot send traffic to a host on a different network.",
+      "price": "free",
+      "exercise": "Identify the local router interface. Compare its address with the default gateway, correct the host setting and test the remote address again."
     },
     {
       "name": "The Lineman – Configure Your First IPv4 Static Routes",
@@ -1266,8 +1288,9 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Configure Your First IPv4 Static Routes.",
-      "summary": "The Lineman – Configure Your First IPv4 Static Routes provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
-      "price": "free"
+      "summary": "Connect two IPv4 networks by adding explicit routes and checking how the router chooses a next hop for each destination.",
+      "price": "free",
+      "exercise": "Write down the forward and reverse prefixes. For one host pair, check each router’s next hop before attempting an end-to-end ping."
     },
     {
       "name": "The Lineman – Static Routing Requirements Lab",
@@ -1275,8 +1298,9 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Static Routing Requirements Lab.",
-      "summary": "The Lineman – Static Routing Requirements Lab provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
-      "price": "free"
+      "summary": "Translate a set of reachability requirements into static routes and decide which networks the routers already know directly.",
+      "price": "free",
+      "exercise": "List the missing destinations on each router. After adding routes, test one permitted path in each direction and trace the first failed hop."
     },
     {
       "name": "The Lineman – Troubleshoot a Static Route Next Hop",
@@ -1284,8 +1308,9 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Troubleshoot a Static Route Next Hop.",
-      "summary": "The Lineman – Troubleshoot a Static Route Next Hop provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
-      "price": "free"
+      "summary": "Trace a failed static route to an incorrect next hop by separating reachability of the adjacent router from that of the final host.",
+      "price": "free",
+      "exercise": "Check the local transit subnet first. Compare the configured next hop with the peer’s interface address and retest the distant subnet."
     },
     {
       "name": "The Lineman – Troubleshoot a Missing Return Route",
@@ -1293,7 +1318,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Troubleshoot a Missing Return Route.",
-      "summary": "The Lineman – Troubleshoot a Missing Return Route provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Follow a request and its reply separately to locate the router missing a return path. The Lineman – Troubleshoot a Missing Return Route provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1302,7 +1327,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Use a Default Route at a Stub Branch.",
-      "summary": "The Lineman – Use a Default Route at a Stub Branch provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Compare a branch’s default route with specific routes for directly connected destinations. The Lineman – Use a Default Route at a Stub Branch provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1311,7 +1336,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Configure and Test Floating Static Backup.",
-      "summary": "The Lineman – Configure and Test Floating Static Backup provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Disable a primary path in the simulator and verify when the backup route becomes active. The Lineman – Configure and Test Floating Static Backup provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1320,7 +1345,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Repair a Floating Static Route Preference.",
-      "summary": "The Lineman – Repair a Floating Static Route Preference provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Compare the administrative distances of competing routes and restore the intended preference. The Lineman – Repair a Floating Static Route Preference provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1329,7 +1354,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Build Your First OSPF Neighbor Relationship.",
-      "summary": "The Lineman – Build Your First OSPF Neighbor Relationship provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Check the link and area settings needed for two OSPF routers to become neighbors. The Lineman – Build Your First OSPF Neighbor Relationship provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1338,7 +1363,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Advertise LANs over an Existing OSPF Link.",
-      "summary": "The Lineman – Advertise LANs over an Existing OSPF Link provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Confirm that an existing adjacency carries a newly advertised LAN prefix. The Lineman – Advertise LANs over an Existing OSPF Link provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1347,7 +1372,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. OSPF Troubleshooting Lab.",
-      "summary": "The Lineman – OSPF Troubleshooting Lab provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Use the neighbor table to distinguish an adjacency problem from a missing route. The Lineman – OSPF Troubleshooting Lab provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1356,7 +1381,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Route through a Three-Router OSPF Core.",
-      "summary": "The Lineman – Route through a Three-Router OSPF Core provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Trace a destination prefix across all three routers and record the selected next hop. The Lineman – Route through a Three-Router OSPF Core provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1365,7 +1390,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Repair an OSPF Area Mismatch.",
-      "summary": "The Lineman – Repair an OSPF Area Mismatch provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Compare the area identifiers on a shared link and verify neighbor state after correction. The Lineman – Repair an OSPF Area Mismatch provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1374,7 +1399,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Find a Missing OSPF LAN Advertisement.",
-      "summary": "The Lineman – Find a Missing OSPF LAN Advertisement provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Locate the router that should originate a missing LAN and inspect the advertised prefix. The Lineman – Find a Missing OSPF LAN Advertisement provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1383,7 +1408,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Design and Test a Resilient OSPF Triangle.",
-      "summary": "The Lineman – Design and Test a Resilient OSPF Triangle provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Compare paths around the triangle before and after a simulated link failure. The Lineman – Design and Test a Resilient OSPF Triangle provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1392,7 +1417,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Configure and Verify IPv6 Router Interfaces.",
-      "summary": "The Lineman – Configure and Verify IPv6 Router Interfaces provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Distinguish link-local and global IPv6 addresses on each router interface. The Lineman – Configure and Verify IPv6 Router Interfaces provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1401,7 +1426,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Build IPv6 Static Routing between Two Sites.",
-      "summary": "The Lineman – Build IPv6 Static Routing between Two Sites provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Match each remote IPv6 prefix to a next hop and verify the reverse route. The Lineman – Build IPv6 Static Routing between Two Sites provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1410,7 +1435,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Repair an IPv6 LAN Prefix Mismatch.",
-      "summary": "The Lineman – Repair an IPv6 LAN Prefix Mismatch provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Compare the prefix lengths used by a workstation and its IPv6 gateway. The Lineman – Repair an IPv6 LAN Prefix Mismatch provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1419,7 +1444,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Deliver Dual-Stack Connectivity between Sites.",
-      "summary": "The Lineman – Deliver Dual-Stack Connectivity between Sites provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Test the same two endpoints separately over IPv4 and IPv6 to isolate a protocol-specific fault. The Lineman – Deliver Dual-Stack Connectivity between Sites provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1428,7 +1453,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Allocate Client Addresses from a Router DHCP Pool.",
-      "summary": "The Lineman – Allocate Client Addresses from a Router DHCP Pool provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Reserve infrastructure addresses before calculating how many clients a DHCP pool can serve. The Lineman – Allocate Client Addresses from a Router DHCP Pool provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1437,7 +1462,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Repair an Incorrect DHCP Gateway Option.",
-      "summary": "The Lineman – Repair an Incorrect DHCP Gateway Option provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Inspect a renewed lease and confirm that its gateway belongs to the client’s subnet. The Lineman – Repair an Incorrect DHCP Gateway Option provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1446,7 +1471,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Serve a Remote LAN through DHCP Relay.",
-      "summary": "The Lineman – Serve a Remote LAN through DHCP Relay provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Trace a client request from the broadcast domain through the relay to the DHCP server. The Lineman – Serve a Remote LAN through DHCP Relay provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1455,7 +1480,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Restore a Missing DHCP Relay.",
-      "summary": "The Lineman – Restore a Missing DHCP Relay provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Compare two LANs that share a DHCP server when only one receives valid leases. The Lineman – Restore a Missing DHCP Relay provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1464,7 +1489,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Apply and Verify a Standard IPv4 ACL.",
-      "summary": "The Lineman – Apply and Verify a Standard IPv4 ACL provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Use sample source addresses to predict which traffic a standard IPv4 rule should allow. The Lineman – Apply and Verify a Standard IPv4 ACL provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1473,7 +1498,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Implement a Source-and-Destination Access Policy.",
-      "summary": "The Lineman – Implement a Source-and-Destination Access Policy provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Translate an access requirement into permitted source and destination pairs for a lab network. The Lineman – Implement a Source-and-Destination Access Policy provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1482,7 +1507,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Repair ACL Rule Ordering.",
-      "summary": "The Lineman – Repair ACL Rule Ordering provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Compare expected decisions with the first matching rule for each sample packet. The Lineman – Repair ACL Rule Ordering provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1491,7 +1516,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Repair ACL Placement and Direction.",
-      "summary": "The Lineman – Repair ACL Placement and Direction provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Trace a permitted flow across interfaces to identify where the access policy belongs. The Lineman – Repair ACL Placement and Direction provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1500,7 +1525,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Translate an Inside Host with Static NAT.",
-      "summary": "The Lineman – Translate an Inside Host with Static NAT provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Draw the one-to-one correspondence between a local host address and its external representation. The Lineman – Translate an Inside Host with Static NAT provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1509,7 +1534,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Share an Outside Address with PAT.",
-      "summary": "The Lineman – Share an Outside Address with PAT provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Follow two simulated client connections that share an address but use distinct port mappings. The Lineman – Share an Outside Address with PAT provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1518,7 +1543,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Repair Reversed NAT Interface Roles.",
-      "summary": "The Lineman – Repair Reversed NAT Interface Roles provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Identify the internal and external segments on a diagram and reconcile them with interface roles. The Lineman – Repair Reversed NAT Interface Roles provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1527,7 +1552,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Configure a Switch Management Address and Local Account.",
-      "summary": "The Lineman – Configure a Switch Management Address and Local Account provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Separate the switch management address from the hosts it serves and verify local administration. The Lineman – Configure a Switch Management Address and Local Account provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1536,7 +1561,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Configure and Verify Authenticated SSH Access.",
-      "summary": "The Lineman – Configure and Verify Authenticated SSH Access provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Check an authorized test connection and document how the device identifies the administrator. The Lineman – Configure and Verify Authenticated SSH Access provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1545,7 +1570,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Protect a Host Access Port with a Secure MAC.",
-      "summary": "The Lineman – Protect a Host Access Port with a Secure MAC provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Document which workstation belongs on an access port and confirm the intended device is recognized. The Lineman – Protect a Host Access Port with a Secure MAC provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1554,7 +1579,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Recover from a Port-Security Violation.",
-      "summary": "The Lineman – Recover from a Port-Security Violation provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Identify the recorded policy violation and verify normal service for the approved device after recovery. The Lineman – Recover from a Port-Security Violation provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1563,7 +1588,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Separate Host, Switching and Routing Faults.",
-      "summary": "The Lineman – Separate Host, Switching and Routing Faults provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Test a local interface, a same-segment peer and a remote host to narrow the fault domain. The Lineman – Separate Host, Switching and Routing Faults provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1572,7 +1597,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Restore a Branch after a Failed Change.",
-      "summary": "The Lineman – Restore a Branch after a Failed Change provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Compare a branch diagram with its last working state and verify the recovered services. The Lineman – Restore a Branch after a Failed Change provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1581,7 +1606,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Connect Departmental VLANs through Routed Gateways.",
-      "summary": "The Lineman – Connect Departmental VLANs through Routed Gateways provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Map each department to a VLAN and gateway before checking permitted interdepartmental traffic. The Lineman – Connect Departmental VLANs through Routed Gateways provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1590,7 +1615,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Migrate a Routed Site from Static Routes to OSPF.",
-      "summary": "The Lineman – Migrate a Routed Site from Static Routes to OSPF provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Compare the routes learned by OSPF with the static entries they will replace. The Lineman – Migrate a Routed Site from Static Routes to OSPF provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1599,7 +1624,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Small Office Deployment.",
-      "summary": "The Lineman – Small Office Deployment provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Plan workstation addresses, shared services and a gateway for a small office. The Lineman – Small Office Deployment provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1608,7 +1633,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Branch Office Deployment.",
-      "summary": "The Lineman – Branch Office Deployment provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Trace how branch clients reach both local resources and services at the main site. The Lineman – Branch Office Deployment provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1617,7 +1642,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Multi-Switch Campus Scenario.",
-      "summary": "The Lineman – Multi-Switch Campus Scenario provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Mark access ports, trunks and redundant uplinks on a campus switching diagram. The Lineman – Multi-Switch Campus Scenario provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1626,7 +1651,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Broken Network Troubleshooting Capstone.",
-      "summary": "The Lineman – Broken Network Troubleshooting Capstone provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Build a timeline of symptoms and confirm each repair with a separate connectivity test. The Lineman – Broken Network Troubleshooting Capstone provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1635,7 +1660,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. TheLineman CCNA Capstone.",
-      "summary": "The Lineman – TheLineman CCNA Capstone provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Combine addressing, switching and routing checks in a final CCNA acceptance checklist. The Lineman – TheLineman CCNA Capstone provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1653,7 +1678,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. INTER-VLAN ROUTING LAB ROUTER ON A STICK.",
-      "summary": "The Lineman – Inter-vlan routing lab router on a stick provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Match each tagged VLAN on the trunk to the corresponding router subinterface. The Lineman – Inter-vlan routing lab router on a stick provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1662,7 +1687,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. STP Root Bridge Election — Interactive Lab.",
-      "summary": "The Lineman – STP Root Bridge Election — Interactive Lab provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Predict the root bridge from the displayed identifiers before starting the election animation. The Lineman – STP Root Bridge Election — Interactive Lab provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1671,7 +1696,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. SPANNING TREE LAB ROOT BRIDGE ELECTION.",
-      "summary": "The Lineman – SPANNING TREE LAB ROOT BRIDGE ELECTION provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Compare the effect of changing bridge priority with the effect of a tie between switches. The Lineman – SPANNING TREE LAB ROOT BRIDGE ELECTION provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1680,7 +1705,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. RAPID SPANNING TREE LAB SUB-SECOND CONVERGENCE.",
-      "summary": "The Lineman – RAPID SPANNING TREE LAB SUB-SECOND CONVERGENCE provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Measure the interruption between a simulated link failure and the first successful reply. The Lineman – RAPID SPANNING TREE LAB SUB-SECOND CONVERGENCE provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1707,7 +1732,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. ETHERCHANNEL — THREE MODES ONE TOPOLOGY, ONE END-TO-END PING.",
-      "summary": "The Lineman – ETHERCHANNEL — THREE MODES ONE TOPOLOGY, ONE END-TO-END PING provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Compare the three aggregation modes and test end-to-end connectivity after each change. The Lineman – ETHERCHANNEL — THREE MODES ONE TOPOLOGY, ONE END-TO-END PING provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1716,7 +1741,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. OSPF MULTI-AREA — FOUR AREAS TWO BACKBONE ROUTERS, THREE ABRs.",
-      "summary": "The Lineman – OSPF MULTI-AREA — FOUR AREAS TWO BACKBONE ROUTERS, THREE ABRs provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Label the backbone and identify the border router through which each area is reachable. The Lineman – OSPF MULTI-AREA — FOUR AREAS TWO BACKBONE ROUTERS, THREE ABRs provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1725,7 +1750,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. CDP & LLDP NEIGHBOR DISCOVERY FOUR DEVICES, TWO PROTOCOLS, ONE TABLE.",
-      "summary": "The Lineman – CDP & LLDP NEIGHBOR DISCOVERY FOUR DEVICES, TWO PROTOCOLS, ONE TABLE provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Reconcile neighbor names and ports from both discovery protocols into a single topology table. The Lineman – CDP & LLDP NEIGHBOR DISCOVERY FOUR DEVICES, TWO PROTOCOLS, ONE TABLE provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1797,7 +1822,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. TCP Handshake Build each segment: flags, seq, ack.",
-      "summary": "NetEra – TCP Handshake Build each segment: flags, seq, ack provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Annotate a sample connection handshake with the sequence and acknowledgment values at each step. NetEra – TCP Handshake Build each segment: flags, seq, ack provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1806,7 +1831,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. RJ-45 Wiring Order the strands, T568A or B.",
-      "summary": "NetEra – RJ-45 Wiring Order the strands, T568A or B provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Compare T568A and T568B pin order and identify which color pairs exchange positions. NetEra – RJ-45 Wiring Order the strands, T568A or B provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1815,7 +1840,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Subnet Designer Size a block per department.",
-      "summary": "NetEra – Subnet Designer Size a block per department provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Allocate the largest department first and reserve space for growth in the smaller subnets. NetEra – Subnet Designer Size a block per department provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1824,7 +1849,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Firewall Simulator First match wins: reorder it.",
-      "summary": "NetEra – Firewall Simulator First match wins: reorder it provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Check the first matching rule against a set of expected firewall decisions. NetEra – Firewall Simulator First match wins: reorder it provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1833,7 +1858,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Topology Builder Wire it up, get it checked.",
-      "summary": "NetEra – Topology Builder Wire it up, get it checked provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Build a minimal connected topology and predict which endpoint pairs should communicate. NetEra – Topology Builder Wire it up, get it checked provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1842,7 +1867,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. VLAN Playground Who can talk to whom, and why.",
-      "summary": "NetEra – VLAN Playground Who can talk to whom, and why provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Separate the hosts by VLAN and distinguish local communication from traffic requiring a router. NetEra – VLAN Playground Who can talk to whom, and why provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1851,7 +1876,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. NetStuts Interactive Networking Labs.",
-      "summary": "NetStuts Interactive Networking Labs provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Choose one lab, sketch its links and mark the first point where your prediction differs. NetStuts Interactive Networking Labs provides practice in network simulation or configuration.",
       "price": "free"
     },
     {
@@ -1869,7 +1894,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Configure VPC Routes and Addresses.",
-      "summary": "Google Skills – Configure VPC Routes and Addresses provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Check a VPC destination against the address ranges and priorities of matching routes. Google Skills – Configure VPC Routes and Addresses provides practice in network simulation or configuration.",
       "price": "freemium"
     },
     {
@@ -1878,7 +1903,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Networking in Google Cloud: Routing and Addressing.",
-      "summary": "Google Skills – Networking in Google Cloud: Routing and Addressing provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Compare the subnet plan with the addresses reserved by Google Cloud. Google Skills – Networking in Google Cloud: Routing and Addressing provides practice in network simulation or configuration.",
       "price": "freemium"
     },
     {
@@ -1887,7 +1912,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Simplify Your Architecture with Network Connectivity Center.",
-      "summary": "Google Skills – Simplify Your Architecture with Network Connectivity Center provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Identify which peer connections a central hub can replace in the proposed network. Google Skills – Simplify Your Architecture with Network Connectivity Center provides practice in network simulation or configuration.",
       "price": "freemium"
     },
     {
@@ -1896,7 +1921,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Connecting Cloud Networks with NCC.",
-      "summary": "Google Skills – Connecting Cloud Networks with NCC provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Trace traffic between two Network Connectivity Center spokes and record their dependencies. Google Skills – Connecting Cloud Networks with NCC provides practice in network simulation or configuration.",
       "price": "freemium"
     },
     {
@@ -1905,7 +1930,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Network Topologies.",
-      "summary": "Google Skills – Network Topologies provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Compare a hub-and-spoke layout with a mesh for the same set of cloud networks. Google Skills – Network Topologies provides practice in network simulation or configuration.",
       "price": "freemium"
     },
     {
@@ -1914,7 +1939,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Networking in Google Cloud: Hybrid and Multicloud.",
-      "summary": "Google Skills – Networking in Google Cloud: Hybrid and Multicloud provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Map the routes exchanged between an on-premises site and two cloud environments. Google Skills – Networking in Google Cloud: Hybrid and Multicloud provides practice in network simulation or configuration.",
       "price": "freemium"
     },
     {
@@ -1923,7 +1948,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Implementing Cloud Load Balancing for Compute Engine.",
-      "summary": "Google Skills – Implementing Cloud Load Balancing for Compute Engine provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Explain how the load balancer selects a healthy Compute Engine backend. Google Skills – Implementing Cloud Load Balancing for Compute Engine provides practice in network simulation or configuration.",
       "price": "freemium"
     },
     {
@@ -1932,7 +1957,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Design and Implement Network Security in Google Cloud.",
-      "summary": "Google Skills – Design and Implement Network Security in Google Cloud provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Associate each trusted workload with the minimum network access needed for its role. Google Skills – Design and Implement Network Security in Google Cloud provides practice in network simulation or configuration.",
       "price": "freemium"
     },
     {
@@ -1941,7 +1966,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Architect Private Connection Options.",
-      "summary": "Google Skills – Architect Private Connection Options provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Compare private service access options by network ownership and address allocation. Google Skills – Architect Private Connection Options provides practice in network simulation or configuration.",
       "price": "freemium"
     },
     {
@@ -1950,7 +1975,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. [DEPRECATED] Designing Network Security in Google Cloud.",
-      "summary": "Google Skills – [DEPRECATED] Designing Network Security in Google Cloud provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Treat this retired lab as historical context and verify current settings in the maintained course. Google Skills – [DEPRECATED] Designing Network Security in Google Cloud provides practice in network simulation or configuration.",
       "price": "freemium"
     },
     {
@@ -1959,7 +1984,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Secure Networks for Databases.",
-      "summary": "Google Skills – Secure Networks for Databases provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Draw the private application path to a database and identify the allowed clients. Google Skills – Secure Networks for Databases provides practice in network simulation or configuration.",
       "price": "freemium"
     },
     {
@@ -1968,7 +1993,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Networking in Google Cloud: Fundamentals.",
-      "summary": "Google Skills – Networking in Google Cloud: Fundamentals provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Identify the regional and global parts of a first Google Cloud network. Google Skills – Networking in Google Cloud: Fundamentals provides practice in network simulation or configuration.",
       "price": "freemium"
     },
     {
@@ -1977,7 +2002,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for network simulation or configuration. Networking in Google Cloud: Network Security.",
-      "summary": "Google Skills – Networking in Google Cloud: Network Security provides practice in network simulation or configuration. Follow the topology and configuration requirements, and check whether traffic or routing behaves as expected.",
+      "summary": "Review the network rules that separate public application traffic from administration. Google Skills – Networking in Google Cloud: Network Security provides practice in network simulation or configuration.",
       "price": "freemium"
     },
     {
@@ -1995,7 +2020,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on using simulated applications in a real network.",
-      "summary": "INET Simulation – Using Simulated Applications in a Real Network is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
+      "summary": "Mark the boundary between simulated endpoints and external interfaces in the experiment. INET Simulation – Using Simulated Applications in a Real Network is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2004,7 +2029,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on using mininet to set up the virtual network.",
-      "summary": "INET Simulation – Using Mininet to Set Up the Virtual Network is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
+      "summary": "Map Mininet hosts to their virtual interfaces before starting the simulated workload. INET Simulation – Using Mininet to Set Up the Virtual Network is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2013,7 +2038,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on using real applications in a simulated network.",
-      "summary": "INET Simulation – Using Real Applications in a Simulated Network is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
+      "summary": "Compare application timestamps with simulated network delays to interpret end-to-end latency. INET Simulation – Using Real Applications in a Simulated Network is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2022,7 +2047,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on asynchronous traffic shaping.",
-      "summary": "INET Simulation – Asynchronous Traffic Shaping is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior. Use the section on the configuration to connect the trace or measurement to the model.",
+      "summary": "Plot the departure times of a burst before and after asynchronous shaping. INET Simulation – Asynchronous Traffic Shaping is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2031,7 +2056,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on using different traffic shapers for different traffic classes.",
-      "summary": "INET Simulation – Using Different Traffic Shapers for Different Traffic Classes is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
+      "summary": "Compare queue delays when two traffic classes use different shaping policies. INET Simulation – Using Different Traffic Shapers for Different Traffic Classes is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2049,7 +2074,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on tsnsched-based gate scheduling.",
-      "summary": "INET Simulation – TSNsched-based Gate Scheduling is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
+      "summary": "Map each TSNsched gate interval to the traffic class allowed to transmit. INET Simulation – TSNsched-based Gate Scheduling is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2067,7 +2092,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on cut-through switching.",
-      "summary": "INET Simulation – Cut-Through Switching is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
+      "summary": "Measure when forwarding begins relative to reception of the complete frame. INET Simulation – Cut-Through Switching is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2076,7 +2101,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on effects of time synchronization on time-aware shaping.",
-      "summary": "INET Simulation – Effects of Time Synchronization on Time-Aware Shaping is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior. Use the section on the configuration to connect the trace or measurement to the model.",
+      "summary": "Introduce a clock offset in the model and inspect missed transmission windows. INET Simulation – Effects of Time Synchronization on Time-Aware Shaping is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2085,7 +2110,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on frame replication with time-aware shaping.",
-      "summary": "INET Simulation – Frame Replication with Time-Aware Shaping is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
+      "summary": "Compare the arrival times of replicated frames crossing separately scheduled paths. INET Simulation – Frame Replication with Time-Aware Shaping is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2094,7 +2119,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on measuring channel throughput.",
-      "summary": "INET Simulation – Measuring Channel Throughput is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
+      "summary": "Calculate delivered bits per second across a fixed channel observation interval. INET Simulation – Measuring Channel Throughput is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2103,7 +2128,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on measuring channel utilization.",
-      "summary": "INET Simulation – Measuring Channel Utilization is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
+      "summary": "Estimate the fraction of time the channel is busy and compare it with throughput. INET Simulation – Measuring Channel Utilization is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2112,7 +2137,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on measuring packet delay variation.",
-      "summary": "INET Simulation – Measuring Packet Delay Variation is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
+      "summary": "Plot consecutive packet delays and identify the largest change between arrivals. INET Simulation – Measuring Packet Delay Variation is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2121,7 +2146,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on measuring time along packet flows.",
-      "summary": "INET Simulation – Measuring Time Along Packet Flows is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
+      "summary": "Separate time spent in a queue from time spent crossing a link. INET Simulation – Measuring Time Along Packet Flows is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2130,7 +2155,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on mobility models.",
-      "summary": "INET Simulation – Mobility Models is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
+      "summary": "Compare two node trajectories under the same initial position and simulation duration. INET Simulation – Mobility Models is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2139,7 +2164,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on combining mobility models.",
-      "summary": "INET Simulation – Combining Mobility Models is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
+      "summary": "Trace how the overall path changes when one mobility component is replaced. INET Simulation – Combining Mobility Models is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2148,7 +2173,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on 3d mobility.",
-      "summary": "INET Simulation – 3D Mobility is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
+      "summary": "Plot altitude alongside horizontal coordinates and compare the projected and actual distances. INET Simulation – 3D Mobility is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2175,7 +2200,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on visualizing radio medium activity.",
-      "summary": "INET Simulation – Visualizing Radio Medium Activity is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior. Use the section on the configuration to connect the trace or measurement to the model.",
+      "summary": "Match a radio transmission in the animation to the interval when receivers detect it. INET Simulation – Visualizing Radio Medium Activity is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2184,7 +2209,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on visualizing network nodes.",
-      "summary": "INET Simulation – Visualizing Network Nodes is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
+      "summary": "Choose node annotations that make forwarding roles clear in the simulated topology. INET Simulation – Visualizing Network Nodes is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2193,7 +2218,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on mac protocols for wireless sensor networks.",
-      "summary": "INET Simulation – MAC Protocols for Wireless Sensor Networks is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
+      "summary": "Compare the energy and delay costs of two sensor network access policies. INET Simulation – MAC Protocols for Wireless Sensor Networks is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2202,7 +2227,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on ieee 802.15.4 smart home.",
-      "summary": "INET Simulation – IEEE 802.15.4 Smart Home is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior. Use the section on the configuration to connect the trace or measurement to the model.",
+      "summary": "Trace an IEEE 802.15.4 sensor update from a room to the home coordinator. INET Simulation – IEEE 802.15.4 Smart Home is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2211,7 +2236,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on coexistence of ieee 802.11 and 802.15.4.",
-      "summary": "INET Simulation – Coexistence of IEEE 802.11 and 802.15.4 is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
+      "summary": "Compare delivery rates when Wi-Fi and low-power devices share overlapping spectrum. INET Simulation – Coexistence of IEEE 802.11 and 802.15.4 is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2238,7 +2263,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on ieee 802.11 handover.",
-      "summary": "INET Simulation – IEEE 802.11 Handover is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
+      "summary": "Mark the point where a mobile station changes its associated access point. INET Simulation – IEEE 802.11 Handover is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2256,7 +2281,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on ieee 802.11 fragmentation.",
-      "summary": "INET Simulation – IEEE 802.11 Fragmentation is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
+      "summary": "Vary the fragmentation threshold and compare overhead with successful frame delivery. INET Simulation – IEEE 802.11 Fragmentation is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2265,7 +2290,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on ieee 802.11 quality of service.",
-      "summary": "INET Simulation – IEEE 802.11 Quality of Service is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior. Use the section on the configuration to connect the trace or measurement to the model.",
+      "summary": "Compare delays for competing Wi-Fi traffic classes under the same offered load. INET Simulation – IEEE 802.11 Quality of Service is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2274,7 +2299,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on ieee 802.11 block acknowledgment.",
-      "summary": "INET Simulation – IEEE 802.11 Block Acknowledgment is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
+      "summary": "Count acknowledgment frames for a burst with and without block acknowledgment. INET Simulation – IEEE 802.11 Block Acknowledgment is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2292,7 +2317,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on ieee 802.11 transmit opportunity.",
-      "summary": "INET Simulation – IEEE 802.11 Transmit Opportunity is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
+      "summary": "Measure the channel time one station receives during a transmit opportunity. INET Simulation – IEEE 802.11 Transmit Opportunity is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2301,7 +2326,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on packet loss vs. distance using various wifi bitrates.",
-      "summary": "INET Simulation – Packet Loss vs. Distance Using Various WiFi Bitrates is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
+      "summary": "Plot loss against distance for two bitrates while holding transmit power constant. INET Simulation – Packet Loss vs. Distance Using Various WiFi Bitrates is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2310,7 +2335,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on multiple wireless interfaces.",
-      "summary": "INET Simulation – Multiple Wireless Interfaces is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
+      "summary": "Identify which interface carries each flow in a simulated multiradio node. INET Simulation – Multiple Wireless Interfaces is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2319,7 +2344,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on crosstalk between adjacent ieee 802.11 channels.",
-      "summary": "INET Simulation – Crosstalk Between Adjacent IEEE 802.11 Channels is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
+      "summary": "Compare delivery on adjacent channels with delivery on widely separated channels. INET Simulation – Crosstalk Between Adjacent IEEE 802.11 Channels is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2328,7 +2353,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on step 1. two hosts communicating wirelessly.",
-      "summary": "INET Simulation – Step 1. Two hosts communicating wirelessly is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
+      "summary": "Start with two wireless hosts and identify the first successful packet exchange. INET Simulation – Step 1. Two hosts communicating wirelessly is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2346,7 +2371,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on step 8. configuring a mixed wired/wireless network.",
-      "summary": "INET Simulation – Step 8. Configuring a mixed wired/wireless network is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
+      "summary": "Trace the packet path across the boundary between wired and wireless segments. INET Simulation – Step 8. Configuring a mixed wired/wireless network is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2373,7 +2398,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on step 3. link breakage and routing table updates.",
-      "summary": "INET Simulation – Step 3. Link Breakage and Routing Table Updates is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior. Use the section on network configuration to connect the trace or measurement to the model.",
+      "summary": "Compare routing tables immediately before and after a simulated broken link. INET Simulation – Step 3. Link Breakage and Routing Table Updates is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2391,7 +2416,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on step 8. hold-down timer: preventing routing loops.",
-      "summary": "INET Simulation – Step 8. Hold-Down Timer: Preventing Routing Loops is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior. Use the section on network configuration to connect the trace or measurement to the model.",
+      "summary": "Observe how long a router ignores conflicting updates after a route becomes unreachable. INET Simulation – Step 8. Hold-Down Timer: Preventing Routing Loops is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2400,7 +2425,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on step 9. using network attribute to advertise specific networks.",
-      "summary": "INET Simulation – Step 9. Using Network attribute to advertise specific networks is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
+      "summary": "Check which prefixes appear at a neighbor after narrowing the network advertisement. INET Simulation – Step 9. Using Network attribute to advertise specific networks is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2409,7 +2434,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on step 10. network topology changes.",
-      "summary": "INET Simulation – Step 10. Network Topology Changes is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
+      "summary": "Record how many routing updates occur before a changed topology settles. INET Simulation – Step 10. Network Topology Changes is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2418,7 +2443,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on step 1. the problem: broadcast loops without stp.",
-      "summary": "INET Simulation – Step 1. The Problem: Broadcast Loops Without STP is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
+      "summary": "Follow one broadcast through redundant links and count the duplicate frames in the simulation. INET Simulation – Step 1. The Problem: Broadcast Loops Without STP is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2427,7 +2452,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reproduce an OMNeT++ network experiment on step 5. topology change with stp: switch failure and recovery.",
-      "summary": "INET Simulation – Step 5. Topology Change with STP: Switch Failure and Recovery is a reproducible network experiment for the INET framework. Run the provided INET configuration, then compare the result with the written discussion of network behavior.",
+      "summary": "Compare the active spanning tree before failure, during recovery and after the switch returns. INET Simulation – Step 5. Topology Change with STP: Switch Failure and Recovery is a reproducible network experiment for the INET framework.",
       "price": "free"
     },
     {
@@ -2491,7 +2516,8 @@
       "addedBy": "csbuddy",
       "description": "Use a step-by-step Google codelab to practice Anthropic Claude Opus 4.6 and Gemini 3.1 on Vertex AI with python sdk via Private Service Connect endpoint.",
       "summary": "Use a step-by-step Google codelab to practice Anthropic Claude Opus 4.6 and Gemini 3.1 on Vertex AI with python sdk via Private Service Connect endpoint. Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "Claude and Gemini via Private Service Connect on Vertex AI"
     },
     {
       "name": "Google Codelabs – IP addressing options IPv4 and IPv6",
@@ -2509,7 +2535,8 @@
       "addedBy": "csbuddy",
       "description": "Use a step-by-step Google codelab to practice Enable Private Service Connect on existing Cloud SQL instance running PSA (Terraform).",
       "summary": "Use a step-by-step Google codelab to practice Enable Private Service Connect on existing Cloud SQL instance running PSA (Terraform). Work through the instructions in order and use the posted commands or examples to verify the result of your implementation.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "Enable Private Service Connect on Cloud SQL with Terraform"
     },
     {
       "name": "Google Codelabs – Using IPv6 Static Routes next hop instance (untagged and tagged), next hop address and next hop gateway",
@@ -2518,7 +2545,8 @@
       "addedBy": "csbuddy",
       "description": "Use a step-by-step Google codelab to practice Using IPv6 Static Routes next hop instance (untagged and tagged), next hop address and next hop gateway.",
       "summary": "Use a step-by-step Google codelab to practice Using IPv6 Static Routes next hop instance (untagged and tagged), next hop address and next hop gateway. The walkthrough has sections on Create the Client VPC, Create the Client subnet, Add firewall rule to for client VPC traffic.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "IPv6 Static Routes and Next Hop Options"
     },
     {
       "name": "Google Codelabs – Connect to on-prem services over Hybrid Networking using Private Service Connect and Hybrid NEG TCP Proxy",
@@ -2527,7 +2555,8 @@
       "addedBy": "csbuddy",
       "description": "Connect to on-prem services over Hybrid Networking using Private Service Connect and Hybrid NEG TCP Proxy in a guided Google codelab.",
       "summary": "Connect to on-prem services over Hybrid Networking using Private Service Connect and Hybrid NEG TCP Proxy in a guided Google codelab. The walkthrough has sections on Create the Producer VPC, Create the Producer subnets, Create the TCP Proxy subnets.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "Hybrid NEG TCP Proxy with Private Service Connect"
     },
     {
       "name": "Google Codelabs – How to create a Private Service Connect for AlloyDB",
@@ -2653,7 +2682,8 @@
       "addedBy": "csbuddy",
       "description": "Guided Project - Configure secure access to workloads with Azure virtual networking services — intermediate Microsoft Learn module.",
       "summary": "The intermediate Microsoft Learn module “Guided Project - Configure secure access to workloads with Azure virtual networking services” includes the units “Create and configure virtual networks” and “Create and configure network security groups”.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "Secure Azure Virtual Networking | Guided Project"
     },
     {
       "name": "Microsoft Learn – Configure Azure Key Vault networking settings",
@@ -2679,7 +2709,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reference deployment exercise. Configure VPC Flow Logs for centralization across AWS accounts.",
-      "summary": "AWS Prescriptive Guidance – Configure VPC Flow Logs for centralization across AWS accounts presents a reference deployment exercise. Use it to reproduce a reference deployment using the written steps, then verify that the resources behave as outlined and clean up the test environment.",
+      "summary": "Map each AWS account’s VPC flow records to the central storage destination and its readers. AWS Prescriptive Guidance – Configure VPC Flow Logs for centralization across AWS accounts presents a reference deployment exercise.",
       "price": "freemium"
     }
   ]

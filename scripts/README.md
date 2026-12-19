@@ -8,6 +8,7 @@ Batch imports check that all listings of a URL agree on the price, access check,
 | --- | --- | --- |
 | Check GitHub issue forms, prefilled links and backup choices | `bun run check:forms` | [Local forms](../.github/ISSUE_TEMPLATE/) |
 | Validate editorial data, RSS settings and generated schemas | `bun run validate` | Local [catalog](../data/README.md) |
+| Review similar summaries and repeated article titles | `bun scripts/validate.ts --review` | [Editorial workflow](../docs/editorial-workflow.md) |
 | Regenerate RSS editor schemas | `bun run schemas:rss` | [RSS format definitions](../data/rss/README.md) |
 | Assess cached crawler rules offline | `bun run audit:crawler` | [Inventory](crawler-impact.ts) |
 | Test bot controls after a web build | `bun run check:bot-ui` | [Local browser checks](check-bot-ui.ts) |

@@ -298,3 +298,22 @@ test('resource moves must connect exact paths directly to an active catalog entr
   expect(() => validateMoves([pair], new Set([previous, current]))).toThrow('Invalid resource move')
   expect(() => validateMoves([pair], new Set())).toThrow('Invalid resource move')
 })
+
+test('editorial review groups renamed summaries and ignores duplicate memberships', () => {
+  const lesson = (name: string) => ({
+    name,
+    url: 'https://example.org/' + name,
+    description: 'Exercise',
+    summary: name + ' introduces tables. Read “Keys” and compare it with “Keys”.'
+  })
+  const first = lesson('First')
+  const second = lesson('Second')
+  const review = editorialWarnings([
+    first,
+    first,
+    second,
+    { ...lesson('Third'), summary: 'Read “Rows” and “Columns”.' }
+  ])
+  expect(review.templates).toEqual([[first.url, second.url]])
+  expect(review.repeatedTitles).toEqual([first.url, second.url])
+})

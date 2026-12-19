@@ -1,16 +1,25 @@
 {
   "/resources/interactive/sql-practice": {
-    "title": "SQL Practice Exercises and Interview Questions",
+    "title": "Which SQL exercise fits your goal?",
     "description": "Choose a guided lesson for your first query, practise aggregation on real tables or test your interview skills against expected results.",
     "steps": [
-      ["https://sqlbolt.com/", "Learn SELECT and filters with guided exercises."],
-      ["https://sqlzoo.net/", "Practise joins on a second dataset."],
-      ["https://pgexercises.com/", "Compare aggregate and window queries on club bookings."]
+      [
+        "https://sqlbolt.com/",
+        "First query · Select one movie column, then add a WHERE clause and predict which rows will disappear."
+      ],
+      [
+        "https://datalemur.com/",
+        "Interview practice · Read a business question, state what one output row represents and test your query against the example."
+      ],
+      [
+        "https://pgexercises.com/",
+        "Advanced analytics · Compare aggregate and window queries on club bookings. Explain why the row counts differ."
+      ]
     ]
   },
   "/resources/interactive/sql-practice/free": {
     "title": "Which Free SQL Exercise Should I Try First?",
-    "description": "Start with the public SQLBolt lesson on movies. Move to SQLZoo for joins and PostgreSQL Exercises for booking totals. Check each result against the sample rows.",
+    "description": "Practice SQL in your browser without an account. Start with SELECT in SQLBolt, try joins in SQLZoo, then compare booking totals in PostgreSQL Exercises.",
     "steps": [
       [
         "https://sqlbolt.com/",
@@ -18,7 +27,7 @@
       ],
       [
         "https://sqlzoo.net/",
-        "Join games to cities. Predict how many rows London contributes before running the query."
+        "Join game.id to goal.matchid. Compare an inner join with a left join. Which games remain when no goals were scored?"
       ],
       [
         "https://pgexercises.com/",
@@ -54,8 +63,8 @@
     ]
   },
   "/resources/articles-research/personal-blogs": {
-    "title": "Personal Programming Blogs by Topic",
-    "description": "Choose a subject below. For a slow service, compare the evidence a performance engineer collects with the examples a tool author writes. For a visual problem, change one component at a time.",
+    "title": "Choose a first article by the problem you want to solve",
+    "description": "Start with a slow service, a command you use every day or a component that has to work in several layouts.",
     "steps": [
       [
         "https://www.brendangregg.com/blog/",
@@ -176,6 +185,52 @@
       [
         "https://networkdirection.net/labsandquizzes/labs/",
         "Choose a compatible simulator and compare two routes to the same destination."
+      ]
+    ]
+  },
+  "/resources/articles-research/personal-blogs/ai": {
+    "title": "How would you evaluate an AI application?",
+    "description": "Move from a public model metric to the design of an agent and the observations you need when it runs.",
+    "steps": [
+      [
+        "https://www.interconnects.ai/",
+        "Read about Hugging Face downloads. Name one question about adoption that a download count cannot answer."
+      ],
+      [
+        "https://newsletter.maartengrootendorst.com/",
+        "Use A Visual Guide to Agent Harnesses to trace a tool call from a model request to its result."
+      ],
+      [
+        "https://dev.to/admantium",
+        "Read LiteLLM: Observability and Metrics. Pick a measurement that would help explain a slow request."
+      ]
+    ]
+  },
+  "/resources/articles-research/personal-blogs/web": {
+    "title": "Trace a web page from layout to database",
+    "description": "Choose a symptom on a page you maintain. These three articles cover layout changes, debugging bundled code and slow pagination.",
+    "steps": [
+      [
+        "https://ishadeed.com/articles/",
+        "Try the interactive container query guide. Change the card width while keeping the viewport fixed."
+      ],
+      [
+        "https://yasoob.me",
+        "Follow the source map walkthrough to match a generated JavaScript location to the original source."
+      ],
+      [
+        "https://dev.to/maritonx",
+        "Read the Easy CMS pagination case study. Identify which rows the deferred join avoids loading early."
+      ]
+    ]
+  },
+  "/resources/interactive/sql-practice/paid": {
+    "title": "When is a paid SQL course useful?",
+    "description": "SQL Habit uses product data and mock interviews. Choose it for a connected business case or try the free exercises first to practice individual queries.",
+    "steps": [
+      [
+        "https://www.sqlhabit.com/",
+        "Choose a product question and define the metric before writing a query. Explain which business decision the result would change."
       ]
     ]
   }

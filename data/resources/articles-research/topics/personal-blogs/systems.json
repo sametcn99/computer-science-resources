@@ -2,7 +2,7 @@
   "$schema": "../../../../schemas/topic.json",
   "order": 60,
   "name": "Systems Programming",
-  "searchTitle": "Systems Programming Personal Blogs",
+  "searchTitle": "Systems Programming and Linux Performance Blogs",
   "description": "Study operating systems, memory management, low-level programming and performance across platforms.",
   "resources": [
     {
@@ -247,8 +247,8 @@
       "url": "https://it-notes.dragas.net/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on Linux and operating-system engineering.",
-      "summary": "IT Notes – Technical Writing publishes written articles on Linux and operating-system engineering. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "IT Notes shares practical accounts of BSD and Unix administration.",
+      "summary": "IT Notes shares practical accounts of BSD and Unix administration. Check the release and environment behind a configuration before adapting it to a test machine.",
       "price": "free"
     },
     {
@@ -256,8 +256,8 @@
       "url": "https://www.netmeister.org/blog/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on Linux and operating-system engineering.",
-      "summary": "Signs of Trivialty – Technical Writing publishes written articles on Linux and operating-system engineering. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Signs of Triviality collects writing on Unix systems and networking.",
+      "summary": "Signs of Triviality collects writing on Unix systems and networking. Use a protocol example to connect a command’s output to the behavior it measures.",
       "price": "free"
     },
     {
@@ -265,8 +265,8 @@
       "url": "https://vermaden.wordpress.com/posts/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on Linux and operating-system engineering.",
-      "summary": "Vermaden – Technical Writing publishes written articles on Linux and operating-system engineering. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Vermaden writes detailed FreeBSD guides.",
+      "summary": "Vermaden writes detailed FreeBSD guides. Compare a proposed setup with the defaults of the release you use and note which changes affect persistence.",
       "price": "free"
     },
     {
@@ -337,8 +337,8 @@
       "url": "https://linuxblog.io/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on Linux and operating-system engineering.",
-      "summary": "Hayden James Engineering Blog publishes written articles on Linux and operating-system engineering. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Hayden James writes about Linux performance and system administration.",
+      "summary": "Hayden James writes about Linux performance and system administration. Connect a reported symptom to a measurement before considering a configuration change.",
       "price": "free"
     },
     {
@@ -572,7 +572,7 @@
       "addedAt": "2026-12-12T22:58:44Z",
       "addedBy": "csbuddy",
       "description": "Explore systems programming and AI systems through “Gibberish Detection and Community Memory” and related posts.",
-      "summary": "Explore systems programming and AI systems through “Gibberish Detection and Community Memory” and related posts. Read “Gibberish Detection and Community Memory” alongside “Gemini 3.8 OCR Costs”.",
+      "summary": "Explore systems programming and AI systems through “Gibberish Detection and Community Memory” and related posts. For a second perspective, read “Gemini 3.8 OCR Costs”.",
       "price": "free"
     },
     {
@@ -608,7 +608,7 @@
       "addedAt": "2026-12-12T22:58:44Z",
       "addedBy": "csbuddy",
       "description": "Explore systems programming in “Best Linux Distros for Older Computers (2026)” and related posts.",
-      "summary": "Explore systems programming in “Best Linux Distros for Older Computers (2026)” and related posts. Read “Best Linux Distros for Older Computers (2026)” alongside “Linux Lite 8.0 Review”.",
+      "summary": "Explore systems programming in “Best Linux Distros for Older Computers (2026)” and related posts. For a second perspective, read “Linux Lite 8.0 Review”.",
       "price": "free"
     },
     {
@@ -626,7 +626,7 @@
       "addedAt": "2026-12-12T22:58:44Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems and systems programming through “When You Are Blocked from Accessing Your AI” and related posts.",
-      "summary": "Explore AI systems and systems programming through “When You Are Blocked from Accessing Your AI” and related posts. Read “When You Are Blocked from Accessing Your AI” alongside “Linux Lite: After Few Months”.",
+      "summary": "Explore AI systems and systems programming through “When You Are Blocked from Accessing Your AI” and related posts. For a second perspective, read “Linux Lite: After Few Months”.",
       "price": "free"
     },
     {
@@ -644,7 +644,7 @@
       "addedAt": "2026-12-12T22:58:44Z",
       "addedBy": "csbuddy",
       "description": "Explore systems programming and programming through “🪟 Windows Developer Setup” and related posts.",
-      "summary": "Explore systems programming and programming through “🪟 Windows Developer Setup” and related posts. Read “🪟 Windows Developer Setup” alongside “💻 System programming languages”.",
+      "summary": "Explore systems programming and programming through “🪟 Windows Developer Setup” and related posts. For a second perspective, read “💻 System programming languages”.",
       "price": "free"
     },
     {
@@ -662,7 +662,7 @@
       "addedAt": "2026-12-12T22:58:44Z",
       "addedBy": "csbuddy",
       "description": "Explore systems programming in “NVidia Driver and CUDA on Debian” and related posts.",
-      "summary": "Explore systems programming in “NVidia Driver and CUDA on Debian” and related posts. Read “NVidia Driver and CUDA on Debian” alongside “Tricks for NVidia and CUDA on Debian”.",
+      "summary": "Explore systems programming in “NVidia Driver and CUDA on Debian” and related posts. For a second perspective, read “Tricks for NVidia and CUDA on Debian”.",
       "price": "free"
     },
     {
@@ -1086,7 +1086,7 @@
       "addedAt": "2026-12-12T22:58:44Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems and systems programming through “Am I Afraid of AI?” and related posts.",
-      "summary": "Explore AI systems and systems programming through “Am I Afraid of AI?” and related posts. Read “Am I Afraid of AI?” alongside “Windows Patch Diffing with Ghidra and BinDiff”.",
+      "summary": "Explore AI systems and systems programming through “Am I Afraid of AI?” and related posts. For a second perspective, read “Windows Patch Diffing with Ghidra and BinDiff”.",
       "price": "free"
     },
     {
@@ -1194,7 +1194,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore developer tools and infrastructure through “Vim alternatives on OpenBSD” and other articles.",
-      "summary": "Explore developer tools and infrastructure through “Vim alternatives on OpenBSD” and other articles. Read “Vim alternatives on OpenBSD” alongside “Linux Containers (LXC) on Slackware”.",
+      "summary": "Explore developer tools and infrastructure through “Vim alternatives on OpenBSD” and other articles. For a second perspective, read “Linux Containers (LXC) on Slackware”.",
       "price": "free"
     },
     {
@@ -1266,7 +1266,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems through “What Codex Actually Sends to the Model” and other articles.",
-      "summary": "Explore AI systems through “What Codex Actually Sends to the Model” and other articles. Read “What Codex Actually Sends to the Model” alongside “How to Research Technical Topics With AI”.",
+      "summary": "Explore AI systems through “What Codex Actually Sends to the Model” and other articles. For a second perspective, read “How to Research Technical Topics With AI”.",
       "price": "free"
     },
     {
@@ -1329,7 +1329,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore software engineering and web development through “Better runtime stats in SmarterPlaylists” and other articles.",
-      "summary": "Explore software engineering and web development through “Better runtime stats in SmarterPlaylists” and other articles. Read “Better runtime stats in SmarterPlaylists” alongside “Introducing Warp”.",
+      "summary": "Explore software engineering and web development through “Better runtime stats in SmarterPlaylists” and other articles. For a second perspective, read “Introducing Warp”.",
       "price": "free"
     },
     {
@@ -1365,7 +1365,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore systems programming through “Windows is dying” and other articles.",
-      "summary": "Explore systems programming through “Windows is dying” and other articles. Read “Windows is dying” alongside “Play Fortnite on Fedora Linux with EAC v2”.",
+      "summary": "Explore systems programming through “Windows is dying” and other articles. For a second perspective, read “Play Fortnite on Fedora Linux with EAC v2”.",
       "price": "free"
     },
     {
@@ -1419,7 +1419,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore infrastructure and systems programming through “Transitioning OpenSSH to PQC” and other articles.",
-      "summary": "Explore infrastructure and systems programming through “Transitioning OpenSSH to PQC” and other articles. Read “Transitioning OpenSSH to PQC” alongside “Refactoring Debian's dhcpcd packaging”.",
+      "summary": "Explore infrastructure and systems programming through “Transitioning OpenSSH to PQC” and other articles. For a second perspective, read “Refactoring Debian's dhcpcd packaging”.",
       "price": "free"
     },
     {
@@ -1455,7 +1455,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore systems programming and software engineering through “Sweet16 4.0 Public Beta for macOS released” and other articles.",
-      "summary": "Explore systems programming and software engineering through “Sweet16 4.0 Public Beta for macOS released” and other articles. Read “Sweet16 4.0 Public Beta for macOS released” alongside “One path to better documentation”.",
+      "summary": "Explore systems programming and software engineering through “Sweet16 4.0 Public Beta for macOS released” and other articles. For a second perspective, read “One path to better documentation”.",
       "price": "free"
     },
     {
@@ -1518,7 +1518,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore systems programming and web development through “Relicensing the entire Debian wiki (part 1)” and other articles.",
-      "summary": "Explore systems programming and web development through “Relicensing the entire Debian wiki (part 1)” and other articles. Read “Relicensing the entire Debian wiki (part 1)” alongside “Menus without JavaScript”.",
+      "summary": "Explore systems programming and web development through “Relicensing the entire Debian wiki (part 1)” and other articles. For a second perspective, read “Menus without JavaScript”.",
       "price": "free"
     },
     {
@@ -1608,7 +1608,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore systems programming and AI systems through “Texas Linux Fest is special” and other articles.",
-      "summary": "Explore systems programming and AI systems through “Texas Linux Fest is special” and other articles. Read “Texas Linux Fest is special” alongside “AI, engineering fears, and Dune”.",
+      "summary": "Explore systems programming and AI systems through “Texas Linux Fest is special” and other articles. For a second perspective, read “AI, engineering fears, and Dune”.",
       "price": "free"
     },
     {
@@ -1617,7 +1617,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore developer tools and web development through “Renovate for KDE” and other articles.",
-      "summary": "Explore developer tools and web development through “Renovate for KDE” and other articles. Read “Renovate for KDE” alongside “Modern, Stable APIs for Your Nextcloud Application”.",
+      "summary": "Explore developer tools and web development through “Renovate for KDE” and other articles. For a second perspective, read “Modern, Stable APIs for Your Nextcloud Application”.",
       "price": "free"
     },
     {
@@ -1662,7 +1662,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore programming and infrastructure through “Programmer PROLOG a I’m” and other articles.",
-      "summary": "Explore programming and infrastructure through “Programmer PROLOG a I’m” and other articles. Read “Programmer PROLOG a I’m” alongside “How a Nonstandard OS Led to Unix Standards”.",
+      "summary": "Explore programming and infrastructure through “Programmer PROLOG a I’m” and other articles. For a second perspective, read “How a Nonstandard OS Led to Unix Standards”.",
       "price": "free"
     },
     {
@@ -1680,7 +1680,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems and systems programming through “Random Script: transcribe.sh” and other articles.",
-      "summary": "Explore AI systems and systems programming through “Random Script: transcribe.sh” and other articles. Read “Random Script: transcribe.sh” alongside “Running in Memory”.",
+      "summary": "Explore AI systems and systems programming through “Random Script: transcribe.sh” and other articles. For a second perspective, read “Running in Memory”.",
       "price": "free"
     },
     {
@@ -1761,7 +1761,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore systems programming through “AI stance is not binary” and other articles.",
-      "summary": "Explore systems programming through “AI stance is not binary” and other articles. Read “AI stance is not binary” alongside “A minimal kernel in Swift, running in QEMU”.",
+      "summary": "Explore systems programming through “AI stance is not binary” and other articles. For a second perspective, read “A minimal kernel in Swift, running in QEMU”.",
       "price": "free"
     },
     {
@@ -1860,7 +1860,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore software engineering and systems programming through “A quick experiment with vibe coding” and other articles.",
-      "summary": "Explore software engineering and systems programming through “A quick experiment with vibe coding” and other articles. Read “A quick experiment with vibe coding” alongside “My first go at tracking down a kernel bug…”.",
+      "summary": "Explore software engineering and systems programming through “A quick experiment with vibe coding” and other articles. For a second perspective, read “My first go at tracking down a kernel bug…”.",
       "price": "free"
     },
     {
@@ -1887,7 +1887,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore systems programming and AI systems through “Debian and the sirens” and other articles.",
-      "summary": "Explore systems programming and AI systems through “Debian and the sirens” and other articles. Read “Debian and the sirens” alongside “no LLM code in dependencies”.",
+      "summary": "Explore systems programming and AI systems through “Debian and the sirens” and other articles. For a second perspective, read “no LLM code in dependencies”.",
       "price": "free"
     },
     {
@@ -2013,7 +2013,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems and data storage through “Some Thoughts about AI and Software Development” and other articles.",
-      "summary": "Explore AI systems and data storage through “Some Thoughts about AI and Software Development” and other articles. Read “Some Thoughts about AI and Software Development” alongside “Bloom Filter in Go”.",
+      "summary": "Explore AI systems and data storage through “Some Thoughts about AI and Software Development” and other articles. For a second perspective, read “Bloom Filter in Go”.",
       "price": "free"
     },
     {
@@ -2058,7 +2058,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore systems programming and hardware and graphics through “A New Package Manager” and other articles.",
-      "summary": "Explore systems programming and hardware and graphics through “A New Package Manager” and other articles. Read “A New Package Manager” alongside “The Road Ahead”.",
+      "summary": "Explore systems programming and hardware and graphics through “A New Package Manager” and other articles. For a second perspective, read “The Road Ahead”.",
       "price": "free"
     },
     {
@@ -2094,7 +2094,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore systems programming through “Debian SBuild for FreeBSD People” and other articles.",
-      "summary": "Explore systems programming through “Debian SBuild for FreeBSD People” and other articles. Read “Debian SBuild for FreeBSD People” alongside “FreeBSD 14-to-15 Upgrade (Intel)”.",
+      "summary": "Explore systems programming through “Debian SBuild for FreeBSD People” and other articles. For a second perspective, read “FreeBSD 14-to-15 Upgrade (Intel)”.",
       "price": "free"
     },
     {
@@ -2697,7 +2697,7 @@
       "addedAt": "2026-12-13T13:32:11Z",
       "addedBy": "csbuddy",
       "description": "Read “What do I want in a Linux distribution?” and other articles on operating systems and performance.",
-      "summary": "Read “What do I want in a Linux distribution?” and other articles on operating systems and performance. Start with “What do I want in a Linux distribution?” and follow it with “My CPU died”.",
+      "summary": "Read “What do I want in a Linux distribution?” and other articles on operating systems and performance. Continue with “My CPU died”.",
       "price": "free"
     },
     {

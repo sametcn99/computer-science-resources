@@ -6,6 +6,7 @@ import { origin, resourcePath } from '../web/app/shared'
 const base = Bun.env.SITE_URL ?? 'http://127.0.0.1:3000'
 const paths = [
   '/rss',
+  '/api-reference',
   ...[...pages].filter(([, entry]) => entry.collection.rows.length).map(([path]) => path),
   ...all.map(resourcePath)
 ]

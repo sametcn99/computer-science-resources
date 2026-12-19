@@ -511,7 +511,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Manage volume capacity and performance for Azure NetApp Files — beginner Microsoft Learn module.",
-      "summary": "The beginner Microsoft Learn module “Manage volume capacity and performance for Azure NetApp Files” covers “Monitor the capacity of a volume” and includes the exercise “Manage volume capacity and performance for Azure NetApp Files”.",
+      "summary": "The beginner Microsoft Learn module “Manage volume capacity and performance for Azure NetApp Files” covers “Monitor the capacity of a volume”. Apply the lesson in the module’s exercise.",
       "price": "free"
     },
     {
@@ -542,7 +542,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Manage NFS volumes in Azure NetApp Files — beginner Microsoft Learn module.",
-      "summary": "The beginner Microsoft Learn module “Manage NFS volumes in Azure NetApp Files” covers “Create an NFS volume for Azure NetApp Files” and includes the exercise “Manage NFS volumes in Azure NetApp Files”.",
+      "summary": "The beginner Microsoft Learn module “Manage NFS volumes in Azure NetApp Files” covers “Create an NFS volume for Azure NetApp Files”. Apply the lesson in the module’s exercise.",
       "price": "free"
     },
     {
@@ -631,7 +631,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Manage Azure NetApp Files security — intermediate Microsoft Learn module.",
-      "summary": "The intermediate Microsoft Learn module “Manage Azure NetApp Files security” covers “Volume encryption for Azure NetApp Files volumes” and includes the exercise “Manage Azure NetApp Files security”.",
+      "summary": "The intermediate Microsoft Learn module “Manage Azure NetApp Files security” covers “Volume encryption for Azure NetApp Files volumes”. Apply the lesson in the module’s exercise.",
       "price": "free"
     },
     {
@@ -654,7 +654,8 @@
       "accessCheck": {
         "status": "reviewed",
         "date": "2026-12-17"
-      }
+      },
+      "searchTitle": "Deploy .NET Microservices with GitHub Actions and Azure Pipelines"
     },
     {
       "name": "Microsoft Learn – Troubleshoot connectivity issues with virtual machines in Microsoft Azure",
@@ -858,7 +859,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Manage volume access for Azure NetApp Files — beginner Microsoft Learn module.",
-      "summary": "The beginner Microsoft Learn module “Manage volume access for Azure NetApp Files” covers “Configure export policy for NFS or dual-protocol volumes” and includes the exercise “Manage volume access for Azure NetApp Files”.",
+      "summary": "The beginner Microsoft Learn module “Manage volume access for Azure NetApp Files” covers “Configure export policy for NFS or dual-protocol volumes”. Apply the lesson in the module’s exercise.",
       "price": "free"
     },
     {
@@ -943,7 +944,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Manage application volume groups for Oracle in Azure NetApp Files — beginner Microsoft Learn module.",
-      "summary": "The beginner Microsoft Learn module “Manage application volume groups for Oracle in Azure NetApp Files” covers “Deploy application volume group for Oracle” and includes the exercise “Manage application volume groups for Oracle in Azure NetApp Files”.",
+      "summary": "The beginner Microsoft Learn module “Manage application volume groups for Oracle in Azure NetApp Files” covers “Deploy application volume group for Oracle”. Apply the lesson in the module’s exercise.",
       "price": "free"
     },
     {
@@ -1574,7 +1575,8 @@
       "addedBy": "csbuddy",
       "description": "Hands-on AWS workshop using AWS Transform and Kiro.",
       "summary": "AWS Workshop – Free .NET apps from Windows licensing with AI-powered portability using AWS Transform and Kiro is a guided lab using AWS Transform and Kiro. Work through “Connect to the dev instance” and then use “Deploy to ECS Fargate with Kiro (bonus)” to see another part of the deployment or operations workflow.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": ".NET Portability with AWS Transform and Kiro"
     },
     {
       "name": "AWS Workshop – Getting started with Amazon Connect Customer",
@@ -1610,7 +1612,8 @@
       "addedBy": "csbuddy",
       "description": "Hands-on AWS workshop using Amazon Elastic Map Reduce (Amazon EMR) and AWS Glue.",
       "summary": "AWS Workshop – Getting Started with Apache Spark - A Hands-on Foundation and Spark Optimization Workshop is a guided lab using Amazon Elastic Map Reduce (Amazon EMR) and AWS Glue. Work through “Lazy Evaluation” and then use “Creating DataFrames from various sources” to see another part of the deployment or operations workflow.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "Apache Spark Fundamentals and Optimization Workshop"
     },
     {
       "name": "AWS Workshop – Getting Started with AWS Outposts Servers",
@@ -1655,7 +1658,8 @@
       "addedBy": "csbuddy",
       "description": "Hands-on AWS workshop using Amazon Elastic Compute Cloud (Amazon EC2) and Amazon Q.",
       "summary": "AWS Workshop – IND3328-R - Natural Language to Telco Infrastructure deployment with Amazon Kiro CLI & MCP is a guided lab using Amazon Elastic Compute Cloud (Amazon EC2) and Amazon Q. Use “Lab - Kiro Developer CLI for Telco Network deployment and operations” as the starting exercise and follow the cleanup steps for anything you provision.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "Telco Deployment with Kiro CLI and MCP | IND3328-R"
     },
     {
       "name": "AWS Workshop – Introduction to AWS Backup",
@@ -1727,7 +1731,8 @@
       "addedBy": "csbuddy",
       "description": "Guided Google Cloud lab. Automated Classification of Data Uploaded to Cloud Storage with the DLP API and Cloud Functions.",
       "summary": "Google Codelabs – Automated Classification of Data Uploaded to Cloud Storage with the DLP API and Cloud Functions is a practical lab with steps such as “Getting set up” and “Deploy Functions”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "Classify Cloud Storage Uploads with DLP and Cloud Functions"
     },
     {
       "name": "Google Codelabs – Build a Kotlin Spring Application with Google Cloud Platform",
@@ -1789,7 +1794,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Guided Google Cloud lab. Cloud Spanner: Create a gaming leaderboard with C#.",
-      "summary": "Google Codelabs – Cloud Spanner: Create a gaming leaderboard with C# is a practical lab with steps such as “Create a database and schema” and “Run leaderboard queries”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "summary": "Model scores in Spanner and inspect how the C# client presents tied entries. Google Codelabs – Cloud Spanner: Create a gaming leaderboard with C# is a practical lab with steps such as “Create a database and schema” and “Run leaderboard queries”.",
       "price": "freemium"
     },
     {
@@ -1798,7 +1803,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Guided Google Cloud lab. Cloud Spanner: Create a gaming leaderboard with Go.",
-      "summary": "Google Codelabs – Cloud Spanner: Create a gaming leaderboard with Go is a practical lab with steps such as “Create a database and schema” and “Run leaderboard queries”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "summary": "Trace a Go leaderboard request through the Spanner client and handle an empty result. Google Codelabs – Cloud Spanner: Create a gaming leaderboard with Go is a practical lab with steps such as “Create a database and schema” and “Run leaderboard queries”.",
       "price": "freemium"
     },
     {
@@ -1807,7 +1812,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Guided Google Cloud lab. Cloud Spanner: Create a gaming leaderboard with Java.",
-      "summary": "Google Codelabs – Cloud Spanner: Create a gaming leaderboard with Java is a practical lab with steps such as “Create a database and schema” and “Run leaderboard queries”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "summary": "Map Java score objects to Spanner rows and check how the query orders equal scores. Google Codelabs – Cloud Spanner: Create a gaming leaderboard with Java is a practical lab with steps such as “Create a database and schema” and “Run leaderboard queries”.",
       "price": "freemium"
     },
     {
@@ -1825,7 +1830,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Guided Google Cloud lab. Deploy a basic \"Google Translate\" app on Python 2 App Engine.",
-      "summary": "Google Codelabs – Deploy a basic \"Google Translate\" app on Python 2 App Engine is a practical lab with steps such as “Deploy the service” and “Google Cloud Run”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "summary": "Trace the historical Python 2 translation request through App Engine and identify obsolete dependencies. Google Codelabs – Deploy a basic \"Google Translate\" app on Python 2 App Engine is a practical lab with steps such as “Deploy the service” and “Google Cloud Run”.",
       "price": "freemium"
     },
     {
@@ -1834,7 +1839,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Guided Google Cloud lab. Deploy a basic \"Google Translate\" app on Python 3 Cloud Functions.",
-      "summary": "Google Codelabs – Deploy a basic \"Google Translate\" app on Python 3 Cloud Functions is a practical lab with steps such as “Deploy the service” and “Google Cloud Run”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "summary": "Follow the Python 3 function from an HTTP text input to a translation response. Google Codelabs – Deploy a basic \"Google Translate\" app on Python 3 Cloud Functions is a practical lab with steps such as “Deploy the service” and “Google Cloud Run”.",
       "price": "freemium"
     },
     {
@@ -1897,7 +1902,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Guided Google Cloud lab. Extending support for App Engine bundled services: Part 1 (Module 17).",
-      "summary": "Google Codelabs – Extending support for App Engine bundled services: Part 1 (Module 17) is a practical lab with steps such as “(Re)Deploy baseline app” and “Update configuration”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "summary": "Identify which application features depend on services bundled with the App Engine runtime. Google Codelabs – Extending support for App Engine bundled services: Part 1 (Module 17) is a practical lab with steps such as “(Re)Deploy baseline app” and “Update configuration”.",
       "price": "freemium"
     },
     {
@@ -1942,7 +1947,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Guided Google Cloud lab. How to use App Engine blobstore (Module 15).",
-      "summary": "Google Codelabs – How to use App Engine blobstore (Module 15) is a practical lab with steps such as “(Re)Deploy baseline app” and “Update configuration files”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "summary": "Trace the relationship between an uploaded file and the blob key saved by an application. Google Codelabs – How to use App Engine blobstore (Module 15) is a practical lab with steps such as “(Re)Deploy baseline app” and “Update configuration files”.",
       "price": "freemium"
     },
     {
@@ -1951,7 +1956,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Guided Google Cloud lab. How to use App Engine Memcache in Flask apps (Module 12).",
-      "summary": "Google Codelabs – How to use App Engine Memcache in Flask apps (Module 12) is a practical lab with steps such as “(Re)Deploy baseline app” and “Update configuration”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "summary": "Compare requests to a Flask view before and after its Memcache entry expires. Google Codelabs – How to use App Engine Memcache in Flask apps (Module 12) is a practical lab with steps such as “(Re)Deploy baseline app” and “Update configuration”.",
       "price": "freemium"
     },
     {
@@ -1960,7 +1965,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Guided Google Cloud lab. How to use App Engine Task Queue (pull tasks) in Flask apps (Module 18).",
-      "summary": "Google Codelabs – How to use App Engine Task Queue (pull tasks) in Flask apps (Module 18) is a practical lab with steps such as “(Re)Deploy baseline app” and “Update configuration”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "summary": "Outline how a Flask worker leases a queued task and acknowledges successful processing. Google Codelabs – How to use App Engine Task Queue (pull tasks) in Flask apps (Module 18) is a practical lab with steps such as “(Re)Deploy baseline app” and “Update configuration”.",
       "price": "freemium"
     },
     {
@@ -1969,7 +1974,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Guided Google Cloud lab. How to use App Engine Task Queue (push tasks) in Flask apps (Module 7).",
-      "summary": "Google Codelabs – How to use App Engine Task Queue (push tasks) in Flask apps (Module 7) is a practical lab with steps such as “(Re)Deploy baseline app” and “Update configuration”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "summary": "Trace a push task from creation to its Flask handler and consider repeated delivery. Google Codelabs – How to use App Engine Task Queue (push tasks) in Flask apps (Module 7) is a practical lab with steps such as “(Re)Deploy baseline app” and “Update configuration”.",
       "price": "freemium"
     },
     {
@@ -2023,7 +2028,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Guided Google Cloud lab. Migrate from App Engine Blobstore to Cloud Storage (Module 16).",
-      "summary": "Google Codelabs – Migrate from App Engine Blobstore to Cloud Storage (Module 16) is a practical lab with steps such as “(Re)Deploy baseline app” and “Update configuration files”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "summary": "Map each Blobstore reference to a Cloud Storage object and plan a read-back check. Google Codelabs – Migrate from App Engine Blobstore to Cloud Storage (Module 16) is a practical lab with steps such as “(Re)Deploy baseline app” and “Update configuration files”.",
       "price": "freemium"
     },
     {
@@ -2050,7 +2055,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Guided Google Cloud lab. Migrate from App Engine Task Queue Push Tasks to Cloud Tasks (Module 8).",
-      "summary": "Google Codelabs – Migrate from App Engine Task Queue Push Tasks to Cloud Tasks (Module 8) is a practical lab with steps such as “(Re)Deploy and validate baseline app” and “Update configuration”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "summary": "Compare queue configuration and retry behavior before and after moving to Cloud Tasks. Google Codelabs – Migrate from App Engine Task Queue Push Tasks to Cloud Tasks (Module 8) is a practical lab with steps such as “(Re)Deploy and validate baseline app” and “Update configuration”.",
       "price": "freemium"
     },
     {
@@ -2059,7 +2064,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Guided Google Cloud lab. Migrate from App Engine Users service to Cloud Identity Platform (Module 21).",
-      "summary": "Google Codelabs – Migrate from App Engine Users service to Cloud Identity Platform (Module 21) is a practical lab with steps such as “(Re)Deploy and validate baseline app” and “Update configuration”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
+      "summary": "List the user identifiers and login flows that need to survive the Identity Platform migration. Google Codelabs – Migrate from App Engine Users service to Cloud Identity Platform (Module 21) is a practical lab with steps such as “(Re)Deploy and validate baseline app” and “Update configuration”.",
       "price": "freemium"
     },
     {
@@ -2096,7 +2101,8 @@
       "addedBy": "csbuddy",
       "description": "Guided Google Cloud lab. Provisioning and Using a Managed Hadoop/Spark Cluster with Cloud Dataproc (Command Line).",
       "summary": "Google Codelabs – Provisioning and Using a Managed Hadoop/Spark Cluster with Cloud Dataproc (Command Line) is a practical lab with steps such as “Create a Cloud Dataproc cluster” and “List Jobs and Reconnect”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "Create a Hadoop and Spark Cluster with the Dataproc CLI"
     },
     {
       "name": "Google Codelabs – Route Datadog monitoring alerts to Google Cloud with Eventarc (Part 1)",
@@ -2312,7 +2318,8 @@
       "addedBy": "csbuddy",
       "description": "Practice Quickstart: Build and deploy an AI agent to Cloud Run using the Agent Development Kit (ADK) in a guided exercise from Google Cloud.",
       "summary": "Practice Quickstart: Build and deploy an AI agent to Cloud Run using the Agent Development Kit (ADK) in a guided exercise from Google Cloud. The walkthrough includes steps to deploy to Cloud Run from source.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "Deploy an ADK Agent to Cloud Run"
     },
     {
       "name": "Google Cloud – Create a Cloud Run function that uses BigQuery to submit a query and return results.",
@@ -2582,7 +2589,8 @@
       "addedBy": "csbuddy",
       "description": "Follow Google Cloud’s hands-on steps to use Google Cloud NetApp Volumes block storage to configure a SQL Server Always On availability groups.",
       "summary": "Follow Google Cloud’s hands-on steps to use Google Cloud NetApp Volumes block storage to configure a SQL Server Always On availability groups. The walkthrough includes steps to configure domain accounts and create Compute Engine VMs for SQL Server.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "SQL Server Always On with Google Cloud NetApp Volumes"
     },
     {
       "name": "Google Cloud – Set up a SQL Server cluster on Linux with Always On availability groups and Pacemaker",
@@ -2793,7 +2801,8 @@
       "addedBy": "csbuddy",
       "description": "Build an AI copilot with vCore-based Azure Cosmos DB for MongoDB and Azure OpenAI — intermediate Microsoft Learn learning path.",
       "summary": "This intermediate Microsoft Learn path groups 4 modules under “Build an AI copilot with vCore-based Azure Cosmos DB for MongoDB and Azure OpenAI”. The activities ask you to implement vCore-based Azure Cosmos DB for MongoDB, migrate to vCore-based Azure Cosmos DB for MongoDB, and manage a vCore-based Azure Cosmos DB for MongoDB cluster.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Build a Copilot with Azure Cosmos DB for MongoDB and OpenAI"
     },
     {
       "name": "Google Skills – Build Infrastructure with Terraform on Google Cloud",
@@ -2801,7 +2810,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for cloud infrastructure and deployment. Build Infrastructure with Terraform on Google Cloud.",
-      "summary": "Google Skills – Build Infrastructure with Terraform on Google Cloud provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "summary": "Review a Terraform plan and identify which Google Cloud resources a change would replace. Google Skills – Build Infrastructure with Terraform on Google Cloud provides practice in cloud infrastructure and deployment.",
       "price": "freemium"
     },
     {
@@ -2810,7 +2819,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for cloud infrastructure and deployment. Build Serverless Applications with Cloud Run Functions.",
-      "summary": "Google Skills – Build Serverless Applications with Cloud Run Functions provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "summary": "Connect a function’s trigger to the event payload its handler expects. Google Skills – Build Serverless Applications with Cloud Run Functions provides practice in cloud infrastructure and deployment.",
       "price": "freemium"
     },
     {
@@ -2819,7 +2828,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for cloud infrastructure and deployment. Deploy and Manage Applications on Google App Engine.",
-      "summary": "Google Skills – Deploy and Manage Applications on Google App Engine provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "summary": "Compare two App Engine versions and identify which version is receiving requests. Google Skills – Deploy and Manage Applications on Google App Engine provides practice in cloud infrastructure and deployment.",
       "price": "freemium"
     },
     {
@@ -2828,7 +2837,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for cloud infrastructure and deployment. Use APIs to Work with Cloud Storage.",
-      "summary": "Google Skills – Use APIs to Work with Cloud Storage provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "summary": "Trace an object upload through the Cloud Storage API and verify its recorded metadata. Google Skills – Use APIs to Work with Cloud Storage provides practice in cloud infrastructure and deployment.",
       "price": "freemium"
     },
     {
@@ -2837,7 +2846,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for cloud infrastructure and deployment. Develop Serverless Applications on Cloud Run.",
-      "summary": "Google Skills – Develop Serverless Applications on Cloud Run provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "summary": "Check how a Cloud Run service receives a request and obtains its runtime configuration. Google Skills – Develop Serverless Applications on Cloud Run provides practice in cloud infrastructure and deployment.",
       "price": "freemium"
     },
     {
@@ -2846,7 +2855,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for cloud infrastructure and deployment. Monitor and Log with Google Cloud Observability.",
-      "summary": "Google Skills – Monitor and Log with Google Cloud Observability provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "summary": "Correlate an application log entry with a change in a Google Cloud service metric. Google Skills – Monitor and Log with Google Cloud Observability provides practice in cloud infrastructure and deployment.",
       "price": "freemium"
     },
     {
@@ -2855,7 +2864,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for cloud infrastructure and deployment. Logging and Monitoring in Google Cloud.",
-      "summary": "Google Skills – Logging and Monitoring in Google Cloud provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "summary": "Choose a log-based alert and explain when a metric would give an earlier warning. Google Skills – Logging and Monitoring in Google Cloud provides practice in cloud infrastructure and deployment.",
       "price": "freemium"
     },
     {
@@ -2864,7 +2873,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for cloud infrastructure and deployment. Set Up an App Dev Environment on Google Cloud.",
-      "summary": "Google Skills – Set Up an App Dev Environment on Google Cloud provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "summary": "Identify the project, tools and permissions a developer needs for a first cloud application. Google Skills – Set Up an App Dev Environment on Google Cloud provides practice in cloud infrastructure and deployment.",
       "price": "freemium"
     },
     {
@@ -2873,7 +2882,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for cloud infrastructure and deployment. Monitoring in Google Cloud.",
-      "summary": "Google Skills – Monitoring in Google Cloud provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "summary": "Design a dashboard that distinguishes an increase in latency from an increase in traffic. Google Skills – Monitoring in Google Cloud provides practice in cloud infrastructure and deployment.",
       "price": "freemium"
     },
     {
@@ -2882,7 +2891,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for cloud infrastructure and deployment. Create and Manage Cloud SQL for PostgreSQL Instances.",
-      "summary": "Google Skills – Create and Manage Cloud SQL for PostgreSQL Instances provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "summary": "Compare PostgreSQL instance settings with the connection details needed by a client. Google Skills – Create and Manage Cloud SQL for PostgreSQL Instances provides practice in cloud infrastructure and deployment.",
       "price": "freemium"
     },
     {
@@ -2891,7 +2900,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for cloud infrastructure and deployment. Create and Manage AlloyDB Instances.",
-      "summary": "Google Skills – Create and Manage AlloyDB Instances provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "summary": "Distinguish an AlloyDB cluster from the instances that serve its database workload. Google Skills – Create and Manage AlloyDB Instances provides practice in cloud infrastructure and deployment.",
       "price": "freemium"
     },
     {
@@ -2900,7 +2909,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for cloud infrastructure and deployment. Smart Analytics, Machine Learning, and AI on Google Cloud.",
-      "summary": "Google Skills – Smart Analytics, Machine Learning, and AI on Google Cloud provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "summary": "Map a business question to an analytical query and decide whether prediction adds value. Google Skills – Smart Analytics, Machine Learning, and AI on Google Cloud provides practice in cloud infrastructure and deployment.",
       "price": "freemium"
     },
     {
@@ -2909,7 +2918,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for cloud infrastructure and deployment. Cloud Engineering.",
-      "summary": "Google Skills – Cloud Engineering provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "summary": "Plan the resources, permissions and monitoring required for a small cloud service. Google Skills – Cloud Engineering provides practice in cloud infrastructure and deployment.",
       "price": "freemium"
     },
     {
@@ -2918,7 +2927,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for cloud infrastructure and deployment. Google Workspace Essentials.",
-      "summary": "Google Skills – Google Workspace Essentials provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "summary": "Choose a shared document workflow and check which collaborators can edit its output. Google Skills – Google Workspace Essentials provides practice in cloud infrastructure and deployment.",
       "price": "freemium"
     },
     {
@@ -2927,7 +2936,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for cloud infrastructure and deployment. Build Batch Data Pipelines on Google Cloud.",
-      "summary": "Google Skills – Build Batch Data Pipelines on Google Cloud provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "summary": "Specify how a batch job can rerun for one date without duplicating existing records. Google Skills – Build Batch Data Pipelines on Google Cloud provides practice in cloud infrastructure and deployment.",
       "price": "freemium"
     },
     {
@@ -2936,7 +2945,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for cloud infrastructure and deployment. Building Applications with Eventarc on Google Cloud.",
-      "summary": "Google Skills – Building Applications with Eventarc on Google Cloud provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "summary": "Match an Eventarc filter to an example event and follow it to its destination. Google Skills – Building Applications with Eventarc on Google Cloud provides practice in cloud infrastructure and deployment.",
       "price": "freemium"
     },
     {
@@ -2945,7 +2954,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for cloud infrastructure and deployment. Build Streaming Data Pipelines on Google Cloud.",
-      "summary": "Google Skills – Build Streaming Data Pipelines on Google Cloud provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "summary": "Compare a fixed processing window with one based on the timestamp of each event. Google Skills – Build Streaming Data Pipelines on Google Cloud provides practice in cloud infrastructure and deployment.",
       "price": "freemium"
     },
     {
@@ -2954,7 +2963,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for cloud infrastructure and deployment. Securing your Network with Cloud Armor.",
-      "summary": "Google Skills – Securing your Network with Cloud Armor provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "summary": "Review a Cloud Armor policy using legitimate sample traffic and check for unintended denials. Google Skills – Securing your Network with Cloud Armor provides practice in cloud infrastructure and deployment.",
       "price": "freemium"
     },
     {
@@ -2963,7 +2972,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for cloud infrastructure and deployment. Serverless Database Responsibility and Resiliency.",
-      "summary": "Google Skills – Serverless Database Responsibility and Resiliency provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "summary": "Separate the database provider’s recovery responsibilities from application-level retry handling. Google Skills – Serverless Database Responsibility and Resiliency provides practice in cloud infrastructure and deployment.",
       "price": "freemium"
     },
     {
@@ -2972,7 +2981,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for cloud infrastructure and deployment. Database Scaling, Offloading, and Read Pools.",
-      "summary": "Google Skills – Database Scaling, Offloading, and Read Pools provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "summary": "Decide which queries can use a read pool when replicas may lag behind writes. Google Skills – Database Scaling, Offloading, and Read Pools provides practice in cloud infrastructure and deployment.",
       "price": "freemium"
     },
     {
@@ -2981,7 +2990,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for cloud infrastructure and deployment. Detect, Respond, and Recover from Cloud Cybersecurity Attacks.",
-      "summary": "Google Skills – Detect, Respond, and Recover from Cloud Cybersecurity Attacks provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "summary": "Prepare an incident timeline linking a cloud alert to containment and recovery checks. Google Skills – Detect, Respond, and Recover from Cloud Cybersecurity Attacks provides practice in cloud infrastructure and deployment.",
       "price": "freemium"
     },
     {
@@ -2990,7 +2999,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for cloud infrastructure and deployment. Migrating MySQL data to Cloud SQL using Database Migration Service.",
-      "summary": "Google Skills – Migrating MySQL data to Cloud SQL using Database Migration Service provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "summary": "Inventory source MySQL tables and compare record counts after a trial Cloud SQL migration. Google Skills – Migrating MySQL data to Cloud SQL using Database Migration Service provides practice in cloud infrastructure and deployment.",
       "price": "freemium"
     },
     {
@@ -2999,7 +3008,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for cloud infrastructure and deployment. Migrate MySQL Data to Cloud SQL Using Database Migration Service.",
-      "summary": "Google Skills – Migrate MySQL Data to Cloud SQL Using Database Migration Service provides practice in cloud infrastructure and deployment. Follow the exercise in a disposable environment, validate the resulting service behavior and use the cleanup guidance for resources you created.",
+      "summary": "Plan the cutover from MySQL to Cloud SQL and identify evidence that replication has caught up. Google Skills – Migrate MySQL Data to Cloud SQL Using Database Migration Service provides practice in cloud infrastructure and deployment.",
       "price": "freemium"
     },
     {
@@ -3009,7 +3018,8 @@
       "addedBy": "csbuddy",
       "description": "Build a contextual Yoga Poses recommender app with Firestore, Vector Search and Gemini 2.0 (Java version)! in a guided Google codelab.",
       "summary": "Build a contextual Yoga Poses recommender app with Firestore, Vector Search and Gemini 2.0 (Java version)! in a guided Google codelab. The walkthrough has sections on Create a project.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "Yoga Pose Recommendations with Firestore and Gemini in Java"
     },
     {
       "name": "Google Codelabs – Build a Sports Shop Agent AI Assistant with ADK, MCP Toolbox and AlloyDB",
@@ -3054,7 +3064,8 @@
       "addedBy": "csbuddy",
       "description": "Use a step-by-step Google codelab to practice Building an LLM and RAG-based chat application using Cloud SQL databases and LangChain.",
       "summary": "Use a step-by-step Google codelab to practice Building an LLM and RAG-based chat application using Cloud SQL databases and LangChain. The walkthrough has sections on Create a password, Create Service Account, Deploy GCE VM.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "RAG Chat with Cloud SQL and LangChain"
     },
     {
       "name": "Google Codelabs – Calculate Pi on Compute Engine",
@@ -3270,7 +3281,8 @@
       "addedBy": "csbuddy",
       "description": "Use a step-by-step Google codelab to practice Migrate a Python 2 App Engine Cloud NDB & Cloud Tasks app to Python 3 and Cloud Datastore (Module 9).",
       "summary": "Use a step-by-step Google codelab to practice Migrate a Python 2 App Engine Cloud NDB & Cloud Tasks app to Python 3 and Cloud Datastore (Module 9). The walkthrough has sections on Deploy and verify application.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "App Engine Migration to Python 3 and Cloud Datastore"
     },
     {
       "name": "Google Codelabs – Module 5: Migrate from Google App Engine to Cloud Run with Cloud Buildpacks",
@@ -3495,7 +3507,8 @@
       "addedBy": "csbuddy",
       "description": "Use a step-by-step Google codelab to practice How to use Cloud Run functions and Gemini to summarize a text file uploaded to a Cloud Storage bucket.",
       "summary": "Use a step-by-step Google codelab to practice How to use Cloud Run functions and Gemini to summarize a text file uploaded to a Cloud Storage bucket. The walkthrough has sections on Create a storage bucket, Create a service account.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Summarize Cloud Storage Files with Cloud Run and Gemini"
     },
     {
       "name": "Google Codelabs – Vertex AI create a secure user-managed notebook",
@@ -3513,7 +3526,8 @@
       "addedBy": "csbuddy",
       "description": "Use Vertex AI Search on PDFs (unstructured data) in Cloud Storage from a Cloud Run service in a guided Google codelab.",
       "summary": "Use Vertex AI Search on PDFs (unstructured data) in Cloud Storage from a Cloud Run service in a guided Google codelab. The walkthrough has sections on Create the source code for the function, Create a Service Account, Deploy the Cloud Run service.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Search Cloud Storage PDFs with Vertex AI and Cloud Run"
     },
     {
       "name": "Google Codelabs – Vertex AI:Use custom prediction routines with Sklearn to pre process and post process data for predictions",
@@ -3522,7 +3536,8 @@
       "addedBy": "csbuddy",
       "description": "Use a step-by-step Google codelab to practice Vertex AI:Use custom prediction routines with Sklearn to pre process and post process data for predictions.",
       "summary": "Use a step-by-step Google codelab to practice Vertex AI:Use custom prediction routines with Sklearn to pre process and post process data for predictions. The walkthrough has sections on Create the aiml-vpc, Create the user-managed notebook subnet, Create a user managed service account (Notebook).",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Custom Scikit-Learn Prediction Routines on Vertex AI"
     },
     {
       "name": "Google Codelabs – Getting started with Spanner Graph",
@@ -3549,7 +3564,8 @@
       "addedBy": "csbuddy",
       "description": "Use a step-by-step Google codelab to practice How to use Ollama as a sidecar with Cloud Run GPUs and Open WebUI as a frontend ingress container.",
       "summary": "Use a step-by-step Google codelab to practice How to use Ollama as a sidecar with Cloud Run GPUs and Open WebUI as a frontend ingress container. The walkthrough has sections on Use a yaml file to deploy the multi-container service, Test the Cloud Run service.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Ollama and Open WebUI on Cloud Run GPUs"
     },
     {
       "name": "Google Codelabs – How to configure a Cloud Run service to access an internal Cloud Run service using direct VPC egress",
@@ -3558,7 +3574,8 @@
       "addedBy": "csbuddy",
       "description": "Use a step-by-step Google codelab to practice How to configure a Cloud Run service to access an internal Cloud Run service using direct VPC egress.",
       "summary": "Use a step-by-step Google codelab to practice How to configure a Cloud Run service to access an internal Cloud Run service using direct VPC egress. The walkthrough has sections on Create the backend Cloud Run service, Create the frontend Cloud Run service.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Internal Cloud Run Services with Direct VPC Egress"
     },
     {
       "name": "Google Codelabs – How to Deploy a Gemini-powered chat app on Cloud Run",
@@ -3576,7 +3593,8 @@
       "addedBy": "csbuddy",
       "description": "Use a step-by-step Google codelab to practice How to automatically deploy your changes from GitHub to Cloud Run using Cloud Build.",
       "summary": "Use a step-by-step Google codelab to practice How to automatically deploy your changes from GitHub to Cloud Run using Cloud Build. The walkthrough has sections on Run the app locally.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "Deploy GitHub Changes to Cloud Run with Cloud Build"
     },
     {
       "name": "Google Codelabs – Create a video scene-by-scene image description service using Cloud Run, Video Intelligence API, and Vertex AI",
@@ -3585,7 +3603,8 @@
       "addedBy": "csbuddy",
       "description": "Create a video scene-by-scene image description service using Cloud Run, Video Intelligence API, and Vertex AI in a guided Google codelab.",
       "summary": "Create a video scene-by-scene image description service using Cloud Run, Video Intelligence API, and Vertex AI in a guided Google codelab. The walkthrough has sections on Create a Dockerfile and a .dockerignore file.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Describe Video Scenes with Cloud Run and Vertex AI"
     },
     {
       "name": "Google Codelabs – Serverless MEAN Stack Application on MongoDB Atlas and Cloud Run",
@@ -3612,7 +3631,8 @@
       "addedBy": "csbuddy",
       "description": "Use BigQuery Remote Functions to ask questions to Vertex AI Visual Question Answering (VQA) in a SQL query in a guided Google codelab.",
       "summary": "Use BigQuery Remote Functions to ask questions to Vertex AI Visual Question Answering (VQA) in a SQL query in a guided Google codelab. The walkthrough has sections on Create the source code for the function, Deploy the Cloud Run function.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Visual Question Answering with BigQuery and Vertex AI"
     },
     {
       "name": "Google Codelabs – Configure a Cloud Run service to access both an internal Cloud Run service and public Internet",
@@ -3621,7 +3641,8 @@
       "addedBy": "csbuddy",
       "description": "Configure a Cloud Run service to access both an internal Cloud Run service and public Internet in a guided Google codelab.",
       "summary": "Configure a Cloud Run service to access both an internal Cloud Run service and public Internet in a guided Google codelab. The walkthrough has sections on Create the backend Cloud Run service, Create the frontend Cloud Run service, Configure direct VPC egress.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Cloud Run Networking for Internal and Public Services"
     },
     {
       "name": "Google Codelabs – Use Procurement Document AI to Parse your Invoices using AI Platform Notebooks",
@@ -3657,7 +3678,8 @@
       "addedBy": "csbuddy",
       "description": "Use a step-by-step Google codelab to practice Using revisions in Cloud Run functions for Traffic Splitting, Gradual Rollouts, and Rollbacks.",
       "summary": "Use a step-by-step Google codelab to practice Using revisions in Cloud Run functions for Traffic Splitting, Gradual Rollouts, and Rollbacks. The walkthrough has sections on Create the function, Test the traffic splitting, Test a Revision serving 0% traffic.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Cloud Run Revisions, Traffic Splitting and Rollbacks"
     },
     {
       "name": "Google Codelabs – Vertex AI online prediction baseline testing with HEY",
@@ -3728,7 +3750,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Create a Log Analytics workspace — intermediate Microsoft Learn module.",
-      "summary": "The intermediate Microsoft Learn module “Create a Log Analytics workspace” covers “Log Analytics workspace” and includes the exercise “Create a Log Analytics workspace”.",
+      "summary": "The intermediate Microsoft Learn module “Create a Log Analytics workspace” covers “Log Analytics workspace”. Apply the lesson in the module’s exercise.",
       "price": "free"
     },
     {
@@ -3787,7 +3809,8 @@
       "addedBy": "csbuddy",
       "description": "Integrate AI services to enrich your applications with intelligent features in Azure Database for PostgreSQL — intermediate Microsoft Learn module.",
       "summary": "The intermediate Microsoft Learn module “Integrate AI services to enrich your applications with intelligent features in Azure Database for PostgreSQL” covers “Summarize data with Azure AI Services and Azure Database for PostgreSQL” and includes the exercise “Use Azure AI services with Azure Database for PostgreSQL”.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "Azure AI Integration for PostgreSQL Applications"
     },
     {
       "name": "Microsoft Learn – Implement operational analytics with Microsoft Fabric",
@@ -3898,7 +3921,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Configure pipelines to securely use variables and parameters — intermediate Microsoft Learn module.",
-      "summary": "The intermediate Microsoft Learn module “Configure pipelines to securely use variables and parameters” covers “Ensure parameter and variable types” and includes the exercise “Configure pipelines to securely use variables and parameters”.",
+      "summary": "The intermediate Microsoft Learn module “Configure pipelines to securely use variables and parameters” covers “Ensure parameter and variable types”. Apply the lesson in the module’s exercise.",
       "price": "free"
     },
     {
@@ -3912,7 +3935,8 @@
       "accessCheck": {
         "status": "reviewed",
         "date": "2026-12-17"
-      }
+      },
+      "searchTitle": "Publish a JavaScript App with Azure Static Web Apps"
     },
     {
       "name": "Microsoft Learn – Customize high-performance computing clusters deployed with Azure CycleCloud",
@@ -3960,7 +3984,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Implement Lakeflow Jobs with Azure Databricks — intermediate Microsoft Learn module.",
-      "summary": "The intermediate Microsoft Learn module “Implement Lakeflow Jobs with Azure Databricks” covers “Create job setup and configuration” and includes the exercise “Implement Lakeflow Jobs with Azure Databricks”.",
+      "summary": "The intermediate Microsoft Learn module “Implement Lakeflow Jobs with Azure Databricks” covers “Create job setup and configuration”. Apply the lesson in the module’s exercise.",
       "price": "freemium"
     },
     {
@@ -4196,8 +4220,9 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reference deployment exercise. Build a cold start forecasting model by using DeepAR for time series in Amazon SageMaker AI Studio Lab.",
-      "summary": "AWS Prescriptive Guidance – Build a cold start forecasting model by using DeepAR for time series in Amazon SageMaker AI Studio Lab presents a reference deployment exercise. Use it to reproduce a reference deployment using the written steps, then verify that the resources behave as outlined and clean up the test environment.",
-      "price": "freemium"
+      "summary": "Compare a new product with related historical series before evaluating its initial demand forecast. AWS Prescriptive Guidance – Build a cold start forecasting model by using DeepAR for time series in Amazon SageMaker AI Studio Lab presents a reference deployment exercise.",
+      "price": "freemium",
+      "searchTitle": "Cold Start Forecasting with DeepAR in SageMaker AI Studio Lab"
     },
     {
       "name": "AWS Prescriptive Guidance – Build an MLOps workflow by using Amazon SageMaker AI and Azure DevOps",
@@ -4205,7 +4230,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reference deployment exercise. Build an MLOps workflow by using Amazon SageMaker AI and Azure DevOps.",
-      "summary": "AWS Prescriptive Guidance – Build an MLOps workflow by using Amazon SageMaker AI and Azure DevOps presents a reference deployment exercise. Use it to reproduce a reference deployment using the written steps, then verify that the resources behave as outlined and clean up the test environment.",
+      "summary": "Follow a model artifact from SageMaker training to an Azure DevOps release decision. AWS Prescriptive Guidance – Build an MLOps workflow by using Amazon SageMaker AI and Azure DevOps presents a reference deployment exercise.",
       "price": "freemium"
     },
     {
@@ -4214,8 +4239,9 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reference deployment exercise. Configure model invocation logging in Amazon Bedrock by using AWS CloudFormation.",
-      "summary": "AWS Prescriptive Guidance – Configure model invocation logging in Amazon Bedrock by using AWS CloudFormation presents a reference deployment exercise. Use it to reproduce a reference deployment using the written steps, then verify that the resources behave as outlined and clean up the test environment.",
-      "price": "freemium"
+      "summary": "Map CloudFormation settings to the Bedrock invocation records they enable and review retention. AWS Prescriptive Guidance – Configure model invocation logging in Amazon Bedrock by using AWS CloudFormation presents a reference deployment exercise.",
+      "price": "freemium",
+      "searchTitle": "Amazon Bedrock Invocation Logging with CloudFormation"
     },
     {
       "name": "AWS Prescriptive Guidance – Deploy real-time coding security validation by using an MCP server with Kiro",
@@ -4223,8 +4249,9 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Reference deployment exercise. Deploy real-time coding security validation by using an MCP server with Kiro.",
-      "summary": "AWS Prescriptive Guidance – Deploy real-time coding security validation by using an MCP server with Kiro presents a reference deployment exercise. Use it to reproduce a reference deployment using the written steps, then verify that the resources behave as outlined and clean up the test environment.",
-      "price": "freemium"
+      "summary": "Compare an editor’s defensive checks with the validation required before merging a change. AWS Prescriptive Guidance – Deploy real-time coding security validation by using an MCP server with Kiro presents a reference deployment exercise.",
+      "price": "freemium",
+      "searchTitle": "Real-Time Code Security Checks with Kiro and MCP"
     }
   ]
 }

@@ -2544,9 +2544,10 @@
       "url": "https://www.elastic.co/blog/category/culture",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on software delivery, observability and service reliability.",
-      "summary": "Culture Engineering Blog publishes written articles on software delivery, observability and service reliability. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
-      "price": "free"
+      "description": "Elastic’s culture archive covers the people and working practices behind its software.",
+      "summary": "Elastic’s culture archive covers the people and working practices behind its software. Look for concrete examples of how distributed teams coordinate decisions.",
+      "price": "free",
+      "searchTitle": "Elastic Culture Blog – Distributed Software Teams"
     },
     {
       "name": "RSS Feed Engineering Blog",
@@ -2554,18 +2555,20 @@
       "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on programming and the tools used to build software.",
-      "summary": "RSS Feed Engineering Blog publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
-      "price": "free"
+      "description": "Reddit’s newsroom collects platform updates and company announcements.",
+      "summary": "Reddit’s newsroom collects platform updates and company announcements. Use dated posts to trace a product change and distinguish the rollout from its initial announcement.",
+      "price": "free",
+      "searchTitle": "Reddit News and Product Updates"
     },
     {
       "name": "Development Environments at Slack Engineering Blog",
       "url": "https://slack.engineering/development-environments-at-slack/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on programming and the tools used to build software.",
-      "summary": "Development Environments at Slack Engineering Blog publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
-      "price": "free"
+      "description": "Slack’s account of its development environments describes how engineers work on a shared product.",
+      "summary": "Slack’s account of its development environments describes how engineers work on a shared product. Compare the setup costs and isolation needs with those of your own team.",
+      "price": "free",
+      "searchTitle": "Development Environments at Slack"
     },
     {
       "name": "Docker Engineering Blog",
@@ -2573,8 +2576,8 @@
       "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on container orchestration and application deployment.",
-      "summary": "Docker Engineering Blog publishes written articles on container orchestration and application deployment. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Docker’s blog covers images, containers and development workflows.",
+      "summary": "Docker’s blog covers images, containers and development workflows. Follow a build example and identify which layers a small source change would invalidate.",
       "price": "free"
     },
     {
@@ -2583,8 +2586,8 @@
       "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on mobile application development.",
-      "summary": "Docutain Engineering Blog publishes written articles on mobile application development. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Docutain’s SDK blog covers document scanning and mobile integration.",
+      "summary": "Docutain’s SDK blog covers document scanning and mobile integration. Look for how an example handles image quality, text extraction and the handoff to an application.",
       "price": "free"
     },
     {
@@ -2592,8 +2595,8 @@
       "url": "https://engineering.fb.com/category/ai-research/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on programming and the tools used to build software.",
-      "summary": "Facebook AI Research Engineering Blog publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Meta’s AI research archive presents work on machine learning methods and systems.",
+      "summary": "Meta’s AI research archive presents work on machine learning methods and systems. For a reported result, check the task, training data and comparison model.",
       "price": "free"
     },
     {
@@ -2602,17 +2605,18 @@
       "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on database internals and data management.",
-      "summary": "Memsql Engineering Blog publishes written articles on database internals and data management. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
-      "price": "free"
+      "description": "SingleStore’s blog covers database design, real-time analytics and the platform previously known as MemSQL.",
+      "summary": "SingleStore’s blog covers database design, real-time analytics and the platform previously known as MemSQL. Look for query examples that explain the workload behind a benchmark.",
+      "price": "free",
+      "searchTitle": "SingleStore Blog – Database Engineering and Analytics"
     },
     {
       "name": "Novoda Engineering Blog",
       "url": "https://novoda.com/blog/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on mobile application development.",
-      "summary": "Novoda Engineering Blog publishes written articles on mobile application development. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Novoda’s engineering archive covers mobile application development.",
+      "summary": "Novoda’s engineering archive covers mobile application development. Compare a design or testing technique with the Android or iOS version used in the example.",
       "price": "free"
     },
     {
@@ -2621,8 +2625,8 @@
       "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on networking and communication infrastructure.",
-      "summary": "Nvidia Engineering Blog publishes written articles on networking and communication infrastructure. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "NVIDIA publishes updates on accelerated computing, graphics and machine learning.",
+      "summary": "NVIDIA publishes updates on accelerated computing, graphics and machine learning. Check which hardware and workload a performance figure describes before comparing results.",
       "price": "free"
     },
     {
@@ -2631,8 +2635,8 @@
       "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on software protection and security engineering.",
-      "summary": "Okta Engineering Blog publishes written articles on software protection and security engineering. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Okta’s developer resources cover authentication and identity integration.",
+      "summary": "Okta’s developer resources cover authentication and identity integration. Trace the responsibilities of the client, identity provider and application in a sign-in example.",
       "price": "free"
     },
     {
@@ -2640,8 +2644,8 @@
       "url": "https://www.rosehosting.com/blog/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on Linux and operating-system engineering.",
-      "summary": "RoseHosting Engineering Blog publishes written articles on Linux and operating-system engineering. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "RoseHosting publishes Linux administration and deployment tutorials.",
+      "summary": "RoseHosting publishes Linux administration and deployment tutorials. Review the operating system version and service dependencies before following a setup guide.",
       "price": "free"
     },
     {
@@ -2649,8 +2653,8 @@
       "url": "https://schibsted-vend.pl/blog/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on programming and the tools used to build software.",
-      "summary": "Schibsted Tech Polska publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Schibsted Tech Polska shares engineering work from product teams.",
+      "summary": "Schibsted Tech Polska shares engineering work from product teams. Look for a migration story that explains what changed for developers and how the team checked the result.",
       "price": "free"
     },
     {
@@ -2658,8 +2662,8 @@
       "url": "https://blog.sensible.io/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on database internals and data management.",
-      "summary": "Sensible Engineering Blog publishes written articles on database internals and data management. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Sensible’s blog discusses extracting structured information from documents.",
+      "summary": "Sensible’s blog discusses extracting structured information from documents. Compare an example input with the fields an application needs to receive.",
       "price": "free"
     },
     {
@@ -2667,8 +2671,8 @@
       "url": "https://engineering.squarespace.com/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on database internals and data management.",
-      "summary": "Squarespace Engineering Blog publishes written articles on database internals and data management. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Squarespace Engineering publishes accounts of building and operating a website platform.",
+      "summary": "Squarespace Engineering publishes accounts of building and operating a website platform. Identify the constraint that led a team to change a frontend or backend component.",
       "price": "free"
     },
     {
@@ -2676,8 +2680,8 @@
       "url": "https://www.stride.build/blog",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on software delivery, observability and service reliability.",
-      "summary": "Stridenyc Engineering Blog publishes written articles on software delivery, observability and service reliability. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Stride’s blog covers software delivery and team practices.",
+      "summary": "Stride’s blog covers software delivery and team practices. Choose one process change and define an observable result that would justify adopting it.",
       "price": "free"
     },
     {
@@ -2685,8 +2689,8 @@
       "url": "https://lifeattinder.com/blog",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on machine learning systems and applied methods.",
-      "summary": "Tinder Engineering Blog publishes written articles on machine learning systems and applied methods. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Tinder’s team blog provides context on the people and decisions behind its product.",
+      "summary": "Tinder’s team blog provides context on the people and decisions behind its product. Look for an engineering account that connects a product requirement with a technical choice.",
       "price": "free"
     },
     {
@@ -2695,8 +2699,8 @@
       "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on software protection and security engineering.",
-      "summary": "Twilio Engineering Blog publishes written articles on software protection and security engineering. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Twilio’s tutorials and announcements cover communications APIs.",
+      "summary": "Twilio’s tutorials and announcements cover communications APIs. Trace a sample event from a test request to the application callback that receives the delivery status.",
       "price": "free"
     },
     {
@@ -2704,8 +2708,8 @@
       "url": "https://blog.worldline.tech/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on browser and front-end engineering.",
-      "summary": "Worldline Engineering Blog publishes written articles on browser and front-end engineering. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Worldline’s technical blog shares engineering practices from teams working on payments and software infrastructure.",
+      "summary": "Worldline’s technical blog shares engineering practices from teams working on payments and software infrastructure. Look for how an example handles operational reliability.",
       "price": "free"
     },
     {
@@ -2713,8 +2717,8 @@
       "url": "https://deepmind.google/blog/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on algorithms and computational methods.",
-      "summary": "DeepMind Blog publishes written articles on algorithms and computational methods. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Google DeepMind’s blog introduces AI research and links to supporting publications.",
+      "summary": "Google DeepMind’s blog introduces AI research and links to supporting publications. Compare the headline result with the evaluation conditions in the underlying paper.",
       "price": "free"
     },
     {
@@ -2723,8 +2727,8 @@
       "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on programming and the tools used to build software.",
-      "summary": "Mistral AI News Engineering Blog publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Mistral’s news archive tracks model and product announcements.",
+      "summary": "Mistral’s news archive tracks model and product announcements. Check the release date, access terms and intended use of a model before selecting it for an experiment.",
       "price": "free"
     },
     {
@@ -2732,8 +2736,8 @@
       "url": "https://engineering.fb.com/category/ml-applications/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on algorithms and computational methods.",
-      "summary": "Meta Engineering publishes written articles on algorithms and computational methods. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Meta Engineering’s machine learning applications archive explains how models enter large-scale products.",
+      "summary": "Meta Engineering’s machine learning applications archive explains how models enter large-scale products. Trace a feature from offline evaluation to serving constraints.",
       "price": "free"
     },
     {
@@ -2742,8 +2746,8 @@
       "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on container orchestration and application deployment.",
-      "summary": "GitHub Blog publishes written articles on container orchestration and application deployment. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "The GitHub Blog combines engineering articles with developer tools, open source stories and product updates.",
+      "summary": "The GitHub Blog combines engineering articles with developer tools, open source stories and product updates. Start with an engineering post for implementation detail.",
       "price": "free"
     },
     {
@@ -2752,8 +2756,8 @@
       "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on back-end development and application architecture.",
-      "summary": "GitHub Changelog Engineering Blog publishes written articles on back-end development and application architecture. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "The GitHub Changelog records platform changes by release date.",
+      "summary": "The GitHub Changelog records platform changes by release date. Use it to check when an API behavior, workflow feature or deprecation affects a project.",
       "price": "free"
     },
     {
@@ -2762,8 +2766,8 @@
       "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on back-end development and application architecture.",
-      "summary": "GitHub Copilot Changelog Engineering Blog publishes written articles on back-end development and application architecture. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "This filtered GitHub Changelog follows Copilot releases.",
+      "summary": "This filtered GitHub Changelog follows Copilot releases. Check which editors, plans and preview settings apply to a feature before comparing it with your installation.",
       "price": "free"
     },
     {
@@ -2772,8 +2776,8 @@
       "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on mobile application development.",
-      "summary": "Google Developers Blog publishes written articles on mobile application development. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "The Google Developers Blog covers platform releases, APIs and worked examples across Google products.",
+      "summary": "The Google Developers Blog covers platform releases, APIs and worked examples across Google products. Follow the linked documentation for version-specific setup steps.",
       "price": "free"
     },
     {
@@ -2782,8 +2786,8 @@
       "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on data engineering and analytics.",
-      "summary": "Stripe Blog publishes written articles on data engineering and analytics. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Stripe’s blog connects payment infrastructure with product engineering.",
+      "summary": "Stripe’s blog connects payment infrastructure with product engineering. Look for a technical account of how a team handles retries, reliability or transaction volume.",
       "price": "free"
     },
     {
@@ -2792,8 +2796,8 @@
       "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on database internals and data management.",
-      "summary": "Pinecone Blog publishes written articles on database internals and data management. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Pinecone publishes examples of vector search and retrieval systems.",
+      "summary": "Pinecone publishes examples of vector search and retrieval systems. Compare the embedding choice and retrieval metric with the questions a sample application must answer.",
       "price": "free"
     },
     {
@@ -2802,8 +2806,8 @@
       "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on machine learning systems and applied methods.",
-      "summary": "Replicate Blog publishes written articles on machine learning systems and applied methods. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Replicate’s blog shows how developers run and serve machine learning models.",
+      "summary": "Replicate’s blog shows how developers run and serve machine learning models. Compare the inputs, runtime requirements and output format of two examples.",
       "price": "free"
     },
     {
@@ -2811,9 +2815,10 @@
       "url": "https://www.nccgroup.com/research/technical-advisory-microsoft-windows-kernel-pointers-disclosed-to-removable-media-via-ntfs/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on software delivery, observability and service reliability.",
-      "summary": "Technical Advisory: Microsoft Windows kernel pointers disclosed to removable media via NTFS publishes written articles on software delivery, observability and service reliability. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
-      "price": "free"
+      "description": "This NCC Group advisory documents an information disclosure involving Windows and removable storage.",
+      "summary": "This NCC Group advisory documents an information disclosure involving Windows and removable storage. Read the scope and remediation sections for defensive context.",
+      "price": "free",
+      "searchTitle": "NCC Group Windows Removable Media Advisory"
     },
     {
       "name": "Oxide Computer Company Blog",
@@ -2831,8 +2836,8 @@
       "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on graphics and visual computing.",
-      "summary": "Backblaze Blog publishes written articles on graphics and visual computing. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Backblaze shares storage engineering reports and drive statistics.",
+      "summary": "Backblaze shares storage engineering reports and drive statistics. Compare failure rates only after checking drive populations and the length of the observation period.",
       "price": "free"
     },
     {
@@ -2841,8 +2846,8 @@
       "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on database internals and data management.",
-      "summary": "incident.io Blog publishes written articles on database internals and data management. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "The incident.io blog covers incident response, on-call work and engineering decisions.",
+      "summary": "The incident.io blog covers incident response, on-call work and engineering decisions. Use a retrospective to separate detection time from recovery time.",
       "price": "free"
     },
     {
@@ -2851,8 +2856,8 @@
       "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on software delivery, observability and service reliability.",
-      "summary": "Notion Engineering publishes written articles on software delivery, observability and service reliability. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Notion’s technology posts explain the systems behind a collaborative workspace.",
+      "summary": "Notion’s technology posts explain the systems behind a collaborative workspace. Look for how an implementation balances responsiveness, consistency and offline work.",
       "price": "free"
     },
     {
@@ -2861,8 +2866,8 @@
       "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on programming and the tools used to build software.",
-      "summary": "Anthropic Engineering publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Anthropic’s engineering articles cover building and evaluating language model applications.",
+      "summary": "Anthropic’s engineering articles cover building and evaluating language model applications. Compare the test cases used to judge an agent with your own application requirements.",
       "price": "free"
     },
     {
@@ -2870,8 +2875,8 @@
       "url": "https://stackoverflow.blog/engineering/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on programming and the tools used to build software.",
-      "summary": "The Stack Overflow Blog publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "The Stack Overflow engineering archive discusses running a large programming community.",
+      "summary": "The Stack Overflow engineering archive discusses running a large programming community. Follow a performance investigation from the initial symptom to its measured outcome.",
       "price": "free"
     },
     {
@@ -2880,8 +2885,8 @@
       "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on software delivery, observability and service reliability.",
-      "summary": "AWS Machine Learning Engineering Blog publishes written articles on software delivery, observability and service reliability. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "The AWS Machine Learning Blog publishes architecture examples and service tutorials.",
+      "summary": "The AWS Machine Learning Blog publishes architecture examples and service tutorials. Identify the datasets, runtime services and cost assumptions needed for an example.",
       "price": "free"
     },
     {
@@ -2890,8 +2895,8 @@
       "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on programming and the tools used to build software.",
-      "summary": "Scrapinghub Engineering Blog publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Zyte’s blog includes the history of Scrapinghub and articles on web data processing.",
+      "summary": "Zyte’s blog includes the history of Scrapinghub and articles on web data processing. Focus on data quality, publisher permissions and responsible collection practices.",
       "price": "free"
     },
     {
@@ -2900,8 +2905,8 @@
       "productRelated": true,
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on database internals and data management.",
-      "summary": "SeveralNines Engineering Blog publishes written articles on database internals and data management. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Severalnines writes about database administration and availability.",
+      "summary": "Severalnines writes about database administration and availability. Compare the recovery guarantees and operational effort of two deployment options.",
       "price": "free"
     },
     {

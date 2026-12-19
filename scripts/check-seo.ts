@@ -97,6 +97,34 @@ for (const item of dated) {
   expect(date, path).toBeDefined()
   expect(item, path).toContain('<lastmod>' + date)
 }
+const landing = await (await get('/')).text()
+expect(landing).toContain('href="/resources/interactive/sql-practice/free"')
+expect(landing).toContain('href="/resources?q=SQL&amp;price=free"')
+const blogs = '/resources/articles-research/personal-blogs'
+for (const topic of ['mobile', 'ai', 'web', 'databases']) {
+  const path = blogs + '/' + topic
+  const { collection } = pages.get(path)!
+  const first = await (await get(path)).text()
+  const next = await (await get(path + '/page/2')).text()
+  const subject = Bun.escapeHTML(collection.searchTitle!)
+  expect(first).toContain('<title>' + subject)
+  expect(next).toContain('<title>' + subject + ' – Page 2')
+  expect(first).toContain('aria-label="Practice path"')
+  expect(next).not.toContain('aria-label="Practice path"')
+}
+const blogIndex = await (await get(blogs)).text()
+expect(blogIndex).toContain('href="/docs/reader#export-followed-publishers-as-opml"')
+const sqlTopic = await (await get('/resources/interactive/sql-practice')).text()
+expect(sqlTopic).toContain('href="/resources/interactive/sql-practice/free"')
+expect(sqlTopic).toContain('href="/resource/datalemur.com"')
+const paid = await (await get('/resources/interactive/sql-practice/paid')).text()
+expect(paid).toContain('aria-label="Compare access options"')
+expect(paid).toContain('href="/resources/interactive/sql-practice/free"')
+const freeCount = pages.get('/resources/interactive/sql-practice/free')!.collection.rows.length
+expect(paid.replaceAll('<!-- -->', '')).toContain(
+  'Free SQL &amp; Database Practice (' + freeCount + ')'
+)
+expect(await (await get('/resources')).text()).toContain('href="/resources/page/51"')
 const guide = await (await get('/resource/sqlbolt.com')).text()
 expect(guide).toContain('href="/resource/sqlzoo.net"')
 expect(guide).toContain('href="/resource/pgexercises.com"')

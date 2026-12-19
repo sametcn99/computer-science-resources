@@ -323,6 +323,18 @@ export function FeatureTour({
         choose={setTopic}
         href={'/resources?q=' + example.topic + '&price=free'}
         action={'Explore free ' + example.topic + ' resources'}
+        secondaryAction={
+          example.topic === 'SQL' && (
+            <div>
+              <SiteLink
+                className="mt-3 inline-flex min-h-10 items-center text-(--accent) hover:underline"
+                href="/resources/interactive/sql-practice/free"
+              >
+                Start with free SQL exercises
+              </SiteLink>
+            </div>
+          )
+        }
       >
         <div className="flex items-center gap-3 p-2 mb-3 font-mono text-sm">
           <Search />

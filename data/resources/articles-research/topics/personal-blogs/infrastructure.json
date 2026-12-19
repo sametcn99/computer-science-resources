@@ -2,7 +2,7 @@
   "$schema": "../../../../schemas/topic.json",
   "order": 70,
   "name": "Cloud & Infrastructure",
-  "searchTitle": "Cloud & Infrastructure Personal Blogs",
+  "searchTitle": "Cloud Infrastructure and Reliability Blogs",
   "description": "Read about deploying and operating services, networking, automation, observability and reliability.",
   "resources": [
     {
@@ -111,8 +111,8 @@
       "url": "https://planb.nicecupoftea.org/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Browse PlanB – Powered by tea – Technical Writing for written articles on networking and communication infrastructure.",
-      "summary": "PlanB – Powered by tea – Technical Writing collects written work on networking and communication infrastructure. Recurring subjects include network, networking.",
+      "description": "Plan B’s archive brings together personal accounts of technical projects.",
+      "summary": "Plan B’s archive brings together personal accounts of technical projects. Pick one project and reconstruct its sequence of experiments from the author’s notes.",
       "price": "free"
     },
     {
@@ -120,8 +120,8 @@
       "url": "https://blog.muffn.io/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on networking and communication infrastructure.",
-      "summary": "Monstermuffin – Technical Writing publishes written articles on networking and communication infrastructure. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Monstermuffin’s technical notes cover infrastructure and self-hosting.",
+      "summary": "Monstermuffin’s technical notes cover infrastructure and self-hosting. Sketch the services involved in a setup and identify what has to be backed up.",
       "price": "free"
     },
     {
@@ -129,8 +129,8 @@
       "url": "https://www.thepolyglotdeveloper.com/blog/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on container orchestration and application deployment.",
-      "summary": "Nic Raboy – Technical Writing publishes written articles on container orchestration and application deployment. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Nic Raboy’s development tutorials connect applications with APIs and databases.",
+      "summary": "Nic Raboy’s development tutorials connect applications with APIs and databases. Trace a request through the sample client and its storage layer.",
       "price": "free"
     },
     {
@@ -138,8 +138,8 @@
       "url": "https://blog.feld.me/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on container orchestration and application deployment.",
-      "summary": "Makefile.feld – Technical Writing publishes written articles on container orchestration and application deployment. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Makefile.feld contains notes on software and systems administration.",
+      "summary": "Makefile.feld contains notes on software and systems administration. Compare a configuration example with the operating system and release it was written for.",
       "price": "free"
     },
     {
@@ -147,8 +147,8 @@
       "url": "https://blog.benjojo.co.uk/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on networking and communication infrastructure.",
-      "summary": "Benjojo's Blog publishes written articles on networking and communication infrastructure. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Benjojo’s blog reports experiments with internet infrastructure and networking.",
+      "summary": "Benjojo’s blog reports experiments with internet infrastructure and networking. Follow a measurement from its original question to the surprising behavior it reveals.",
       "price": "free"
     },
     {
@@ -156,8 +156,8 @@
       "url": "https://ral-arturo.org/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on networking and communication infrastructure.",
-      "summary": "Arturo Borrero's blog publishes written articles on networking and communication infrastructure. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Arturo Borrero writes about Linux and network administration.",
+      "summary": "Arturo Borrero writes about Linux and network administration. Read a change report and note how the author verifies that existing services keep working.",
       "price": "free"
     },
     {
@@ -165,8 +165,8 @@
       "url": "https://berthub.eu/articles/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on machine learning systems and applied methods.",
-      "summary": "Bert Hubert's articles publishes written articles on machine learning systems and applied methods. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Bert Hubert’s essays connect DNS, infrastructure and technology policy.",
+      "summary": "Bert Hubert’s essays connect DNS, infrastructure and technology policy. Follow a technical example back to the operational decision behind it.",
       "price": "free"
     },
     {
@@ -174,8 +174,8 @@
       "url": "https://weberblog.net/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on networking and communication infrastructure.",
-      "summary": "Weberblog.net publishes written articles on networking and communication infrastructure. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Weberblog covers networking and protocol behavior.",
+      "summary": "Weberblog covers networking and protocol behavior. Compare a protocol diagram with the timing and ordering shown in a published packet trace.",
       "price": "free"
     },
     {
@@ -183,8 +183,8 @@
       "url": "https://anuragbhatia.com/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on networking and communication infrastructure.",
-      "summary": "Anurag Bhatia's blog publishes written articles on networking and communication infrastructure. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Anurag Bhatia writes about internet routing and connectivity.",
+      "summary": "Anurag Bhatia writes about internet routing and connectivity. Trace how a routing observation supports a conclusion about the path between networks.",
       "price": "free"
     },
     {
@@ -192,8 +192,8 @@
       "url": "https://lostintransit.se/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on programming and the tools used to build software.",
-      "summary": "Daniel Dib's blog publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Daniel Dib’s Lost in Transit covers network design and routing.",
+      "summary": "Daniel Dib’s Lost in Transit covers network design and routing. Draw the example topology and predict which paths remain when a link goes down.",
       "price": "free"
     },
     {
@@ -201,8 +201,8 @@
       "url": "https://majornetwork.net/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on networking and communication infrastructure.",
-      "summary": "Marikku Leinio's blog publishes written articles on networking and communication infrastructure. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "MajorNetwork documents practical networking and automation.",
+      "summary": "MajorNetwork documents practical networking and automation. Compare the inputs to an automation example with the device state it is intended to produce.",
       "price": "free"
     },
     {
@@ -210,8 +210,8 @@
       "url": "https://jpmens.net/archive/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on back-end development and application architecture.",
-      "summary": "Jan-Piet Mens archives – Technical Writing publishes written articles on back-end development and application architecture. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Jan-Piet Mens publishes notes on DNS, messaging and system administration.",
+      "summary": "Jan-Piet Mens publishes notes on DNS, messaging and system administration. Follow a configuration example and identify how to verify its result.",
       "price": "free"
     },
     {
@@ -219,8 +219,8 @@
       "url": "https://www.daryllswer.com/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on networking and communication infrastructure.",
-      "summary": "Daryll Swer's blog publishes written articles on networking and communication infrastructure. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Daryll Swer writes about Internet Protocol networks and IPv6 deployment.",
+      "summary": "Daryll Swer writes about Internet Protocol networks and IPv6 deployment. Relate an addressing example to its routing and operational requirements.",
       "price": "free"
     },
     {
@@ -664,7 +664,7 @@
       "addedAt": "2026-12-12T22:58:44Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems through “A poor man's Time Machine backup” and related posts.",
-      "summary": "Explore AI systems through “A poor man's Time Machine backup” and related posts. Read “A poor man's Time Machine backup” alongside “Der Tag zieht den Jahr­hundert­weg”.",
+      "summary": "Explore AI systems through “A poor man's Time Machine backup” and related posts. For a second perspective, read “Der Tag zieht den Jahr­hundert­weg”.",
       "price": "free"
     },
     {
@@ -772,7 +772,7 @@
       "addedAt": "2026-12-12T22:58:44Z",
       "addedBy": "csbuddy",
       "description": "Explore infrastructure through “Homelab Architecture - History” and related posts.",
-      "summary": "Explore infrastructure through “Homelab Architecture - History” and related posts. Read “Homelab Architecture - History” alongside “Homelab Architecture - Roadmap”.",
+      "summary": "Explore infrastructure through “Homelab Architecture - History” and related posts. For a second perspective, read “Homelab Architecture - Roadmap”.",
       "price": "free"
     },
     {
@@ -934,7 +934,7 @@
       "addedAt": "2026-12-12T22:58:44Z",
       "addedBy": "csbuddy",
       "description": "Explore software engineering in “Developer Growth Report — 2026-06-22” and related posts.",
-      "summary": "Explore software engineering in “Developer Growth Report — 2026-06-22” and related posts. Read “Developer Growth Report — 2026-06-22” alongside “Developer Growth Report — 2026-06-08”.",
+      "summary": "Explore software engineering in “Developer Growth Report — 2026-06-22” and related posts. For a second perspective, read “Developer Growth Report — 2026-06-08”.",
       "price": "free"
     },
     {
@@ -1339,7 +1339,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore data storage and infrastructure through “dbt v2 vs v1, What Actually Changes” and other articles.",
-      "summary": "Explore data storage and infrastructure through “dbt v2 vs v1, What Actually Changes” and other articles. Read “dbt v2 vs v1, What Actually Changes” alongside “Sovereign Cloud Spend Is Up 83 Percent”.",
+      "summary": "Explore data storage and infrastructure through “dbt v2 vs v1, What Actually Changes” and other articles. For a second perspective, read “Sovereign Cloud Spend Is Up 83 Percent”.",
       "price": "free"
     },
     {
@@ -1384,7 +1384,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore infrastructure and web development through “Single-axis scroll containers” and other articles.",
-      "summary": "Explore infrastructure and web development through “Single-axis scroll containers” and other articles. Read “Single-axis scroll containers” alongside “Multi-instance templates and var_final”.",
+      "summary": "Explore infrastructure and web development through “Single-axis scroll containers” and other articles. For a second perspective, read “Multi-instance templates and var_final”.",
       "price": "free"
     },
     {
@@ -1474,7 +1474,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore infrastructure and AI systems through “DNS, OG of high availability” and other articles.",
-      "summary": "Explore infrastructure and AI systems through “DNS, OG of high availability” and other articles. Read “DNS, OG of high availability” alongside “AI Hacking the Planet”.",
+      "summary": "Explore infrastructure and AI systems through “DNS, OG of high availability” and other articles. For a second perspective, read “AI Hacking the Planet”.",
       "price": "free"
     },
     {
@@ -1519,7 +1519,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore infrastructure through “LM Studio vs Docker Desktop for Local LLMs” and other articles.",
-      "summary": "Explore infrastructure through “LM Studio vs Docker Desktop for Local LLMs” and other articles. Read “LM Studio vs Docker Desktop for Local LLMs” alongside “Creating a Simple MCP Server in .NET”.",
+      "summary": "Explore infrastructure through “LM Studio vs Docker Desktop for Local LLMs” and other articles. For a second perspective, read “Creating a Simple MCP Server in .NET”.",
       "price": "free"
     },
     {

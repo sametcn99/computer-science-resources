@@ -73,8 +73,8 @@
       "url": "https://colah.github.io/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Browse Chris Olah – Technical Writing for written articles on networking and communication infrastructure.",
-      "summary": "Chris Olah – Technical Writing collects written work on networking and communication infrastructure. The archive includes multiple articles on networking and communication infrastructure, with links to the full entries.",
+      "description": "Chris Olah uses diagrams and worked examples to explain neural networks.",
+      "summary": "Chris Olah uses diagrams and worked examples to explain neural networks. Redraw one operation with a smaller input and track how its representation changes.",
       "price": "free"
     },
     {
@@ -82,8 +82,8 @@
       "url": "https://karpathy.github.io/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on networking and communication infrastructure.",
-      "summary": "Andrej Karpathy – Technical Writing publishes written articles on networking and communication infrastructure. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Andrej Karpathy’s essays combine code and intuition about neural networks.",
+      "summary": "Andrej Karpathy’s essays combine code and intuition about neural networks. Trace a single training example alongside one of the illustrated explanations.",
       "price": "free"
     },
     {
@@ -337,7 +337,7 @@
       "addedAt": "2026-12-12T22:58:44Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems in “Digital Improvements with AI” and related posts.",
-      "summary": "Explore AI systems in “Digital Improvements with AI” and related posts. Read “Digital Improvements with AI” alongside “AI Aversion”.",
+      "summary": "Explore AI systems in “Digital Improvements with AI” and related posts. For a second perspective, read “AI Aversion”.",
       "price": "free"
     },
     {
@@ -850,7 +850,7 @@
       "addedAt": "2026-12-12T22:58:44Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems and web development through “The Point” and related posts.",
-      "summary": "Explore AI systems and web development through “The Point” and related posts. Read “The Point” alongside “You can just build it”.",
+      "summary": "Explore AI systems and web development through “The Point” and related posts. For a second perspective, read “You can just build it”.",
       "price": "free"
     },
     {
@@ -1039,7 +1039,7 @@
       "addedAt": "2026-12-12T22:58:44Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems through “Systems for LLM RL” and related posts.",
-      "summary": "Explore AI systems through “Systems for LLM RL” and related posts. Read “Systems for LLM RL” alongside “Reinforcement Learning for LLMs”.",
+      "summary": "Explore AI systems through “Systems for LLM RL” and related posts. For a second perspective, read “Reinforcement Learning for LLMs”.",
       "price": "free"
     },
     {
@@ -1246,7 +1246,7 @@
       "addedAt": "2026-12-12T22:58:44Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems in “AI-driven retrocomputing is shit” and related posts.",
-      "summary": "Explore AI systems in “AI-driven retrocomputing is shit” and related posts. Read “AI-driven retrocomputing is shit” alongside “An ethical AI does not exist”.",
+      "summary": "Explore AI systems in “AI-driven retrocomputing is shit” and related posts. For a second perspective, read “An ethical AI does not exist”.",
       "price": "free"
     },
     {
@@ -1327,7 +1327,7 @@
       "addedAt": "2026-12-12T22:58:44Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems and web development through “Agentic AI and the Geography of Innovation” and related posts.",
-      "summary": "Explore AI systems and web development through “Agentic AI and the Geography of Innovation” and related posts. Read “Agentic AI and the Geography of Innovation” alongside “This blog is on the Small Web”.",
+      "summary": "Explore AI systems and web development through “Agentic AI and the Geography of Innovation” and related posts. For a second perspective, read “This blog is on the Small Web”.",
       "price": "free"
     },
     {
@@ -1336,7 +1336,7 @@
       "addedAt": "2026-12-12T22:58:44Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems in “Auditing with AI” and related posts.",
-      "summary": "Explore AI systems in “Auditing with AI” and related posts. Read “Auditing with AI” alongside “re: I Received An AI Email”.",
+      "summary": "Explore AI systems in “Auditing with AI” and related posts. For a second perspective, read “re: I Received An AI Email”.",
       "price": "free"
     },
     {
@@ -1606,7 +1606,7 @@
       "addedAt": "2026-12-12T22:58:44Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems in “Is micro-model AI the future of local compute?” and related posts.",
-      "summary": "Explore AI systems in “Is micro-model AI the future of local compute?” and related posts. Read “Is micro-model AI the future of local compute?” alongside “Is AI going local?”.",
+      "summary": "Explore AI systems in “Is micro-model AI the future of local compute?” and related posts. For a second perspective, read “Is AI going local?”.",
       "price": "free"
     },
     {
@@ -1912,7 +1912,7 @@
       "addedAt": "2026-12-12T22:58:44Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems through “About” and related posts.",
-      "summary": "Explore AI systems through “About” and related posts. Read “About” alongside “Learnings from attending Pragmatic Summit”.",
+      "summary": "Explore AI systems through “About” and related posts. For a second perspective, read “Learnings from attending Pragmatic Summit”.",
       "price": "free"
     },
     {
@@ -2101,7 +2101,7 @@
       "addedAt": "2026-12-12T22:58:44Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems in “You probably don't need an AI Strategy” and related posts.",
-      "summary": "Explore AI systems in “You probably don't need an AI Strategy” and related posts. Read “You probably don't need an AI Strategy” alongside “Building My First AI Model”.",
+      "summary": "Explore AI systems in “You probably don't need an AI Strategy” and related posts. For a second perspective, read “Building My First AI Model”.",
       "price": "free"
     },
     {
@@ -3271,7 +3271,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems through “Common LLM failure modes” and other articles.",
-      "summary": "Explore AI systems through “Common LLM failure modes” and other articles. Read “Common LLM failure modes” alongside “How to apply to AI safety fellowships (and beyond)”.",
+      "summary": "Explore AI systems through “Common LLM failure modes” and other articles. For a second perspective, read “How to apply to AI safety fellowships (and beyond)”.",
       "price": "free"
     },
     {
@@ -3460,7 +3460,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems through “Am I Being Gaslit by AI?” and other articles.",
-      "summary": "Explore AI systems through “Am I Being Gaslit by AI?” and other articles. Read “Am I Being Gaslit by AI?” alongside “AI is Not a Friend”.",
+      "summary": "Explore AI systems through “Am I Being Gaslit by AI?” and other articles. For a second perspective, read “AI is Not a Friend”.",
       "price": "free"
     },
     {
@@ -3514,7 +3514,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems and infrastructure through “Extensible Software in the age of LLMs” and other articles.",
-      "summary": "Explore AI systems and infrastructure through “Extensible Software in the age of LLMs” and other articles. Read “Extensible Software in the age of LLMs” alongside “Working with Dynamic Workers”.",
+      "summary": "Explore AI systems and infrastructure through “Extensible Software in the age of LLMs” and other articles. For a second perspective, read “Working with Dynamic Workers”.",
       "price": "free"
     },
     {
@@ -3595,7 +3595,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems and software engineering through “Shadow AI Is the Strategy” and other articles.",
-      "summary": "Explore AI systems and software engineering through “Shadow AI Is the Strategy” and other articles. Read “Shadow AI Is the Strategy” alongside “The Most Expensive Wall in Software”.",
+      "summary": "Explore AI systems and software engineering through “Shadow AI Is the Strategy” and other articles. For a second perspective, read “The Most Expensive Wall in Software”.",
       "price": "free"
     },
     {
@@ -3640,7 +3640,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems through “My Agent Stack For Automating My Personal Life” and other articles.",
-      "summary": "Explore AI systems through “My Agent Stack For Automating My Personal Life” and other articles. Read “My Agent Stack For Automating My Personal Life” alongside “Long Running Agent Engineering”.",
+      "summary": "Explore AI systems through “My Agent Stack For Automating My Personal Life” and other articles. For a second perspective, read “Long Running Agent Engineering”.",
       "price": "free"
     },
     {
@@ -3748,7 +3748,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems and programming through “Separating concerns to speed up AI coding” and other articles.",
-      "summary": "Explore AI systems and programming through “Separating concerns to speed up AI coding” and other articles. Read “Separating concerns to speed up AI coding” alongside “Types of people”.",
+      "summary": "Explore AI systems and programming through “Separating concerns to speed up AI coding” and other articles. For a second perspective, read “Types of people”.",
       "price": "free"
     },
     {
@@ -3775,7 +3775,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems and software engineering through “Two-step structured outputs for LLMs” and other articles.",
-      "summary": "Explore AI systems and software engineering through “Two-step structured outputs for LLMs” and other articles. Read “Two-step structured outputs for LLMs” alongside “Software Willy Wonka”.",
+      "summary": "Explore AI systems and software engineering through “Two-step structured outputs for LLMs” and other articles. For a second perspective, read “Software Willy Wonka”.",
       "price": "free"
     },
     {
@@ -3919,7 +3919,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems through “The AI Post” and other articles.",
-      "summary": "Explore AI systems through “The AI Post” and other articles. Read “The AI Post” alongside “Licensing in the Age of AI”.",
+      "summary": "Explore AI systems through “The AI Post” and other articles. For a second perspective, read “Licensing in the Age of AI”.",
       "price": "free"
     },
     {
@@ -3964,7 +3964,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems through “Living in the post LLM era” and other articles.",
-      "summary": "Explore AI systems through “Living in the post LLM era” and other articles. Read “Living in the post LLM era” alongside “AI agents aha moment”.",
+      "summary": "Explore AI systems through “Living in the post LLM era” and other articles. For a second perspective, read “AI agents aha moment”.",
       "price": "free"
     },
     {
@@ -4090,7 +4090,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems and software engineering through “Mobile AI is different” and other articles.",
-      "summary": "Explore AI systems and software engineering through “Mobile AI is different” and other articles. Read “Mobile AI is different” alongside “We never needed software factories”.",
+      "summary": "Explore AI systems and software engineering through “Mobile AI is different” and other articles. For a second perspective, read “We never needed software factories”.",
       "price": "free"
     },
     {
@@ -4134,12 +4134,12 @@
       "url": "https://justinribeiro.com/chronicle/",
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
-      "description": "Explore software engineering and AI systems through “Creativity in Software Development: A Review” and other articles.",
-      "summary": "For developers working on shared codebases, “Creativity in Software Development: A Review” is a starting point to identify a trade-off and describe when a different choice could work. Follow it with “Printing Small Text with a 0.2mm HotEnd to Make Fuck AI Glasses” and compare the two accounts.",
+      "description": "Justin Ribeiro writes about software engineering research, web development and hands-on projects.",
+      "summary": "Justin Ribeiro’s Chronicle connects software engineering research with practical experiments. Start with his review of creativity in software development, then follow his work on how citation managers and Google Scholar handle PDF documents.",
       "price": "free",
       "accessCheck": {
-        "status": "unconfirmed",
-        "date": "2026-12-17"
+        "status": "reviewed",
+        "date": "2026-12-19"
       }
     },
     {
@@ -4220,7 +4220,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems and software engineering through “Common Sense for Coding With Agents - Reading List” and other articles.",
-      "summary": "Explore AI systems and software engineering through “Common Sense for Coding With Agents - Reading List” and other articles. Read “Common Sense for Coding With Agents - Reading List” alongside “\"Coding\" is Largely \"Solved\"”.",
+      "summary": "Explore AI systems and software engineering through “Common Sense for Coding With Agents - Reading List” and other articles. For a second perspective, read “\"Coding\" is Largely \"Solved\"”.",
       "price": "free"
     },
     {
@@ -4274,7 +4274,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems and infrastructure through “Is AI AIght Yet?” and other articles.",
-      "summary": "Explore AI systems and infrastructure through “Is AI AIght Yet?” and other articles. Read “Is AI AIght Yet?” alongside “Mapping Out My Infrastructure”.",
+      "summary": "Explore AI systems and infrastructure through “Is AI AIght Yet?” and other articles. For a second perspective, read “Mapping Out My Infrastructure”.",
       "price": "free"
     },
     {
@@ -4463,7 +4463,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems through “More reflections on building with AI” and other articles.",
-      "summary": "Explore AI systems through “More reflections on building with AI” and other articles. Read “More reflections on building with AI” alongside “Reflections on building with AI”.",
+      "summary": "Explore AI systems through “More reflections on building with AI” and other articles. For a second perspective, read “Reflections on building with AI”.",
       "price": "free"
     },
     {
@@ -4508,7 +4508,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems and web development through “Using LLMs” and other articles.",
-      "summary": "Explore AI systems and web development through “Using LLMs” and other articles. Read “Using LLMs” alongside “Redesigning footer”.",
+      "summary": "Explore AI systems and web development through “Using LLMs” and other articles. For a second perspective, read “Redesigning footer”.",
       "price": "free"
     },
     {
@@ -4526,7 +4526,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems through “Agent management tooling” and other articles.",
-      "summary": "Explore AI systems through “Agent management tooling” and other articles. Read “Agent management tooling” alongside “LLMs in Software Engineering”.",
+      "summary": "Explore AI systems through “Agent management tooling” and other articles. For a second perspective, read “LLMs in Software Engineering”.",
       "price": "free"
     },
     {
@@ -4661,7 +4661,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems through “How I use AI in 2026” and other articles.",
-      "summary": "Explore AI systems through “How I use AI in 2026” and other articles. Read “How I use AI in 2026” alongside “Claude tips for 3D work”.",
+      "summary": "Explore AI systems through “How I use AI in 2026” and other articles. For a second perspective, read “Claude tips for 3D work”.",
       "price": "free"
     },
     {
@@ -4724,7 +4724,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems through “How I use LLMs? - six” and other articles.",
-      "summary": "Explore AI systems through “How I use LLMs? - six” and other articles. Read “How I use LLMs? - six” alongside “How I use LLMs? - five”.",
+      "summary": "Explore AI systems through “How I use LLMs? - six” and other articles. For a second perspective, read “How I use LLMs? - five”.",
       "price": "free"
     },
     {
@@ -4868,7 +4868,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems through “LLM Experiments #4: Intermezzo” and other articles.",
-      "summary": "Explore AI systems through “LLM Experiments #4: Intermezzo” and other articles. Read “LLM Experiments #4: Intermezzo” alongside “LLM Experiments #3: Noodling”.",
+      "summary": "Explore AI systems through “LLM Experiments #4: Intermezzo” and other articles. For a second perspective, read “LLM Experiments #3: Noodling”.",
       "price": "free"
     },
     {
@@ -4922,7 +4922,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems through “From prompt and pray to prompt engineering” and other articles.",
-      "summary": "Explore AI systems through “From prompt and pray to prompt engineering” and other articles. Read “From prompt and pray to prompt engineering” alongside “Why I Make My Agents Keep Diaries”.",
+      "summary": "Explore AI systems through “From prompt and pray to prompt engineering” and other articles. For a second perspective, read “Why I Make My Agents Keep Diaries”.",
       "price": "free"
     },
     {
@@ -4949,7 +4949,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems and infrastructure through “Why I don’t use generative AI” and other articles.",
-      "summary": "Explore AI systems and infrastructure through “Why I don’t use generative AI” and other articles. Read “Why I don’t use generative AI” alongside “Ed38921: Finding my very own elliptic curve”.",
+      "summary": "Explore AI systems and infrastructure through “Why I don’t use generative AI” and other articles. For a second perspective, read “Ed38921: Finding my very own elliptic curve”.",
       "price": "free"
     },
     {
@@ -5453,7 +5453,7 @@
       "addedAt": "2026-12-13T13:32:11Z",
       "addedBy": "csbuddy",
       "description": "Explore AI and machine learning through “AI Safety for Builders 2026” and related posts.",
-      "summary": "Explore AI and machine learning through “AI Safety for Builders 2026” and related posts. Start with “AI Safety for Builders 2026” and follow it with “OpenAI is optimizing for cost”.",
+      "summary": "Explore AI and machine learning through “AI Safety for Builders 2026” and related posts. Continue with “OpenAI is optimizing for cost”.",
       "price": "free"
     },
     {
@@ -5732,7 +5732,7 @@
       "addedAt": "2026-12-13T13:32:11Z",
       "addedBy": "csbuddy",
       "description": "Read “A test for AI consciousness” and other articles on AI and machine learning.",
-      "summary": "Read “A test for AI consciousness” and other articles on AI and machine learning. Start with “A test for AI consciousness” and follow it with “Atrocious AI-written tests”.",
+      "summary": "Read “A test for AI consciousness” and other articles on AI and machine learning. Continue with “Atrocious AI-written tests”.",
       "price": "free"
     },
     {
@@ -5993,7 +5993,7 @@
       "addedAt": "2026-12-13T13:32:11Z",
       "addedBy": "csbuddy",
       "description": "Explore AI and machine learning through “Sovereignty in a System Prompt” and related posts.",
-      "summary": "Explore AI and machine learning through “Sovereignty in a System Prompt” and related posts. Start with “Sovereignty in a System Prompt” and follow it with “dario, please!”.",
+      "summary": "Explore AI and machine learning through “Sovereignty in a System Prompt” and related posts. Continue with “dario, please!”.",
       "price": "free"
     },
     {
@@ -6101,7 +6101,7 @@
       "addedAt": "2026-12-13T13:32:11Z",
       "addedBy": "csbuddy",
       "description": "Explore AI and machine learning through “What LLM coding agents have taken from me” and related posts.",
-      "summary": "Explore AI and machine learning through “What LLM coding agents have taken from me” and related posts. Start with “What LLM coding agents have taken from me” and follow it with “Why write?”.",
+      "summary": "Explore AI and machine learning through “What LLM coding agents have taken from me” and related posts. Continue with “Why write?”.",
       "price": "free"
     },
     {
@@ -6560,7 +6560,7 @@
       "addedAt": "2026-12-13T13:32:11Z",
       "addedBy": "csbuddy",
       "description": "Explore AI and machine learning through “The Sideprocalypse” and related posts.",
-      "summary": "Explore AI and machine learning through “The Sideprocalypse” and related posts. Start with “The Sideprocalypse” and follow it with “Retrofuture”.",
+      "summary": "Explore AI and machine learning through “The Sideprocalypse” and related posts. Continue with “Retrofuture”.",
       "price": "free"
     },
     {
@@ -6929,7 +6929,7 @@
       "addedAt": "2026-12-13T13:32:11Z",
       "addedBy": "csbuddy",
       "description": "Read “aichat Config for OpenAI and Anthropic APIs” and other articles on AI and machine learning.",
-      "summary": "Read “aichat Config for OpenAI and Anthropic APIs” and other articles on AI and machine learning. Start with “aichat Config for OpenAI and Anthropic APIs” and follow it with “No, I Am Not AI”.",
+      "summary": "Read “aichat Config for OpenAI and Anthropic APIs” and other articles on AI and machine learning. Continue with “No, I Am Not AI”.",
       "price": "free"
     },
     {

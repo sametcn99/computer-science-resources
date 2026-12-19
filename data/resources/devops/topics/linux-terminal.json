@@ -567,7 +567,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Developing Embedded Linux Device Drivers (LFD435) – Meta Client Only.",
-      "summary": "Linux Foundation – Developing Embedded Linux Device Drivers (LFD435) – Meta Client Only is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Linux Foundation – Developing Embedded Linux Device Drivers (LFD435) – Meta Client Only is a structured Linux Foundation course. Review the enrollment restriction before planning device driver practice on an embedded Linux target.",
       "price": "free"
     },
     {
@@ -576,7 +576,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Linux Kernel Debugging.",
-      "summary": "Linux Foundation – Linux Kernel Debugging (LFD445) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Linux Foundation – Linux Kernel Debugging (LFD445) is a structured Linux Foundation course. Use a sample kernel log to reconstruct the order of events around a driver failure.",
       "price": "free"
     },
     {
@@ -585,7 +585,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Linux System Administration Essentials.",
-      "summary": "Linux Foundation – Linux System Administration Essentials (LFS207) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Linux Foundation – Linux System Administration Essentials (LFS207) is a structured Linux Foundation course. Prepare a checklist for a new Linux host covering users, storage and service health.",
       "price": "free"
     },
     {
@@ -594,7 +594,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Linux for Cloud Technicians Essentials.",
-      "summary": "Linux Foundation – Linux for Cloud Technicians Essentials (LFS203) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Linux Foundation – Linux for Cloud Technicians Essentials (LFS203) is a structured Linux Foundation course. Compare the responsibilities of a cloud operator with those of a guest system administrator.",
       "price": "free"
     },
     {
@@ -634,7 +634,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Practice Operating systems with Learn Linux - Interactive Tutorial.",
-      "summary": "Learn Linux - Interactive Tutorial is a practice resource for Operating systems. Work through the examples in a shell and try changing the arguments to understand how a command or script responds.",
+      "summary": "Learn Linux - Interactive Tutorial is a practice resource for Operating systems. Practice moving between directories and combining command output with a text filter.",
       "price": "free"
     },
     {
@@ -643,7 +643,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Practice Operating systems with Learning operating system development using Linux kernel and Raspberry Pi.",
-      "summary": "Learning operating system development using Linux kernel and Raspberry Pi is a practice resource for Operating systems. Work through the examples in a shell and try changing the arguments to understand how a command or script responds.",
+      "summary": "Learning operating system development using Linux kernel and Raspberry Pi is a practice resource for Operating systems. Follow the Raspberry Pi startup sequence and locate the transition to kernel code.",
       "price": "free"
     },
     {
@@ -665,7 +665,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Hands-on lab in Linux or container operation.",
-      "summary": "iximiuz Labs – Why Deleting a File Doesn't Free the Disk: Inodes, File Descriptors, and truncate guides you through a practical exercise. Follow the worked example and repeat the commands in the online environment or on a matching local setup.",
+      "summary": "iximiuz Labs – Why Deleting a File Doesn't Free the Disk: Inodes, File Descriptors, and truncate guides you through a practical exercise. Explain why an open file descriptor can keep storage allocated after a filename disappears.",
       "price": "freemium"
     },
     {
@@ -674,7 +674,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Hands-on lab in Linux or container operation.",
-      "summary": "iximiuz Labs – Check How Much Disk Space Is Left on a Linux Server guides you through a practical exercise. Inspect the available state, use the terminal to attempt the challenge and verify that the environment now meets the stated goal.",
+      "summary": "iximiuz Labs – Check How Much Disk Space Is Left on a Linux Server guides you through a practical exercise. Compare filesystem capacity with directory usage and identify which mount holds an application’s data.",
       "price": "freemium"
     },
     {
@@ -683,7 +683,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Hands-on lab in Linux or container operation.",
-      "summary": "iximiuz Labs – Preserve Firewall Rules Across Server Reboots (iptables edition) guides you through a practical exercise. Inspect the available state, use the terminal to attempt the challenge and verify that the environment now meets the stated goal.",
+      "summary": "iximiuz Labs – Preserve Firewall Rules Across Server Reboots (iptables edition) guides you through a practical exercise. Document how a lab firewall configuration is restored and verify expected access after a test reboot.",
       "price": "freemium"
     },
     {
@@ -728,7 +728,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on how Linux starts and discovers hardware.",
-      "summary": "LPI Learning Materials – 2 Boot the system groups lessons on how Linux starts and discovers hardware. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "summary": "LPI Learning Materials – 2 Boot the system groups lessons on how Linux starts and discovers hardware. Order the Linux startup stages from firmware through the first userspace process.",
       "price": "free"
     },
     {
@@ -737,7 +737,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on how Linux starts and discovers hardware.",
-      "summary": "LPI Learning Materials – 3 Change runlevels / boot targets and shutdown or reboot system groups lessons on how Linux starts and discovers hardware. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "summary": "LPI Learning Materials – 3 Change runlevels / boot targets and shutdown or reboot system groups lessons on how Linux starts and discovers hardware. Compare the services expected at a graphical target with those at a multi-user target.",
       "price": "free"
     },
     {
@@ -746,7 +746,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on installation, package installations and storage layout.",
-      "summary": "LPI Learning Materials – 2 Install a boot manager groups lessons on installation, package installations and storage layout. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "summary": "LPI Learning Materials – 2 Install a boot manager groups lessons on installation, package installations and storage layout. Identify the boot manager configuration that selects a kernel and its startup parameters.",
       "price": "free"
     },
     {
@@ -755,7 +755,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on installation, package installations and storage layout.",
-      "summary": "LPI Learning Materials – 4 Use Debian package management groups lessons on installation, package installations and storage layout. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "summary": "LPI Learning Materials – 4 Use Debian package management groups lessons on installation, package installations and storage layout. Compare package metadata with the installed file list on a Debian test system.",
       "price": "free"
     },
     {
@@ -764,7 +764,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on installation, package installations and storage layout.",
-      "summary": "LPI Learning Materials – 5 Use RPM and YUM package management groups lessons on installation, package installations and storage layout. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "summary": "LPI Learning Materials – 5 Use RPM and YUM package management groups lessons on installation, package installations and storage layout. Distinguish an RPM package operation from repository-aware dependency resolution.",
       "price": "free"
     },
     {
@@ -773,7 +773,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on installation, package installations and storage layout.",
-      "summary": "LPI Learning Materials – 6 Linux as a virtualization guest groups lessons on installation, package installations and storage layout. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "summary": "LPI Learning Materials – 6 Linux as a virtualization guest groups lessons on installation, package installations and storage layout. Identify the virtual devices a Linux guest sees and how the host supplies them.",
       "price": "free"
     },
     {
@@ -782,7 +782,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on terminal commands, standard streams and text utilities.",
-      "summary": "LPI Learning Materials – 1 Work on the command line groups lessons on terminal commands, standard streams and text utilities. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "summary": "LPI Learning Materials – 1 Work on the command line groups lessons on terminal commands, standard streams and text utilities. Practice quoting paths containing spaces and redirecting output to a temporary file.",
       "price": "free"
     },
     {
@@ -791,7 +791,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on terminal commands, standard streams and text utilities.",
-      "summary": "LPI Learning Materials – 3 Perform basic file management groups lessons on terminal commands, standard streams and text utilities. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "summary": "LPI Learning Materials – 3 Perform basic file management groups lessons on terminal commands, standard streams and text utilities. Organize a temporary directory tree and check the effect of moving a symbolic link.",
       "price": "free"
     },
     {
@@ -800,7 +800,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on terminal commands, standard streams and text utilities.",
-      "summary": "LPI Learning Materials – 8 Basic file editing groups lessons on terminal commands, standard streams and text utilities. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "summary": "LPI Learning Materials – 8 Basic file editing groups lessons on terminal commands, standard streams and text utilities. Edit a sample configuration file and compare the saved result against the original.",
       "price": "free"
     },
     {
@@ -809,7 +809,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on filesystem organization, permissions and file management.",
-      "summary": "LPI Learning Materials – 5 Manage file permissions and ownership groups lessons on filesystem organization, permissions and file management. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "summary": "LPI Learning Materials – 5 Manage file permissions and ownership groups lessons on filesystem organization, permissions and file management. Predict effective access for a file’s owner, group members and other users.",
       "price": "free"
     },
     {
@@ -818,7 +818,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on filesystem organization, permissions and file management.",
-      "summary": "LPI Learning Materials – 7 Find system files and place files in the correct location groups lessons on filesystem organization, permissions and file management. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "summary": "LPI Learning Materials – 7 Find system files and place files in the correct location groups lessons on filesystem organization, permissions and file management. Match a configuration file, executable and log to their conventional filesystem locations.",
       "price": "free"
     },
     {
@@ -836,7 +836,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on users, groups, scheduled tasks and locale settings.",
-      "summary": "LPI Learning Materials – 1 Manage user and group accounts and related system files groups lessons on users, groups, scheduled tasks and locale settings. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "summary": "LPI Learning Materials – 1 Manage user and group accounts and related system files groups lessons on users, groups, scheduled tasks and locale settings. Trace how a local account’s group memberships affect access to a shared directory.",
       "price": "free"
     },
     {
@@ -845,7 +845,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on users, groups, scheduled tasks and locale settings.",
-      "summary": "LPI Learning Materials – 2 Automate system administration tasks by scheduling jobs groups lessons on users, groups, scheduled tasks and locale settings. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "summary": "LPI Learning Materials – 2 Automate system administration tasks by scheduling jobs groups lessons on users, groups, scheduled tasks and locale settings. Plan a recurring job and account for the limited environment of a scheduled process.",
       "price": "free"
     },
     {
@@ -854,7 +854,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on logging, time configuration and core system services.",
-      "summary": "LPI Learning Materials – 1 Maintain system time groups lessons on logging, time configuration and core system services. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "summary": "LPI Learning Materials – 1 Maintain system time groups lessons on logging, time configuration and core system services. Compare the hardware clock, system time and local time zone of a test host.",
       "price": "free"
     },
     {
@@ -863,7 +863,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on logging, time configuration and core system services.",
-      "summary": "LPI Learning Materials – 2 System logging groups lessons on logging, time configuration and core system services. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "summary": "LPI Learning Materials – 2 System logging groups lessons on logging, time configuration and core system services. Follow a single service restart through time-stamped log entries.",
       "price": "free"
     },
     {
@@ -872,7 +872,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on Linux network configuration and troubleshooting.",
-      "summary": "LPI Learning Materials – 2 Persistent network configuration groups lessons on Linux network configuration and troubleshooting. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "summary": "LPI Learning Materials – 2 Persistent network configuration groups lessons on Linux network configuration and troubleshooting. Identify which address and route settings will survive a restart.",
       "price": "free"
     },
     {
@@ -881,7 +881,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on Linux network configuration and troubleshooting.",
-      "summary": "LPI Learning Materials – 3 Basic network troubleshooting groups lessons on Linux network configuration and troubleshooting. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "summary": "LPI Learning Materials – 3 Basic network troubleshooting groups lessons on Linux network configuration and troubleshooting. Distinguish a name resolution problem from a missing route using local configuration evidence.",
       "price": "free"
     },
     {
@@ -890,7 +890,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on safe administration of a Linux system and local access.",
-      "summary": "LPI Learning Materials – 1 Perform security administration tasks groups lessons on safe administration of a Linux system and local access. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "summary": "LPI Learning Materials – 1 Perform security administration tasks groups lessons on safe administration of a Linux system and local access. Prepare a checklist for reviewing stale accounts and unnecessary permissions.",
       "price": "free"
     },
     {
@@ -899,7 +899,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Professional Institute learning material on safe administration of a Linux system and local access.",
-      "summary": "LPI Learning Materials – 2 Setup host security groups lessons on safe administration of a Linux system and local access. Follow the examples and work through the guided or exploratory exercises included with the lessons.",
+      "summary": "LPI Learning Materials – 2 Setup host security groups lessons on safe administration of a Linux system and local access. Document the minimum services needed on a Linux host and how to verify their configuration.",
       "price": "free"
     },
     {
@@ -1191,7 +1191,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. Start lesson 1.",
-      "summary": "The Work Gym – Start lesson 1 provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "summary": "The Work Gym – Start lesson 1 provides practice in Linux and terminal workflows. Complete the first terminal task and record the starting and ending filesystem states.",
       "price": "freemium"
     },
     {
@@ -1200,7 +1200,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. Find your level in 3 tasks.",
-      "summary": "The Work Gym – Find your level in 3 tasks provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "summary": "The Work Gym – Find your level in 3 tasks provides practice in Linux and terminal workflows. Compare the three placement tasks and use the first difficult one to choose a lesson.",
       "price": "freemium"
     },
     {
@@ -1209,7 +1209,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. Linux skills test.",
-      "summary": "The Work Gym – Linux skills test provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "summary": "The Work Gym – Linux skills test provides practice in Linux and terminal workflows. Use a timed Linux exercise to distinguish command recall from troubleshooting ability.",
       "price": "free"
     },
     {
@@ -1218,7 +1218,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. Statistics.",
-      "summary": "The Work Gym – Statistics provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "summary": "The Work Gym – Statistics provides practice in Linux and terminal workflows. Read a progress breakdown and select the weakest Linux skill for another practice session.",
       "price": "free"
     },
     {
@@ -1228,7 +1228,8 @@
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. Lx Sec Project · Orchard Row Dental A patient saw someone else's invoice Linux → Application….",
       "summary": "The Work Gym – Lx Sec Project · Orchard Row Dental A patient saw someone else's invoice Linux → Application security · 1 h 20 min focuses on Linux and terminal workflows. Use the section on who writes the briefs as a concrete place to begin. Carry out the steps in a Linux training environment and use the command output to verify your result.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Orchard Row Dental Invoice Privacy Lab | The Work Gym"
     },
     {
       "name": "The Work Gym – See all projects",
@@ -1534,7 +1535,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. LinuxSim Interactive Linux Labs.",
-      "summary": "LinuxSim Interactive Linux Labs provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "summary": "LinuxSim Interactive Linux Labs provides practice in Linux and terminal workflows. Try a filesystem task in the simulator and inspect the working directory after each step.",
       "price": "free"
     },
     {
@@ -1543,7 +1544,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for Linux and terminal workflows. LocalSysAdmin Linux Practice Lab.",
-      "summary": "LocalSysAdmin Linux Practice Lab provides practice in Linux and terminal workflows. Carry out the steps in a Linux training environment and use the command output to verify your result.",
+      "summary": "LocalSysAdmin Linux Practice Lab provides practice in Linux and terminal workflows. Rehearse a local administration task and write down how to verify the intended outcome.",
       "price": "free"
     },
     {

@@ -317,8 +317,8 @@
       "url": "https://martinheinz.dev/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Browse Martin Heinz's Blog for written articles on programming and the tools used to build software.",
-      "summary": "Martin Heinz's Blog collects written work on programming and the tools used to build software. The archive includes multiple articles on programming and the tools used to build software, with links to the full entries.",
+      "description": "Martin Heinz shares Python techniques and development workflows.",
+      "summary": "Martin Heinz shares Python techniques and development workflows. Try a small example with an empty collection and check whether the suggested idiom still fits.",
       "price": "free"
     },
     {
@@ -380,8 +380,8 @@
       "url": "https://lernerpython.com/blog/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on programming and the tools used to build software.",
-      "summary": "Lerner Consulting Blog publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Reuven Lerner’s articles focus on learning Python.",
+      "summary": "Reuven Lerner’s articles focus on learning Python. Predict the value of a short expression before reading the explanation of the language feature involved.",
       "price": "free"
     },
     {
@@ -389,8 +389,8 @@
       "url": "https://00f.net/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on programming languages and compiler tooling.",
-      "summary": "Frank Denis' blog publishes written articles on programming languages and compiler tooling. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Frank Denis publishes engineering notes on software and infrastructure.",
+      "summary": "Frank Denis publishes engineering notes on software and infrastructure. Look for an implementation choice whose cost depends on the deployment environment.",
       "price": "free"
     },
     {
@@ -399,7 +399,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Written articles and engineering notes on programming and the tools used to build software.",
-      "summary": "Mouse vs. Python – Technical Writing publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "summary": "Mouse vs. Python features Python tutorials and interviews. Rebuild a small example with your own data and check which parts depend on the selected library.",
       "price": "free"
     },
     {
@@ -407,8 +407,8 @@
       "url": "https://herbsutter.com/",
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
-      "description": "Written articles and engineering notes on programming and the tools used to build software.",
-      "summary": "Sutter's Mill – Technical Writing publishes written articles on programming and the tools used to build software. Browse the archive to compare practical implementations and inspect the engineering decisions, measurements or troubleshooting methods described in the posts.",
+      "description": "Herb Sutter’s blog follows C++ language design and standardization.",
+      "summary": "Herb Sutter’s blog follows C++ language design and standardization. Distinguish proposals from adopted features before trying an example with your compiler.",
       "price": "free"
     },
     {
@@ -1767,7 +1767,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore hardware and graphics and programming through “Microbenchmarks in the age of clankers” and other articles.",
-      "summary": "Explore hardware and graphics and programming through “Microbenchmarks in the age of clankers” and other articles. Read “Microbenchmarks in the age of clankers” alongside “Microbenchmarking Dart (Part 1)”.",
+      "summary": "Explore hardware and graphics and programming through “Microbenchmarks in the age of clankers” and other articles. For a second perspective, read “Microbenchmarking Dart (Part 1)”.",
       "price": "free"
     },
     {
@@ -1848,7 +1848,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems and programming through “Claude Code Reviews with Fable” and other articles.",
-      "summary": "Explore AI systems and programming through “Claude Code Reviews with Fable” and other articles. Read “Claude Code Reviews with Fable” alongside “Python 3.15”.",
+      "summary": "Explore AI systems and programming through “Claude Code Reviews with Fable” and other articles. For a second perspective, read “Python 3.15”.",
       "price": "free"
     },
     {
@@ -1956,7 +1956,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore programming and software engineering through “Regional Python talks” and other articles.",
-      "summary": "Explore programming and software engineering through “Regional Python talks” and other articles. Read “Regional Python talks” alongside “Worst Practices in Software Development”.",
+      "summary": "Explore programming and software engineering through “Regional Python talks” and other articles. For a second perspective, read “Worst Practices in Software Development”.",
       "price": "free"
     },
     {
@@ -2047,7 +2047,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore systems programming through “const Integers are special in C++” and other articles.",
-      "summary": "Explore systems programming through “const Integers are special in C++” and other articles. Read “const Integers are special in C++” alongside “C++26 DIS failed, how does C++ survive?”.",
+      "summary": "Explore systems programming through “const Integers are special in C++” and other articles. For a second perspective, read “C++26 DIS failed, how does C++ survive?”.",
       "price": "free"
     },
     {
@@ -2074,7 +2074,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore software engineering and infrastructure through “Optimizing Rustc's next trait solver” and other articles.",
-      "summary": "Explore software engineering and infrastructure through “Optimizing Rustc's next trait solver” and other articles. Read “Optimizing Rustc's next trait solver” alongside “Optimizing the new trait solver”.",
+      "summary": "Explore software engineering and infrastructure through “Optimizing Rustc's next trait solver” and other articles. For a second perspective, read “Optimizing the new trait solver”.",
       "price": "free"
     },
     {
@@ -2254,7 +2254,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore systems programming and programming through “The case against JPEG XL” and other articles.",
-      "summary": "Explore systems programming and programming through “The case against JPEG XL” and other articles. Read “The case against JPEG XL” alongside “QOI Encoding in Zig”.",
+      "summary": "Explore systems programming and programming through “The case against JPEG XL” and other articles. For a second perspective, read “QOI Encoding in Zig”.",
       "price": "free"
     },
     {
@@ -2407,7 +2407,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore programming and developer tools through “Taking OCaml and Eio for a spin” and other articles.",
-      "summary": "Explore programming and developer tools through “Taking OCaml and Eio for a spin” and other articles. Read “Taking OCaml and Eio for a spin” alongside “Gas Town Is The Second Worst Place To Live”.",
+      "summary": "Explore programming and developer tools through “Taking OCaml and Eio for a spin” and other articles. For a second perspective, read “Gas Town Is The Second Worst Place To Live”.",
       "price": "free"
     },
     {
@@ -2425,7 +2425,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore systems programming and programming through “Hitting a Reverted Breaking Change in Rust” and other articles.",
-      "summary": "Explore systems programming and programming through “Hitting a Reverted Breaking Change in Rust” and other articles. Read “Hitting a Reverted Breaking Change in Rust” alongside “No Ephemerons in Ruby's WeakMap”.",
+      "summary": "Explore systems programming and programming through “Hitting a Reverted Breaking Change in Rust” and other articles. For a second perspective, read “No Ephemerons in Ruby's WeakMap”.",
       "price": "free"
     },
     {
@@ -2506,7 +2506,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore programming and data storage through “Making a Tree-sitter parser for FASTA” and other articles.",
-      "summary": "Explore programming and data storage through “Making a Tree-sitter parser for FASTA” and other articles. Read “Making a Tree-sitter parser for FASTA” alongside “Performing surgery on my Zotero database”.",
+      "summary": "Explore programming and data storage through “Making a Tree-sitter parser for FASTA” and other articles. For a second perspective, read “Performing surgery on my Zotero database”.",
       "price": "free"
     },
     {
@@ -2587,7 +2587,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore AI systems and systems programming through “Reaching AI Limits (and Ending Up on StackOverflow Again)” and other articles.",
-      "summary": "Explore AI systems and systems programming through “Reaching AI Limits (and Ending Up on StackOverflow Again)” and other articles. Read “Reaching AI Limits (and Ending Up on StackOverflow Again)” alongside “Rust GOes Async”.",
+      "summary": "Explore AI systems and systems programming through “Reaching AI Limits (and Ending Up on StackOverflow Again)” and other articles. For a second perspective, read “Rust GOes Async”.",
       "price": "free"
     },
     {
@@ -2614,7 +2614,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore systems programming and programming through “Compiler Education Deserves a Revolution” and other articles.",
-      "summary": "Explore systems programming and programming through “Compiler Education Deserves a Revolution” and other articles. Read “Compiler Education Deserves a Revolution” alongside “ML Modules for Mere Mortals”.",
+      "summary": "Explore systems programming and programming through “Compiler Education Deserves a Revolution” and other articles. For a second perspective, read “ML Modules for Mere Mortals”.",
       "price": "free"
     },
     {
@@ -2632,7 +2632,7 @@
       "addedAt": "2026-12-12T23:12:53Z",
       "addedBy": "csbuddy",
       "description": "Explore programming through “Agentic Semantic Data Modelling in C#” and other articles.",
-      "summary": "Explore programming through “Agentic Semantic Data Modelling in C#” and other articles. Read “Agentic Semantic Data Modelling in C#” alongside “Running C# against Ollama”.",
+      "summary": "Explore programming through “Agentic Semantic Data Modelling in C#” and other articles. For a second perspective, read “Running C# against Ollama”.",
       "price": "free"
     },
     {
@@ -2893,7 +2893,7 @@
       "addedAt": "2026-12-13T13:32:11Z",
       "addedBy": "csbuddy",
       "description": "Explore programming languages and libraries through “Make C string literals const?” and related posts.",
-      "summary": "Explore programming languages and libraries through “Make C string literals const?” and related posts. Start with “Make C string literals const?” and follow it with “A diagram of C23 basic types”.",
+      "summary": "Explore programming languages and libraries through “Make C string literals const?” and related posts. Continue with “A diagram of C23 basic types”.",
       "price": "free"
     },
     {
@@ -3442,7 +3442,7 @@
       "addedAt": "2026-12-13T13:32:11Z",
       "addedBy": "csbuddy",
       "description": "Read “What is a Go function variable?” and other articles on programming languages and libraries.",
-      "summary": "Read “What is a Go function variable?” and other articles on programming languages and libraries. Start with “What is a Go function variable?” and follow it with “Bad Go: pointer returns”.",
+      "summary": "Read “What is a Go function variable?” and other articles on programming languages and libraries. Continue with “Bad Go: pointer returns”.",
       "price": "free"
     },
     {
@@ -3478,7 +3478,7 @@
       "addedAt": "2026-12-13T13:32:11Z",
       "addedBy": "csbuddy",
       "description": "Explore programming languages and libraries through “Stateful Callbacks in Python” and related posts.",
-      "summary": "Explore programming languages and libraries through “Stateful Callbacks in Python” and related posts. Start with “Stateful Callbacks in Python” and follow it with “Parsing TFTP in Rust”.",
+      "summary": "Explore programming languages and libraries through “Stateful Callbacks in Python” and related posts. Continue with “Parsing TFTP in Rust”.",
       "price": "free"
     },
     {
@@ -3586,7 +3586,7 @@
       "addedAt": "2026-12-13T13:32:11Z",
       "addedBy": "csbuddy",
       "description": "Read “Playing With Syntax” and other articles on programming languages and libraries.",
-      "summary": "Read “Playing With Syntax” and other articles on programming languages and libraries. Start with “Playing With Syntax” and follow it with “August 2016 Lisp Game Jam Postmortem”.",
+      "summary": "Read “Playing With Syntax” and other articles on programming languages and libraries. Continue with “August 2016 Lisp Game Jam Postmortem”.",
       "price": "free"
     },
     {

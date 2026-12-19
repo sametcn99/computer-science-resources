@@ -64,7 +64,7 @@
       "price": "paid",
       "accessCheck": {
         "status": "unconfirmed",
-        "date": "2026-12-17"
+        "date": "2026-12-19"
       }
     },
     {
@@ -1033,7 +1033,8 @@
       "addedBy": "csbuddy",
       "description": "Study the design trade-offs behind CrowdStrike and Cloudflare - A unified security ecosystem for automated, risk-based protection in a written Cloudflare Developer Docs guide.",
       "summary": "Study the design trade-offs behind CrowdStrike and Cloudflare - A unified security ecosystem for automated, risk-based protection in a written Cloudflare Developer Docs guide. Read the sections on implementation components. Consider how the choices would change with different scaling, cost or reliability requirements.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "CrowdStrike and Cloudflare Risk-Based Protection"
     },
     {
       "name": "Cloudflare Developer Docs – Reference Architecture using Cloudflare SASE with Microsoft",
@@ -1051,7 +1052,8 @@
       "addedBy": "csbuddy",
       "description": "Study the design trade-offs behind SentinelOne and Cloudflare — An AI-driven security ecosystem for autonomous, risk-based protection in a written Cloudflare Developer Docs guide.",
       "summary": "Study the design trade-offs behind SentinelOne and Cloudflare — An AI-driven security ecosystem for autonomous, risk-based protection in a written Cloudflare Developer Docs guide. Read the sections on implementation components. Consider how the choices would change with different scaling, cost or reliability requirements.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "SentinelOne and Cloudflare Risk-Based Protection"
     },
     {
       "name": "Cloudflare Developer Docs – Content Delivery Network (CDN) Reference Architecture",
@@ -2094,7 +2096,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. Service architecture.",
-      "summary": "Google Cloud Architecture Center – Service architecture presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "summary": "Draw the boundaries between services and identify which team owns each interface. Google Cloud Architecture Center – Service architecture presents a worked system design example.",
       "price": "free"
     },
     {
@@ -2103,7 +2105,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. Deploy the blueprint.",
-      "summary": "Google Cloud Architecture Center – Deploy the blueprint presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "summary": "Map each deployment prerequisite to a resource in the reference blueprint. Google Cloud Architecture Center – Deploy the blueprint presents a worked system design example.",
       "price": "free"
     },
     {
@@ -2112,7 +2114,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. Basic web application.",
-      "summary": "Azure Architecture Center – Basic web application presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "summary": "Trace an incoming Azure web request from the public endpoint to persistent storage. Azure Architecture Center – Basic web application presents a worked system design example.",
       "price": "free"
     },
     {
@@ -2121,7 +2123,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. Baseline highly available zone-redundant web application.",
-      "summary": "Azure Architecture Center – Baseline highly available zone-redundant web application presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "summary": "Remove one availability zone from the diagram and identify the remaining request path. Azure Architecture Center – Baseline highly available zone-redundant web application presents a worked system design example.",
       "price": "free"
     },
     {
@@ -2130,7 +2132,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. Enterprise deployment that uses App Service Environment.",
-      "summary": "Azure Architecture Center – Enterprise deployment that uses App Service Environment presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "summary": "Locate the App Service Environment within the enterprise network and trace its dependencies. Azure Architecture Center – Enterprise deployment that uses App Service Environment presents a worked system design example.",
       "price": "free"
     },
     {
@@ -2139,8 +2141,9 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. High availability enterprise deployment that uses App Service Environment.",
-      "summary": "Azure Architecture Center – High availability enterprise deployment that uses App Service Environment presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
-      "price": "free"
+      "summary": "Compare redundant App Service components with dependencies that could still interrupt the application. Azure Architecture Center – High availability enterprise deployment that uses App Service Environment presents a worked system design example.",
+      "price": "free",
+      "searchTitle": "High Availability with Azure App Service Environment"
     },
     {
       "name": "Azure Architecture Center – Securely managed web applications",
@@ -2148,7 +2151,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. Securely managed web applications.",
-      "summary": "Azure Architecture Center – Securely managed web applications presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "summary": "Document who manages the web application and which administrative permissions each role needs. Azure Architecture Center – Securely managed web applications presents a worked system design example.",
       "price": "free"
     },
     {
@@ -2157,7 +2160,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. Protect APIs by using Application Gateway and API Management.",
-      "summary": "Azure Architecture Center – Protect APIs by using Application Gateway and API Management presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "summary": "Distinguish the request routing responsibilities of Application Gateway and API Management. Azure Architecture Center – Protect APIs by using Application Gateway and API Management presents a worked system design example.",
       "price": "free"
     },
     {
@@ -2166,8 +2169,9 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. Improved-security access to App Service web apps from an on-premises network.",
-      "summary": "Azure Architecture Center – Improved-security access to App Service web apps from an on-premises network presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
-      "price": "free"
+      "summary": "Follow an internal client from its on-premises network to the intended App Service endpoint. Azure Architecture Center – Improved-security access to App Service web apps from an on-premises network presents a worked system design example.",
+      "price": "free",
+      "searchTitle": "Secure On-Premises Access to Azure App Service"
     },
     {
       "name": "Azure Architecture Center – Global routing redundancy for mission-critical web applications",
@@ -2175,7 +2179,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. Global routing redundancy for mission-critical web applications.",
-      "summary": "Azure Architecture Center – Global routing redundancy for mission-critical web applications presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "summary": "Identify how a global application continues serving traffic when its primary routing service fails. Azure Architecture Center – Global routing redundancy for mission-critical web applications presents a worked system design example.",
       "price": "free"
     },
     {
@@ -2184,7 +2188,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. Use API Management to Protect Access Tokens in Single-Page Applications.",
-      "summary": "Azure Architecture Center – Use API Management to Protect Access Tokens in Single-Page Applications presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "summary": "Locate the component responsible for handling tokens on behalf of the browser client. Azure Architecture Center – Use API Management to Protect Access Tokens in Single-Page Applications presents a worked system design example.",
       "price": "free"
     },
     {
@@ -2193,7 +2197,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. Multiple-region architectures for Azure App Service disaster recovery.",
-      "summary": "Azure Architecture Center – Multiple-region architectures for Azure App Service disaster recovery presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "summary": "Compare regional failover options against recovery time and acceptable data loss. Azure Architecture Center – Multiple-region architectures for Azure App Service disaster recovery presents a worked system design example.",
       "price": "free"
     },
     {
@@ -2202,7 +2206,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. Connect an on-premises network to Azure.",
-      "summary": "Azure Architecture Center – Connect an on-premises network to Azure presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "summary": "Sketch the address ranges and routing boundaries of a hybrid Azure deployment. Azure Architecture Center – Connect an on-premises network to Azure presents a worked system design example.",
       "price": "free"
     },
     {
@@ -2211,7 +2215,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. Azure Local hyperconverged baseline reference architecture.",
-      "summary": "Azure Architecture Center – Azure Local hyperconverged baseline reference architecture presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "summary": "Identify which compute and storage services share a failure domain in the Azure Local design. Azure Architecture Center – Azure Local hyperconverged baseline reference architecture presents a worked system design example.",
       "price": "free"
     },
     {
@@ -2220,7 +2224,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. Azure Arc hybrid management and deployment for Kubernetes clusters.",
-      "summary": "Azure Architecture Center – Azure Arc hybrid management and deployment for Kubernetes clusters presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "summary": "Compare the actions performed through Azure Arc with those handled by the local cluster. Azure Architecture Center – Azure Arc hybrid management and deployment for Kubernetes clusters presents a worked system design example.",
       "price": "free"
     },
     {
@@ -2229,7 +2233,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. Networking Essentials.",
-      "summary": "Hello Interview – Networking Essentials presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "summary": "Estimate how DNS resolution and connection setup contribute to the first request’s latency. Hello Interview – Networking Essentials presents a worked system design example.",
       "price": "freemium"
     },
     {
@@ -2238,7 +2242,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. API Design.",
-      "summary": "Hello Interview – API Design presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "summary": "Design a paginated endpoint and explain how a client should handle a repeated request. Hello Interview – API Design presents a worked system design example.",
       "price": "freemium"
     },
     {
@@ -2247,7 +2251,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. Data Modeling.",
-      "summary": "Hello Interview – Data Modeling presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "summary": "Start from the most frequent read and derive the keys and relationships it requires. Hello Interview – Data Modeling presents a worked system design example.",
       "price": "freemium"
     },
     {
@@ -2256,7 +2260,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. Caching.",
-      "summary": "Hello Interview – Caching presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "summary": "Choose an expiration policy and explain how readers see a record immediately after an update. Hello Interview – Caching presents a worked system design example.",
       "price": "freemium"
     },
     {
@@ -2265,7 +2269,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. Sharding.",
-      "summary": "Hello Interview – Sharding presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "summary": "Compare two partition keys when a small group of customers creates most of the traffic. Hello Interview – Sharding presents a worked system design example.",
       "price": "freemium"
     },
     {
@@ -2274,7 +2278,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. Consistent Hashing.",
-      "summary": "Hello Interview – Consistent Hashing presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "summary": "Sketch how adding a server changes key placement on a ring. Hello Interview – Consistent Hashing presents a worked system design example.",
       "price": "freemium"
     },
     {
@@ -2283,7 +2287,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. CAP Theorem.",
-      "summary": "Hello Interview – CAP Theorem presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "summary": "Describe the behavior of a read and write during a network partition. Hello Interview – CAP Theorem presents a worked system design example.",
       "price": "freemium"
     },
     {
@@ -2292,7 +2296,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. Ticketmaster.",
-      "summary": "Hello Interview – Ticketmaster presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "summary": "Design a temporary seat reservation that expires if a buyer abandons checkout. Hello Interview – Ticketmaster presents a worked system design example.",
       "price": "freemium"
     },
     {
@@ -2301,7 +2305,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. Dropbox.",
-      "summary": "Hello Interview – Dropbox presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "summary": "Trace the sync of an edited file when two clients were offline. Hello Interview – Dropbox presents a worked system design example.",
       "price": "freemium"
     },
     {
@@ -2310,7 +2314,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. FB News Feed.",
-      "summary": "Hello Interview – FB News Feed presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "summary": "Decide when to assemble a feed for an account with millions of followers. Hello Interview – FB News Feed presents a worked system design example.",
       "price": "freemium"
     },
     {
@@ -2319,7 +2323,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. YouTube Top K.",
-      "summary": "Hello Interview – YouTube Top K presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "summary": "Compute popular videos over a rolling window and account for delayed events. Hello Interview – YouTube Top K presents a worked system design example.",
       "price": "freemium"
     },
     {
@@ -2328,7 +2332,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. LeetCode.",
-      "summary": "Hello Interview – LeetCode presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "summary": "Sketch the lifecycle of a submission from the queue to a visible verdict. Hello Interview – LeetCode presents a worked system design example.",
       "price": "freemium"
     },
     {
@@ -2337,7 +2341,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. WhatsApp.",
-      "summary": "Hello Interview – WhatsApp presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "summary": "Explain how message acknowledgments work when a recipient is offline. Hello Interview – WhatsApp presents a worked system design example.",
       "price": "freemium"
     },
     {
@@ -2346,7 +2350,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. Rate Limiter.",
-      "summary": "Hello Interview – Rate Limiter presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "summary": "Compare a steady stream of requests with a short burst under the same rate policy. Hello Interview – Rate Limiter presents a worked system design example.",
       "price": "freemium"
     },
     {
@@ -2355,7 +2359,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. YouTube.",
-      "summary": "Hello Interview – YouTube presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "summary": "Trace a video from upload through transcoding to playback on a slow connection. Hello Interview – YouTube presents a worked system design example.",
       "price": "freemium"
     },
     {
@@ -2364,7 +2368,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. Web Crawler.",
-      "summary": "Hello Interview – Web Crawler presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "summary": "Plan a polite crawl with per-host limits and deduplication of already visited URLs. Hello Interview – Web Crawler presents a worked system design example.",
       "price": "freemium"
     },
     {
@@ -2373,7 +2377,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. Ad Click Aggregator.",
-      "summary": "Hello Interview – Ad Click Aggregator presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "summary": "Decide how to count repeated click notifications inside a reporting window. Hello Interview – Ad Click Aggregator presents a worked system design example.",
       "price": "freemium"
     },
     {
@@ -2382,7 +2386,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. FB Live Comments.",
-      "summary": "Hello Interview – FB Live Comments presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "summary": "Estimate the fan-out needed when thousands of viewers comment on a live broadcast. Hello Interview – FB Live Comments presents a worked system design example.",
       "price": "freemium"
     },
     {
@@ -2391,7 +2395,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. FB Post Search.",
-      "summary": "Hello Interview – FB Post Search presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "summary": "Compare indexing new posts immediately with updating the search index in batches. Hello Interview – FB Post Search presents a worked system design example.",
       "price": "freemium"
     },
     {
@@ -2400,7 +2404,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. Local Delivery Service.",
-      "summary": "Hello Interview – Local Delivery Service presents a worked system design example. Use it to identify the main requirements and constraints, practice explaining the design, and compare the trade-offs with the written walkthrough.",
+      "summary": "Match orders to nearby couriers and account for a driver becoming unavailable. Hello Interview – Local Delivery Service presents a worked system design example.",
       "price": "freemium"
     },
     {
@@ -2418,7 +2422,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. Infosys Ltd.",
-      "summary": "CNCF Case Study – Infosys Ltd. presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "summary": "Extract the initial operational problem at Infosys and connect each technology choice to it. CNCF Case Study – Infosys Ltd. presents a worked system design example.",
       "price": "free"
     },
     {
@@ -2427,7 +2431,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. Sangfor.",
-      "summary": "CNCF Case Study – Sangfor presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "summary": "Identify Sangfor’s deployment constraints and compare them with those of a smaller installation. CNCF Case Study – Sangfor presents a worked system design example.",
       "price": "free"
     },
     {
@@ -2436,7 +2440,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. China Merchants Bank.",
-      "summary": "CNCF Case Study – China Merchants Bank presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "summary": "Trace how China Merchants Bank balances platform changes with service continuity. CNCF Case Study – China Merchants Bank presents a worked system design example.",
       "price": "free"
     },
     {
@@ -2445,7 +2449,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. NTT Docomo Business.",
-      "summary": "CNCF Case Study – NTT Docomo Business presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "summary": "Map the responsibilities of application teams and platform operators in the NTT deployment. CNCF Case Study – NTT Docomo Business presents a worked system design example.",
       "price": "free"
     },
     {
@@ -2454,7 +2458,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. Cloudchipr Client.",
-      "summary": "CNCF Case Study – Cloudchipr Client presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "summary": "Identify the client’s baseline and check which improvements can be attributed to the platform change. CNCF Case Study – Cloudchipr Client presents a worked system design example.",
       "price": "free"
     },
     {
@@ -2463,7 +2467,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Worked system design example. LY Corporation.",
-      "summary": "CNCF Case Study – LY Corporation presents a worked system design example. Use it to trace how the components fit together and compare the design choices with the workload and reliability requirements.",
+      "summary": "Find a scaling decision in the LY Corporation case and describe the workload that motivated it. CNCF Case Study – LY Corporation presents a worked system design example.",
       "price": "free"
     }
   ]

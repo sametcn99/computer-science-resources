@@ -325,7 +325,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Learn CCNA fundamentals through lessons on Network Fundamentals.",
-      "summary": "NetworkAcademy CCNA – Network Fundamentals contains networking lessons and worked examples. Follow the topics in order and use the addressing or protocol diagrams to check how you reason about traffic.",
+      "summary": "Draw the path from a workstation to a remote server and label each network device. NetworkAcademy CCNA – Network Fundamentals contains networking lessons and worked examples.",
       "price": "free"
     },
     {
@@ -334,7 +334,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Learn CCNA fundamentals through lessons on IPv6 Fundamentals.",
-      "summary": "NetworkAcademy CCNA – IPv6 Fundamentals contains networking lessons and worked examples. Follow the topics in order and use the addressing or protocol diagrams to check how you reason about traffic.",
+      "summary": "Identify the network prefix and interface portion of an IPv6 address. NetworkAcademy CCNA – IPv6 Fundamentals contains networking lessons and worked examples.",
       "price": "free"
     },
     {
@@ -343,7 +343,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Learn CCNA fundamentals through lessons on Wireless Fundamentals.",
-      "summary": "NetworkAcademy CCNA – Wireless Fundamentals contains networking lessons and worked examples. Follow the topics in order and use the addressing or protocol diagrams to check how you reason about traffic.",
+      "summary": "Compare channel selection and signal coverage in a small wireless deployment. NetworkAcademy CCNA – Wireless Fundamentals contains networking lessons and worked examples.",
       "price": "free"
     },
     {
@@ -352,7 +352,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Learn CCNA fundamentals through lessons on Network Security.",
-      "summary": "NetworkAcademy CCNA – Network Security contains networking lessons and worked examples. Follow the topics in order and use the addressing or protocol diagrams to check how you reason about traffic.",
+      "summary": "Match a network protection measure to the traffic or device it is meant to protect. NetworkAcademy CCNA – Network Security contains networking lessons and worked examples.",
       "price": "free"
     },
     {
@@ -361,7 +361,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Learn CCNA fundamentals through lessons on Network Services.",
-      "summary": "NetworkAcademy CCNA – Network Services contains networking lessons and worked examples. Follow the topics in order and use the addressing or protocol diagrams to check how you reason about traffic.",
+      "summary": "Follow a new workstation through address assignment and its first DNS lookup. NetworkAcademy CCNA – Network Services contains networking lessons and worked examples.",
       "price": "free"
     },
     {
@@ -830,7 +830,8 @@
       "addedBy": "csbuddy",
       "description": "Practical learning resource for IP addressing and related network fundamentals. Four Units.",
       "summary": "AP Networking Exam Prep – AP Networking Units and Topics: How All 22 Topics Build One Networking Skill System focuses on IP addressing and related network fundamentals. Use the section on the 22 topics form a progression in network scale—not 22 isolated chapters as a concrete place to begin. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "AP Networking – 22 Topics and How They Connect"
     },
     {
       "name": "AP Networking Exam Prep – AP Networking Study Guide: Build the Network in Your Head Before You Troubleshoot It",
@@ -839,7 +840,8 @@
       "addedBy": "csbuddy",
       "description": "Practical learning resource for IP addressing and related network fundamentals. Study Guide.",
       "summary": "AP Networking Exam Prep – AP Networking Study Guide: Build the Network in Your Head Before You Troubleshoot It focuses on IP addressing and related network fundamentals. Use the section on treat a route table as a forwarding decision, not a list of networks as a concrete place to begin. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "AP Networking Study Guide – Network Troubleshooting"
     },
     {
       "name": "AP Networking Exam Prep – Practice Tests by Topic",
@@ -929,7 +931,8 @@
       "addedBy": "csbuddy",
       "description": "Practical learning resource for IP addressing and related network fundamentals. artifact analysis guide.",
       "summary": "AP Networking Exam Prep – AP Networking Artifact Analysis: Turn Network Evidence Into Defensible Conclusions focuses on IP addressing and related network fundamentals. Use the section on read an artifact as a claim about network state—not as decoration as a concrete place to begin. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "AP Networking – Analyze Evidence from Network Artifacts"
     },
     {
       "name": "AP Networking Exam Prep – Subnetting Practice Questions",
@@ -946,7 +949,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for IP addressing and related network fundamentals. Cryptography.",
-      "summary": "Practical Networking – Cryptography provides practice in IP addressing and related network fundamentals. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
+      "summary": "Review terminology surrounding confidentiality, integrity and authentication in network protocols. Practical Networking – Cryptography covers network fundamentals.",
       "price": "freemium"
     },
     {
@@ -955,7 +958,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for IP addressing and related network fundamentals. Packet Traveling.",
-      "summary": "Practical Networking – Packet Traveling provides practice in IP addressing and related network fundamentals. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
+      "summary": "Trace which addresses change as a packet moves through two routers. Practical Networking – Packet Traveling covers network fundamentals.",
       "price": "free"
     },
     {
@@ -964,7 +967,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for IP addressing and related network fundamentals. Address Resolution Protocol (ARP).",
-      "summary": "Practical Networking – Address Resolution Protocol (ARP) provides practice in IP addressing and related network fundamentals. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
+      "summary": "Predict the ARP request generated for a local peer and for a remote destination. Practical Networking – Address Resolution Protocol (ARP) covers network fundamentals.",
       "price": "freemium"
     },
     {
@@ -973,7 +976,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for IP addressing and related network fundamentals. Network Address Translation (NAT).",
-      "summary": "Practical Networking – Network Address Translation (NAT) provides practice in IP addressing and related network fundamentals. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
+      "summary": "Compare the address seen inside a private network with the address visible outside it. Practical Networking – Network Address Translation (NAT) covers network fundamentals.",
       "price": "freemium"
     },
     {
@@ -982,7 +985,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for IP addressing and related network fundamentals. Access Control Lists (ACLs).",
-      "summary": "Practical Networking – Access Control Lists (ACLs) provides practice in IP addressing and related network fundamentals. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
+      "summary": "Read a sample access list in order and predict which rule handles a permitted flow. Practical Networking – Access Control Lists (ACLs) covers network fundamentals.",
       "price": "free"
     },
     {
@@ -991,7 +994,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for IP addressing and related network fundamentals. Ethernet Fundamentals.",
-      "summary": "NetworkAcademy – Ethernet Fundamentals provides practice in IP addressing and related network fundamentals. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
+      "summary": "Trace how a switch learns a source address and forwards an unknown destination. NetworkAcademy – Ethernet Fundamentals covers network fundamentals.",
       "price": "free"
     },
     {
@@ -1000,7 +1003,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for IP addressing and related network fundamentals. Spanning Tree Protocol (STP) Fundamentals.",
-      "summary": "NetworkAcademy – Spanning Tree Protocol (STP) Fundamentals provides practice in IP addressing and related network fundamentals. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
+      "summary": "Compare the active forwarding tree with the physical links in a redundant topology. NetworkAcademy – Spanning Tree Protocol (STP) Fundamentals covers network fundamentals.",
       "price": "free"
     },
     {
@@ -1009,7 +1012,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for IP addressing and related network fundamentals. IP Subnetting.",
-      "summary": "NetworkAcademy – IP Subnetting provides practice in IP addressing and related network fundamentals. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
+      "summary": "Calculate the usable range of two adjacent subnets and check for an overlap. NetworkAcademy – IP Subnetting covers network fundamentals.",
       "price": "free"
     },
     {
@@ -1018,7 +1021,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for IP addressing and related network fundamentals. OSPF Fundamentals.",
-      "summary": "NetworkAcademy – OSPF Fundamentals provides practice in IP addressing and related network fundamentals. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
+      "summary": "Trace how a link-state update changes a router’s view of a small network. NetworkAcademy – OSPF Fundamentals covers network fundamentals.",
       "price": "free"
     },
     {
@@ -1027,7 +1030,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for IP addressing and related network fundamentals. NetEra Networking Exercises.",
-      "summary": "NetEra Networking Exercises provides practice in IP addressing and related network fundamentals. Work through the topic prompts and use the examples or checks to verify your understanding of communication and addressing.",
+      "summary": "Practice reading a diagram and predict the result of a connectivity test before checking it. NetEra Networking Exercises covers network fundamentals.",
       "price": "free"
     }
   ]

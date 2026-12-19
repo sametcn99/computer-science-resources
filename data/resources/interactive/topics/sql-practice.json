@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/topic.json",
   "order": 30,
   "name": "SQL & Database Practice",
-  "searchTitle": "SQL Practice Exercises & Database Challenges",
+  "searchTitle": "SQL Practice Exercises and Interview Questions",
   "description": "Write SQL queries against sample databases. Practice joins, grouping, subqueries and window functions with interactive exercises and real data problems.",
   "resources": [
     {
@@ -726,7 +726,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Implement error handling with Transact-SQL — advanced Microsoft Learn module.",
-      "summary": "The advanced Microsoft Learn module “Implement error handling with Transact-SQL” covers “Implement T-SQL error handling” and includes the exercise “Implement error handling with Transact-SQL”.",
+      "summary": "The advanced Microsoft Learn module “Implement error handling with Transact-SQL” covers “Implement T-SQL error handling”. Apply the lesson in the module’s exercise.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -752,7 +752,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Implement transactions with Transact-SQL — advanced Microsoft Learn module.",
-      "summary": "The advanced Microsoft Learn module “Implement transactions with Transact-SQL” covers “Describe transactions” and includes the exercise “Implement transactions with Transact-SQL”.",
+      "summary": "The advanced Microsoft Learn module “Implement transactions with Transact-SQL” covers “Describe transactions”. Apply the lesson in the module’s exercise.",
       "price": "free",
       "accessCheck": {
         "status": "reviewed",
@@ -765,7 +765,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Practice SQL with MySQL Tutorial.",
-      "summary": "MySQL Tutorial is a practice resource for SQL. Translate the practice prompts into queries and inspect the rows to check that the result answers the original question.",
+      "summary": "Create a small MySQL table and compare a filtered selection with a grouped count. MySQL Tutorial is a practice resource for SQL.",
       "price": "free"
     },
     {
@@ -787,7 +787,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Practice SQL with SQL Terminal Simulator.",
-      "summary": "SQL Terminal Simulator is a practice resource for SQL. Translate the practice prompts into queries and inspect the rows to check that the result answers the original question.",
+      "summary": "Run a query in the simulated terminal and compare the result before and after adding a sort. SQL Terminal Simulator is a practice resource for SQL.",
       "price": "free"
     },
     {
@@ -796,7 +796,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Practice SQL with SQLMaxx Learn.",
-      "summary": "SQLMaxx Learn is a practice resource for SQL. Translate the practice prompts into queries and inspect the rows to check that the result answers the original question.",
+      "summary": "Practice translating a question into a SQL filter and check which rows it excludes. SQLMaxx Learn is a practice resource for SQL.",
       "price": "free"
     },
     {
@@ -943,7 +943,8 @@
       "addedBy": "csbuddy",
       "description": "Guided Google Cloud lab. Build a Fraud Detection model on Cloud AI Platform with TensorFlow Enterprise and BigQuery.",
       "summary": "Google Codelabs – Build a Fraud Detection model on Cloud AI Platform with TensorFlow Enterprise and BigQuery is a practical lab with steps such as “Analyze the data in BigQuery” and “Access the BigQuery public dataset”. Run the statements in sequence and check how changing the query changes the data returned.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "Fraud Detection with TensorFlow Enterprise and BigQuery"
     },
     {
       "name": "Google Codelabs – Connect a Spring Boot app to Cloud SQL",
@@ -970,7 +971,8 @@
       "addedBy": "csbuddy",
       "description": "Guided Google Cloud lab. Ingest CSV (Comma-separated values) data to BigQuery using Cloud Data Fusion - Real time ingestion.",
       "summary": "Google Codelabs – Ingest CSV (Comma-separated values) data to BigQuery using Cloud Data Fusion - Real time ingestion is a practical lab with steps such as “Create a GCS bucket to store input data and error logs using gsutil tool” and “Create a BigQuery dataset”. Run the statements in sequence and check how changing the query changes the data returned.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "Ingest CSV Data into BigQuery with Cloud Data Fusion"
     },
     {
       "name": "Google Codelabs – Ingest CSV data to BigQuery using Cloud Data Fusion - Batch ingestion",
@@ -1569,7 +1571,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for SQL queries and database practice. BoringSQL Labs.",
-      "summary": "BoringSQL Labs provides practice in SQL queries and database practice. Run the statements against the supplied schema, then compare the returned results with the exercise objective.",
+      "summary": "Select a database lab and use a tiny example to predict how null values affect its output. BoringSQL Labs is a hands-on SQL lab.",
       "price": "free"
     },
     {
@@ -1578,7 +1580,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for SQL queries and database practice. BigQuery for Machine Learning.",
-      "summary": "Google Skills – BigQuery for Machine Learning provides practice in SQL queries and database practice. Run the statements against the supplied schema, then compare the returned results with the exercise objective.",
+      "summary": "Compare training and prediction queries in BigQuery and identify the column used as a label. Google Skills – BigQuery for Machine Learning is a hands-on SQL lab.",
       "price": "freemium"
     },
     {
@@ -1587,7 +1589,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for SQL queries and database practice. Cloud SQL.",
-      "summary": "Google Skills – Cloud SQL provides practice in SQL queries and database practice. Run the statements against the supplied schema, then compare the returned results with the exercise objective.",
+      "summary": "Trace how a managed SQL instance, a database and an application connection fit together. Google Skills – Cloud SQL is a hands-on SQL lab.",
       "price": "freemium"
     },
     {
@@ -1596,7 +1598,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for SQL queries and database practice. Derive Insights from BigQuery Data.",
-      "summary": "Google Skills – Derive Insights from BigQuery Data provides practice in SQL queries and database practice. Run the statements against the supplied schema, then compare the returned results with the exercise objective.",
+      "summary": "Group BigQuery records by date and verify one total using a narrower query. Google Skills – Derive Insights from BigQuery Data is a hands-on SQL lab.",
       "price": "freemium"
     },
     {
@@ -1605,7 +1607,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for SQL queries and database practice. Streaming Analytics into BigQuery.",
-      "summary": "Google Skills – Streaming Analytics into BigQuery provides practice in SQL queries and database practice. Run the statements against the supplied schema, then compare the returned results with the exercise objective.",
+      "summary": "Compare event time with arrival time when a stream delivers a delayed record. Google Skills – Streaming Analytics into BigQuery is a hands-on SQL lab.",
       "price": "freemium"
     },
     {
@@ -1614,7 +1616,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for SQL queries and database practice. BigQuery Fundamentals for Redshift Professionals.",
-      "summary": "Google Skills – BigQuery Fundamentals for Redshift Professionals provides practice in SQL queries and database practice. Run the statements against the supplied schema, then compare the returned results with the exercise objective.",
+      "summary": "Map familiar Redshift concepts to BigQuery datasets, tables and query execution. Google Skills – BigQuery Fundamentals for Redshift Professionals is a hands-on SQL lab.",
       "price": "freemium"
     },
     {
@@ -1623,7 +1625,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for SQL queries and database practice. BigQuery Fundamentals for Snowflake Professionals.",
-      "summary": "Google Skills – BigQuery Fundamentals for Snowflake Professionals provides practice in SQL queries and database practice. Run the statements against the supplied schema, then compare the returned results with the exercise objective.",
+      "summary": "Compare Snowflake warehouses with the way BigQuery assigns compute resources to queries. Google Skills – BigQuery Fundamentals for Snowflake Professionals is a hands-on SQL lab.",
       "price": "freemium"
     },
     {
@@ -1632,7 +1634,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for SQL queries and database practice. Perform Predictive Data Analysis in BigQuery.",
-      "summary": "Google Skills – Perform Predictive Data Analysis in BigQuery provides practice in SQL queries and database practice. Run the statements against the supplied schema, then compare the returned results with the exercise objective.",
+      "summary": "Reserve a set of observations to evaluate predictions separately from the training data. Google Skills – Perform Predictive Data Analysis in BigQuery is a hands-on SQL lab.",
       "price": "freemium"
     },
     {
@@ -1659,7 +1661,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Combine query results with set operators — advanced Microsoft Learn module.",
-      "summary": "The advanced Microsoft Learn module “Combine query results with set operators” covers “Use the UNION operator” and includes the exercise “Combine query results with set operators”.",
+      "summary": "The advanced Microsoft Learn module “Combine query results with set operators” covers “Use the UNION operator”. Apply the lesson in the module’s exercise.",
       "price": "free"
     },
     {
@@ -1668,7 +1670,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Query a data warehouse in Microsoft Fabric — beginner Microsoft Learn module.",
-      "summary": "The beginner Microsoft Learn module “Query a data warehouse in Microsoft Fabric” covers “Query data” and includes the exercise “Query a data warehouse in Microsoft Fabric”.",
+      "summary": "The beginner Microsoft Learn module “Query a data warehouse in Microsoft Fabric” covers “Query data”. Apply the lesson in the module’s exercise.",
       "price": "free"
     },
     {

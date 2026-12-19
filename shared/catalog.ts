@@ -43,6 +43,7 @@ export type Collection = {
   parent?: Section
   topic?: string
   pricePaths?: Record<string, string>
+  priceCounts?: Partial<Record<Price, number>>
   guide?: ReturnType<typeof studyGuide>
   availablePrices?: Price[]
   price?: Price
@@ -126,6 +127,7 @@ for (const c of categories) {
         parent: child ? { id: group.id, name: group.name, count: group.rows.length } : undefined,
         availablePrices: available(t.rows),
         pricePaths: {} as Record<string, string>,
+        priceCounts: {} as Partial<Record<Price, number>>,
         searchTitle: t.searchTitle
       }
       add({
@@ -138,6 +140,7 @@ for (const c of categories) {
       })
       for (const price of prices) {
         const rows = t.rows.filter((r) => r.price === price)
+        if (rows.length) info.priceCounts[price] = rows.length
         const parentPrice = child ? pages.get(base + '/' + group.id + '/' + price) : undefined
         // Only consolidate entire ordered series. Re-evaluate when the catalog changes.
         const sameSeries =

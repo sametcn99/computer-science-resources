@@ -613,5 +613,22 @@
       "summary": "Work through What’s IT Monitoring? IT Systems Monitoring Explained with defensive security instruction and exercises. Sections include What is IT systems monitoring?, What to monitor in IT systems, Four golden signals.",
       "price": "paid"
     }
+  },
+  {
+    "topic": "interview/technical-interview",
+    "reason": "unavailable",
+    "entry": {
+      "name": "Codility Coding Challenges Practice",
+      "url": "https://github.com/AlbatrossRepresent/codility-coding-challenges",
+      "addedAt": "2026-12-10T01:36:19Z",
+      "addedBy": "csbuddy",
+      "description": "Rehearse technical interview questions with coding exercises organized for assessment preparation.",
+      "summary": "Codility Coding Challenges Practice provides learning material on coding exercises organized for assessment preparation. Choose a topic, explain your reasoning aloud and compare your answer with the project’s example or explanations.",
+      "price": "free",
+      "accessCheck": {
+        "status": "unconfirmed",
+        "date": "2026-12-17"
+      }
+    }
   }
 ]

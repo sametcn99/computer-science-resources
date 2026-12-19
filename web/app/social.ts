@@ -76,6 +76,15 @@ register('/rss', {
   footer: siteName,
   badge: 'Latest posts'
 })
+export const apiCard = {
+  title: 'CSBuddy Public API Reference',
+  label: 'Developer documentation',
+  description:
+    'Explore the catalog, RSS reader, webhook connections, private feeds, exports and agent protocols.',
+  footer: siteName,
+  badge: 'OpenAPI'
+}
+register('/api-reference', apiCard)
 register('/docs', {
   title: 'CSBuddy Documentation',
   label: 'Guides',

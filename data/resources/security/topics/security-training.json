@@ -432,7 +432,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Cybersecurity Essentials.",
-      "summary": "Linux Foundation – Cybersecurity Essentials (LFC108) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Identify which everyday data handling choices reduce accidental exposure of personal information. Linux Foundation – Cybersecurity Essentials (LFC108) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -441,7 +441,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Introduction to DevSecOps for Managers.",
-      "summary": "Linux Foundation – Introduction to DevSecOps for Managers (LFS180) is a structured Linux Foundation course. Follow the published curriculum to identify the required background and examine the goals of the individual modules.",
+      "summary": "Assign responsibilities for security reviews at each milestone of a software release. Linux Foundation – Introduction to DevSecOps for Managers (LFS180) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -450,7 +450,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Introduction to JavaScript Security.",
-      "summary": "Linux Foundation – Introduction to JavaScript Security (LFS184) is a structured Linux Foundation course. Follow the published curriculum to identify the required background and examine the goals of the individual modules.",
+      "summary": "Review how a JavaScript interface handles untrusted text and choose safe display defaults. Linux Foundation – Introduction to JavaScript Security (LFS184) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -459,7 +459,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Security for Software Development Managers.",
-      "summary": "Linux Foundation – Security for Software Development Managers (LFD125) is a structured Linux Foundation course. Follow the published curriculum to identify the required background and examine the goals of the individual modules.",
+      "summary": "Plan a team review that gives each security issue an owner and a verification date. Linux Foundation – Security for Software Development Managers (LFD125) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -468,7 +468,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Securing Your Software Supply Chain with Sigstore.",
-      "summary": "Linux Foundation – Securing Your Software Supply Chain with Sigstore (LFS182) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Trace a published software artifact to its signing identity and verify its provenance. Linux Foundation – Securing Your Software Supply Chain with Sigstore (LFS182) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -477,7 +477,7 @@
       "addedAt": "2026-12-10T01:36:19Z",
       "addedBy": "csbuddy",
       "description": "Linux Foundation training in Implementing DevSecOps.",
-      "summary": "Linux Foundation – Implementing DevSecOps (LFS262) is a structured Linux Foundation course. Study the modules, then use the lab work to apply the configuration or implementation steps in a controlled setting.",
+      "summary": "Choose where automated dependency checks and human review belong in a delivery pipeline. Linux Foundation – Implementing DevSecOps (LFS262) is a structured Linux Foundation course.",
       "price": "free"
     },
     {
@@ -643,7 +643,8 @@
       "addedBy": "csbuddy",
       "description": "Guided Google Cloud lab. Cloud Armor and TCP/SSL Proxy Load Balancers - Rate limiting and IP Deny list Codelab.",
       "summary": "Google Codelabs – Cloud Armor and TCP/SSL Proxy Load Balancers - Rate limiting and IP Deny list Codelab is a practical lab with steps such as “Create backend services” and “Configuring the load balancer”. Use the step-by-step exercises to connect a working configuration with the behavior you observe as the example runs.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "Cloud Armor Rate Limits for TCP and SSL Proxy Load Balancers"
     },
     {
       "name": "Google Codelabs – Cloud Armor for NLB/VM with User Defined Rules",
@@ -723,7 +724,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Work through IR117 Incident Response Triage: Cyber Threat Intelligence Development with defensive security instruction and exercises.",
-      "summary": "Work through IR117 Incident Response Triage: Cyber Threat Intelligence Development with defensive security instruction and exercises. Sections include Additional Details.",
+      "summary": "Turn a sample incident report into an assessment with sources and confidence levels. Work through IR117 Incident Response Triage: Cyber Threat Intelligence Development with defensive security instruction and exercises.",
       "price": "free"
     },
     {
@@ -732,7 +733,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Work through IR111: Using the CISA Incident Response Playbook at Your Organization with defensive security instruction and exercises.",
-      "summary": "Work through IR111: Using the CISA Incident Response Playbook at Your Organization with defensive security instruction and exercises. Sections include Additional Details.",
+      "summary": "Compare a team’s existing escalation contacts with the roles in the CISA response playbook. Work through IR111: Using the CISA Incident Response Playbook at Your Organization with defensive security instruction and exercises.",
       "price": "free"
     },
     {
@@ -741,7 +742,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Work through IR118 Incident Response Triage: Mitigation with defensive security instruction and exercises.",
-      "summary": "Work through IR118 Incident Response Triage: Mitigation with defensive security instruction and exercises. Sections include Additional Details.",
+      "summary": "Prioritize mitigation options by expected impact on users and ability to restore service. Work through IR118 Incident Response Triage: Mitigation with defensive security instruction and exercises.",
       "price": "free"
     },
     {
@@ -750,7 +751,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Work through IR119 Incident Response Triage: Integrating Cyber Threat Intelligence with defensive security instruction and exercises.",
-      "summary": "Work through IR119 Incident Response Triage: Integrating Cyber Threat Intelligence with defensive security instruction and exercises. Sections include Additional Details.",
+      "summary": "Connect a defensive intelligence report to a detection already maintained by a response team. Work through IR119 Incident Response Triage: Integrating Cyber Threat Intelligence with defensive security instruction and exercises.",
       "price": "free"
     },
     {
@@ -759,7 +760,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Work through IR211: Using the CISA Incident Response Playbook at your Organization with defensive security instruction and exercises.",
-      "summary": "Work through IR211: Using the CISA Incident Response Playbook at your Organization with defensive security instruction and exercises. Sections include Additional Details.",
+      "summary": "Rehearse the handoff between incident responders and decision makers in a tabletop exercise. Work through IR211: Using the CISA Incident Response Playbook at your Organization with defensive security instruction and exercises.",
       "price": "free"
     },
     {
@@ -876,7 +877,8 @@
       "addedBy": "csbuddy",
       "description": "Strengthen security posture using Microsoft Defender for Cloud and Microsoft Sentinel — intermediate Microsoft Learn learning path.",
       "summary": "This intermediate Microsoft Learn path groups 4 modules under “Strengthen security posture using Microsoft Defender for Cloud and Microsoft Sentinel”. The activities ask you to implement and manage enforcement of cloud governance policies, manage security posture by using Microsoft Defender for Cloud, and configure and manage security monitoring and automation solutions.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Cloud Security with Microsoft Defender and Sentinel"
     },
     {
       "name": "Microsoft Learn Path – Implement an identity management solution using Microsoft Entra ID",
@@ -929,7 +931,8 @@
       "addedBy": "csbuddy",
       "description": "Secure Azure services and workloads with Microsoft Defender for Cloud regulatory compliance controls — intermediate Microsoft Learn learning path.",
       "summary": "This intermediate Microsoft Learn path groups 7 modules under “Secure Azure services and workloads with Microsoft Defender for Cloud regulatory compliance controls”. The activities ask you to examine Defender for Cloud regulatory compliance standards, enable Defender for Cloud on your Azure subscription, and explore just-in-time virtual machine access.",
-      "price": "freemium"
+      "price": "freemium",
+      "searchTitle": "Regulatory Compliance Controls in Defender for Cloud"
     },
     {
       "name": "Microsoft Learn Path – Prepare infrastructure for devices using Microsoft Intune and Microsoft Entra ID",
@@ -938,7 +941,8 @@
       "addedBy": "csbuddy",
       "description": "Prepare infrastructure for devices using Microsoft Intune and Microsoft Entra ID — intermediate Microsoft Learn learning path.",
       "summary": "This intermediate Microsoft Learn path groups 5 modules under “Prepare infrastructure for devices using Microsoft Intune and Microsoft Entra ID”. The activities ask you to understand endpoint management strategies and Microsoft Intune, configure Microsoft Entra ID for device and policy management, and administer device identity and authentication using Microsoft Entra ID. Microsoft recommends a Microsoft 365 test tenant for practice.",
-      "price": "free"
+      "price": "free",
+      "searchTitle": "Device Infrastructure with Microsoft Intune and Entra ID"
     },
     {
       "name": "Google Skills – Getting Started with Security Command Center Enterprise",
@@ -946,7 +950,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for defensive configuration and security operations. Getting Started with Security Command Center Enterprise.",
-      "summary": "Google Skills – Getting Started with Security Command Center Enterprise provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
+      "summary": "Identify the organization and projects covered by a Security Command Center deployment. Google Skills – Getting Started with Security Command Center Enterprise provides practice in defensive configuration and security operations.",
       "price": "freemium"
     },
     {
@@ -955,7 +959,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for defensive configuration and security operations. Mitigate Threats and Vulnerabilities with Security Command Center.",
-      "summary": "Google Skills – Mitigate Threats and Vulnerabilities with Security Command Center provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
+      "summary": "Assign remediation ownership to a sample finding and document how to confirm resolution. Google Skills – Mitigate Threats and Vulnerabilities with Security Command Center provides practice in defensive configuration and security operations.",
       "price": "freemium"
     },
     {
@@ -964,7 +968,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for defensive configuration and security operations. Security Command Center Fundamentals.",
-      "summary": "Google Skills – Security Command Center Fundamentals provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
+      "summary": "Distinguish an asset inventory from findings that require an administrator’s attention. Google Skills – Security Command Center Fundamentals provides practice in defensive configuration and security operations.",
       "price": "freemium"
     },
     {
@@ -973,7 +977,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for defensive configuration and security operations. Foundations of Identity and Access Management.",
-      "summary": "Google Skills – Foundations of Identity and Access Management provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
+      "summary": "Map a principal, role and resource to the permissions needed for one routine action. Google Skills – Foundations of Identity and Access Management provides practice in defensive configuration and security operations.",
       "price": "freemium"
     },
     {
@@ -982,7 +986,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for defensive configuration and security operations. Privileged Access with IAM.",
-      "summary": "Google Skills – Privileged Access with IAM provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
+      "summary": "Compare standing administrative rights with a time-limited, approved privilege request. Google Skills – Privileged Access with IAM provides practice in defensive configuration and security operations.",
       "price": "freemium"
     },
     {
@@ -991,7 +995,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for defensive configuration and security operations. Protect Cloud Traffic with Chrome Enterprise Premium Security.",
-      "summary": "Google Skills – Protect Cloud Traffic with Chrome Enterprise Premium Security provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
+      "summary": "Review which enterprise browser policies apply to a managed device accessing a cloud service. Google Skills – Protect Cloud Traffic with Chrome Enterprise Premium Security provides practice in defensive configuration and security operations.",
       "price": "freemium"
     },
     {
@@ -1000,7 +1004,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for defensive configuration and security operations. Create a Secure Data Lake on Cloud Storage.",
-      "summary": "Google Skills – Create a Secure Data Lake on Cloud Storage provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
+      "summary": "Plan separate read and ingestion permissions for a Cloud Storage data lake. Google Skills – Create a Secure Data Lake on Cloud Storage provides practice in defensive configuration and security operations.",
       "price": "freemium"
     },
     {
@@ -1009,7 +1013,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for defensive configuration and security operations. Trust and Security with Google Cloud.",
-      "summary": "Google Skills – Trust and Security with Google Cloud provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
+      "summary": "Identify which controls belong to Google and which remain with the customer. Google Skills – Trust and Security with Google Cloud provides practice in defensive configuration and security operations.",
       "price": "freemium"
     },
     {
@@ -1018,7 +1022,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for defensive configuration and security operations. Security Best Practices in Google Cloud: Compute.",
-      "summary": "Google Skills – Security Best Practices in Google Cloud: Compute provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
+      "summary": "Review a compute workload’s identity, disk access and network exposure against its purpose. Google Skills – Security Best Practices in Google Cloud: Compute provides practice in defensive configuration and security operations.",
       "price": "freemium"
     },
     {
@@ -1027,7 +1031,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for defensive configuration and security operations. Implement Cloud Security Fundamentals on Google Cloud.",
-      "summary": "Google Skills – Implement Cloud Security Fundamentals on Google Cloud provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
+      "summary": "Create a baseline checklist for project permissions, logging and data protection. Google Skills – Implement Cloud Security Fundamentals on Google Cloud provides practice in defensive configuration and security operations.",
       "price": "freemium"
     },
     {
@@ -1036,7 +1040,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for defensive configuration and security operations. Modern Security Operations.",
-      "summary": "Google Skills – Modern Security Operations provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
+      "summary": "Follow an alert from initial review to a documented response decision. Google Skills – Modern Security Operations provides practice in defensive configuration and security operations.",
       "price": "freemium"
     },
     {
@@ -1045,7 +1049,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for defensive configuration and security operations. Google Security Operations - Deep Dive.",
-      "summary": "Google Skills – Google Security Operations - Deep Dive provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
+      "summary": "Use a sample case to identify which event fields help an analyst explain a timeline. Google Skills – Google Security Operations - Deep Dive provides practice in defensive configuration and security operations.",
       "price": "freemium"
     },
     {
@@ -1054,7 +1058,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for defensive configuration and security operations. Quiz: GDC Air-Gapped Security Operator Fundamentals.",
-      "summary": "Google Skills – Quiz: GDC Air-Gapped Security Operator Fundamentals provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
+      "summary": "Check your understanding of operator responsibilities in a disconnected GDC environment. Google Skills – Quiz: GDC Air-Gapped Security Operator Fundamentals provides practice in defensive configuration and security operations.",
       "price": "freemium"
     },
     {
@@ -1063,7 +1067,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for defensive configuration and security operations. Introduction Google Security Operations (SOAR).",
-      "summary": "Google Skills – Introduction Google Security Operations (SOAR) provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
+      "summary": "Sketch an automated response workflow and mark the actions requiring human approval. Google Skills – Introduction Google Security Operations (SOAR) provides practice in defensive configuration and security operations.",
       "price": "freemium"
     },
     {
@@ -1072,7 +1076,7 @@
       "addedAt": "2026-12-10T05:33:03Z",
       "addedBy": "csbuddy",
       "description": "Practical learning resource for defensive configuration and security operations. Google Security Operations - SOAR Analyst.",
-      "summary": "Google Skills – Google Security Operations - SOAR Analyst provides practice in defensive configuration and security operations. Use the training environment to set the specified controls or review security signals and verify what the exercise expects you to observe.",
+      "summary": "Review an analyst’s case queue and distinguish evidence collection from escalation. Google Skills – Google Security Operations - SOAR Analyst provides practice in defensive configuration and security operations.",
       "price": "freemium"
     },
     {
