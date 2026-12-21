@@ -52,7 +52,13 @@ try {
     expect(views?.at(-1)?.url).toBe(baseURL + path)
     expect(JSON.stringify(views)).not.toContain('SensitiveMarker')
   }
-  await page.goto('/profile?secret=SensitiveMarker#item=SensitiveMarker')
+  const entry = await page.goto('/profile?secret=SensitiveMarker#item=SensitiveMarker')
+  expect(entry?.headers()['referrer-policy']).toBe('strict-origin')
+  const referrer = page.waitForRequest((r) => new URL(r.url()).pathname === '/cdn-cgi/rum')
+  await page.route('**/cdn-cgi/rum', (r) => r.fulfill({ status: 204 }))
+  await page.evaluate(() => navigator.sendBeacon('/cdn-cgi/rum', 'test'))
+  expect((await referrer).headers().referer).toBe(new URL(baseURL).origin + '/')
+
   await check('/profile')
   await page.locator('a[href="/resources"]:visible').first().click()
   await page.waitForURL('**/resources')
