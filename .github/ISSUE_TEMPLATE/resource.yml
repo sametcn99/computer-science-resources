@@ -1,5 +1,5 @@
-name: Suggest a resource
-description: Suggest an English-language resource or publication. RSS, Atom and JSON Feed are welcome.
+name: Suggest a learning collection
+description: Propose an English collection, platform, publication or structured course with two independent learning goals.
 title: '[Resource] '
 type: Task
 labels: ['catalog', 'resource: suggestion']
@@ -7,14 +7,26 @@ body:
   - type: markdown
     attributes:
       value: |
-        Search the [archive](https://csbuddy.dev/resources), issues and pull requests first. Link directly to the learning material or a collection of written articles or papers. Skip standalone tools and product homepages. See the [contribution guide](https://github.com/sametcn99/computer-science-resources/blob/main/CONTRIBUTING.md).
+        Search the [archive](https://csbuddy.dev/resources), issues and pull requests first. Read the [rules for new community submissions](https://github.com/sametcn99/computer-science-resources/blob/main/CONTRIBUTING.md#new-community-submissions).
+
+        Link to the main English collection or course. Include two independently useful computing materials with different learning goals. Skip individual guides, articles, exercises, labs, simulations, games, tools and projects. Steps, variants, downloads and translations of one activity count once. Older listings do not set a precedent.
 
         If accepted, your public GitHub login, display name (if available) and issue number will be recorded. The detail page will link your avatar and login to this issue.
   - type: checkboxes
     id: eligibility
     attributes:
-      label: Resource eligibility
+      label: Collection eligibility
       options:
+        - label: I am submitting a collection, platform, publication or structured course.
+          required: true
+        - label: I verified at least two independently useful computing materials.
+          required: true
+        - label: This is not a single article, guide, tutorial, exercise, challenge, lab, simulation, game, tool or project.
+          required: true
+        - label: I give two examples with distinct learning goals below.
+          required: true
+        - label: I disclose my publisher affiliation and any AI assistance below.
+          required: true
         - label: I checked that the complete learning material is available in English, including English audio for video lessons.
           required: true
         - label: This is not a single video or a one-video playlist. Any channel submitted as a whole publishes only English educational content.
@@ -22,14 +34,14 @@ body:
   - type: input
     id: name
     attributes:
-      label: Resource name
+      label: Collection or platform name
     validations:
       required: true
   - type: input
     id: url
     attributes:
-      label: Direct URL to the learning material
-      description: Use the English edition. For a video series, link to the complete course or playlist. Remove tracking parameters and session tokens.
+      label: Collection URL
+      description: Link to the English index, syllabus, archive or full playlist. Use the readable page, not a feed or sample activity. Remove tracking parameters and session tokens.
       placeholder: https://example.org/course
     validations:
       required: true
@@ -38,22 +50,47 @@ body:
     attributes:
       label: Resource format
       options:
-        - Written course or university material
-        - Interactive exercises, labs or educational games
-        - Guided project
-        - Interview practice
+        - Structured course or university course collection
+        - Interactive exercise, lab or educational game collection
+        - Guided project collection
+        - Interview practice collection
         - Video course, playlist or educational channel
         - Engineering publication or technical article collection
         - Personal blog
         - Research archive, proceedings or journal
-        - Other
+        - Other computing collection
     validations:
       required: true
-  - type: textarea
-    id: description
+  - type: markdown
     attributes:
-      label: What can someone learn or practice here?
-      description: Describe one exercise, project or worked example you checked. For publications, link to representative articles. For videos, identify the lessons and audio language.
+      value: |
+        Give a direct URL for each example. For a single-page course, use distinct section links or the exact lesson names. For a blog, include dates in the learning goals. For video, confirm English audio in the goals.
+  - type: input
+    id: example1
+    attributes:
+      label: Example 1
+      placeholder: https://example.org/course/joins
+    validations:
+      required: true
+  - type: input
+    id: goal1
+    attributes:
+      label: Learning goal 1
+      placeholder: Join related rows from two tables.
+    validations:
+      required: true
+  - type: input
+    id: example2
+    attributes:
+      label: Example 2
+      placeholder: https://example.org/course/transactions
+    validations:
+      required: true
+  - type: input
+    id: goal2
+    attributes:
+      label: Learning goal 2
+      placeholder: Roll back a failed transfer in a transaction.
     validations:
       required: true
   - type: textarea
@@ -116,7 +153,7 @@ body:
     id: topic
     attributes:
       label: Suggested category, topic and subtopic (optional)
-      description: For a personal blog, suggest one recurring subject and include a dated article in your description. Use the closest video topic for courses taught through video, playlists and eligible channels.
+      description: For a personal blog, suggest one recurring subject and give dated examples above. Use the closest video topic for courses taught through video, playlists and eligible channels.
       placeholder: Articles & Research → Personal Blogs → Systems Programming
   - type: input
     id: feed
@@ -127,6 +164,19 @@ body:
   - type: input
     id: affiliation
     attributes:
-      label: Connection to the resource (optional)
-      description: If you created, maintain or represent this resource, briefly describe your role. Omit contact details.
+      label: Publisher affiliation
+      description: State your role or write “Unaffiliated”. Omit contact details.
       placeholder: I write for the engineering team that publishes this blog.
+    validations:
+      required: true
+  - type: dropdown
+    id: method
+    attributes:
+      label: Submission method
+      description: Include AI drafting or submission on behalf of someone else.
+      options:
+        - Human without AI assistance
+        - Human with AI assistance
+        - AI agent on behalf of a person or organization
+    validations:
+      required: true

@@ -45,6 +45,8 @@ const robots = await (await get('/robots.txt', 'text/plain')).text()
 expect(robots).toMatch(/Content-Signal: .*search=yes/)
 expect(robots).toMatch(/User-agent: OAI-SearchBot/)
 const index = await (await get('/llms.txt', 'text/plain')).text()
+expect(index).toContain('two independent examples')
+expect(index).toContain('CONTRIBUTING.md#new-community-submissions')
 for (const c of categories) expect(index.includes('/resources/' + c.id + ')')).toBeTruthy()
 const full = await (await get('/llms-full.txt', 'text/plain')).text()
 const listed = [...full.matchAll(/^-.+?\(<([^>]+)>\)/gm)].map((m) => m[1])
@@ -81,6 +83,8 @@ const skillIndex = await (
 ).json()
 for (const skill of skillIndex.skills) {
   const bytes = await (await get(new URL(skill.url).pathname, 'text/markdown')).arrayBuffer()
+  if (skill.url.includes('/search-csbuddy/'))
+    expect(new TextDecoder().decode(bytes)).toContain(index.trim())
   expect(skill.digest).toBe('sha256:' + Bun.SHA256.hash(bytes, 'hex'))
 }
 const ard = await get('/.well-known/ard.json', 'application/json')

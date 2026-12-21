@@ -63,7 +63,7 @@
     "check:bot-ui": "bun scripts/check-bot-ui.ts",
     "audit:crawler": "bun scripts/crawler-impact.ts",
     "check:rss": "bun worker/tests/check-signatures.ts && bun worker/tests/check-pacing.ts && bun worker/tests/check-robots.ts && bun worker/tests/check-rss.ts && bun worker/tests/check-rss-config.ts && bun worker/tests/check-rss-store.ts && bun worker/tests/check-runtime.ts && bun scripts/check-rss-links.ts && bun worker/tests/check-rights.ts",
-    "check:forms": "bun test scripts/issue-forms.test.ts",
+    "check:forms": "bun test scripts/issue-forms.test.ts scripts/collection-evidence.test.ts",
     "check:analytics": "bun test scripts/analytics.test.ts",
     "compare:analytics": "bun scripts/compare-analytics.ts",
     "check:analytics-ui": "bun scripts/check-analytics.ts",

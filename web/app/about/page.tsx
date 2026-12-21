@@ -159,11 +159,11 @@ export default function About() {
       <section className="border-0 border-t border-solid border-(--line) pt-8">
         <h2 className={heading}>How we select resources</h2>
         <p className="my-4 max-w-[72ch] leading-relaxed text-(--soft)">
-          We look for English material that teaches a specific skill. We check the publisher, topic
-          and access terms, and flag entries when we can’t confirm access. Automated checks catch
-          duplicates and feed errors. Editors review corrections and decide which resources to
-          include. Sponsors have separate, labelled placements and cannot buy an editorial
-          recommendation.{' '}
+          For new suggestions, we look for English collections and structured courses that teach
+          multiple computing skills. We check the publisher, topic and access terms, and flag
+          entries when we can’t confirm access. Automated checks catch duplicates and feed errors.
+          Editors review corrections and decide which resources to include. Sponsors have separate,
+          labelled placements and cannot buy an editorial recommendation.{' '}
           <a
             className="text-(--accent) hover:underline"
             href={repo + '/blob/main/docs/editorial-workflow.md'}
@@ -191,8 +191,8 @@ export default function About() {
         <div className="mt-5 grid gap-5 md:grid-cols-3">
           {[
             [
-              'Suggest a resource',
-              'Share an English-language blog, course or exercise. We support RSS, Atom and JSON Feed sources.',
+              'Suggest a collection',
+              'Share an English collection or course. Include two independent lessons, labs or articles with different learning goals. A single activity does not qualify.',
               repo + '/issues/new?template=resource.yml'
             ],
             [

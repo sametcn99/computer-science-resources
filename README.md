@@ -1,6 +1,6 @@
 # CSBuddy
 
-[Home](https://csbuddy.dev/) · [Browse the archive](https://csbuddy.dev/resources) · [About CSBuddy](https://csbuddy.dev/about) · [Public analytics](https://csbuddy.dev/analytics) · [API reference](https://csbuddy.dev/api-reference) · [Suggest a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml) · [Correct an entry](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml) · [Request resource removal](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource-removal.yml)
+[Home](https://csbuddy.dev/) · [Browse the archive](https://csbuddy.dev/resources) · [About CSBuddy](https://csbuddy.dev/about) · [Public analytics](https://csbuddy.dev/analytics) · [API reference](https://csbuddy.dev/api-reference) · [Suggest a learning collection](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml) · [Correct an entry](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml) · [Request resource removal](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource-removal.yml)
 
 CSBuddy is an open-source archive and RSS reader for people learning computer science. Browse [personal blogs by subject](https://csbuddy.dev/resources/articles-research/personal-blogs), [read recent posts](https://csbuddy.dev/rss) or explore [technical articles and research](https://csbuddy.dev/resources/articles-research).
 
@@ -10,7 +10,7 @@ I prefer reading technical articles to watching videos. Some of the pieces I lea
 
 I kept running into a problem of my own. I could search for a specific error, but I had a much harder time finding people who regularly wrote about the subjects I cared about. So I started collecting their blogs in one place.
 
-I made that collection public so you could find a writer you’d never heard of, explore their archives and follow what they publish next. That’s where more of my work on CSBuddy is going these days. If there’s a blog you keep coming back to, [I’d love to hear about it](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml).
+I made that collection public so you could find a writer you’d never heard of, explore their archives and follow what they publish next. That’s where more of my work on CSBuddy is going these days. If there’s a blog with multiple technical articles you keep coming back to, [I’d love to hear about it](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml).
 
 The community also maintains a collection of English-language courses, exercises, labs, interview practice and projects. Each listing includes a summary, pricing, topics and related resources. Try the reading paths for [AI and machine learning](https://csbuddy.dev/resources/articles-research/personal-blogs/ai) or [web development](https://csbuddy.dev/resources/articles-research/personal-blogs/web) to choose a first article.
 
@@ -48,7 +48,9 @@ Numbered pages show up to 24 cards or stacks in editorial order, with at most 96
 
 All learning material must be available in English. We accept multi-video courses, educational playlists and channels devoted exclusively to English instruction. Single videos and news, entertainment or mixed channels are excluded. An English educational playlist from such a channel can qualify on its own. See the [video submission rules](CONTRIBUTING.md#video-courses-playlists-and-channels).
 
-You can [suggest a link](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml) without writing JSON. To submit a pull request, choose a category in [data/resources](data/resources) and edit the relevant file in its `topics/` folder.
+For [new community submissions](CONTRIBUTING.md#new-community-submissions), propose an English collection, platform, publication or structured course. Show two independently useful computing materials and their different learning goals. A single guide, lab, exercise, article, project or simulation stays out of scope even with several steps or downloads. Existing entries and earlier proposals are unaffected.
+
+You can [suggest a collection](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml) without writing JSON. To submit a pull request, choose a category in [data/resources](data/resources) and edit the relevant file in its `topics/` folder.
 
 For personal writing, choose a subject under [Personal Blogs](data/resources/articles-research/topics/personal-blogs/). The archive combines these files into one browsable topic under Articles & Research.
 

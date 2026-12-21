@@ -18,6 +18,7 @@ The card copies text locally. You choose where to paste it. The link points to t
 
 Open [Scalar](https://csbuddy.dev/api-reference) or import [the OpenAPI document](https://csbuddy.dev/openapi.json) into a client. Public data reads require no API key. The public catalog and reader GET endpoints accept cross-origin browser requests. The **RSS Connections** group covers private management and subscription operations. Use the [management guide](rss-connections.md#management-api) for credentials and request examples. Browser clients should use the same origin for these requests.
 
+- Before suggesting anything, read `submissionPolicy` and `links.submissionGuide` at `/api/v1`. Both the search skill and `/llms.txt` repeat the rule. Use `links.submitResource` for a new collection or structured course with two independently useful examples, different learning goals and publisher and AI disclosures. Existing individual results do not establish eligibility.
 - Start at `/api/v1/categories`. Pass a returned collection path, `query` and `price` to `/api/v1/resources`. Follow `nextPage` until it is null.
 - Use the returned slug at `/api/v1/resources/{slug}` for summaries and topic memberships or append `/related` for alternatives. `/api/v1/popular` returns the collection's spotlight recommendations.
 - Discover publishers and topic names at `/api/v1/rss/sources` and `/api/v1/rss/topics`. Pass repeated `sources` and `topics` to `/api/v1/rss/posts`. Send the returned `version` and `next` as `version` and `after` for subsequent pages. Restart from the first page after HTTP 409.
@@ -78,7 +79,7 @@ A fresh fixture can return an empty ranking until an article receives a tracked 
 
 | Endpoint | Content |
 | --- | --- |
-| `/llms.txt` | Category links, counts and search instructions |
+| `/llms.txt` | Category links, counts, search instructions and submission policy |
 | `/llms-full.txt` | All distinct URLs with short descriptions, pricing, topics and detail links. GET and HEAD support gzip and If-None-Match. The alias is `/api/llms-full.txt`. |
 | `/.well-known/search?q=free%20sql` | Up to 20 ranked results in Markdown |
 | [Scalar API reference](https://csbuddy.dev/api-reference) | Explore and try catalog, RSS, Connections, project, export and agent operations. |

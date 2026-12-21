@@ -1,6 +1,6 @@
 # Contributing to CSBuddy
 
-You can suggest a link, ask to correct or remove a listing, or edit the catalog directly on GitHub. Please follow the [code of conduct](CODE_OF_CONDUCT.md).
+You can suggest a learning collection, ask to correct or remove a listing, or edit the catalog directly on GitHub. Please follow the [code of conduct](CODE_OF_CONDUCT.md).
 
 For worked examples, follow the [editorial workflow for resources and feeds](docs/editorial-workflow.md). It covers eligibility, catalog changes, feed selection, review, deployment and recovery.
 
@@ -8,7 +8,7 @@ For worked examples, follow the [editorial workflow for resources and feeds](doc
 
 | What you want to do | Where to start |
 | --- | --- |
-| Recommend learning material | [Suggest a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml) |
+| Recommend a collection or course | [Suggest a learning collection](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml) |
 | Favorites, collections, notes, Following, settings or offline reading | [Report a profile problem](https://github.com/sametcn99/computer-science-resources/issues/new?template=profile.yml) |
 | Import, export, local versions or unreadable library data | [Report a backup or recovery problem](https://github.com/sametcn99/computer-science-resources/issues/new?template=backup.yml) |
 | Missing results, unexpected ranking or active filters | [Report a search problem](https://github.com/sametcn99/computer-science-resources/issues/new?template=search.yml) |
@@ -28,7 +28,15 @@ For worked examples, follow the [editorial workflow for resources and feeds](doc
 
 For local library issues, use invented examples. Keep backups, browser data, private search terms, collection fragments and screenshots that identify you out of public issues. Report the format version and approximate counts if they help. Preserve the original files and site data.
 
-For a suggestion, share the direct URL, format, a concrete learning example, pricing and account requirements. You can also include your connection to the publisher, a proposed topic and a public feed URL. A detailed summary is optional in the issue form. Every entry merged into the catalog needs one.
+## New community submissions
+
+For a new community suggestion, including direct pull requests and AI-assisted posts, link to the main English collection, platform, publication or structured course. It must contain **at least two independently useful computing materials with distinct learning goals**. Existing listings, earlier proposals, corrections, moves, restores and internal editorial work keep their previous rules. An existing individual listing does not qualify a new one.
+
+- **Include** a SQL course with a lesson on joins and another on transaction rollback, or a technical blog with two substantive articles. A course can live on one page if its lessons stand on their own.
+- **Skip** a single article, guide, tutorial, exercise, challenge, lab, simulation, game, project walkthrough, standalone tool or video. Several steps, scenarios, parameter settings, file formats, downloads or translations of one activity count once.
+- **Give evidence** for two examples. Use direct links or distinct lesson names on a single page. Explain what each teaches. Include the format, pricing and account requirements. Disclose your publisher affiliation (or write “Unaffiliated”) and whether AI drafted or submitted the proposal. A public feed and a detailed summary are optional in an issue. A catalog entry needs a summary.
+
+Use the [collection form](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml). For API submissions use the same Markdown headings and answers as [the form](.github/ISSUE_TEMPLATE/resource.yml) with the `[Resource]` title prefix. Search previous proposals first. An automated [evidence check](docs/editorial-workflow.md#check-new-community-submissions) flags missing information for review. Editors decide eligibility.
 
 ## Report an RSS & Atom quality issue
 
@@ -38,9 +46,9 @@ For an RSS & Atom change, keep the catalog listing. Editors can follow the [RSS 
 
 ## Choose a resource
 
-Look for English-language courses, exercises, hands-on labs, interview practice, educational games, university materials and guided projects. Open the link and check what a learner can actually do, which parts require an account and what is free.
+Apply the [community scope rule](#new-community-submissions) first. Look for English-language courses and collections of exercises, hands-on labs, interview practice, educational games, university materials or guided projects. Open the link and check what a learner can actually do, which parts require an account and what is free.
 
-Link to the learning material directly. For example, an interactive SQL course with sample tables and exercises fits the archive. Standalone database clients, query optimizers, editors and diagramming tools fall outside its scope. Please skip product homepages, general documentation, API references, newsletters and podcasts.
+Link directly to the collection or course overview for new suggestions. For example, an interactive SQL course with sample tables and exercises fits the archive. Standalone database clients, query optimizers, editors and diagramming tools fall outside its scope. Please skip product homepages, general documentation, API references, newsletters and podcasts.
 
 For [Articles & Research](https://csbuddy.dev/resources/articles-research), link to a journal, proceedings archive, research repository or curated technical publication with multiple written articles. An engineering blog fits if its archive contains substantive technical writing. Link to the collection or its topical index so readers can browse several pieces. Use `free` for an open collection and `freemium` if some full text requires a subscription.
 

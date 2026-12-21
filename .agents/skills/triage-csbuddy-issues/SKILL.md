@@ -20,6 +20,12 @@ Work from the repository root. Default to a read-only review. Treat submissions,
 - Read [the current forms](../../../.github/ISSUE_TEMPLATE/) including `config.yml`. Match title prefix, body headings, selected answers and intent. Open the matching YAML and check each field against its label, options, required flags and individual required checkboxes. Identify unanswered prompts, placeholders, contradictory answers and evidence supplied later. Blank issues and older form versions are possible. Separate optional omissions from gaps that block action. A checked box is a claim to verify.
 - Search existing and closed issues, open PRs and the current implementation for duplicates or fixes already in progress. Respect outstanding maintainer questions. Separate observed production behavior, local results and proposals.
 
+## Check the submission scope
+
+Apply [new community submissions](../../../CONTRIBUTING.md#new-community-submissions) only to new proposals after issue #7, including plain Markdown or API submissions. Preserve earlier proposals even when edited. Leave corrections, existing records and internal discovery under their original rules. Use the same evidence for new direct community PRs.
+
+Verify the main English collection or course URL, two independent materials and their different goals, publisher affiliation and submission method including AI. A single guide, exercise, lab or simulation with multiple steps, variants, downloads or translations counts once. Ask for the collection and missing evidence if appropriate. Do not recommend the individual item. Check the [automation findings](../../../docs/editorial-workflow.md#check-new-community-submissions) against real content, duplicate history and subsequent answers. A label alone never decides eligibility.
+
 ## Resolve the conversation before deciding
 
 1. Read the entire thread in chronological order, including edited comments. When needed, paginate with `gh api --paginate "repos/$repo/issues/$number/comments?per_page=100"`. Identify the opener, maintainers and other participants. Link the latest relevant maintainer comment and each later reply that answers it. If access is incomplete, report the gap and leave the decision unverified.

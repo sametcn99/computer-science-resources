@@ -26,7 +26,7 @@ const topics = sections
   })
   .slice(0, 5)
 const community = [
-  ['Suggest a resource', 'issues/new?template=resource.yml'],
+  ['Suggest a collection', 'issues/new?template=resource.yml'],
   ['Correct a listing', 'issues/new?template=correction.yml'],
   ['Contribution guide', 'blob/main/CONTRIBUTING.md'],
   ['Catalog analytics', 'blob/main/docs/catalog-analytics.md'],

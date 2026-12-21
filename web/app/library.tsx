@@ -598,7 +598,7 @@ export function Shell({
                 hover:bg-(--slate-2) hover:border-(--slate-7) focus-visible:bg-(--slate-2) focus-visible:border-(--slate-7)
                 min-[951px]:gap-0 min-[951px]:px-[7px] max-700:pr-[8px] max-700:gap-[6px]"
               href={repo + '/issues/new?template=resource.yml'}
-              aria-label="Suggest a resource"
+              aria-label="Suggest a collection"
             >
               <span
                 className="suggest-icon grid place-items-center rounded-[6px] bg-(--mint-9) text-(--mint-1) size-[26px] [&_svg]:size-[16px]
@@ -617,7 +617,7 @@ export function Shell({
                 aria-hidden="true"
               >
                 <span className="suggest-label max-700:[&_span]:hidden">
-                  Suggest<span> a resource</span>
+                  Suggest<span> a collection</span>
                 </span>
                 <ArrowUpRight
                   className="suggest-arrow text-(--mint-11) size-[13px]"

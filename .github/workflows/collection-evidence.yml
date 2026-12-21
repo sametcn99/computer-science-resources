@@ -1,0 +1,31 @@
+name: Collection evidence
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: collection-evidence-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    # The last issue before this policy was #7. Edits do not migrate earlier proposals.
+    if: github.repository == 'sametcn99/computer-science-resources' && github.event.issue.number > 7 && github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - name: Check suggestion evidence and previous URLs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bun scripts/collection-evidence.ts

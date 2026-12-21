@@ -39,6 +39,7 @@ function Report({
   result: Exclude<Result, { error: string }>
 }) {
   const p = r.policy
+  const [collection, setCollection] = useState(false)
   const [selected, setSelected] = useState('')
   const choices =
     p?.discovery?.feeds.filter(
@@ -213,36 +214,54 @@ function Report({
           )}
           {suggest && (
             <div>
-              {choices.length > 0 && (
-                <label className="mb-3 block text-sm">
-                  Feed to include in the suggestion
-                  <select
-                    className="mt-1 block w-full min-w-0 rounded-lg border border-(--line) bg-(--slate-2) p-2"
-                    value={selected}
-                    onChange={(e) => setSelected(e.target.value)}
-                  >
-                    <option value="">Leave feed blank</option>
-                    {choices.map((f) => (
-                      <option key={f.url} value={f.url}>
-                        {f.format} · {f.url}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              )}
-              <a
-                className="inline-flex! items-center gap-2 rounded-xl bg-(--mint-3) px-4 py-2 font-semibold hover:bg-(--mint-4)"
-                href={suggest}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {r.siteMatch ? 'Suggest this separate page' : 'Suggest this resource'}{' '}
-                <ArrowUpRight aria-hidden="true" className="size-4!" />
-              </a>
-              <p className="mt-2 text-sm">
-                Opens GitHub with the URL and any selected feed filled in. Review it before
-                submitting a public issue.
+              <label className="mb-3 flex items-start gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  className="mt-1 shrink-0"
+                  checked={collection}
+                  onChange={(event) => setCollection(event.target.checked)}
+                />
+                This URL lists an English collection or course with at least two independent
+                materials that teach different computing skills.
+              </label>
+              <p className="mb-3 text-sm">
+                For an individual article, lab or exercise, check the collection URL instead.
+                Crawler access alone does not establish eligibility.
               </p>
+              {collection && (
+                <>
+                  {choices.length > 0 && (
+                    <label className="mb-3 block text-sm">
+                      Feed to include in the suggestion
+                      <select
+                        className="mt-1 block w-full min-w-0 rounded-lg border border-(--line) bg-(--slate-2) p-2"
+                        value={selected}
+                        onChange={(e) => setSelected(e.target.value)}
+                      >
+                        <option value="">Leave feed blank</option>
+                        {choices.map((f) => (
+                          <option key={f.url} value={f.url}>
+                            {f.format} · {f.url}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  )}
+                  <a
+                    className="inline-flex! items-center gap-2 rounded-xl bg-(--mint-3) px-4 py-2 font-semibold hover:bg-(--mint-4)"
+                    href={suggest}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Suggest this collection
+                    <ArrowUpRight aria-hidden="true" className="size-4!" />
+                  </a>
+                  <p className="mt-2 text-sm">
+                    Opens GitHub with the URL and any selected feed filled in. Review it before
+                    submitting a public issue.
+                  </p>
+                </>
+              )}
             </div>
           )}
         </>
@@ -321,6 +340,7 @@ export function Checker() {
               </p>
             ) : (
               <Report
+                key={result.url}
                 result={result}
                 check={(url) => {
                   if (field.current) {

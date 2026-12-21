@@ -1,7 +1,15 @@
 import { catalogDatabase, queryCatalog } from './search-db/catalog'
 import { maxQuery } from '../../shared/search'
 import { pages, sections } from './catalog'
-import { agentSearch, origin, repo, resourcePath, siteName, type Entry } from './shared'
+import {
+  agentSearch,
+  origin,
+  resourcePath,
+  siteName,
+  submissionGuide,
+  submissionPolicy,
+  type Entry
+} from './shared'
 
 export const archive = pages.get('/')!.collection
 export const searchDescription =
@@ -46,7 +54,7 @@ export function indexText() {
       `- [OpenAPI](${origin}/openapi.json)`,
       `- [MCP server card](${origin}/.well-known/mcp/server-card.json): POST to ${origin}/mcp via Streamable HTTP.`,
       `- [A2A Agent Card](${origin}/.well-known/agent-card.json)`,
-      `- [Contribution guide](${repo}/blob/main/CONTRIBUTING.md)`
+      `- [Contribution guide](${submissionGuide}) — ${submissionPolicy}`
     ].join('\n'),
     'Request any public collection with Accept: text/markdown. Search is read-only and requires no authentication.'
   ].join('\n\n')

@@ -1,6 +1,6 @@
 # Editorial workflow for resources and RSS
 
-Use this guide to take a suggestion from the first report to a verified change in the [resource archive](https://csbuddy.dev/resources) or the [RSS reader](https://csbuddy.dev/rss). It follows a fictional SQL lab through submission, review, a URL move and an unrelated feed problem. All `example.org` addresses and dates in the examples are illustrative.
+Use this guide to take a suggestion from the first report to a verified change in the [resource archive](https://csbuddy.dev/resources) or the [RSS reader](https://csbuddy.dev/rss). It follows a fictional SQL lab collection through submission, review, a URL move and an unrelated feed problem. All `example.org` addresses and dates in the examples are illustrative.
 
 **Start with what the reader wants to change.** The catalog describes a learning activity. RSS selects individual publications. A useful lab can stay in the catalog even when its publisher has no suitable feed. A good feed can also have a misleading label or one unwanted section.
 
@@ -25,7 +25,7 @@ Search the [archive](https://csbuddy.dev/), [issues](https://github.com/sametcn9
 | Favorites, collections, notes, Following, settings or offline reading | [Report a profile problem](https://github.com/sametcn99/computer-science-resources/issues/new?template=profile.yml) |
 | Import, export, local versions or unreadable library data | [Report a backup or recovery problem](https://github.com/sametcn99/computer-science-resources/issues/new?template=backup.yml) |
 | Missing results, unexpected ranking or active filters | [Report a search problem](https://github.com/sametcn99/computer-science-resources/issues/new?template=search.yml) |
-| A learning resource is missing | [Suggest a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml). Give the direct English URL, format, activity, price and account requirements. Include a proposed topic, affiliation or public feed if relevant. CSBuddy accepts RSS & Atom feeds. For video, identify lessons and the language of instruction. |
+| A learning collection is missing | [Suggest a learning collection](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml). Give the English collection URL, two independently useful examples and their distinct learning goals, format, price, access, publisher affiliation and submission method including AI assistance. |
 | A listing has an old URL, price, account rule, search attribute, access check, description, topic, icon or preview | [Correct a resource](https://github.com/sametcn99/computer-science-resources/issues/new?template=correction.yml). Include the CSBuddy page, the incorrect fact and a public reference for the correction. |
 | A listing is redundant, retired or out of scope | [Request removal](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource-removal.yml). Specify the affected topics or the whole archive and identify any listing to preserve. |
 | A source is silent or its recent posts are missing | [Missing or stale feed](https://github.com/sametcn99/computer-science-resources/issues/new?template=rss.yml). Include the last visible post, a missing example and the time you checked with timezone. |
@@ -51,6 +51,15 @@ Maintainers can use **Add field** on an issue in this repository. These fields b
 | URL | The canonical public learning or publisher page. Keep private feed links and credentials out. |
 | Topic | The full catalog key, such as `articles-research/engineering-publications` or `articles-research/personal-blogs/systems`. |
 | Price | Free, Freemium or Paid for the verified material. Leave unknown pricing unset. |
+
+### Check new community submissions
+
+Apply [the community rule](../CONTRIBUTING.md#new-community-submissions) only to new suggestions after issue #7 and new direct community PRs. Leave existing listings, earlier submissions (including later edits), internal editorial discovery, corrections, moves and restores under their original rules. For a PR implementing an earlier issue, follow the original proposal.
+
+1. Require an English collection, platform, publication or structured course. Verify the main URL, two independently useful computing materials and different learning goals. One lab with several steps, variants, formats, downloads or translations counts once. A single-page course can provide two named lessons or section links.
+2. Check the publisher relationship and AI disclosure. Review the materials yourself. Ask for a qualifying collection when a single item was proposed. Keep earlier single-item examples in this guide for maintenance only.
+3. The [collection evidence workflow](../.github/workflows/collection-evidence.yml) reviews open issues on creation and edits. The [offline checks](../scripts/collection-evidence.ts) recognize the `[Resource]` prefix, resource suggestion label or form headings. They compare the main URL with the active catalog and previous open and closed suggestions, ignoring common tracking parameters and trailing slashes. They never fetch submitted links.
+4. Read the Actions summary for missing evidence and possible duplicates. The only automatic change is adding `needs evidence`. It never closes, accepts, edits the catalog or removes a label. Recheck comments and remaining questions before clearing the label manually. Two different strings cannot establish independent learning value. Review aliases, redirects, older unstructured posts and PRs manually.
 
 ### Check the conversation before recording a decision
 
@@ -80,6 +89,8 @@ An editor can also start from a direct pull request, an approved discovery short
 
 ## Review the material
 
+For new submissions, [check community scope](#check-new-community-submissions) before applying the format-specific review below.
+
 ### Establish identity first
 
 Open the original publisher page and follow the learner’s path. Record the final stable URL, author or institution, check date, concrete activity, expected background, account requirements and price. Prefer a direct HTTPS link. Remove tracking and session parameters, preserve functional queries and fragments, and reopen the cleaned URL.
@@ -96,7 +107,7 @@ rg -inF -- 'Example SQL Lab' data/resources data/paused.json
 | Exact URL already listed in the same topic | Update the existing object if its facts changed. Skip a duplicate suggestion. |
 | Exact URL in another topic | Add a membership only if it serves a distinct learning need. Preserve shared fields. |
 | Different URLs redirect to the same content | Verify the stable destination and inspect the move history before consolidating. |
-| Same host, different exercises or courses | Compare what learners actually do. Separate activities can have separate pages. |
+| Same host, different exercises or courses | Compare what learners actually do. Existing separate activities can keep separate pages. For new community proposals, request the parent collection. |
 | URL in the paused list or move registry | Investigate the earlier decision. Restore or follow the current destination as appropriate. |
 | An open PR proposes the same material | Coordinate with its author. A shared topic file may contain independent changes. |
 | No match | Evaluate the candidate on its merits. |
@@ -105,7 +116,10 @@ rg -inF -- 'Example SQL Lab' data/resources data/paused.json
 
 ```mermaid
 flowchart TD
-    A["Open the material"] --> B{"Can a learner study or practice computing?"}
+    A{"New community proposal?"} -->|Yes| M{"Collection or course with two independent learning goals?"}
+    M -->|No| N["Request a qualifying collection and two examples"]
+    M -->|Yes| B{"Can a learner study or practice computing?"}
+    A -->|No| B
     B -->|No| C["Decline and explain why"]
     B -->|Yes| D{"Full English material verified?"}
     D -->|Unclear| E["Hold for evidence"]
@@ -124,10 +138,10 @@ flowchart TD
 | Material | What to verify |
 | --- | --- |
 | Course, university material or guided project | Check the syllabus, a lesson, instructions and an assignment or outcome. Distinguish prerequisites from things the resource teaches. |
-| Practice platform, lab, educational game or interview preparation | Identify a runnable task, challenge, feedback mechanism or worked solution. A standalone utility or empty playground supplies too little instruction. |
+| Practice platform, lab, educational game or interview preparation | For new community submissions, verify two independent activities in the collection. For each, identify a runnable task, challenge, feedback mechanism or worked solution. A standalone utility or empty playground supplies too little instruction. |
 | Journal, research repository, proceedings or technical publication | Review several written pieces and link to the collection or a stable topical index. A single article can support the recommendation. |
 | Personal blog, team blog or multi-author archive | Choose **Personal Blogs**, **Engineering Publications** or **Technical Articles** based on authorship and scope. For [Personal Blogs](../data/resources/articles-research/topics/personal-blogs/), choose one subject file based on recurring themes. Check that the archive contains substantive computing work. |
-| Product homepage, generic documentation, API reference, newsletter or podcast | Look for a qualifying course, guided lab or written collection within the site. Decline the original suggestion if none fits. |
+| Product homepage, generic documentation, API reference, newsletter or podcast | Look for a qualifying course, lab collection or written archive within the site. Decline the original suggestion if none fits. |
 | Multilingual site | Verify complete English lessons, instructions, exercises and assessment material. Link to the English edition or a fully eligible series. Hold uncertain candidates. |
 
 ### Classify a personal blog

@@ -40,7 +40,7 @@ The Coverage chart compares server document navigations and browser loads, with 
 - [app/mark.tsx](app/mark.tsx) uses the site logo for CSBuddy announcements and publisher icons for external sources.
 - [Shared banner sizing](app/feature-banner.ts) sets the minimum height, padding and corner radius for the Resources sponsor, Popular picks, My profile and the Most Opened lead story. Wrap these cards in an inline-size query container. The archive uses equal grid rows. Popular picks shows up to two lines of the title and fits the excerpt into the space above the metadata. The link retains the full resource name.
 - [The sponsor page](app/sponsor/page.tsx) previews the shared [Resources spotlight](app/sponsor/resource-sponsor.tsx) and [RSS Feed card](app/rss/feed-sponsor.tsx). Check grid, list and compact layouts after editing them.
-- [app/api/](app/api/) contains API handlers. See the [agent access guide](../docs/agent-access.md) for MCP, A2A and WebMCP.
+- [app/api/](app/api/) contains API handlers. The API index, public search skill and `/llms.txt` share the [new submission policy](app/shared.ts). The bot checker asks for collection confirmation before prefilling a suggestion. See the [agent access guide](../docs/agent-access.md) for MCP, A2A and WebMCP.
 - [scripts/build-catalog.ts](scripts/build-catalog.ts) builds the catalog and search index. [run-next.sh](run-next.sh) resolves storage paths and compiles [tailwind.css](tailwind.css).
 
 Use `bun run build` for a validated production build and `bun run start` to serve it.

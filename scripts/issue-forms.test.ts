@@ -165,3 +165,15 @@ test('public report links prefill matching fields and omit sensitive address com
     ])
   }
 })
+
+test('new suggestions require a collection, two goals and disclosure', () => {
+  for (const id of ['example1', 'example2', 'goal1', 'goal2', 'affiliation', 'method'])
+    expect(field('resource.yml', id).validations?.required).toBeTrue()
+  const checks = field('resource.yml', 'eligibility').attributes.options!
+  expect(checks.length).toBeGreaterThanOrEqual(7)
+  expect(checks.every((item) => typeof item === 'object' && item.required)).toBeTrue()
+  expect(forms.get('resource.yml')!.body[0].attributes.value).toContain(
+    '#new-community-submissions'
+  )
+  expect(read('CONTRIBUTING.md')).toContain('## New community submissions')
+})

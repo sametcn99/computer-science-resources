@@ -112,7 +112,14 @@ export const dataPaths = {
         version: text,
         repository: url,
         license: text,
-        links: { type: 'object', additionalProperties: url }
+        submissionPolicy: {
+          ...text,
+          description: 'Eligibility and evidence for new community suggestions.'
+        },
+        links: {
+          ...object({ submissionGuide: url, submitResource: url, correctResource: url }),
+          additionalProperties: url
+        }
       })
     )
   },

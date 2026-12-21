@@ -141,7 +141,10 @@ for (const path of ['/api-reference/scalar.js', '/llms-full.txt']) {
   expect(await unchanged.text()).toBe('')
   expect((await get('gzip;q=0, identity;q=0')).status).toBe(406)
 }
-await read('/api/v1')
+const directory = await read('/api/v1')
+expect(directory.submissionPolicy).toContain('two independent examples')
+expect(directory.links.submissionGuide).toEndWith('CONTRIBUTING.md#new-community-submissions')
+expect(directory.links.submitResource).toEndWith('issues/new?template=resource.yml')
 await read('/about/coverage.json', '/about/coverage.json', 200, false)
 for (const path of ['/api/v1/categories', '/api/v1/rss/facets', '/api/v1/rss/topics']) {
   expect(spec.paths[path].get.responses[304]).toBeDefined()

@@ -6,6 +6,18 @@
 
 <!-- Link relevant issues. Use “Closes #123” only when this PR fully resolves that issue. Delete this section if there are no related issues. -->
 
+## New community submissions
+
+<!-- Delete this section for other changes, including corrections and previously submitted proposals.
+Follow CONTRIBUTING.md#new-community-submissions. Only submit collections or structured courses.
+One activity with several steps, versions or downloads still counts once. -->
+
+- Collection URL and topic
+- Example 1 (link or lesson name) and its learning goal
+- Example 2 (link or lesson name) and its distinct learning goal
+- Publisher affiliation and submission method, including any AI assistance
+- Previous issue or duplicate search
+
 ## Verification
 
 <!-- List the commands or manual steps you ran and their results. Note any checks still pending. For GitHub web edits, say which checks you expect CI to run. -->
