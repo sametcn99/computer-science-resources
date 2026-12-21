@@ -1,3 +1,4 @@
+import { feature } from '../metrics/client'
 import { ArrowDownUp, Bookmark, Download, FileUp, History, Plus, Rss, Trash2 } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { reportLinks } from '../issue-links'
@@ -97,7 +98,10 @@ export function Portable({ writers, prefs }: { writers: Writer[]; prefs: Setting
   function save(localOnly: boolean) {
     void run(async () => {
       const file = capture()
-      if (!localOnly) exportFile(file)
+      if (!localOnly) {
+        exportFile(file)
+        feature('profile_export')
+      }
       try {
         await saveVersion(file, localOnly ? 'Manual' : 'Export')
         setMessage(
@@ -174,6 +178,7 @@ export function Portable({ writers, prefs }: { writers: Writer[]; prefs: Setting
     if (!pending) return
     void run(async () => {
       await restore(pending.data, pending.before)
+      feature('profile_import')
       setMessage('Import complete.')
     }, 'Could not complete import. Check storage and Local versions.')
   }
@@ -195,7 +200,10 @@ export function Portable({ writers, prefs }: { writers: Writer[]; prefs: Setting
             <button
               type="button"
               disabled={busy || !feeds.length}
-              onClick={() => download(opml(feeds), 'csbuddy.opml')}
+              onClick={() => {
+                download(opml(feeds), 'csbuddy.opml')
+                feature('opml_export')
+              }}
             >
               <Rss /> Export OPML ({feeds.length} of {prefs.follows.length})
             </button>

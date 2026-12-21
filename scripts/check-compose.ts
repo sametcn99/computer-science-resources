@@ -22,6 +22,9 @@ try {
   const get = (path: string) =>
     fetch('http://' + address + path, { signal: AbortSignal.timeout(5000) })
   // Validate that the standalone layout contains the app assets and the OG font files.
+  const analytics = await get('/api/analytics/summary')
+  expect(analytics.status).toBe(200)
+  expect((await analytics.json()).views).toBe(0)
   const home = await get('/')
   expect(home.ok).toBe(true)
   const html = await home.text()

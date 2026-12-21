@@ -52,8 +52,22 @@ export default function Privacy() {
               We count article opens, detail views, saves and shares in hourly groups to show
               activity. The counter table records the article ID, time bucket, event, route and
               totals without IP addresses or account identifiers. Counts expire with the article
-              within 30 days. Outside RSS pages, Umami and Cloudflare analytics may process page
-              visits and device information.
+              within 30 days. Separate totals without article IDs may remain for up to 90 days.
+            </p>
+            <p>
+              Our <a href="/analytics">public analytics</a> show aggregate page views, referral
+              groups, campaigns, device and country groups, scroll and visible time ranges,
+              anonymous feature use and outbound clicks. Our counters do not identify visitors or
+              sessions. They exclude raw IP addresses, search text, private links and notes. We
+              retain grouped counts for up to 90 days and random delivery IDs for up to 24 hours to
+              prevent duplicate recording. The local browser tracker respects Do Not Track and
+              Global Privacy Control.
+            </p>
+            <p>
+              Umami and Cloudflare Web Analytics separately measure visits and device information,
+              including on Profile and RSS pages. Umami can associate the public article path with a
+              visit. These services have their own retention settings. Their reports do not supply
+              the public dashboard.
             </p>
           </>
         ],

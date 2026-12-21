@@ -1,3 +1,12 @@
+import {
+  clean,
+  dimensions,
+  excluded,
+  failure,
+  initialize,
+  write,
+  type Point
+} from '../metrics/store'
 import { policyVersion } from '../../../shared/rss/rights'
 import { countsFor } from '../../../shared/rss/ranking'
 import type { BrowserEvent } from './events'
@@ -8,7 +17,7 @@ import type { Post } from '../../../shared/rss/posts'
 
 let db: Database | undefined
 const hour = 3600000
-function counters() {
+export function counters() {
   if (db) return db
   const handle = database(process.env.CSBUDDY_OUTBOUND_DB ?? storage + '/outbound.sqlite')
   try {
@@ -17,7 +26,7 @@ function counters() {
  PRIMARY KEY(article,bucket,event,via)) WITHOUT ROWID;
  CREATE INDEX IF NOT EXISTS expiry ON counts(expires);`)
     handle.run('DELETE FROM counts WHERE expires<=?', [Date.now()])
-    db = handle
+    db = initialize(handle)
     return handle
   } catch (error) {
     handle.close()
@@ -28,6 +37,7 @@ let lastPolicy: string | undefined
 export function purge(now = Date.now()) {
   try {
     const db = counters()
+    clean(db, now)
     db.run('DELETE FROM counts WHERE expires<=?', [now])
     const source = runtime()
     const version = source && policyVersion(source)
@@ -55,36 +65,36 @@ export function purge(now = Date.now()) {
 export function count(
   request: Request,
   post: Post,
-  via: 'discord' | 'telegram' | 'detail' | BrowserEvent
+  via: 'discord' | 'telegram' | 'detail' | BrowserEvent,
+  id?: string
 ) {
-  const headers = request.headers
-  if (
-    !post.articleId ||
-    !post.expiresAt ||
-    post.expiresAt <= Date.now() ||
-    request.method === 'HEAD' ||
-    /bot|spider|crawl|preview|slurp|facebookexternalhit|headless|unfurl/i.test(
-      headers.get('user-agent') ?? ''
-    ) ||
-    /prefetch|preview/i.test(
-      [headers.get('purpose'), headers.get('sec-purpose'), headers.get('x-purpose')].join(' ')
-    ) ||
-    headers.has('next-router-prefetch')
-  )
-    return
-  try {
-    counters().run(
-      `INSERT INTO counts VALUES(?,?,?,?,?,1) ON CONFLICT(article,bucket,event,via) DO UPDATE SET n=n+1`,
-      [
-        post.articleId,
-        Math.floor(Date.now() / hour),
-        via === 'view' || via === 'share' || via === 'save' ? via : 'open',
-        via,
-        post.expiresAt
-      ]
+  const article = post.articleId,
+    expires = post.expiresAt
+  if (!article || !expires || expires <= Date.now() || excluded(request)) return 204
+  const event = via === 'view' || via === 'share' || via === 'save' ? via : 'open'
+  const points: Point[] = [['events', 'rss_' + event]]
+  const h = request.headers
+  if (event === 'view')
+    points.push(
+      ['views', 'RSS articles'],
+      ...dimensions(
+        h,
+        h.get('x-view-source') ?? '',
+        h.get('x-view-campaign') ?? '',
+        h.get('x-view-mode') ?? ''
+      )
     )
+  if (event === 'open') points.push(['clicks', 'RSS ' + via])
+  try {
+    const handle = counters()
+    return write(handle, id, points, () => {
+      handle.run(
+        'INSERT INTO counts VALUES(?,?,?,?,?,1) ON CONFLICT(article,bucket,event,via) DO UPDATE SET n=n+1',
+        [article, Math.floor(Date.now() / hour), event, event === 'view' ? 'native' : via, expires]
+      )
+    })
   } catch {
-    /* Never block navigation on analytics. */
+    return failure(db)
   }
 }
 export function ranking(window: string, now = Date.now()) {

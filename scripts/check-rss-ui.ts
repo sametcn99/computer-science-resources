@@ -505,8 +505,9 @@ try {
   if (!path?.startsWith('/rss/post/')) throw Error('Missing Details URL')
   await page.addInitScript(() => {
     const events: string[] = []
-    Object.defineProperty(navigator, 'sendBeacon', {
-      value: (url: string) => {
+    const original = window.fetch.bind(window)
+    window.fetch = Object.assign((url: RequestInfo | URL, options?: RequestInit) => {
+      if (typeof url === 'string' && url.startsWith('/api/rss/events?')) {
         const params = new URL(url, location.origin).searchParams
         events.push(params.get('via')!)
         if (params.get('via') === 'view') {
@@ -514,9 +515,10 @@ try {
           sessionStorage.setItem('test-article-views', JSON.stringify([...views, params.get('id')]))
         }
         document.documentElement.dataset.rssEvents = events.join(',')
-        return true
+        return Promise.resolve(new Response(null, { status: 204 }))
       }
-    })
+      return original(url, options)
+    }, window.fetch)
   })
   await details.click()
   await page.waitForURL('**' + path)

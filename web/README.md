@@ -26,6 +26,10 @@ The [guide catalog](app/docs/catalog.ts) discovers Markdown under [docs](../docs
 
 [Scalar](app/api-reference/route.ts) loads the [OpenAPI document](app/openapi.json/route.ts). Change the matching path module and [contract checks](../scripts/check-public-api.ts) together. Run `bun run check:api` against the [local fixture](../docs/maintenance.md#local-verification).
 
+## Traffic analytics
+
+[Navigation tracking](app/analytics.tsx) records one view after each route change. The [native counters](app/metrics/) and [public panel](app/analytics/) work independently of Umami. The [summary endpoint](app/api/analytics/summary/route.ts) returns aggregate results for up to 90 UTC dates. See [operations and verification](../docs/maintenance.md#native-analytics).
+
 ## Where to make changes
 
 - [app/page.tsx](app/page.tsx) serves the home page separately from the archive. [download.ts](download.ts) handles conditional requests and gzip for the two build-time downloads.

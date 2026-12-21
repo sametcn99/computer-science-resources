@@ -1,3 +1,4 @@
+import { feature } from '../metrics/client'
 import { useState } from 'react'
 import { download, type Reference } from './local'
 import { markdown, sharedSelection, sharedEntries } from './collection-actions'
@@ -122,6 +123,7 @@ export default function Collections({
     const items = stored(urls)
     for (const ref of imported) items[ref.url] ??= ref
     if (change({ ...prefs, items, collections: [...collections, { name, urls }] })) {
+      feature('collection_created')
       choose(name)
       if (shared.length) location.hash = 'collections'
     }

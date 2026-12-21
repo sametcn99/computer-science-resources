@@ -1,0 +1,98 @@
+import { chromium } from 'playwright'
+import { expect } from 'bun:test'
+const baseURL = Bun.env.SITE_URL ?? 'http://127.0.0.1:3000'
+if (!['localhost', '127.0.0.1'].includes(new URL(baseURL).hostname))
+  throw Error('Use a local fixture')
+const browser = await chromium.launch()
+try {
+  const page = await browser.newPage({
+    baseURL,
+    serviceWorkers: 'block',
+    userAgent: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/140.0.0.0 Safari/537.36',
+    viewport: { width: 1440, height: 970 }
+  })
+  page.setDefaultTimeout(7500)
+  const errors: string[] = []
+  const sent: string[] = []
+  const statuses: number[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  page.on('response', (res) => {
+    const req = res.request()
+    const u = new URL(req.url())
+    if (u.pathname === '/api/metrics' || u.pathname === '/api/rss/events') {
+      statuses.push(res.status())
+      sent.push(u.pathname + u.search + ' ' + (req.postData() ?? ''))
+    }
+  })
+  await page.route('**/*', (route) => {
+    const u = new URL(route.request().url())
+    if (u.origin === baseURL) return route.continue()
+    if (u.pathname === '/script.js')
+      return route.fulfill({
+        contentType: 'application/javascript',
+        body: 'window.views=[];window.umami={track:fn=>window.views.push(fn({}))}'
+      })
+    return route.abort()
+  })
+  async function check(path: string) {
+    await page.waitForFunction(
+      (expected) =>
+        (window as Window & { views?: { url: string }[] }).views?.at(-1)?.url === expected,
+      baseURL + path
+    )
+    await page.waitForTimeout(300)
+    const views = await page.evaluate(
+      () => (window as Window & { views?: { url: string }[] }).views
+    )
+    console.log(
+      path,
+      views?.map((x) => x.url),
+      statuses
+    )
+    expect(views?.at(-1)?.url).toBe(baseURL + path)
+    expect(JSON.stringify(views)).not.toContain('SensitiveMarker')
+  }
+  await page.goto('/profile?secret=SensitiveMarker#item=SensitiveMarker')
+  await check('/profile')
+  await page.locator('a[href="/resources"]:visible').first().click()
+  await page.waitForURL('**/resources')
+  await check('/resources')
+  await page.locator('a[href="/profile"]:visible').first().click()
+  await page.waitForURL('**/profile')
+  await check('/profile')
+  await page.goBack()
+  await check('/resources')
+  await page.goto('/resource/leetcode.com')
+  await check('/resource/leetcode.com')
+  await page.goto('/rss?q=SensitiveMarker#SensitiveMarker')
+  await check('/rss')
+  const posts = await (await page.request.get('/rss/posts.json')).json()
+  for (const post of posts.slice(0, 2)) {
+    const path = '/rss/post/' + post.articleId
+    await page.goto(path)
+    await check(path)
+  }
+  expect(sent.join()).not.toContain('SensitiveMarker')
+  expect(sent.filter((s) => s.includes('via=view'))).toHaveLength(2)
+  expect(sent.filter((s) => s.includes('page_view'))).toHaveLength(6)
+  expect(statuses.every((s) => s === 204)).toBe(true)
+  await page.route('**/script.js', (r) => r.abort())
+  await page.goto('/analytics')
+  await page.getByText('Publisher clicks', { exact: true }).first().waitFor()
+  for (const width of [1440, 375]) {
+    await page.setViewportSize({ width, height: 940 })
+    await page.waitForTimeout(200)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    if (Bun.env.ANALYTICS_SHOTS)
+      await page.screenshot({ path: Bun.env.ANALYTICS_SHOTS + '/' + width + '.png' })
+  }
+  for (const tab of ['Traffic', 'Devices', 'Content', 'Engagement', 'Overview', '30D', 'Custom'])
+    await page.getByRole('button', { name: tab, exact: true }).first().click()
+  expect(errors).toEqual([])
+  expect(sent.filter((s) => s.includes('page_view'))).toHaveLength(7)
+  console.log(
+    'Verified native delivery, Umami masking, RSS transitions, blocked tracker and responsive panel.'
+  )
+} finally {
+  await browser.close()
+}

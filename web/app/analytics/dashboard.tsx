@@ -1,0 +1,418 @@
+'use client'
+import { useEffect, useState } from 'react'
+import { ArrowUpRight, ChartNoAxesColumn, MousePointer2, Activity, Search } from 'lucide-react'
+import type { Rank, Summary } from '../metrics/schema'
+
+const day = 86400000
+const iso = (t: number) => new Date(t).toISOString().slice(0, 10)
+const date = (s: string) =>
+  new Date(s).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
+const fmt = (n: number) => n.toLocaleString('en-US')
+const sections = {
+  Overview: [
+    ['views', 'Pages · views'],
+    ['resources', 'Resources · views'],
+    ['categories', 'Categories · views'],
+    ['posts', 'RSS articles · views']
+  ],
+  Content: [
+    ['outbound', 'Resources · publisher clicks'],
+    ['clicks', 'Publisher clicks by source'],
+    ['opened', 'Resource links opened'],
+    ['placements', 'Catalog link placements']
+  ],
+  Traffic: [
+    ['traffic', 'Referrers'],
+    ['campaigns', 'Campaigns'],
+    ['navigation', 'Navigation'],
+    ['requests', 'Origin requests · selected routes']
+  ],
+  Devices: [
+    ['devices', 'Device types'],
+    ['browsers', 'Browser families'],
+    ['systems', 'Operating systems'],
+    ['countries', 'Countries · ISO codes']
+  ],
+  Engagement: [
+    ['events', 'Feature and content actions'],
+    ['duration', 'Visible time per page'],
+    ['depth', 'Maximum scroll depth']
+  ]
+}
+type Tab = keyof typeof sections
+const card = 'border border-solid border-(--line) rounded-2xl bg-(--slate-2)'
+function Ranking({ title, items = [] }: { title: string; items?: Rank[] }) {
+  return (
+    <section className={card + ' p-5 min-w-0'}>
+      <h2 className="mb-4! text-base!">{title}</h2>
+      {items.length ? (
+        <ol className="space-y-1.5">
+          {items.map(({ label, n, href }, i) => (
+            <li
+              key={href ?? label + i}
+              className="relative flex items-center px-2.5 h-9 gap-3 text-sm"
+            >
+              <span
+                aria-hidden
+                className="absolute inset-y-0 left-0 rounded-md bg-(--mint-4) opacity-60"
+                style={{ width: (100 * n) / items[0].n + '%' }}
+              />
+              {href ? (
+                <a
+                  href={href}
+                  title={label}
+                  className="relative min-w-0 items-center hover:underline"
+                >
+                  <span className="truncate">{label}</span>
+                  <ArrowUpRight aria-hidden className="shrink-0 ml-1 size-3.5!" />
+                </a>
+              ) : (
+                <span className="relative truncate" title={label}>
+                  {label}
+                </span>
+              )}
+              <strong className="ml-auto relative">{fmt(n)}</strong>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p className="text-sm text-(--soft) py-6">No reportable activity in this period.</p>
+      )}
+    </section>
+  )
+}
+function Chart({ data }: { data: Summary }) {
+  const [selected, setSelected] = useState<number>()
+  const [clicks, setClicks] = useState(false)
+  const hourly = data.hourly.length > 0
+  const rows = hourly ? data.hourly : data.daily
+  const label = (s: string) => (hourly ? s.slice(11, 16) : date(s))
+  const key = clicks ? 'clicks' : 'views'
+  const max = Math.max(1, ...rows.map((r) => r[key]))
+  const step = Math.max(1, Math.ceil(max / 4))
+  const i = selected !== undefined && selected < rows.length ? selected : rows.length - 1
+  const available = (s: string) =>
+    data.since !== null && Date.parse(s) + (hourly ? 3600000 : day) > data.since
+  return (
+    <section className={card + ' p-5 my-5'}>
+      <div className="flex items-center flex-wrap gap-3 justify-between mb-6">
+        <div className="flex gap-5 text-sm">
+          {['Page views', 'Publisher clicks'].map((label, n) => (
+            <button
+              type="button"
+              key={label}
+              aria-pressed={clicks === !!n}
+              onClick={() => setClicks(!!n)}
+              className="text-(--soft) aria-pressed:text-(--accent) font-semibold"
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <span className="text-sm text-(--soft)">
+          {label(rows[i].day)} ·{' '}
+          <strong className="text-(--slate-12)">
+            {available(rows[i].day) ? fmt(rows[i][key]) : 'No data'}
+          </strong>
+        </span>
+      </div>
+      <div className="relative h-44 ml-12 mb-3">
+        {[0, 1, 2, 3, 4].map((k) => (
+          <div
+            key={k}
+            style={{ bottom: 25 * k + '%' }}
+            className="absolute w-full border-t border-dashed border-(--line)"
+          >
+            <span className="absolute right-full mr-3 -translate-y-1/2 text-xs text-(--soft)">
+              {Intl.NumberFormat('en', { notation: 'compact' }).format(step * k)}
+            </span>
+          </div>
+        ))}
+        <div className="absolute inset-0 flex" onPointerLeave={() => setSelected(undefined)}>
+          {rows.map((r, index) => (
+            <div
+              key={r.day}
+              onPointerEnter={() => setSelected(index)}
+              onPointerDown={() => setSelected(index)}
+              className="relative flex-1 flex items-end justify-center hover:bg-(--slate-3)"
+            >
+              {available(r.day) ? (
+                <span
+                  className="w-[78%] max-w-20 rounded-t-sm bg-(--mint-9) [div:hover>&]:bg-(--mint-11)"
+                  style={{ height: (100 * r[key]) / (4 * step) + '%', minHeight: r[key] ? 3 : 0 }}
+                />
+              ) : (
+                <span className="w-full h-full opacity-30 bg-(--slate-4)" />
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="ml-12 flex justify-between text-xs text-(--soft)">
+        {[...new Set([0, Math.floor(rows.length / 2), rows.length - 1])].map((index) => (
+          <span key={index}>{label(rows[index].day)}</span>
+        ))}
+      </div>
+      <details className="mt-4 text-xs text-(--soft)">
+        <summary className="cursor-pointer">{hourly ? 'Hourly' : 'Daily'} figures · UTC</summary>
+        <table className="mt-3 w-full text-right">
+          <thead>
+            <tr>
+              <th className="text-left">Date</th>
+              <th>Views</th>
+              <th>Publisher clicks</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.day}>
+                <td className="text-left py-1">{hourly ? label(r.day) : r.day}</td>
+                <td>{available(r.day) ? fmt(r.views) : '—'}</td>
+                <td>{available(r.day) ? fmt(r.clicks) : '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
+    </section>
+  )
+}
+export function Dashboard() {
+  const [range, setRange] = useState(7)
+  const [today, setToday] = useState(() => iso(Date.now()))
+  const [from, setFrom] = useState(() => iso(Date.now() - 6 * day))
+  const [to, setTo] = useState(today)
+  const [tab, setTab] = useState<Tab>('Overview')
+  const [state, setState] = useState<{ key: string; data?: Summary; failed?: boolean }>({ key: '' })
+  const earliest = iso(Date.parse(today) - 89 * day)
+  const first = range ? iso(Date.parse(today) - (range - 1) * day) : from
+  const last = range ? today : to
+  const valid = first >= earliest && last <= today && first <= last
+  const key = first + '|' + last
+  useEffect(() => {
+    if (!valid) return
+    const controller = new AbortController()
+    async function refresh() {
+      if (document.hidden) return
+      setToday(iso(Date.now()))
+      try {
+        const res = await fetch('/api/analytics/summary?from=' + first + '&to=' + last, {
+          credentials: 'omit',
+          signal: controller.signal
+        })
+        if (!res.ok) throw Error()
+        const data: Summary = await res.json()
+        if (!controller.signal.aborted) setState({ key, data })
+      } catch {
+        if (!controller.signal.aborted)
+          setState((s) => ({ key, failed: true, data: s.key === key ? s.data : undefined }))
+      }
+    }
+    void refresh()
+    const timer = setInterval(refresh, 30000)
+    document.addEventListener('visibilitychange', refresh)
+    return () => {
+      controller.abort()
+      clearInterval(timer)
+      document.removeEventListener('visibilitychange', refresh)
+    }
+  }, [key, first, last, valid])
+  const data = state.key === key ? state.data : undefined
+  const failed = state.key === key && state.failed
+  const has = data && data.since !== null && Date.parse(last) + day > data.since
+  return (
+    <div className="[font-variant-numeric:tabular-nums]">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="text-4xl! tracking-tight">Analytics</h1>
+          <p className="mt-2! text-sm text-(--soft)">
+            Public traffic and activity across CSBuddy · UTC
+          </p>
+        </div>
+        <div className="flex flex-wrap rounded-xl p-1 bg-(--slate-3)">
+          {[1, 7, 30, 90, 0].map((n) => (
+            <button
+              type="button"
+              key={n}
+              className="px-3 py-2 text-sm rounded-lg aria-pressed:bg-(--slate-6)! aria-pressed:text-(--accent) hover:text-(--accent)"
+              aria-pressed={range === n}
+              onClick={() => setRange(n)}
+            >
+              {n === 1 ? 'Today' : n ? n + 'D' : 'Custom'}
+            </button>
+          ))}
+        </div>
+      </div>
+      {!range && (
+        <div className="flex gap-4 flex-wrap mt-4 text-sm justify-end">
+          {['From', 'To'].map((label, n) => (
+            <label key={label}>
+              {label}{' '}
+              <input
+                className="border border-solid border-(--line)! p-2 rounded-lg"
+                type="date"
+                value={n ? to : from}
+                min={earliest}
+                max={today}
+                onChange={(e) => (n ? setTo : setFrom)(e.target.value)}
+              />
+            </label>
+          ))}
+        </div>
+      )}
+      <p role="status" className="text-xs text-(--soft) my-5!">
+        {!valid
+          ? 'Choose dates within the last 90 days.'
+          : failed
+            ? data
+              ? 'Update failed · showing the last reading from ' +
+                new Date(data.asOf).toISOString().slice(11, 19)
+              : 'Analytics unavailable. Retrying automatically.'
+            : !data
+              ? 'Loading activity…'
+              : !has
+                ? 'No records for this period.'
+                : 'Updated ' +
+                  new Date(data.asOf).toISOString().slice(11, 19) +
+                  ' UTC · ' +
+                  (data.since && data.since > Date.parse(first)
+                    ? 'Tracking since ' + date(iso(data.since)) + ' · partial period'
+                    : 'CSBuddy Native Analytics')}
+      </p>
+      {data && valid && has && (
+        <>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            {[
+              {
+                label: 'Page views',
+                n: data.views,
+                icon: ChartNoAxesColumn,
+                note: data.previous?.views
+                  ? ((data.views / data.previous.views - 1) * 100).toFixed(1) +
+                    '% vs previous period'
+                  : 'Includes repeat views'
+              },
+              { label: 'Last 5 minutes', n: data.live, icon: Activity, note: 'Live page views' },
+              {
+                label: 'Publisher clicks',
+                n: data.clicks,
+                icon: MousePointer2,
+                note: 'Catalog and RSS'
+              },
+              {
+                label: 'Searches',
+                n: data.searches,
+                icon: Search,
+                note: data.searches
+                  ? ((100 * data.empty) / data.searches).toFixed(1) + '% without results'
+                  : 'Catalog searches'
+              }
+            ].map(({ label, n, icon: Icon, note }) => (
+              <div key={label} className={card + ' p-4 md:p-5'}>
+                <div className="flex gap-2 items-center text-sm">
+                  <Icon aria-hidden className="text-(--accent) shrink-0" />
+                  {label}
+                </div>
+                <div className="text-3xl font-semibold my-2">{fmt(n)}</div>
+                <div className="text-xs text-(--soft)">{note}</div>
+              </div>
+            ))}
+          </div>
+          {data.rssViews > 0 && (
+            <p className="text-sm mt-4! text-(--soft)">
+              RSS · {((100 * data.rssClicks) / data.rssViews).toFixed(1)} publisher clicks from
+              article pages per 100 article views
+            </p>
+          )}
+          {data.previous && (
+            <details className={card + ' p-4 mt-4 text-sm'}>
+              <summary className="cursor-pointer">
+                Compare with the preceding {data.daily.length}{' '}
+                {data.daily.length === 1 ? 'day' : 'days'}
+              </summary>
+              <table className="mt-3 w-full text-right">
+                <thead>
+                  <tr>
+                    <th className="text-left">Metric</th>
+                    <th>Selected</th>
+                    <th>Previous</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(['views', 'clicks', 'searches'] as const).map((k) => (
+                    <tr key={k}>
+                      <th className="text-left font-normal">
+                        {k === 'views'
+                          ? 'Page views'
+                          : k === 'clicks'
+                            ? 'Publisher clicks'
+                            : 'Searches'}
+                      </th>
+                      <td>{fmt(data[k])}</td>
+                      <td>{fmt(data.previous![k])}</td>
+                    </tr>
+                  ))}
+                  <tr>
+                    <th className="text-left font-normal">Clicks per 100 views</th>
+                    {[data, data.previous].map((r) => (
+                      <td key={r === data ? 'now' : 'prior'}>
+                        {r.views ? ((100 * r.clicks) / r.views).toFixed(1) : '—'}
+                      </td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <th className="text-left font-normal">No results</th>
+                    {[data, data.previous].map((r) => (
+                      <td key={r === data ? 'now' : 'prior'}>
+                        {r.searches ? ((100 * r.empty) / r.searches).toFixed(1) + '%' : '—'}
+                      </td>
+                    ))}
+                  </tr>
+                </tbody>
+              </table>
+              <p className="mt-3!">
+                Top resource · {data.lists.resources?.[0]?.label ?? '—'} · previously{' '}
+                {data.previous.top?.label ?? '—'}
+              </p>
+            </details>
+          )}
+          <Chart data={data} />
+          <div className="flex flex-wrap gap-x-5 gap-y-2 mb-4 text-sm">
+            {(Object.keys(sections) as Tab[]).map((k) => (
+              <button
+                key={k}
+                type="button"
+                aria-pressed={tab === k}
+                onClick={() => setTab(k)}
+                className="py-2 text-(--soft) aria-pressed:text-(--accent) aria-pressed:shadow-[0_2px_var(--accent)]"
+              >
+                {k}
+              </button>
+            ))}
+          </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            {sections[tab].map(([k, title]) => (
+              <Ranking key={k} title={title} items={data.lists[k]} />
+            ))}
+          </div>
+        </>
+      )}
+      <section className="mt-7 text-sm text-(--soft) leading-relaxed max-w-3xl">
+        <h2 className="text-base! mb-2!">How we count</h2>
+        <p>
+          Each recorded page load or navigation counts once. Repeat visits count again. We count
+          actions without identifying people or sessions. Page views can be missed if measurement is
+          blocked. The live figure always covers the latest five minute buckets.
+        </p>
+        <p className="mt-2!">
+          This dashboard uses CSBuddy counters only. Trends cover up to 90 days. Article rankings
+          include available posts for up to 30 days. Shaded dates precede tracking. Audience and
+          feature breakdowns hide groups below five events.{' '}
+          <a className="inline-flex! text-(--accent)" href="/privacy#metrics">
+            Privacy <ArrowUpRight aria-hidden />
+          </a>
+        </p>
+      </section>
+    </div>
+  )
+}

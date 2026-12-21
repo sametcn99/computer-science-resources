@@ -1,3 +1,4 @@
+import { feature } from './metrics/client'
 import { storage } from './profile/storage'
 import { resourcePatch } from './profile/store-schema'
 import { migrateSaved, migrateSnapshots } from './profile/moves'
@@ -52,6 +53,7 @@ export const usePreferences = create<Preferences>()(
         if (at === -1) {
           set({ saved: [...saved, url] })
           get().refresh([row])
+          feature('resource_save')
           notify('Saved ' + row.name, 'success', 'resource:' + url)
           return
         }

@@ -35,6 +35,7 @@ const community = [
 ]
 
 const project = [
+  ['Analytics', '/analytics'],
   ['About CSBuddy', '/about'],
   ['Sponsor', sponsorPath],
   ['Documentation', '/docs'],

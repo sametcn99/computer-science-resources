@@ -27,6 +27,9 @@ services:
       TELEGRAM_CHANNEL: ${TELEGRAM_CHANNEL:-}
       SOURCE_COMMIT: ${SOURCE_COMMIT:-}
       CSBUDDY_STORAGE: /storage
+      CSBUDDY_ANALYTICS_DB: /metrics/analytics.sqlite
+      CSBUDDY_METRICS: ${CSBUDDY_METRICS:-1}
+      CSBUDDY_DASHBOARD: ${CSBUDDY_DASHBOARD:-1}
       CSBUDDY_OUTBOUND_DB: /outbound/outbound.sqlite
       CSBUDDY_CLIENT_IP_HEADER: ${CSBUDDY_CLIENT_IP_HEADER:-}
       CRAWLER_INSPECTOR: http://worker:4323
@@ -37,6 +40,7 @@ services:
     volumes:
       - storage:/storage:ro
       - outbound-data:/outbound
+      - metrics-data:/metrics
     expose:
       - '3000'
     restart: unless-stopped
@@ -318,6 +322,7 @@ networks:
 volumes:
   bot-keys:
   outbound-data:
+  metrics-data:
   telegram-data:
   discord-data:
   storage:

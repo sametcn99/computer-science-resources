@@ -1,5 +1,6 @@
 'use client'
 
+import { feature } from './metrics/client'
 import { FacetControls, MatchContext, Highlight } from './facet-controls'
 import { validFacets, queryParts } from '../../shared/resource-facets'
 import { ResourceSponsor } from './sponsor/resource-sponsor'
@@ -325,6 +326,19 @@ export default function Archive({
   }
   const suggestion = displayed?.suggestion
   const resultCount = displayed?.total ?? (savedOnly ? 0 : rowCount)
+  const measured = useRef('')
+  useEffect(() => {
+    if (!term) {
+      measured.current = ''
+      return
+    }
+    if (!ready || failed || !displayed || measured.current === term) return
+    const timer = setTimeout(() => {
+      measured.current = term
+      feature(resultCount ? 'search' : 'search_empty')
+    }, 600)
+    return () => clearTimeout(timer)
+  }, [ready, failed, displayed, term, resultCount])
   const count = displayed
     ? (displayed.pageCount ?? Math.ceil(resultCount / pageSize))
     : initialWindow.pageCount
@@ -371,6 +385,13 @@ export default function Archive({
     (price === 'all' ? '' : '&price=' + price)
   function update(patch: Partial<typeof state>, typing = false) {
     if (patch.current === undefined) pendingPage.current = null
+    if (
+      patch.price !== undefined ||
+      patch.sort !== undefined ||
+      patch.tags !== undefined ||
+      patch.savedOnly !== undefined
+    )
+      feature('filter_apply')
     const next = { ...state, current: 1, ...patch }
     if (
       page > 1 &&

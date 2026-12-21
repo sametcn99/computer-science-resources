@@ -99,7 +99,7 @@ export function Actions({
     setReady(true)
     if (viewed.current !== post.url) {
       viewed.current = post.url
-      report(post, 'view')
+      // The shared navigation tracker submits the single detail view.
       increment('opens')
     }
   }, [post])

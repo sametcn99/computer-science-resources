@@ -13,7 +13,7 @@ page.on('pageerror', (e) => {
   errors.push(e.message)
   console.error(e.message)
 })
-context.on('request', (r) => requests.push(r.url()))
+context.on('request', (r) => requests.push(r.url() + (r.postData() ?? '')))
 await context.route('**/*', (r) =>
   new URL(r.request().url()).origin === new URL(baseURL).origin ? r.continue() : r.abort()
 )

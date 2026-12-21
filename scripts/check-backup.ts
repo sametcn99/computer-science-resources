@@ -1,5 +1,6 @@
 import { chromium, type Page } from 'playwright'
 import { expect } from 'bun:test'
+import { depths, times, validId } from '../web/app/metrics/schema'
 import moves from '../data/resource-moves.json'
 import { reportLinks } from '../web/app/issue-links'
 import { library } from './backup-fixture'
@@ -11,12 +12,42 @@ const errors: string[] = []
 const requests: string[] = []
 const url = '/profile#transfer'
 const btn = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).first()
+function anonymous(body: string | null) {
+  try {
+    const { v, eventId, event, ...fields } = JSON.parse(body ?? '')
+    if (v !== '1' || typeof eventId !== 'string' || !validId(eventId)) return false
+    const keys = Object.keys(fields).sort().join(',')
+    if (event === 'page_view')
+      return (
+        keys === 'campaign,mode,path,source' &&
+        fields.path === '/profile' &&
+        fields.campaign === '' &&
+        ['document', 'spa'].includes(fields.mode) &&
+        ['Direct / unknown', 'Internal'].includes(fields.source)
+      )
+    if (event === 'engagement')
+      return (
+        keys === 'depth,duration' &&
+        depths.includes(fields.depth) &&
+        times.includes(fields.duration)
+      )
+    return !keys && ['profile_import', 'profile_export', 'opml_export'].includes(event)
+  } catch {
+    return false
+  }
+}
 async function open() {
   const p = await browser.newPage({ baseURL, viewport: { width: 1240, height: 900 } })
   p.setDefaultTimeout(7000)
   p.on('pageerror', (e) => errors.push(e.message))
   await p.route('**/*', (route) => {
     const req = route.request()
+    if (
+      req.method() === 'POST' &&
+      req.url() === new URL('/api/metrics', baseURL).href &&
+      anonymous(req.postData())
+    )
+      return route.continue()
     if (req.method() !== 'GET' || req.url().includes('example.org'))
       requests.push(req.method() + ' ' + new URL(req.url()).pathname)
     return new URL(req.url()).origin === new URL(baseURL).origin ? route.continue() : route.abort()

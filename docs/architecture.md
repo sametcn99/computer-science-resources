@@ -40,6 +40,9 @@ flowchart LR
     Worker --> Publishers["Publishers, icon providers, Tranco and OpenPageScore"]
     Worker -->|writes| Runtime["Persistent runtime SQLite"]
     Runtime -->|read-only mount| Web
+    Web -->|aggregate activity| Metrics["metrics-data / analytics.sqlite"]
+    Metrics --> Overview["Public analytics"]
+    Opens -->|RSS totals| Overview
     Web -->|hourly anonymous counters| Opens["outbound-data / outbound.sqlite"]
     Opens -->|read-only Most Read counts| Delivery
     Opens -->|read-only Most Read counts| Discord
@@ -151,6 +154,9 @@ React components use Tailwind utility classes. Both `bun run dev` and the web pr
 | `/api-reference` | Standalone Scalar page with its own navigation and a self-hosted renderer. The route adds metadata in the document head. Loads the published OpenAPI document and sends requests to the current deployment. |
 | `/about` | Project background, expandable category index and a filterable price table covering topics and subtopics with its [JSON export](../web/app/about/coverage.json/route.ts). |
 | `/sponsor` | Static page with the same Resources spotlight and RSS cards used in the archive and reader, GitHub Sponsors and placement inquiries. |
+| `/analytics` | Public dashboard. Only local summaries supply charts, rankings and activity counts. |
+| `/api/analytics/summary` | Aggregated UTC date ranges, inclusive `from` and `to` in YYYY-MM-DD format. No external reports. |
+| `/api/metrics` | Same-origin POST for bounded native events. RSS detail views use the existing RSS event route instead. |
 | `/stats` | Worker status, queue information, counts and timings. The browser refreshes status every 30 seconds. |
 | `/og/[id]` | On-demand Open Graph and Twitter PNG rendering for known content hashes. |
 | `/bot` | CSBuddyBot identity, activity, in-browser Ed25519 verification, scheduling, local rule generator and contact. |
@@ -342,6 +348,7 @@ flowchart TD
 | `web/.search/resources.sqlite` | Read-only image artifact with `items`, `item_tags`, `collections`, `membership` and resource FTS5 `terms`. Rebuilt from Git. |
 | `web/.search/catalog.zst` | Read-only image artifact with ordered collections, routes, navigation, editorial descriptions and indexes used by page renderers. |
 | `/storage/csbuddy.sqlite` | Mutable runtime database. Stores the discovered feed mapping, retained feed posts, published exports, article search, website enrichment and worker state. Survives image replacement. |
+| `/metrics/analytics.sqlite` | App-only hourly totals, short-lived delivery receipts, minute counts and pipeline health. |
 | `/outbound/outbound.sqlite` | The app writes anonymous hourly counters. Hosted and Discord read them for rankings. Telegram and Private use the public ranking endpoint. |
 | `discord-data` | Per-channel filters, pending event references, report dates and the last editable message. See [Discord delivery](../discord/README.md). |
 | `telegram-data` | Channel identity, cursor, queued payloads, URL history, report and index state. See [Telegram delivery](../telegram/README.md). |
@@ -383,7 +390,7 @@ All catalog representations use the same editorial source and search index. [The
 - The HTTPS proxy exposes the app. The worker, bot publishers and internal Connections services have no published host ports. Docker runs the services as the unprivileged `bun` user with read-only root filesystems, all capabilities dropped and privilege escalation disabled. All services have memory and PID limits. The app, worker and bot publishers also have CPU, temporary storage and log rotation limits. The worker has a dedicated discovery network in Compose. Coolify can also attach services to its project network.
 - The worker downloader requires HTTPS, rejects credentials and nondefault ports, resolves and pins an allowed public IPv4 address and repeats validation across permitted redirects. Site and feed redirects stay within the registrable domain. Icon fetches can follow approved HTTPS redirects across domains. Tranco downloads reject redirects. Timeouts and input size limits bound the work.
 - Feed parsing rejects DTD declarations and bounds nesting, entries and resolved URL lengths. Publisher content becomes plain text or normalized image data. The web app reads stored enrichment rather than fetching arbitrary destinations on behalf of requests.
-- SQL filters use parameters. FTS terms are normalized and quoted. A2A and MCP limit body size, validate query input and check browser origins. The app sends CSP, HSTS, permissions, framing, referrer and MIME protections. The RSS reader and article pages use a per-response nonce and exclude third-party analytics. Other pages permit inline scripts needed by the current Next.js build, the configured Umami host and the Cloudflare analytics beacon paths for the production CSBuddy origin. [Next.js configuration](../web/next.config.ts) · [Shared destination validation](../shared/public-destination.ts) · [Security policy](../SECURITY.md)
+- SQL filters use parameters. FTS terms are normalized and quoted. A2A and MCP limit body size, validate query input and check browser origins. The app sends CSP, HSTS, permissions, framing, referrer and MIME protections. The RSS reader and article pages retain a per-response nonce and strict dynamic scripts. The configured Umami origin can receive sanitized page views, including individual public article paths. Cloudflare Web Analytics runs separately at the edge. Other pages permit inline scripts needed by the current Next.js build, the configured Umami host and the Cloudflare analytics beacon paths for the production CSBuddy origin. [Next.js configuration](../web/next.config.ts) · [Shared destination validation](../shared/public-destination.ts) · [Security policy](../SECURITY.md)
 
 ## Deployment, observability and recovery
 

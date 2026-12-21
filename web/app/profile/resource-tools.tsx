@@ -1,4 +1,5 @@
 'use client'
+import { feature } from '../metrics/client'
 import { useEffect, useRef } from 'react'
 import { ArrowLeftRight, ArrowUpRight } from 'lucide-react'
 import type { Entry } from '../shared'
@@ -37,12 +38,16 @@ export function ResourceTools({ row, labels }: { row: Entry; labels: string[] })
             notify('Compare up to four resources. Remove one to add another.', 'warning')
             return
           }
-          change({
-            ...useProfile.getState().prefs,
-            compared: active
-              ? compared.filter((r) => r.url !== item.url)
-              : [...compared, { ...item, kind: 'resource' }]
-          })
+          if (
+            change({
+              ...useProfile.getState().prefs,
+              compared: active
+                ? compared.filter((r) => r.url !== item.url)
+                : [...compared, { ...item, kind: 'resource' }]
+            }) &&
+            !active
+          )
+            feature('compare')
         }}
       >
         <ArrowLeftRight size={15} />

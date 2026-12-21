@@ -1,3 +1,4 @@
+import { observe } from './app/metrics/requests'
 import { expired } from './app/rss/expired'
 import { NextResponse, type NextRequest } from 'next/server'
 
@@ -20,6 +21,8 @@ function prefersMarkdown(accept: string) {
 }
 export function proxy(request: NextRequest) {
   const url = request.nextUrl.clone()
+  observe(request, url.pathname)
+  if (url.pathname.startsWith('/api/') || url.pathname === '/mcp') return NextResponse.next()
   if (url.pathname === '/rss' || url.pathname.startsWith('/rss/post/')) {
     const gone = expired(url.pathname.split('/')[3] ?? '')
     if (gone) return gone
@@ -36,7 +39,7 @@ export function proxy(request: NextRequest) {
       "style-src 'self' 'unsafe-inline'",
       "script-src 'nonce-" + nonce + "' 'strict-dynamic'" + (dev ? " 'unsafe-eval'" : ''),
       "script-src-attr 'none'",
-      "connect-src 'self'" + (dev ? ' ws: wss:' : '')
+      "connect-src 'self' " + (process.env.CSBUDDY_TRACKER_ORIGIN ?? '') + (dev ? ' ws: wss:' : '')
     ].join('; ')
     const headers = new Headers(request.headers)
     headers.set('Content-Security-Policy', policy)
@@ -97,5 +100,15 @@ export function proxy(request: NextRequest) {
   return NextResponse.redirect(url, 308)
 }
 export const config = {
-  matcher: ['/', '/rss', '/rss/post/:id', '/resources/:path*', '/resource/:slug']
+  matcher: [
+    '/api/v1/:path*',
+    '/api/v2/:path*',
+    '/api/webmcp',
+    '/mcp',
+    '/',
+    '/rss',
+    '/rss/post/:id',
+    '/resources/:path*',
+    '/resource/:slug'
+  ]
 }

@@ -72,7 +72,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           {children}
           <Footer />
         </NavigationProvider>
-        {umami.url && umami.siteId && <Analytics url={umami.url} siteId={umami.siteId} />}
+        <Analytics url={umami.url} siteId={umami.siteId} />
       </body>
     </html>
   )

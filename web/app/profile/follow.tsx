@@ -1,4 +1,5 @@
 'use client'
+import { feature } from '../metrics/client'
 import { Check, UserPlus } from 'lucide-react'
 import { useProfile, change } from './state'
 import { notify } from '../notice'
@@ -25,7 +26,10 @@ export function Follow({
         if (!current.follows.includes(url))
           change({ ...current, follows: [...current.follows, url] })
       })
-    else notify('Following ' + name, 'success')
+    else {
+      feature('follow')
+      notify('Following ' + name, 'success')
+    }
   }
   return (
     <button

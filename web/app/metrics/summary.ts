@@ -1,0 +1,169 @@
+import { article } from '../rss/article'
+import { counters } from '../rss/metrics'
+import { byPath, categoryNames } from './input'
+import { local, hour, day } from './store'
+import type { Summary, Rank } from './schema'
+import type { Database } from 'bun:sqlite'
+
+export const iso = (t: number) => new Date(t).toISOString().slice(0, 10)
+export function period(q: URLSearchParams, now: number) {
+  const today = Math.floor(now / day) * day
+  const to = q.get('to') ?? iso(today),
+    from = q.get('from') ?? iso(today - 6 * day)
+  const first = Date.parse(from),
+    last = Date.parse(to)
+  if (
+    !Number.isFinite(first) ||
+    !Number.isFinite(last) ||
+    iso(first) !== from ||
+    iso(last) !== to ||
+    last > today ||
+    first > last ||
+    first < today - 89 * day ||
+    Array.from(q.keys()).some((k) => !['from', 'to'].includes(k) || q.getAll(k).length !== 1)
+  )
+    return
+  return { from, to, first, end: last + day }
+}
+type Window = NonNullable<ReturnType<typeof period>>
+export function aggregate(range: Window, now: number, dbs: Database[], compare = true): Summary {
+  const { first, end, from, to } = range
+  const daily = Array.from({ length: (end - first) / day }, (_, i) => ({
+    day: iso(first + i * day),
+    views: 0,
+    clicks: 0
+  }))
+  const hourly =
+    first + day === end
+      ? Array.from({ length: Math.min(24, Math.floor((now - first) / hour) + 1) }, (_, i) => ({
+          day: new Date(first + i * hour).toISOString(),
+          views: 0,
+          clicks: 0
+        }))
+      : []
+  const groups = new Map<string, Map<string, number>>()
+  let live = 0,
+    views = 0,
+    clicks = 0,
+    since = 0
+  for (const db of dbs) {
+    since = Math.max(
+      since,
+      db.query<{ since: number }, []>('SELECT since FROM metric_start').get()!.since
+    )
+    live += db
+      .query<{ n: number }, [number]>(
+        'SELECT coalesce(sum(n),0) n FROM metric_live WHERE minute>=?'
+      )
+      .get(Math.floor(now / 60000) - 4)!.n
+    for (const row of db
+      .query<{ bucket: number; n: number; metric: string; label: string }, [number, number]>(
+        'SELECT bucket,n,metric,label FROM metric_hourly WHERE bucket>=? AND bucket<?'
+      )
+      .iterate(first / hour, end / hour)) {
+      const { bucket, n, metric, label } = row
+      const index = Math.floor((bucket * hour - first) / day)
+      if (metric === 'views') {
+        daily[index].views += n
+        if (hourly.length && hourly[bucket - first / hour]) hourly[bucket - first / hour].views += n
+        views += n
+      }
+      if (metric === 'clicks') {
+        daily[index].clicks += n
+        if (hourly.length && hourly[bucket - first / hour])
+          hourly[bucket - first / hour].clicks += n
+        clicks += n
+      }
+      const group = groups.get(metric) ?? new Map<string, number>()
+      group.set(label, (group.get(label) ?? 0) + n)
+      groups.set(metric, group)
+    }
+  }
+  const lists: Record<string, Rank[]> = {}
+  for (const [key, group] of groups) {
+    const rows: Rank[] = []
+    const threshold = [
+      'countries',
+      'devices',
+      'systems',
+      'browsers',
+      'traffic',
+      'campaigns',
+      'events',
+      'duration',
+      'depth',
+      'requests'
+    ].includes(key)
+      ? 5
+      : 1
+    for (const [label, n] of group) {
+      if (n < threshold) continue
+      if (['resources', 'outbound', 'opened'].includes(key)) {
+        const r = byPath.get(label)
+        if (r) rows.push({ label: r.name, href: label, n })
+      } else if (key === 'categories') {
+        rows.push({ label: categoryNames.get(label) ?? label, n })
+      } else rows.push({ label: label.replaceAll('_', ' '), n })
+    }
+    lists[key] = rows.sort((a, b) => b.n - a.n || a.label.localeCompare(b.label)).slice(0, 10)
+  }
+  const prevStart = 2 * first - end
+  const previous =
+    compare && since <= prevStart && end <= now && prevStart >= now - 90 * day
+      ? aggregate(
+          { first: prevStart, end: first, from: iso(prevStart), to: iso(first - day) },
+          now,
+          dbs,
+          false
+        )
+      : null
+  const events = groups.get('events')
+  const empty = events?.get('search_empty') ?? 0
+  return {
+    from,
+    to,
+    daily,
+    hourly,
+    views,
+    clicks,
+    lists,
+    since,
+    asOf: now,
+    live,
+    searches: empty + (events?.get('search') ?? 0),
+    empty,
+    rssViews: groups.get('views')?.get('RSS articles') ?? 0,
+    rssClicks: groups.get('clicks')?.get('RSS detail') ?? 0,
+    previous: previous
+      ? {
+          views: previous.views,
+          clicks: previous.clicks,
+          searches: previous.searches,
+          empty: previous.empty,
+          top: previous.lists.resources?.[0]
+        }
+      : null
+  }
+}
+const cache = new Map<string, Summary>()
+export function summary(range: Window, now: number) {
+  const key = range.from + range.to
+  const cached = cache.get(key)
+  const rss = counters()
+  const result =
+    cached && now - cached.asOf < 20000 ? cached : aggregate(range, now, [local(), rss])
+  if (result !== cached) {
+    if (cache.size >= 24) cache.clear()
+    cache.set(key, result)
+  }
+  const posts: Rank[] = []
+  for (const r of rss
+    .query<{ article: string; n: number }, [number, number, number]>(
+      `SELECT article,sum(n) n FROM counts WHERE event='view' AND via='native' AND bucket>=? AND bucket<? AND expires>? GROUP BY article ORDER BY n DESC,article LIMIT 10`
+    )
+    .all(range.first / hour, range.end / hour, now)) {
+    const post = article(r.article)
+    if (post) posts.push({ label: post.title, href: '/rss/post/' + r.article, n: r.n })
+  }
+  return { ...result, lists: { ...result.lists, posts } }
+}

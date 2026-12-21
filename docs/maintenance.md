@@ -231,7 +231,7 @@ docker compose ps
 
 | Service | Network and health check | Persistent data |
 | --- | --- | --- |
-| `app` | Proxy target on port 3000. Health checks run a catalog search. | Reads `storage` and writes hourly counters to `outbound-data` |
+| `app` | Proxy target on port 3000. Health checks run a catalog search. | Reads `storage` and writes aggregates to `outbound-data` and `metrics-data` |
 | `worker` | Dedicated discovery network. Checks RSS publication and both loop heartbeats. | Writes `storage` |
 | `discord` | Outbound Gateway and REST. Heartbeat check. | Reads `storage` and `outbound-data`, writes `discord-data` |
 | `telegram` | Outbound Bot API and public ranking requests. Heartbeat check. | Reads `storage`, writes `telegram-data` |
@@ -443,6 +443,17 @@ Run `bun run refresh:ranks` and `bun run refresh:openpagescore` with the same `C
 Check the direct URL as well as Next and Previous. With **Stack by source** enabled, each numbered page stops at 24 visible cards or 96 resources. Count direct list children, including collapsed stacks. Opening a stack reveals its members in place and leaves the next page unchanged. A host can continue on the next numbered page. Check that the forward link identifies the host and that pageCount matches the final page. The last page can be shorter. The total count includes every resource in each stack. Compare the ordered links across adjacent pages with the flat list to check for gaps or duplicates.
 
 The RSS reader also counts consecutive publisher groups when loading more. Cursors point to the last article of a complete group. Saved and unread selections apply the same grouping after filtering. In the All tab, the sponsor occupies one card slot after the first three items. With more results available, the grid displays 23 articles or groups plus the sponsor, then 47 plus the sponsor after one load. The last fetched group stays in memory until the next load. The cursor advances over every fetched article. The final load displays all remaining groups.
+
+## Native analytics
+
+The app owns `CSBUDDY_ANALYTICS_DB` in the writable `metrics-data` volume. Local runs use `analytics.sqlite` under the storage directory. Keep the database and its WAL together. Exclude temporary analytics data from long-lived backups. Clean expired rows before serving restored data. No identifier links visits. A delivery UUID lives for at most one day to prevent duplicate increments. Expiry runs at startup and every minute. Daily and hourly reports cover at most 90 UTC dates. Article rows follow publisher withdrawal and article expiry within 30 days. A separate aggregate in the same RSS transaction contains no article ID.
+
+- Check [the public dashboard](https://csbuddy.dev/analytics) against `GET /api/analytics/summary`. A repeated delivery counts once. Separate views of the same page count again. An RSS detail contributes one view. Opening the original contributes a click. The legacy opens total includes both. Live views span five minute buckets. One selected day uses hourly bars. Dates before collection started are unavailable.
+- Traffic dimensions use separate totals. Public audience, request, engagement and feature groups require five events. Server request classes cover the catalog, RSS reader and detail pages, versioned APIs, MCP and WebMCP. They exclude edge cache hits and can lose the last buffered interval on restart. These requests never increment page views. Untrusted clients and filtering can still skew counts.
+- Run `bun run check:analytics` and `bun run check:analytics-ui` with the local fixture. The browser check intercepts Umami. Use the default build settings for this test. Verify CSP and inspect redacted measurement payloads after release. Never log submitted bodies or full referring URLs.
+- Run `bun run compare:analytics` from the trusted operator workstation for seven completed UTC days. It reads project-specific Umami and Cloudflare credentials from the desktop keyring. Use site read access for Umami and zone read plus account analytics read for Cloudflare. Missing or partial days stay blank. The command flags differences over 30% of the higher count when either reaches 100. Review sampling and coverage before drawing conclusions.
+- Native collection, comparison and reporting use separate paths. Observe hourly application logs for write errors, stopped delivery with 30 or more HTML requests, excessive duplicates and coverage drops against seven days. Review the daily UTC totals and compare identical dates and hosts with Umami and Cloudflare Web Analytics. Exclude partial periods and note sampling. Never add different providers' counts.
+- Set `CSBUDDY_DASHBOARD=0` to stop public reporting independently while continuing to count. Set `CSBUDDY_METRICS=0` at runtime for an emergency stop. The summary will return 503. Redeploy the previous image to roll back, preserving both volumes. Disable Umami separately with empty build settings. Existing Cloudflare injection remains managed at the edge.
 
 ## Catalog analytics
 

@@ -18,7 +18,12 @@ if (buildWorkers !== undefined && (!Number.isSafeInteger(buildWorkers) || buildW
 
 export default {
   devIndicators: Bun.env.CSBUDDY_DEMO === '1' ? false : undefined,
-  env: { CSBUDDY_LOGO_PATH: logo, CSBUDDY_BRANDS_PATH: brands },
+  env: {
+    CSBUDDY_TRACKER_ORIGIN:
+      URL.parse(Bun.env.UMAMI_SCRIPT_URL ?? 'https://umami.sametcc.me/script.js')?.origin ?? '',
+    CSBUDDY_LOGO_PATH: logo,
+    CSBUDDY_BRANDS_PATH: brands
+  },
   output: Bun.env.CSBUDDY_STANDALONE === '1' ? 'standalone' : undefined,
   turbopack: { root: resolve(__dirname, '..') },
   outputFileTracingRoot: resolve(__dirname, '..'),
