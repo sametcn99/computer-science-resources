@@ -25,7 +25,7 @@ export function automation(h: Headers) {
   )
     return 'Crawler'
   if (
-    /\b(?:headlesschrome|headless|unfurl|lighthouse|pagespeed|linkcheck|urlscan|safelinks|wget|curl|python-requests|python-urllib|go-http-client|uptimerobot|monitoring|httpclient|postmanruntime|node-fetch|preview)\b|^bun\//i.test(
+    /\b(?:headlesschrome|headless|unfurl|slack-imgproxy|lighthouse|pagespeed|linkcheck|urlscan|safelinks|wget|curl|python-requests|python-urllib|go-http-client|uptimerobot|monitoring|httpclient|postmanruntime|node-fetch|linkpreview|link-preview|preview)\b|^bun\//i.test(
       ua
     )
   )

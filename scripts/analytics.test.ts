@@ -274,7 +274,13 @@ test('product signatures avoid device substrings and flag referrer anomalies wit
     'Mozilla/5.0 (iPhone) AppleWebKit/605.1.15 Mobile Safari/604.1'
   ])
     expect(ua(product)).toBeUndefined()
-  expect(ua('Mozilla/5.0 HeadlessChrome/135.0')).toBe('Automation')
+  for (const agent of [
+    'Mozilla/5.0 HeadlessChrome/135.0',
+    'linkpreview',
+    'LinkPreview/1.0',
+    'Link-Preview/1.0'
+  ])
+    expect(ua(agent)).toBe('Automation')
   const headers = new Headers({
     host: 'csbuddy.dev',
     referer: 'https://csbuddy.dev/resources?private=1',
