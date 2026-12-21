@@ -67,6 +67,13 @@ register('/', {
   footer: all.length + ' resources',
   badge: 'Home'
 })
+register('/analytics', {
+  title: 'CSBuddy Analytics',
+  label: 'Public statistics',
+  description: 'Explore page views, popular resources, RSS articles and feature usage.',
+  footer: siteName,
+  badge: '90 days'
+})
 register('/rss', {
   title: 'RSS Feed',
   label: 'Articles & Research',

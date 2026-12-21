@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [{ url: origin + '/' }].concat(
     collections,
     { url: origin + '/rss' },
+    { url: origin + '/analytics' },
     item('/docs'),
     documents().map((doc) => item(doc.path)),
     { url: origin + '/about' },

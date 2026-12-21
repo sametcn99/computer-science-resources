@@ -210,6 +210,12 @@ async function checkPage(url: URL) {
       expect(html).toContain('mailto:sametcn99+csbuddy-copyright@gmail.com?')
     return
   }
+  if (url.pathname === '/analytics') {
+    expect(schema['@type']).toBe('WebPage')
+    expect(html).toContain('How we count')
+    expect(edges.has('/privacy')).toBeTrue()
+    return
+  }
   if (url.pathname === '/about') {
     expect(schema['@type']).toBe('AboutPage')
     for (const category of categories)
@@ -457,6 +463,8 @@ expect(
 ).toBeTruthy()
 for (const category of categories)
   expect(footerLinks.has('/resources/' + category.id), category.id).toBeTruthy()
+expect(footerLinks.has('/analytics')).toBeTrue()
+expect(paths.has('/analytics')).toBeTrue()
 for (const href of footerLinks) {
   if (!href.startsWith('/')) continue
   if (href === '/sitemap.xml' || href === '/llms.txt') await get(href)
