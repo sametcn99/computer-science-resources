@@ -1,6 +1,7 @@
 name: Collection evidence
 
 on:
+  workflow_dispatch:
   issues:
     types: [opened, edited]
 
@@ -9,13 +10,13 @@ permissions:
   issues: write
 
 concurrency:
-  group: collection-evidence-${{ github.event.issue.number }}
+  group: collection-evidence-${{ github.event.issue.number || github.run_id }}
   cancel-in-progress: true
 
 jobs:
   review:
     # The last issue before this policy was #7. Edits do not migrate earlier proposals.
-    if: github.repository == 'sametcn99/computer-science-resources' && github.event.issue.number > 7 && github.event.issue.state == 'open'
+    if: github.repository == 'sametcn99/computer-science-resources' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event.issue.number > 7 && github.event.issue.state == 'open'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -25,7 +26,9 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: package.json
-      - name: Check suggestion evidence and previous URLs
+      - name: Install locked URL validation dependencies
+        run: bun install --frozen-lockfile --ignore-scripts
+      - name: Check evidence and initialize suggestion metadata (read-only on manual runs)
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: bun scripts/collection-evidence.ts

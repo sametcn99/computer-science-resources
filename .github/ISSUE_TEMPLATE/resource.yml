@@ -153,7 +153,7 @@ body:
     id: topic
     attributes:
       label: Suggested category, topic and subtopic (optional)
-      description: For a personal blog, suggest one recurring subject and give dated examples above. Use the closest video topic for courses taught through video, playlists and eligible channels.
+      description: Use the full catalog key or breadcrumb for automatic matching. Include one recurring subject for personal blogs. Use the closest video topic for video series and eligible channels.
       placeholder: Articles & Research → Personal Blogs → Systems Programming
   - type: input
     id: feed

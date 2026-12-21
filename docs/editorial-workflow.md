@@ -43,7 +43,7 @@ Separate public evidence from personal state. Reproduce a public search with fic
 
 The [issue forms](../.github/ISSUE_TEMPLATE/) specify the initial GitHub type and labels. Use `catalog` with one of `resource: suggestion`, `resource: correction` or `resource: removal`. Use `rss` with `rss: freshness`, `rss: source`, `rss: content` or `rss: metadata`. For a general report, use the selected area to refine labels during triage. An issue about a bot delivering the wrong posts may need `discord` or `telegram` alongside `rss`.
 
-Maintainers can use **Add field** on an issue in this repository. These fields belong to the personal account. Keep them restricted and unpinned, and use them only in this repository. The public form records what the contributor reported. Verify the evidence before setting these fields.
+Maintainers can use **Add field** on an issue in this repository. These fields belong to the personal account. Keep them restricted and unpinned, and use them only in this repository. The automation copies initial values from the public form. Treat them as contributor claims and verify the evidence during review.
 
 | Field | What to record |
 | --- | --- |
@@ -59,7 +59,9 @@ Apply [the community rule](../CONTRIBUTING.md#new-community-submissions) only to
 1. Require an English collection, platform, publication or structured course. Verify the main URL, two independently useful computing materials and different learning goals. One lab with several steps, variants, formats, downloads or translations counts once. A single-page course can provide two named lessons or section links.
 2. Check the publisher relationship and AI disclosure. Review the materials yourself. Ask for a qualifying collection when a single item was proposed. Keep earlier single-item examples in this guide for maintenance only.
 3. The [collection evidence workflow](../.github/workflows/collection-evidence.yml) reviews open issues on creation and edits. The [offline checks](../scripts/collection-evidence.ts) recognize the `[Resource]` prefix, resource suggestion label or form headings. They compare the main URL with the active catalog and previous open and closed suggestions, ignoring common tracking parameters and trailing slashes. They never fetch submitted links.
-4. Read the Actions summary for missing evidence and possible duplicates. The only automatic change is adding `needs evidence`. It never closes, accepts, edits the catalog or removes a label. Recheck comments and remaining questions before clearing the label manually. Two different strings cannot establish independent learning value. Review aliases, redirects, older unstructured posts and PRs manually.
+4. The workflow adds missing `catalog` and `resource: suggestion` labels and sets an unset type to `Task`. It initializes Decision to `Needs review` for complete submissions. Missing evidence, a possible duplicate or an existing `needs evidence` label starts the review at `Needs evidence` with that label. Review the Actions summary for any gaps.
+5. URL uses the public HTTPS collection link with tracking parameters removed. Topic uses a unique match to a full catalog path, a breadcrumb or a topic name. Price accepts Free, Freemium or Paid. Missing, unsafe or ambiguous values and Unsure pricing stay blank. On edits, automation can fill missing values but never replaces populated fields, removes labels, accepts or closes a proposal. Reconcile the decision and labels manually after checking the conversation. Verify redirects and learning goals independently.
+6. Use **Run workflow** on `main` for a read-only check of the Actions identity’s field permissions, configured IDs and options. This reads the permission flag on issue #7 and never invokes the submission handler. If the owner recreates a field, update its ID in the script and rerun `bun run check:forms`. Keep the fields restricted and unpinned.
 
 ### Check the conversation before recording a decision
 

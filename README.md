@@ -48,7 +48,7 @@ Numbered pages show up to 24 cards or stacks in editorial order, with at most 96
 
 All learning material must be available in English. We accept multi-video courses, educational playlists and channels devoted exclusively to English instruction. Single videos and news, entertainment or mixed channels are excluded. An English educational playlist from such a channel can qualify on its own. See the [video submission rules](CONTRIBUTING.md#video-courses-playlists-and-channels).
 
-For [new community submissions](CONTRIBUTING.md#new-community-submissions), propose an English collection, platform, publication or structured course. Show two independently useful computing materials and their different learning goals. A single guide, lab, exercise, article, project or simulation stays out of scope even with several steps or downloads. Existing entries and earlier proposals are unaffected.
+For [new community submissions](CONTRIBUTING.md#new-community-submissions), propose an English collection, platform, publication or structured course. Show two independently useful computing materials and their different learning goals. A single guide, lab, exercise, article, project or simulation stays out of scope even with several steps or downloads. The [issue workflow](docs/editorial-workflow.md#check-new-community-submissions) fills missing labels and review fields from the suggestion. Existing entries and earlier proposals are unaffected.
 
 You can [suggest a collection](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml) without writing JSON. To submit a pull request, choose a category in [data/resources](data/resources) and edit the relevant file in its `topics/` folder.
 
