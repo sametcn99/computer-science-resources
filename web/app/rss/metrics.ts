@@ -2,6 +2,7 @@ import {
   clean,
   dimensions,
   excluded,
+  filtered,
   enabled,
   note,
   failure,
@@ -83,7 +84,7 @@ export function count(
       return 204
     }
   } else if (excluded(request)) {
-    note('filtered')
+    filtered(request.headers)
     return 204
   }
   const event = via === 'view' || via === 'share' || via === 'save' ? via : 'open'

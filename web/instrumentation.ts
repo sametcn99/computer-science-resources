@@ -3,6 +3,8 @@ export async function register() {
     process.env.NEXT_RUNTIME === 'nodejs' &&
     (process.env.CSBUDDY_OUTBOUND_DB || process.env.CSBUDDY_STORAGE)
   ) {
+    const { registerResponses } = await import('./app/metrics/responses')
+    registerResponses()
     const { review } = await import('./app/metrics/quality')
     const { purge, counters } = await import('./app/rss/metrics')
     const { local, clean, failure } = await import('./app/metrics/store')

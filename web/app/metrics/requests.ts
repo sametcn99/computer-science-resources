@@ -1,5 +1,5 @@
-import { enabled, local, hour, failure } from './store'
-import { navigation, automation, optedOut } from './traffic'
+import { enabled, local, hour, failure, note } from './store'
+import { navigation, automation, optedOut, unusualReferrer } from './traffic'
 
 // Keep a bounded set of counters, grouped by the request hour even across midnight.
 const counts = new Map<string, { bucket: number; metric: string; label: string; n: number }>()
@@ -25,7 +25,16 @@ export function observe(req: Request, path: string) {
     else counts.set(key, { bucket, metric, label, n: 1 })
   }
   add('requests', group)
-  if (!service && navigation(req)) add('coverage', 'html')
+  if (!service && req.method === 'GET') {
+    if (group === 'Crawler') note('crawlerRequests')
+    else if (group === 'Automation') note('automatedRequests')
+    else if (group === 'Prefetch') note('prefetchRequests')
+    else if (navigation(req)) {
+      add('coverage', 'html')
+      note('candidates')
+      if (unusualReferrer(h)) note('suspected')
+    }
+  }
   if (timer) return
   timer = setTimeout(() => {
     timer = undefined

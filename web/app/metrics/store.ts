@@ -1,5 +1,5 @@
 import { automation, optedOut } from './traffic'
-import type { Delivery, Redirect } from './schema'
+import type { Delivery, Redirect, Detail, Rejection } from './schema'
 import type { Database } from 'bun:sqlite'
 import { database } from '../search-db/common'
 import { storage } from '../../../shared/runtime/database'
@@ -17,6 +17,7 @@ export function initialize(handle: Database) {
  CREATE INDEX IF NOT EXISTS metric_expiry ON metric_seen(expires);
  CREATE TABLE IF NOT EXISTS metric_live(minute INTEGER PRIMARY KEY, n INTEGER);
  CREATE TABLE IF NOT EXISTS metric_health(bucket INTEGER, state TEXT, n INTEGER, PRIMARY KEY(bucket,state)) WITHOUT ROWID;
+ CREATE TABLE IF NOT EXISTS metric_details_start(since INTEGER PRIMARY KEY);
  CREATE TABLE IF NOT EXISTS metric_quality_start(since INTEGER PRIMARY KEY);
  CREATE TABLE IF NOT EXISTS metric_start(since INTEGER PRIMARY KEY);`)
   handle.run('INSERT INTO metric_start SELECT ? WHERE NOT EXISTS (SELECT 1 FROM metric_start)', [
@@ -24,6 +25,10 @@ export function initialize(handle: Database) {
   ])
   handle.run(
     'INSERT INTO metric_quality_start SELECT ? WHERE NOT EXISTS (SELECT 1 FROM metric_quality_start)',
+    [Date.now()]
+  )
+  handle.run(
+    'INSERT INTO metric_details_start SELECT ? WHERE NOT EXISTS (SELECT 1 FROM metric_details_start)',
     [Date.now()]
   )
   // Require a successful write and read before this database can supply a public summary.
@@ -51,7 +56,7 @@ export function clean(handle: Database, now = Date.now()) {
   handle.run('DELETE FROM metric_hourly WHERE bucket<?', [boundary])
   handle.run('DELETE FROM metric_health WHERE bucket<?', [boundary])
 }
-type Outcome = Delivery | Redirect
+type Outcome = Delivery | Redirect | Detail
 function health(handle: Database, state: Outcome, now: number, n = 1) {
   handle.run('INSERT INTO metric_health VALUES(?,?,?) ON CONFLICT DO UPDATE SET n=n+excluded.n', [
     Math.floor(now / hour),
@@ -89,9 +94,24 @@ function schedule() {
   }, 1000)
   timer.unref()
 }
-export function rejected(status: number) {
-  note(status === 429 ? 'limited' : 'rejected')
+export function rejected(h: Headers, reason: Rejection, status = 400) {
+  note('rejected')
+  note(reason)
+  if (!optedOut(h) && automation(h) === 'Crawler') note('crawlerRejections')
   return new Response(null, { status })
+}
+export function filtered(h: Headers) {
+  note('filtered')
+  if (optedOut(h)) return
+  const kind = automation(h)
+  if (kind)
+    note(
+      kind === 'Crawler'
+        ? 'filteredCrawler'
+        : kind === 'Automation'
+          ? 'filteredAutomation'
+          : 'filteredPrefetch'
+    )
 }
 let lastError = 0
 export function failure(outcome?: 'failed' | 'error') {

@@ -101,6 +101,64 @@ try {
   for (const endpoint of ['/api/metrics', '/api/rss/events']) {
     expect((await page.request.post(endpoint, { headers, data: {} })).status()).toBe(400)
   }
+  for (const endpoint of ['/api/metrics', '/api/rss/events']) {
+    const result = await page.request.post(endpoint, {
+      headers: { origin: 'null', 'user-agent': 'meta-webindexer/1.1' },
+      data: body
+    })
+    expect(result.status()).toBe(403)
+  }
+  for (const extra of [
+    { 'user-agent': 'meta-webindexer/1.1' },
+    { 'user-agent': 'HeadlessChrome/142' },
+    { purpose: 'prefetch' }
+  ] as Record<string, string>[]) {
+    const result = await page.request.post('/api/metrics', {
+      headers: { ...headers, ...extra },
+      data: { ...body, eventId: crypto.randomUUID() }
+    })
+    expect(result.status()).toBe(204)
+  }
+  const mobile = await browser.newPage({
+    baseURL,
+    viewport: { width: 375, height: 812 },
+    isMobile: true,
+    hasTouch: true,
+    userAgent:
+      'Mozilla/5.0 (Linux; Android 12; CUBOT X30 Build/TEST; wv) AppleWebKit/537.36 Chrome/124.0.0.0 Mobile Safari/537.36'
+  })
+  mobile.setDefaultTimeout(7500)
+  mobile.on('pageerror', (e) => errors.push(e.message))
+  await mobile.addInitScript(() => {
+    Object.defineProperty(URL, 'parse', { value: undefined })
+    Object.defineProperty(crypto, 'randomUUID', { value: undefined })
+    Object.defineProperty(AbortSignal, 'any', { value: undefined })
+  })
+  await mobile.route('**/*', (r) =>
+    new URL(r.request().url()).origin === baseURL ? r.continue() : r.abort()
+  )
+  const ids = new Set<string>()
+  for (const dest of ['/profile', '/rss', '/rss/post/' + posts[0].articleId]) {
+    const receipt = mobile.waitForResponse((r) => {
+      const req = r.request()
+      const url = new URL(r.url())
+      return (
+        (url.pathname === '/api/metrics' && req.postDataJSON().event === 'page_view') ||
+        (url.pathname === '/api/rss/events' && url.searchParams.get('via') === 'view')
+      )
+    })
+    await mobile.goto(dest)
+    const response = await receipt
+    expect(response.status()).toBe(204)
+    const req = response.request()
+    const id = req.headers()['x-event-id'] ?? req.postDataJSON().eventId
+    expect(id).toMatch(/^[a-f\d]{8}-[a-f\d]{4}-4[a-f\d]{3}-[89ab][a-f\d]{3}-[a-f\d]{12}$/)
+    ids.add(id)
+  }
+  expect(ids.size).toBe(3)
+  const missing = await mobile.goto('/resource/no-such-test-resource-0000')
+  expect(missing?.status()).toBe(404)
+  await mobile.close()
   await page.route('**/script.js', (r) => r.abort())
   await page.goto('/analytics')
   await page.getByText('Publisher clicks', { exact: true }).first().waitFor()
@@ -121,6 +179,20 @@ try {
   expect(data.html).toBeGreaterThanOrEqual(5)
   expect(data.documents).toBeGreaterThanOrEqual(5)
   expect(data.views).toBeGreaterThan(data.documents)
+  expect(data.spa).toBeGreaterThanOrEqual(2)
+  expect(data.details.nullOrigin).toBeGreaterThanOrEqual(2)
+  expect(data.details.crawlerRejections).toBeGreaterThanOrEqual(2)
+  expect(data.details.filteredCrawler).toBeGreaterThanOrEqual(1)
+  expect(data.details.filteredAutomation).toBeGreaterThanOrEqual(1)
+  expect(data.details.filteredPrefetch).toBeGreaterThanOrEqual(1)
+  expect(data.details.candidates).toBeGreaterThanOrEqual(9)
+  expect(data.documents).toBeGreaterThanOrEqual(9)
+  if (Bun.semver.satisfies(Bun.version, '>=1.5.0')) {
+    expect(data.details.successful).toBeGreaterThanOrEqual(9)
+    expect(data.details.clientError).toBeGreaterThanOrEqual(1)
+  }
+  await page.getByRole('heading', { name: 'Request diagnostics' }).waitFor()
+  await page.getByRole('heading', { name: 'Document responses' }).waitFor()
   expect(data.delivery.duplicate).toBeGreaterThanOrEqual(1)
   expect(data.delivery.filtered).toBeGreaterThanOrEqual(1)
   expect(data.delivery.rejected).toBeGreaterThanOrEqual(2)

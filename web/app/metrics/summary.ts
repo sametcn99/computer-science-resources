@@ -2,7 +2,7 @@ import { article } from '../rss/article'
 import { counters } from '../rss/metrics'
 import { byPath, categoryNames } from './input'
 import { local, hour, day } from './store'
-import { deliveryStates, redirectStates, type Summary, type Rank } from './schema'
+import { detailKeys, deliveryStates, redirectStates, type Summary, type Rank } from './schema'
 import type { Database } from 'bun:sqlite'
 
 export const iso = (t: number) => new Date(t).toISOString().slice(0, 10)
@@ -55,6 +55,8 @@ export function aggregate(range: Window, now: number, dbs: Database[], compare =
     failed: 0
   }
   const redirects: Summary['redirects'] = { counted: 0, automatic: 0, unverified: 0, error: 0 }
+  const details = Object.fromEntries(detailKeys.map((k) => [k, 0])) as Summary['details']
+  let detailsSince = 0
   let qualitySince = 0
   let live = 0,
     views = 0,
@@ -65,6 +67,10 @@ export function aggregate(range: Window, now: number, dbs: Database[], compare =
       since,
       db.query<{ since: number }, []>('SELECT since FROM metric_start').get()!.since
     )
+    detailsSince = Math.max(
+      detailsSince,
+      db.query<{ since: number }, []>('SELECT since FROM metric_details_start').get()!.since
+    )
     qualitySince = Math.max(
       qualitySince,
       db.query<{ since: number }, []>('SELECT since FROM metric_quality_start').get()!.since
@@ -74,6 +80,7 @@ export function aggregate(range: Window, now: number, dbs: Database[], compare =
         "SELECT state,sum(n) n FROM metric_health WHERE bucket>=? AND bucket<? AND state LIKE 'v2.%' GROUP BY state"
       )
       .all(first / hour, end / hour)) {
+      for (const k of detailKeys) if (state === 'v2.' + k) details[k] += n
       for (const k of deliveryStates) if (state === 'v2.' + k) delivery[k] += n
       for (const k of redirectStates) if (state === 'v2.' + k) redirects[k] += n
     }
@@ -165,6 +172,9 @@ export function aggregate(range: Window, now: number, dbs: Database[], compare =
     searches: empty + (events?.get('search') ?? 0),
     empty,
     qualitySince,
+    details,
+    detailsSince,
+    spa: groups.get('navigation')?.get('Site navigation') ?? 0,
     delivery,
     redirects,
     html: groups.get('coverage')?.get('html') ?? 0,

@@ -157,7 +157,7 @@ React components use Tailwind utility classes. Both `bun run dev` and the web pr
 | `/api-reference` | Standalone Scalar page with its own navigation and a self-hosted renderer. The route adds metadata in the document head. Loads the published OpenAPI document and sends requests to the current deployment. |
 | `/about` | Project background, expandable category index and a filterable price table covering topics and subtopics with its [JSON export](../web/app/about/coverage.json/route.ts). |
 | `/sponsor` | Static page with the same Resources spotlight and RSS cards used in the archive and reader, GitHub Sponsors and placement inquiries. |
-| `/analytics` | Public dashboard. Local summaries supply charts, rankings, activity and delivery counts. Coverage compares browser document requests with JavaScript loads. |
+| `/analytics` | Public dashboard. Local summaries supply charts, rankings, activity, response status groups and delivery reasons. Coverage compares browser document requests with JavaScript loads. |
 | `/api/analytics/summary` | Aggregated UTC date ranges, inclusive `from` and `to` in YYYY-MM-DD format. No external reports. |
 | `/api/metrics` | Same-origin POST for bounded native events. RSS detail views use the existing RSS event route instead. |
 | `/stats` | Worker status, queue information, counts and timings. The browser refreshes status every 30 seconds. |
@@ -353,7 +353,7 @@ flowchart TD
 | `web/.search/resources.sqlite` | Read-only image artifact with `items`, `item_tags`, `collections`, `membership` and resource FTS5 `terms`. Rebuilt from Git. |
 | `web/.search/catalog.zst` | Read-only image artifact with ordered collections, routes, navigation, editorial descriptions and indexes used by page renderers. |
 | `/storage/csbuddy.sqlite` | Mutable runtime database. Stores the discovered feed mapping, retained feed posts, published exports, article search, website enrichment and worker state. Survives image replacement. |
-| `/metrics/analytics.sqlite` | App-only hourly totals, short-lived delivery receipts, minute counts and pipeline health. |
+| `/metrics/analytics.sqlite` | App-only hourly totals, short-lived delivery receipts, minute counts, diagnostic start times and fixed delivery and HTTP status groups. |
 | `/outbound/outbound.sqlite` | The app writes anonymous hourly counters. Hosted and Discord read them for rankings. Telegram and Private use the public ranking endpoint. |
 | `discord-data` | Per-channel filters, pending event references, report dates and the last editable message. See [Discord delivery](../discord/README.md). |
 | `telegram-data` | Channel identity, cursor, queued payloads, URL history, report and index state. See [Telegram delivery](../telegram/README.md). |

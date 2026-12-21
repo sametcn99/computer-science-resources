@@ -90,7 +90,8 @@ ENV NEXT_TELEMETRY_DISABLED=1 CSBUDDY_STANDALONE=1
 RUN --mount=type=cache,id=csbuddy-turbopack-${TARGETARCH},target=/app/web/.next/cache/turbopack,sharing=locked \
     sh web/run-next.sh build
 
-FROM oven/bun:1.4.5-slim AS runtime
+# The web process uses HTTP response diagnostics published by Bun 1.5.
+FROM oven/bun:1.5.0-slim AS runtime
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=3000
 COPY --from=build --chown=bun:bun /app/web/.next/standalone ./

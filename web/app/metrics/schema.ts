@@ -55,7 +55,39 @@ export type SeriesRow = {
   html: number
   documents: number
 }
+export const rejectionReasons = [
+  'missingOrigin',
+  'nullOrigin',
+  'originMismatch',
+  'fetchMismatch',
+  'invalidPayload',
+  'invalidEvent',
+  'unknownResource'
+] as const
+export type Rejection = (typeof rejectionReasons)[number]
+export const detailKeys = [
+  ...rejectionReasons,
+  'crawlerRejections',
+  'filteredCrawler',
+  'filteredAutomation',
+  'filteredPrefetch',
+  'crawlerRequests',
+  'automatedRequests',
+  'prefetchRequests',
+  'suspected',
+  'candidates',
+  'successful',
+  'redirected',
+  'clientError',
+  'serverError',
+  'notModified',
+  'otherResponse'
+] as const
+export type Detail = (typeof detailKeys)[number]
 export type Summary = {
+  detailsSince: number
+  details: Record<Detail, number>
+  spa: number
   qualitySince: number
   delivery: Record<Delivery, number>
   redirects: Record<Redirect, number>

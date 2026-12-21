@@ -58,7 +58,9 @@ export default function Privacy() {
               Our <a href="/analytics">public analytics</a> show aggregate page views, referral
               groups, campaigns, device and country groups, scroll and visible time ranges,
               anonymous feature use and outbound clicks. We compare counts of browser document
-              requests with recorded page loads. We also count delivery outcomes and distinguish
+              requests with recorded page loads. We group document response codes, rejected events
+              and bot signatures. An unexpected referral path can flag a request for the aggregate
+              automation estimate. We discard the path and leave the view eligible. We distinguish
               user-activated RSS redirects from automated or unverified requests. Our counters do
               not identify visitors or sessions. They exclude raw IP addresses, search text, private
               links and notes. We retain grouped counts for up to 90 days and random delivery IDs

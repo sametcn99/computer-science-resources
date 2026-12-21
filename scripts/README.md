@@ -7,8 +7,9 @@ Batch imports check that all listings of a URL agree on the price, access check,
 | Task | Command | Setup |
 | --- | --- | --- |
 | Compare seven completed UTC days | `bun run compare:analytics` | Local desktop with project-specific provider access |
-| Check analytics counters, coverage, RSS redirect rules, expiry, opt-outs and alerts | `bun run check:analytics` | Isolated SQLite databases |
-| Check transitions, delivery outcomes, RSS views and live coverage on mobile and desktop | `bun run check:analytics-ui` | Local production fixture with default tracker, Chromium and `SITE_URL` |
+| Check analytics counters, request classification, response codes, expiry, opt-outs and alerts | `bun run check:analytics` | Isolated SQLite databases |
+| Verify a production release with a desktop and an emulated mobile browser | `bun run check:analytics-live --record-traffic` | Installed Chrome and a display. Adds nine real views and one outbound click to production. |
+| Check older browser fallbacks, delivery outcomes, RSS views and live coverage on mobile and desktop | `bun run check:analytics-ui` | Local production fixture with default tracker, Chromium and `SITE_URL` |
 | Check GitHub forms, [new submission evidence and automatic issue metadata](../docs/editorial-workflow.md#check-new-community-submissions), prefilled links and backup choices | `bun run check:forms` | [Local forms](../.github/ISSUE_TEMPLATE/) |
 | Validate editorial data, RSS settings and generated schemas | `bun run validate` | Local [catalog](../data/README.md) |
 | Review similar summaries and repeated article titles | `bun scripts/validate.ts --review` | [Editorial workflow](../docs/editorial-workflow.md) |

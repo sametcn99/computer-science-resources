@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, ChartNoAxesColumn, MousePointer2, Activity, Search } from 'lucide-react'
-import { minimumSample, type Rank, type Summary } from '../metrics/schema'
+import { rejectionReasons, minimumSample, type Rank, type Summary } from '../metrics/schema'
 
 const day = 86400000
 const iso = (t: number) => new Date(t).toISOString().slice(0, 10)
@@ -105,6 +105,99 @@ function Outcomes({
     </section>
   )
 }
+function Breakdown({ data }: { data: Summary }) {
+  const x = data.details
+  if (!x || Date.parse(data.to) + day <= data.detailsSince)
+    return (
+      <p className="mt-5! text-sm text-(--soft)">
+        Detailed diagnostics were unavailable during this period.
+      </p>
+    )
+  const classified = rejectionReasons.reduce((n, k) => n + x[k], 0)
+  const earlier = Math.max(0, data.delivery.rejected - classified)
+  const failures = x.clientError + x.serverError
+  return (
+    <section className="mt-6 pt-5 border-t border-(--line)">
+      <h3 className="font-semibold text-lg!">Request diagnostics</h3>
+      <p className="text-xs text-(--soft) mt-1! leading-relaxed">
+        Breakdowns start {new Date(data.detailsSince).toISOString().slice(0, 16).replace('T', ' ')}{' '}
+        UTC. Totals above can include earlier activity.
+      </p>
+      <div className="my-5 grid grid-cols-1 sm:grid-cols-3 gap-2">
+        {(
+          [
+            ['Classified rejections', classified],
+            ['With crawler signature', x.crawlerRejections],
+            ['Failed document responses', failures]
+          ] as const
+        ).map(([label, n]) => (
+          <div key={label} className="px-4 py-3 rounded-xl bg-(--slate-3)">
+            <div className="text-xs text-(--soft)">{label}</div>
+            <strong className="text-xl">{fmt(n)}</strong>
+          </div>
+        ))}
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-12">
+        <Outcomes
+          title="Rejection reasons"
+          help="One reason per rejected event. Crawler signatures overlap these reasons and can be imitated."
+          items={[
+            ['Missing origin', x.missingOrigin],
+            ['Null origin', x.nullOrigin],
+            ['Origin mismatch', x.originMismatch],
+            ['Fetch context mismatch', x.fetchMismatch],
+            ['Invalid payload', x.invalidPayload],
+            ['Invalid event', x.invalidEvent],
+            ['Unknown resource or article', x.unknownResource],
+            ['Without a recorded reason', earlier]
+          ]}
+        />
+        <Outcomes
+          title="Filtered events"
+          help="Events excluded after validation. The remaining total includes earlier events and other exclusions."
+          items={[
+            ['Known crawlers', x.filteredCrawler],
+            ['Automation tools', x.filteredAutomation],
+            ['Prefetch or framework data', x.filteredPrefetch],
+            [
+              'Other or earlier',
+              Math.max(
+                0,
+                data.delivery.filtered -
+                  x.filteredCrawler -
+                  x.filteredAutomation -
+                  x.filteredPrefetch
+              )
+            ]
+          ]}
+        />
+        <Outcomes
+          title="Document traffic"
+          help="Selected page routes. A full same-site referrer path can indicate automation. Flagged candidates remain eligible for views."
+          items={[
+            ['HTML candidates', x.candidates],
+            ['Of these, suspected automation', x.suspected],
+            ['Known crawlers', x.crawlerRequests],
+            ['Automation tools', x.automatedRequests],
+            ['Prefetch or previews', x.prefetchRequests]
+          ]}
+        />
+        <Outcomes
+          title="Document responses"
+          help="Completed responses to browser document requests at the app. Cache hits at the edge, upstream failures and interrupted connections may be absent."
+          items={[
+            ['Successful · 2xx', x.successful],
+            ['Not modified · 304', x.notModified],
+            ['Redirects · other 3xx', x.redirected],
+            ['Client errors · 4xx', x.clientError],
+            ['Server errors · 5xx', x.serverError],
+            ['Other responses', x.otherResponse]
+          ]}
+        />
+      </div>
+    </section>
+  )
+}
 function Diagnostics({ data }: { data: Summary }) {
   const { delivery: d, redirects: r } = data
   if (Date.parse(data.to) + day <= data.qualitySince)
@@ -144,6 +237,7 @@ function Diagnostics({ data }: { data: Summary }) {
         {new Date(data.qualitySince).toISOString().slice(0, 16).replace('T', ' ')} UTC. Requests
         blocked before reaching CSBuddy cannot appear here.
       </p>
+      <Breakdown data={data} />
     </div>
   )
 }
@@ -199,6 +293,9 @@ function Chart({ data }: { data: Summary }) {
               <span aria-hidden className="size-3 bg-(--mint-9) rounded-sm" />
               JS page loads <strong>{fmt(data.documents)}</strong>
             </span>
+            <span>
+              In-app views <strong>{fmt(data.spa ?? 0)}</strong>
+            </span>
             {data.html >= minimumSample && (
               <span>
                 JS loads per 100 navigations{' '}
@@ -207,9 +304,9 @@ function Chart({ data }: { data: Summary }) {
             )}
           </div>
           <p className="mt-2! text-xs leading-relaxed text-(--soft)">
-            HTML counts document requests reaching the server. JS counts full loads recorded by the
-            browser. In-app navigation is excluded. Caching, blocked scripts and missing browser
-            headers can shift either total.
+            HTML counts candidate document requests. JS counts accepted full page loads. The chart
+            excludes in-app views. These independent totals cannot measure lost visitors. Caching,
+            automation, blocked scripts and missing headers affect coverage.
           </p>
         </div>
       )}
@@ -309,10 +406,14 @@ export function Dashboard() {
       if (document.hidden || busy) return
       busy = true
       setToday(iso(Date.now()))
+      const pending = new AbortController()
+      const cancel = () => pending.abort()
+      controller.signal.addEventListener('abort', cancel, { once: true })
+      const deadline = setTimeout(cancel, 8500)
       try {
         const res = await fetch('/api/analytics/summary?from=' + first + '&to=' + last, {
           credentials: 'omit',
-          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(8500)])
+          signal: pending.signal
         })
         if (!res.ok) throw Error()
         const data: Summary = await res.json()
@@ -321,6 +422,8 @@ export function Dashboard() {
         if (!controller.signal.aborted)
           setState((s) => ({ key, failed: true, data: s.key === key ? s.data : undefined }))
       } finally {
+        clearTimeout(deadline)
+        controller.signal.removeEventListener('abort', cancel)
         busy = false
       }
     }

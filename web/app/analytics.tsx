@@ -1,4 +1,5 @@
 'use client'
+import { parseUrl } from './browser-url'
 import { origin } from './shared'
 import { useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
@@ -43,7 +44,7 @@ function safePath(path: string) {
     : '/other'
 }
 function externalReferrer() {
-  const ref = URL.parse(document.referrer)
+  const ref = parseUrl(document.referrer)
   return ref && ['http:', 'https:'].includes(ref.protocol) && ref.origin !== location.origin
     ? ref.origin
     : ''

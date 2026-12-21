@@ -28,7 +28,7 @@ The [guide catalog](app/docs/catalog.ts) discovers Markdown under [docs](../docs
 
 ## Traffic analytics
 
-The Coverage chart compares server document navigations and browser loads, with aggregate delivery outcomes and RSS redirect classifications. The visible panel refreshes every five seconds. Rates require 20 denominator events.
+The Coverage chart compares candidate HTML requests and full JavaScript loads. It shows in-app views separately. The [HTTP listener](app/metrics/responses.ts) records final status groups on Bun 1.5.0. The [event gate](app/metrics/gate.ts) and traffic rules classify rejections, automation and prefetches. The panel shows the start time of each diagnostic series and separates RSS redirect classifications. The visible panel refreshes every five seconds. Rates require 20 denominator events.
 
 [Navigation tracking](app/analytics.tsx) records one view after each route change. The [native counters](app/metrics/) and [public panel](app/analytics/) work independently of Umami. The sitemap includes the public panel at its canonical path, with a dedicated share image. The [summary endpoint](app/api/analytics/summary/route.ts) returns aggregate results for up to 90 UTC dates. The [OpenAPI definitions](app/openapi.json/analytics.ts) cover summary filters, anonymous event bodies, RSS delivery headers and retry responses. See [operations and verification](../docs/maintenance.md#native-analytics).
 

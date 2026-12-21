@@ -248,3 +248,98 @@ test('coverage uses matched counters, excludes SPA loads and keeps old redirects
   db.close()
   rss.close()
 })
+
+import { automation, unusualReferrer } from '../web/app/metrics/traffic'
+import { originError } from '../web/app/metrics/gate'
+import { responseGroup } from '../web/app/metrics/responses'
+import { validate } from '../web/app/metrics/input'
+import { parseUrl } from '../web/app/browser-url'
+import { detailKeys } from '../web/app/metrics/schema'
+
+test('product signatures avoid device substrings and flag referrer anomalies without discarding views', () => {
+  const ua = (value: string) => automation(new Headers({ 'user-agent': value }))
+  for (const product of [
+    'meta-webindexer/1.1',
+    'Mozilla/5.0 (compatible; meta-webindexer/1.1; +https://developers.facebook.com/docs/sharing/webmasters/crawler)',
+    'ReflectionBot/1.0',
+    'Googlebot',
+    'GPTBot/1.2',
+    'facebookexternalhit/1.1',
+    'ExampleSpider/2.1'
+  ])
+    expect(ua(product)).toBe('Crawler')
+  for (const product of [
+    'Mozilla/5.0 (Linux; Android 12; CUBOT X30 Build/TEST; wv) Chrome/124',
+    'Mozilla/5.0 (Android; RobotPhone) Chrome/124',
+    'Mozilla/5.0 (iPhone) AppleWebKit/605.1.15 Mobile Safari/604.1'
+  ])
+    expect(ua(product)).toBeUndefined()
+  expect(ua('Mozilla/5.0 HeadlessChrome/135.0')).toBe('Automation')
+  const headers = new Headers({
+    host: 'csbuddy.dev',
+    referer: 'https://csbuddy.dev/resources?private=1',
+    'user-agent': 'Chrome/124',
+    'sec-fetch-mode': 'navigate',
+    'sec-fetch-dest': 'document',
+    accept: 'text/html'
+  })
+  expect(unusualReferrer(headers)).toBeTrue()
+  expect(navigation({ headers, method: 'GET' })).toBeTrue()
+  for (const ref of ['', 'invalid', 'https://csbuddy.dev/', 'https://example.org/resources']) {
+    headers.set('referer', ref)
+    expect(unusualReferrer(headers)).toBeFalse()
+  }
+  expect(parseUrl('')).toBeNull()
+  expect(parseUrl('broken')).toBeNull()
+  expect(parseUrl('https://example.org/private')?.origin).toBe('https://example.org')
+})
+test('both collectors enforce origin checks and use bounded reason labels', () => {
+  const check = (headers: Record<string, string>) =>
+    originError(new Request('https://csbuddy.dev/api/metrics', { method: 'POST', headers }))
+  expect(check({})).toBe('missingOrigin')
+  expect(check({ origin: 'null' })).toBe('nullOrigin')
+  expect(check({ origin: 'https://example.org' })).toBe('originMismatch')
+  expect(check({ origin: 'https://csbuddy.dev', 'sec-fetch-site': 'cross-site' })).toBe(
+    'fetchMismatch'
+  )
+  expect(check({ origin: 'https://csbuddy.dev' })).toBeUndefined()
+  const input = {
+    v: '1',
+    eventId: crypto.randomUUID(),
+    event: 'page_view',
+    path: '/resource/unknown-resource-test'
+  }
+  expect(validate(input, new Headers())).toBe('unknownResource')
+  expect(validate({ ...input, event: 'nope' }, new Headers())).toBe('invalidEvent')
+  expect(validate({ ...input, eventId: 'malformed' }, new Headers())).toBe('invalidPayload')
+  expect([200, 301, 304, 404, 503].map(responseGroup)).toEqual([
+    'successful',
+    'redirected',
+    'notModified',
+    'clientError',
+    'serverError'
+  ])
+})
+test('detail counters retain earlier delivery totals, count SPA views separately and expire', () => {
+  const db = initialize(new Database(':memory:'))
+  const rss = initialize(new Database(':memory:'))
+  const bucket = Math.floor(now / hour)
+  db.run("INSERT INTO metric_health VALUES(?,'v2.rejected',24)", [bucket])
+  for (const key of [...detailKeys, 'unlisted'])
+    rss.run('INSERT INTO metric_health VALUES(?,?,1)', [bucket, 'v2.' + key])
+  write(db, crypto.randomUUID(), [
+    ['views', '/profile'],
+    ['navigation', 'Site navigation']
+  ])
+  const data = aggregate(dates, now, [db, rss])
+  expect(data.spa).toBe(1)
+  expect(data.documents).toBe(0)
+  expect(data.delivery.rejected).toBe(24)
+  expect(Object.keys(data.details)).toEqual([...detailKeys])
+  expect(Object.values(data.details).every((n) => n === 1)).toBeTrue()
+  expect(data.detailsSince).toBeGreaterThan(0)
+  clean(rss, now + 91 * day)
+  expect(aggregate(dates, now, [db, rss]).details.serverError).toBe(0)
+  db.close()
+  rss.close()
+})

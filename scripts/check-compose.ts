@@ -25,7 +25,14 @@ try {
   const analytics = await get('/api/analytics/summary')
   expect(analytics.status).toBe(200)
   expect((await analytics.json()).views).toBe(0)
-  const home = await get('/')
+  const home = await fetch('http://' + address + '/', {
+    headers: {
+      'User-Agent': 'Mozilla/5.0 Chrome/140.0',
+      Accept: 'text/html',
+      'Sec-Fetch-Dest': 'document',
+      'Sec-Fetch-Mode': 'navigate'
+    }
+  })
   expect(home.ok).toBe(true)
   const html = await home.text()
   expect(html).toContain('https://discord.com/oauth2/authorize?client_id=123456789123456789')
@@ -84,6 +91,10 @@ try {
   }
   await $`${compose} up -d --no-build --wait --wait-timeout 120 worker`
   const initial = await ready()
+  const coverage = await (
+    await get('/api/analytics/summary?from=' + new Date().toISOString().slice(0, 10))
+  ).json()
+  expect(coverage.details.successful).toBeGreaterThanOrEqual(1)
   expect(await (await get('/rss')).text()).toContain('https://t.me/csbuddy_smoke')
   const receipt =
     await $`${compose} exec -T telegram bun --preload /telegram.ts dist/check.js test-message`.text()

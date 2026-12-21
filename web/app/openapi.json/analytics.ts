@@ -1,4 +1,12 @@
-import { actions, campaigns, depths, placements, sources, times } from '../metrics/schema'
+import {
+  detailKeys,
+  actions,
+  campaigns,
+  depths,
+  placements,
+  sources,
+  times
+} from '../metrics/schema'
 import { array, choice, integer, nullableInt, object, text, type Schema } from './models'
 import { bad, empty, operation, parameter } from './operations'
 
@@ -19,6 +27,9 @@ const summary = object({
   asOf: integer,
   since: nullableInt,
   qualitySince: integer,
+  detailsSince: integer,
+  spa: integer,
+  details: object(Object.fromEntries(detailKeys.map((k) => [k, integer]))),
   ...coverage,
   delivery: object({
     accepted: integer,
@@ -122,7 +133,7 @@ export const analyticsPaths = {
       ],
       {
         description:
-          'Native counts only. From qualitySince, html counts browser document requests at the origin, documents counts accepted full page loads, delivery counts POST outcomes and redirects separates user-activated RSS link requests from automated and unverified traffic. Earlier periods have no measurement coverage. The measured RSS pair uses the stricter rules. Timestamps are milliseconds. Dates before since have no coverage. Hourly rows are available for a single day. Previous totals require two complete periods. Live counts span five minute buckets. Audience and feature groups below five are hidden.',
+          'Native counts only. From qualitySince, html counts browser document requests at the origin, documents counts accepted full page loads, delivery counts POST outcomes and redirects separates user-activated RSS link requests from automated and unverified traffic. spa counts in-app views. Only periods from detailsSince include request classes, response status groups, filter and rejection reasons. Suspected requests are a subset of candidates and crawler rejections overlap rejection reasons. Earlier periods have no detailed breakdown. The measured RSS pair uses the stricter rules. Timestamps are milliseconds. Dates before since have no coverage. Hourly rows are available for a single day. Previous totals require two complete periods. Live counts span five minute buckets. Audience and feature groups below five are hidden.',
         errors: { ...bad, 503: empty('Reporting disabled or storage unavailable.') }
       }
     )

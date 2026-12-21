@@ -1,40 +1,20 @@
 import { readJsonBody } from '../../request-json'
-import { origin } from '../../shared'
-import { parse } from '../../metrics/input'
-import {
-  enabled,
-  excluded,
-  failure,
-  note,
-  rejected,
-  limited,
-  local,
-  write
-} from '../../metrics/store'
+import { gate } from '../../metrics/gate'
+import { validate } from '../../metrics/input'
+import { enabled, excluded, failure, filtered, rejected, local, write } from '../../metrics/store'
 export async function POST(req: Request) {
   const reply = (status: number) => new Response(null, { status })
   if (!enabled()) return reply(204)
-  const source = req.headers.get('origin')
-  if (
-    !source ||
-    !(
-      source === origin ||
-      source === new URL(req.url).origin ||
-      (req.headers.get('sec-fetch-site') === 'same-origin' &&
-        URL.parse(source)?.host === req.headers.get('host'))
-    ) ||
-    (req.headers.get('sec-fetch-site') ?? 'same-origin') !== 'same-origin'
-  )
-    return rejected(403)
-  if (limited()) return rejected(429)
+  const blocked = gate(req)
+  if (blocked) return blocked
   if (!req.headers.get('content-type')?.startsWith('application/json') || !req.body)
-    return rejected(400)
+    return rejected(req.headers, 'invalidPayload')
   const body = await readJsonBody(req, 1024)
-  if ('status' in body) return rejected(body.status)
-  const input = parse(body.data, req.headers)
-  if (!input) return rejected(400)
+  if ('status' in body) return rejected(req.headers, 'invalidPayload', body.status)
+  const input = validate(body.data, req.headers)
+  if (typeof input === 'string') return rejected(req.headers, input)
   if (excluded(req)) {
-    note('filtered')
+    filtered(req.headers)
     return reply(204)
   }
   try {

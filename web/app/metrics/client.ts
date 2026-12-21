@@ -1,3 +1,4 @@
+import { parseUrl } from '../browser-url'
 import { campaigns, type Action } from './schema'
 
 export function optedOut() {
@@ -8,7 +9,7 @@ export function optedOut() {
   )
 }
 export function acquisition(referrer: string) {
-  const host = URL.parse(referrer)?.hostname ?? ''
+  const host = parseUrl(referrer)?.hostname ?? ''
   const domains: Record<string, string> = {
     'google.com': 'Google',
     'bing.com': 'Bing',
@@ -36,9 +37,26 @@ export function acquisition(referrer: string) {
   const tag = new URLSearchParams(location.search).get('utm_campaign') ?? ''
   return { source, campaign: campaigns.includes(tag) ? tag : '' }
 }
+export function deliveryId() {
+  if (typeof crypto === 'undefined') return
+  if (typeof crypto.randomUUID === 'function') return crypto.randomUUID()
+  if (typeof crypto.getRandomValues !== 'function') return
+  const bytes = crypto.getRandomValues(new Uint8Array(16))
+  bytes[6] = (bytes[6] & 15) | 64
+  bytes[8] = (bytes[8] & 63) | 128
+  const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')
+  return [
+    hex.slice(0, 8),
+    hex.slice(8, 12),
+    hex.slice(12, 16),
+    hex.slice(16, 20),
+    hex.slice(20)
+  ].join('-')
+}
 export function send(event: string, fields: Record<string, string> = {}, rss?: string) {
-  if (optedOut() || !crypto.randomUUID) return
-  const eventId = crypto.randomUUID()
+  if (optedOut()) return
+  const eventId = deliveryId()
+  if (!eventId) return
   const target = rss ?? '/api/metrics'
   const init: RequestInit = {
     method: 'POST',

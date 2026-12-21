@@ -1,3 +1,4 @@
+import { parseUrl } from '../browser-url'
 import type { Post } from '../../../shared/rss/posts'
 
 export function PostContext({ post }: { post: Post }) {
@@ -5,7 +6,7 @@ export function PostContext({ post }: { post: Post }) {
   if (typeof tag === 'string' && tag) return <span>{tag}</span>
   if (!discussion || !Number.isSafeInteger(discussion.id) || discussion.id <= 0) return null
   const { url, label, points, comments } = discussion
-  if (typeof label !== 'string' || typeof url !== 'string' || URL.parse(url)?.protocol !== 'https:')
+  if (typeof label !== 'string' || typeof url !== 'string' || parseUrl(url)?.protocol !== 'https:')
     return null
   return (
     <a
