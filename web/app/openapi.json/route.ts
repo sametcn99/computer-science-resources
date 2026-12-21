@@ -1,3 +1,4 @@
+import { analyticsPaths } from './analytics'
 import { origin, siteName } from '../shared'
 import { agentPaths } from './agents'
 import { dataPaths } from './feeds'
@@ -107,7 +108,8 @@ export function GET() {
         },
         {
           name: 'Project',
-          description: 'Public sponsors, site icons, crawler identity and operational status.'
+          description:
+            'Public sponsors, site icons, native analytics, crawler identity and operational status.'
         },
         {
           name: 'Discovery and exports',
@@ -120,6 +122,7 @@ export function GET() {
       paths: {
         ...resourceOperations(),
         ...dataPaths,
+        ...analyticsPaths,
         ...connectionPaths,
         ...syncPaths,
         ...agentPaths

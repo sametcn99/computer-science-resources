@@ -1,3 +1,4 @@
+import { deliveryHeaders, deliveryResponses } from './analytics'
 import { validFacets } from '../../../shared/resource-facets'
 import { maxQuery, queryHint } from '../../../shared/search'
 import { maxSources, maxTopics } from '../rss/filters'
@@ -429,6 +430,7 @@ export const dataPaths = {
       operationId: 'recordRssEvent',
       summary: 'Report a same-origin reader event',
       parameters: [
+        ...deliveryHeaders,
         parameter('id', text, 'Active article ID.', undefined, true),
         parameter(
           'via',
@@ -438,11 +440,7 @@ export const dataPaths = {
           true
         )
       ],
-      responses: {
-        204: empty('Event received.'),
-        400: empty('Invalid event.'),
-        403: empty('Origin rejected.')
-      }
+      responses: deliveryResponses
     }
   },
   '/rss/most-read.json': {

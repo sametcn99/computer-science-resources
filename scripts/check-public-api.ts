@@ -44,6 +44,11 @@ async function read(
   return data
 }
 
+const summary = await read('/api/analytics/summary', undefined, 200, false)
+expect(summary.daily.reduce((sum: number, r: { views: number }) => sum + r.views, 0)).toBe(
+  summary.views
+)
+expect(spec.paths['/api/metrics'].post.responses['503']).toBeDefined()
 await read('/bot/keys.json', undefined, 200, false, 'application/jwk-set+json')
 await read('/bot/status.json', undefined, 200, false)
 await read('/profile/index.json', undefined, 200, false)

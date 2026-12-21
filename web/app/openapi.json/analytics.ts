@@ -1,0 +1,144 @@
+import { actions, campaigns, depths, placements, sources, times } from '../metrics/schema'
+import { array, choice, integer, nullableInt, object, text, type Schema } from './models'
+import { bad, empty, operation, parameter } from './operations'
+
+const date = { type: 'string', format: 'date' }
+const totals = { views: integer, clicks: integer }
+const row = object({ day: text, ...totals })
+const rank = object({ label: text, n: integer, href: text }, ['label', 'n'])
+const previous = object({ ...totals, searches: integer, empty: integer, top: rank }, [
+  'views',
+  'clicks',
+  'searches',
+  'empty'
+])
+const summary = object({
+  from: date,
+  to: date,
+  asOf: integer,
+  since: nullableInt,
+  live: integer,
+  ...totals,
+  searches: integer,
+  empty: integer,
+  rssViews: integer,
+  rssClicks: integer,
+  previous: { anyOf: [previous, { type: 'null' }] },
+  hourly: array(row),
+  daily: array(row),
+  lists: { type: 'object', additionalProperties: array(rank) }
+})
+const id = {
+  type: 'string',
+  format: 'uuid',
+  description: 'A new random UUID v4 per event. Only reuse it to retry the same delivery.'
+}
+const mode = choice('document', 'spa')
+const source = choice(...sources)
+const campaign = choice('', ...campaigns)
+export const deliveryHeaders = [
+  parameter(
+    'X-Event-Id',
+    id,
+    'Single-delivery key. Omit only for legacy clients.',
+    undefined,
+    false,
+    'header'
+  ),
+  parameter(
+    'X-View-Mode',
+    mode,
+    'Navigation type for an article view.',
+    undefined,
+    false,
+    'header'
+  ),
+  parameter(
+    'X-View-Source',
+    source,
+    'Referral group for an article view.',
+    undefined,
+    false,
+    'header'
+  ),
+  parameter(
+    'X-View-Campaign',
+    campaign,
+    'Campaign group for an article view.',
+    undefined,
+    false,
+    'header'
+  )
+]
+export const deliveryResponses = {
+  204: empty(
+    'Accepted, already recorded or excluded by measurement preferences and traffic filters.'
+  ),
+  400: empty('Invalid event.'),
+  403: empty('Same-origin requests only.'),
+  429: empty('Traffic limit reached.'),
+  503: empty('Storage unavailable. Retry once with the original delivery ID.')
+}
+function event(name: Schema, fields: Record<string, Schema> = {}) {
+  return {
+    ...object({ v: choice('1'), eventId: id, event: name, ...fields }),
+    additionalProperties: false
+  }
+}
+const links = ['resource_open', 'source_visit']
+const path = {
+  ...text,
+  maxLength: 256,
+  description: 'Known public path without search parameters or fragments.'
+}
+export const analyticsPaths = {
+  '/api/analytics/summary': {
+    get: operation(
+      'Project',
+      'getAnalyticsSummary',
+      'Read aggregate CSBuddy activity',
+      summary,
+      [
+        parameter(
+          'from',
+          date,
+          'Inclusive UTC date within the last 90 calendar days. Defaults to six days ago.'
+        ),
+        parameter('to', date, 'Inclusive UTC date up to today. Defaults to today.')
+      ],
+      {
+        description:
+          'Native counts only. Timestamps are milliseconds. Dates before since have no coverage. Hourly rows are available for a single day. Previous totals require two complete periods. Live counts span five minute buckets. Audience and feature groups below five are hidden.',
+        errors: { ...bad, 503: empty('Reporting disabled or storage unavailable.') }
+      }
+    )
+  },
+  '/api/metrics': {
+    post: {
+      tags: ['Project'],
+      operationId: 'recordNativeEvent',
+      summary: 'Report a same-origin page view or action',
+      description:
+        'For CSBuddy browser code. Send up to 1024 bytes without cookies or personal data. Use the RSS event endpoint for individual article views.',
+      requestBody: {
+        required: true,
+        content: {
+          'application/json': {
+            schema: {
+              oneOf: [
+                event(choice('page_view'), { path, mode, source, campaign }),
+                event(choice('engagement'), {
+                  duration: choice(...times),
+                  depth: choice(...depths)
+                }),
+                event(choice(...links), { path, placement: choice(...placements) }),
+                event(choice(...actions.filter((a) => !links.includes(a))))
+              ]
+            }
+          }
+        }
+      },
+      responses: { ...deliveryResponses, 413: empty('Body exceeds 1024 bytes.') }
+    }
+  }
+}

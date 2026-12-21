@@ -28,7 +28,7 @@ The [guide catalog](app/docs/catalog.ts) discovers Markdown under [docs](../docs
 
 ## Traffic analytics
 
-[Navigation tracking](app/analytics.tsx) records one view after each route change. The [native counters](app/metrics/) and [public panel](app/analytics/) work independently of Umami. The sitemap includes the public panel at its canonical path, with a dedicated share image. The [summary endpoint](app/api/analytics/summary/route.ts) returns aggregate results for up to 90 UTC dates. See [operations and verification](../docs/maintenance.md#native-analytics).
+[Navigation tracking](app/analytics.tsx) records one view after each route change. The [native counters](app/metrics/) and [public panel](app/analytics/) work independently of Umami. The sitemap includes the public panel at its canonical path, with a dedicated share image. The [summary endpoint](app/api/analytics/summary/route.ts) returns aggregate results for up to 90 UTC dates. The [OpenAPI definitions](app/openapi.json/analytics.ts) cover summary filters, anonymous event bodies, RSS delivery headers and retry responses. See [operations and verification](../docs/maintenance.md#native-analytics).
 
 ## Where to make changes
 
