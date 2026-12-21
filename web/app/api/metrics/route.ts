@@ -1,7 +1,16 @@
 import { readJsonBody } from '../../request-json'
 import { origin } from '../../shared'
 import { parse } from '../../metrics/input'
-import { enabled, excluded, failure, health, limited, local, write } from '../../metrics/store'
+import {
+  enabled,
+  excluded,
+  failure,
+  note,
+  rejected,
+  limited,
+  local,
+  write
+} from '../../metrics/store'
 export async function POST(req: Request) {
   const reply = (status: number) => new Response(null, { status })
   if (!enabled()) return reply(204)
@@ -16,23 +25,21 @@ export async function POST(req: Request) {
     ) ||
     (req.headers.get('sec-fetch-site') ?? 'same-origin') !== 'same-origin'
   )
-    return reply(403)
-  if (limited()) return reply(429)
+    return rejected(403)
+  if (limited()) return rejected(429)
   if (!req.headers.get('content-type')?.startsWith('application/json') || !req.body)
-    return reply(400)
+    return rejected(400)
   const body = await readJsonBody(req, 1024)
-  if ('status' in body) return reply(body.status)
+  if ('status' in body) return rejected(body.status)
   const input = parse(body.data, req.headers)
-  if (!input) return reply(400)
-  let db: ReturnType<typeof local> | undefined
+  if (!input) return rejected(400)
+  if (excluded(req)) {
+    note('filtered')
+    return reply(204)
+  }
   try {
-    db = local()
-    if (excluded(req)) {
-      health(db, 'filtered')
-      return reply(204)
-    }
-    return reply(write(db, input.id, input.points))
+    return reply(write(local(), input.id, input.points))
   } catch {
-    return reply(failure(db))
+    return reply(failure('failed'))
   }
 }

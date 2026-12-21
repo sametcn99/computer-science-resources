@@ -42,6 +42,9 @@ flowchart LR
     Runtime -->|read-only mount| Web
     Web -->|aggregate activity| Metrics["metrics-data / analytics.sqlite"]
     Metrics --> Overview["Public analytics"]
+    Web -->|navigation and delivery totals| Metrics
+    Metrics --> Coverage["Coverage chart and delivery outcomes"]
+    Coverage --> Overview
     Opens -->|RSS totals| Overview
     Web -->|hourly anonymous counters| Opens["outbound-data / outbound.sqlite"]
     Opens -->|read-only Most Read counts| Delivery
@@ -154,7 +157,7 @@ React components use Tailwind utility classes. Both `bun run dev` and the web pr
 | `/api-reference` | Standalone Scalar page with its own navigation and a self-hosted renderer. The route adds metadata in the document head. Loads the published OpenAPI document and sends requests to the current deployment. |
 | `/about` | Project background, expandable category index and a filterable price table covering topics and subtopics with its [JSON export](../web/app/about/coverage.json/route.ts). |
 | `/sponsor` | Static page with the same Resources spotlight and RSS cards used in the archive and reader, GitHub Sponsors and placement inquiries. |
-| `/analytics` | Public dashboard. Only local summaries supply charts, rankings and activity counts. |
+| `/analytics` | Public dashboard. Local summaries supply charts, rankings, activity and delivery counts. Coverage compares browser document requests with JavaScript loads. |
 | `/api/analytics/summary` | Aggregated UTC date ranges, inclusive `from` and `to` in YYYY-MM-DD format. No external reports. |
 | `/api/metrics` | Same-origin POST for bounded native events. RSS detail views use the existing RSS event route instead. |
 | `/stats` | Worker status, queue information, counts and timings. The browser refreshes status every 30 seconds. |
@@ -283,6 +286,8 @@ Schema 6 indexes the existing event payload. Active events gain IDs in place wit
 | `GET /rss/most-read.json?window=7d` | Ranked rows with `opens`, `outboundOpens`, `detailViews`, `shares` and `saves`, total and next offset. Defaults to `24h`. Supports reader search, topic and source filters. |
 
 Article pages show up to five recent unexpired posts from the same publisher. The current feed supplies up to four additional posts from distinct other publishers. SQLite FTS5 matches headline terms against titles and summaries, giving titles more weight. Recent posts in the same topic fill any remaining slots. Related learning resources retain up to six of the highest-ranked catalog matches, one per registered domain. Private suffixes keep independently hosted sites such as distinct GitHub Pages sites separate. These recommendations use the existing indexes and create no additional stored data.
+
+The [request classifier](../web/app/metrics/traffic.ts) requires a GET document navigation with an HTML Accept header, a browser agent and user activation (`Sec-Fetch-User: ?1`) to count a redirect. It excludes recognizable crawlers, prefetch, link previews, RSC traffic and opt-outs. An unverified request still reaches the publisher. Browser requests without these headers can be missed and forged headers can pass. Previous totals are preserved. The new RSS rate uses only views and detail clicks collected since the classification change.
 
 The app writes aggregated counts to `CSBUDDY_OUTBOUND_DB` in the separate writable `outbound-data` volume. Local runs default to `outbound.sqlite` in the storage directory. The worker database remains read-only to the web service. The app checks expired counters at startup and every minute. Rankings cover the current UTC hour and the preceding 23 or 167 hour buckets. The ranking adds detail views and tracked outbound opens. Following a same-publisher or other-publisher recommendation counts one detail view for the destination article when its page loads. Opening Details and then the original article contributes two opens. Direct Telegram and Discord title clicks and recognized preview requests are excluded. Counts can include repeat visits.
 

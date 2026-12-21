@@ -4,7 +4,8 @@ import { bad, empty, operation, parameter } from './operations'
 
 const date = { type: 'string', format: 'date' }
 const totals = { views: integer, clicks: integer }
-const row = object({ day: text, ...totals })
+const coverage = { html: integer, documents: integer }
+const row = object({ day: text, ...totals, ...coverage })
 const rank = object({ label: text, n: integer, href: text }, ['label', 'n'])
 const previous = object({ ...totals, searches: integer, empty: integer, top: rank }, [
   'views',
@@ -17,6 +18,19 @@ const summary = object({
   to: date,
   asOf: integer,
   since: nullableInt,
+  qualitySince: integer,
+  ...coverage,
+  delivery: object({
+    accepted: integer,
+    duplicate: integer,
+    filtered: integer,
+    rejected: integer,
+    limited: integer,
+    failed: integer
+  }),
+  redirects: object({ counted: integer, automatic: integer, unverified: integer, error: integer }),
+  measuredRssViews: integer,
+  measuredRssClicks: integer,
   live: integer,
   ...totals,
   searches: integer,
@@ -108,7 +122,7 @@ export const analyticsPaths = {
       ],
       {
         description:
-          'Native counts only. Timestamps are milliseconds. Dates before since have no coverage. Hourly rows are available for a single day. Previous totals require two complete periods. Live counts span five minute buckets. Audience and feature groups below five are hidden.',
+          'Native counts only. From qualitySince, html counts browser document requests at the origin, documents counts accepted full page loads, delivery counts POST outcomes and redirects separates user-activated RSS link requests from automated and unverified traffic. Earlier periods have no measurement coverage. The measured RSS pair uses the stricter rules. Timestamps are milliseconds. Dates before since have no coverage. Hourly rows are available for a single day. Previous totals require two complete periods. Live counts span five minute buckets. Audience and feature groups below five are hidden.',
         errors: { ...bad, 503: empty('Reporting disabled or storage unavailable.') }
       }
     )

@@ -136,6 +136,7 @@ Browse the [documentation homepage](https://csbuddy.dev/docs) or open `/docs` on
 | [Architecture](docs/architecture.md) | System boundaries, build and runtime data flows, public interfaces and deployment |
 | [Maintenance](docs/maintenance.md) | Next.js routes, SEO, previews, popularity rankings, checks and deployment |
 | [Performance tests](docs/performance.md) | Run the system benchmark, inspect edge cases and review an HTML report from a local production build |
+| [Public analytics](https://csbuddy.dev/analytics) | Traffic, measurement coverage, delivery outcomes and RSS activity from anonymous CSBuddy counters |
 | [Catalog analytics](docs/catalog-analytics.md) | Unique resource URLs, pages per registered domain, pricing and coverage of the bundled ranking data |
 | [Agent access](docs/agent-access.md) | Markdown, catalog discovery, search, A2A, WebMCP, remote MCP and verification |
 | [Accessibility](ACCESSIBILITY.md) | Keyboard use, reduced motion, testing and reporting barriers |

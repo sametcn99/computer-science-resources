@@ -21,7 +21,8 @@ function prefersMarkdown(accept: string) {
 }
 export function proxy(request: NextRequest) {
   const url = request.nextUrl.clone()
-  observe(request, url.pathname)
+  if (!prefersMarkdown(request.headers.get('accept') ?? '') || request.headers.has('rsc'))
+    observe(request, url.pathname)
   if (url.pathname.startsWith('/api/') || url.pathname === '/mcp') return NextResponse.next()
   if (url.pathname === '/rss' || url.pathname.startsWith('/rss/post/')) {
     const gone = expired(url.pathname.split('/')[3] ?? '')
@@ -106,6 +107,18 @@ export const config = {
     '/api/webmcp',
     '/mcp',
     '/',
+    '/profile',
+    '/analytics',
+    '/about',
+    '/docs/:path*',
+    '/agents',
+    '/bot',
+    '/copyright',
+    '/privacy',
+    '/publishers',
+    '/sponsor',
+    '/stats',
+    '/terms',
     '/rss',
     '/rss/post/:id',
     '/resources/:path*',

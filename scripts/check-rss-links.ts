@@ -192,7 +192,23 @@ try {
   expect(event('view').status).toBe(204)
   expect(articleActivity(id)?.opens).toBe(1)
   expect(ranking('24h')).toMatchObject([{ opens: 1, detailViews: 1, shares: 2, saves: 1 }])
-  const result = await go(id)
+  const navigationHeaders = {
+    'User-Agent': 'Mozilla/5.0 Chrome/140.0',
+    Accept: 'text/html',
+    'Sec-Fetch-Dest': 'document',
+    'Sec-Fetch-Mode': 'navigate',
+    'Sec-Fetch-User': '?1'
+  }
+  for (const headers of [
+    {},
+    { ...navigationHeaders, 'Sec-Fetch-User': '?0' },
+    { ...navigationHeaders, 'User-Agent': 'linkpreview' },
+    { ...navigationHeaders, 'Sec-Purpose': 'prefetch' }
+  ]) {
+    expect((await go(id, { headers })).status).toBe(302)
+    expect(articleActivity(id)?.opens).toBe(1)
+  }
+  const result = await go(id, { headers: navigationHeaders })
   expect(result.status).toBe(302)
   expect(result.headers.get('location')).toContain('foo=a%20b&utm_medium=email&utm_source=')
   expect(result.headers.get('location')).toEndWith(

@@ -17,6 +17,7 @@ const fixed = new Set([
   '/api-reference',
   '/agents',
   '/privacy',
+  '/publishers',
   '/sponsor',
   '/stats',
   '/terms',

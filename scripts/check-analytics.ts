@@ -82,6 +82,25 @@ try {
   expect(sent.filter((s) => s.includes('via=view'))).toHaveLength(2)
   expect(sent.filter((s) => s.includes('page_view'))).toHaveLength(6)
   expect(statuses.every((s) => s === 204)).toBe(true)
+  // Re-deliver a real view, exercise an opt-out and reject invalid input on both endpoints.
+  const body = JSON.parse(
+    sent
+      .find((s) => s.includes('page_view'))!
+      .split(' ')
+      .slice(1)
+      .join(' ')
+  )
+  const headers = { origin: baseURL, 'sec-fetch-site': 'same-origin' }
+  const retry = await page.request.post('/api/metrics', { headers, data: body })
+  expect(retry.status()).toBe(204)
+  expect(
+    (
+      await page.request.post('/api/metrics', { headers: { ...headers, dnt: '1' }, data: body })
+    ).status()
+  ).toBe(204)
+  for (const endpoint of ['/api/metrics', '/api/rss/events']) {
+    expect((await page.request.post(endpoint, { headers, data: {} })).status()).toBe(400)
+  }
   await page.route('**/script.js', (r) => r.abort())
   await page.goto('/analytics')
   await page.getByText('Publisher clicks', { exact: true }).first().waitFor()
@@ -92,12 +111,40 @@ try {
     if (Bun.env.ANALYTICS_SHOTS)
       await page.screenshot({ path: Bun.env.ANALYTICS_SHOTS + '/' + width + '.png' })
   }
+  await page.getByRole('button', { name: 'Coverage', exact: true }).click()
+  await page.getByRole('heading', { name: 'Event delivery' }).waitFor()
+  await page.getByRole('heading', { name: 'RSS redirects' }).waitFor()
+  const refresh = page.waitForResponse(
+    (r) => new URL(r.url()).pathname === '/api/analytics/summary'
+  )
+  const data = await (await refresh).json()
+  expect(data.html).toBeGreaterThanOrEqual(5)
+  expect(data.documents).toBeGreaterThanOrEqual(5)
+  expect(data.views).toBeGreaterThan(data.documents)
+  expect(data.delivery.duplicate).toBeGreaterThanOrEqual(1)
+  expect(data.delivery.filtered).toBeGreaterThanOrEqual(1)
+  expect(data.delivery.rejected).toBeGreaterThanOrEqual(2)
+  expect(data.delivery.accepted).toBeGreaterThanOrEqual(9)
+  expect(data.daily.reduce((n: number, d: { html: number }) => n + d.html, 0)).toBe(data.html)
+  expect(JSON.stringify(data)).not.toContain('SensitiveMarker')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  if (data.measuredRssViews < 20)
+    expect(await page.getByText(/per 100 article views/).count()).toBe(0)
+  if (Bun.env.ANALYTICS_SHOTS) {
+    await page.screenshot({
+      path: Bun.env.ANALYTICS_SHOTS + '/mobile-coverage.png',
+      fullPage: true
+    })
+    await page.setViewportSize({ width: 1440, height: 1250 })
+    await page.screenshot({ path: Bun.env.ANALYTICS_SHOTS + '/coverage.png' })
+  }
+  await page.getByRole('button', { name: 'Page views', exact: true }).click()
   for (const tab of ['Traffic', 'Devices', 'Content', 'Engagement', 'Overview', '30D', 'Custom'])
     await page.getByRole('button', { name: tab, exact: true }).first().click()
   expect(errors).toEqual([])
   expect(sent.filter((s) => s.includes('page_view'))).toHaveLength(7)
   console.log(
-    'Verified native delivery, Umami masking, RSS transitions, blocked tracker and responsive panel.'
+    'Verified native delivery, Umami masking, RSS transitions, blocked tracker, coverage, delivery outcomes and responsive panel.'
   )
 } finally {
   await browser.close()

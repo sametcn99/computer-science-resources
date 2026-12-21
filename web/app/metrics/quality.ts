@@ -15,15 +15,15 @@ export function sample(dbs: Database[], end: number, hours: number): Sample {
     const v = db
       .query<Pick<Sample, 'views' | 'documents' | 'html'>, [number, number]>(`SELECT
  coalesce(sum(n) FILTER(WHERE metric='views'),0) views,
- coalesce(sum(n) FILTER(WHERE metric='navigation' AND label='Document load'),0) documents,
- coalesce(sum(n) FILTER(WHERE metric='requests' AND label='HTML requests'),0) html
+ coalesce(sum(n) FILTER(WHERE metric='coverage' AND label='documents'),0) documents,
+ coalesce(sum(n) FILTER(WHERE metric='coverage' AND label='html'),0) html
  FROM metric_hourly WHERE bucket>=? AND bucket<?`)
       .get(end - hours, end)!
     const counts = db
       .query<Pick<Sample, 'accepted' | 'duplicates' | 'failed'>, [number, number]>(`SELECT
- coalesce(sum(n) FILTER(WHERE state='accepted'),0) accepted,
- coalesce(sum(n) FILTER(WHERE state='duplicate'),0) duplicates,
- coalesce(sum(n) FILTER(WHERE state='failed'),0) failed
+ coalesce(sum(n) FILTER(WHERE state='v2.accepted'),0) accepted,
+ coalesce(sum(n) FILTER(WHERE state='v2.duplicate'),0) duplicates,
+ coalesce(sum(n) FILTER(WHERE state IN ('v2.failed','v2.error')),0) failed
  FROM metric_health WHERE bucket>=? AND bucket<?`)
       .get(end - hours, end)!
     for (const [k, n] of Object.entries({ ...v, ...counts })) total[k as keyof Sample] += n

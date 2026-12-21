@@ -66,6 +66,13 @@ try {
     expect(id).toBeString()
     expect((await get('/rss/post/' + id)).status).toBe(200)
     const redirect = await fetch('http://' + address + '/go/' + id + '?via=telegram', {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 Chrome/140.0',
+        Accept: 'text/html',
+        'Sec-Fetch-Dest': 'document',
+        'Sec-Fetch-Mode': 'navigate',
+        'Sec-Fetch-User': '?1'
+      },
       redirect: 'manual'
     })
     expect(redirect.status).toBe(302)

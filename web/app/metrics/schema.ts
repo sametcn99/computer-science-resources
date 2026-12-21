@@ -36,7 +36,33 @@ export const placements = ['card', 'guide', 'detail', 'reading']
 export const validId = (id: string) =>
   /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/.test(id)
 export type Rank = { label: string; n: number; href?: string }
+export const minimumSample = 20
+export const deliveryStates = [
+  'accepted',
+  'duplicate',
+  'filtered',
+  'rejected',
+  'limited',
+  'failed'
+] as const
+export const redirectStates = ['counted', 'automatic', 'unverified', 'error'] as const
+export type Delivery = (typeof deliveryStates)[number]
+export type Redirect = (typeof redirectStates)[number]
+export type SeriesRow = {
+  day: string
+  views: number
+  clicks: number
+  html: number
+  documents: number
+}
 export type Summary = {
+  qualitySince: number
+  delivery: Record<Delivery, number>
+  redirects: Record<Redirect, number>
+  html: number
+  documents: number
+  measuredRssViews: number
+  measuredRssClicks: number
   from: string
   to: string
   asOf: number
@@ -49,7 +75,7 @@ export type Summary = {
   clicks: number
   searches: number
   empty: number
-  hourly: { day: string; views: number; clicks: number }[]
-  daily: { day: string; views: number; clicks: number }[]
+  hourly: SeriesRow[]
+  daily: SeriesRow[]
   lists: Record<string, Rank[]>
 }

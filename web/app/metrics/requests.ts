@@ -1,38 +1,41 @@
 import { enabled, local, hour, failure } from './store'
-// Count request classes only. No URLs or client identifiers enter this buffer.
-const counts = new Map<string, number>()
+import { navigation, automation, optedOut } from './traffic'
+
+// Keep a bounded set of counters, grouped by the request hour even across midnight.
+const counts = new Map<string, { bucket: number; metric: string; label: string; n: number }>()
 let timer: ReturnType<typeof setTimeout> | undefined
 export function observe(req: Request, path: string) {
-  if (!enabled() || req.method === 'HEAD') return
+  if (!enabled() || req.method === 'HEAD' || optedOut(req.headers)) return
   const h = req.headers
-  const group =
+  const service =
     path === '/mcp'
       ? 'MCP'
       : path === '/api/webmcp'
         ? 'WebMCP'
         : path.startsWith('/api/')
           ? 'API'
-          : /bot|spider|crawl|preview|slurp|headless|unfurl/i.test(h.get('user-agent') ?? '')
-            ? 'Crawler'
-            : h.has('next-router-prefetch') ||
-                /prefetch/i.test(h.get('purpose') ?? h.get('sec-purpose') ?? '')
-              ? 'Prefetch'
-              : h.has('rsc')
-                ? 'Next.js data'
-                : h.get('accept')?.includes('text/html')
-                  ? 'HTML requests'
-                  : 'Other'
-  counts.set(group, (counts.get(group) ?? 0) + 1)
+          : undefined
+  const group =
+    service ?? automation(h) ?? (h.get('accept')?.includes('text/html') ? 'HTML requests' : 'Other')
+  const bucket = Math.floor(Date.now() / hour)
+  function add(metric: string, label: string) {
+    const key = metric + label + bucket
+    const row = counts.get(key)
+    if (row) row.n++
+    else counts.set(key, { bucket, metric, label, n: 1 })
+  }
+  add('requests', group)
+  if (!service && navigation(req)) add('coverage', 'html')
   if (timer) return
   timer = setTimeout(() => {
     timer = undefined
     try {
       const handle = local()
       handle.transaction(() => {
-        for (const [label, n] of counts)
+        for (const { bucket, metric, label, n } of counts.values())
           handle.run(
-            "INSERT INTO metric_hourly VALUES(?,'requests',?,?) ON CONFLICT DO UPDATE SET n=n+excluded.n",
-            [Math.floor(Date.now() / hour), label, n]
+            'INSERT INTO metric_hourly VALUES(?,?,?,?) ON CONFLICT DO UPDATE SET n=n+excluded.n',
+            [bucket, metric, label, n]
           )
       })()
     } catch {
@@ -40,5 +43,6 @@ export function observe(req: Request, path: string) {
     } finally {
       counts.clear()
     }
-  }, 15000)
+  }, 1000)
+  timer.unref()
 }

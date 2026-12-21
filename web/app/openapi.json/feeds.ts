@@ -418,7 +418,9 @@ export const dataPaths = {
         )
       ],
       responses: {
-        302: empty('Redirect to the article.'),
+        302: empty(
+          'Redirect to the article. Only user-activated document navigations count toward clicks.'
+        ),
         404: empty('Unknown article.'),
         410: content('Article expired.', text, 'text/html')
       }

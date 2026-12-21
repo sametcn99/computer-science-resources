@@ -7,8 +7,8 @@ Batch imports check that all listings of a URL agree on the price, access check,
 | Task | Command | Setup |
 | --- | --- | --- |
 | Compare seven completed UTC days | `bun run compare:analytics` | Local desktop with project-specific provider access |
-| Check analytics counters, expiry, opt-outs and alerts | `bun run check:analytics` | Isolated SQLite databases |
-| Check page transitions, RSS views and dashboard layout | `bun run check:analytics-ui` | Local production fixture with default tracker, Chromium and `SITE_URL` |
+| Check analytics counters, coverage, RSS redirect rules, expiry, opt-outs and alerts | `bun run check:analytics` | Isolated SQLite databases |
+| Check transitions, delivery outcomes, RSS views and live coverage on mobile and desktop | `bun run check:analytics-ui` | Local production fixture with default tracker, Chromium and `SITE_URL` |
 | Check GitHub issue forms, prefilled links and backup choices | `bun run check:forms` | [Local forms](../.github/ISSUE_TEMPLATE/) |
 | Validate editorial data, RSS settings and generated schemas | `bun run validate` | Local [catalog](../data/README.md) |
 | Review similar summaries and repeated article titles | `bun scripts/validate.ts --review` | [Editorial workflow](../docs/editorial-workflow.md) |

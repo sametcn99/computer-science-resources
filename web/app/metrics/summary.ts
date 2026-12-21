@@ -2,7 +2,7 @@ import { article } from '../rss/article'
 import { counters } from '../rss/metrics'
 import { byPath, categoryNames } from './input'
 import { local, hour, day } from './store'
-import type { Summary, Rank } from './schema'
+import { deliveryStates, redirectStates, type Summary, type Rank } from './schema'
 import type { Database } from 'bun:sqlite'
 
 export const iso = (t: number) => new Date(t).toISOString().slice(0, 10)
@@ -31,17 +31,31 @@ export function aggregate(range: Window, now: number, dbs: Database[], compare =
   const daily = Array.from({ length: (end - first) / day }, (_, i) => ({
     day: iso(first + i * day),
     views: 0,
-    clicks: 0
+    clicks: 0,
+    html: 0,
+    documents: 0
   }))
   const hourly =
     first + day === end
       ? Array.from({ length: Math.min(24, Math.floor((now - first) / hour) + 1) }, (_, i) => ({
           day: new Date(first + i * hour).toISOString(),
           views: 0,
-          clicks: 0
+          clicks: 0,
+          html: 0,
+          documents: 0
         }))
       : []
   const groups = new Map<string, Map<string, number>>()
+  const delivery: Summary['delivery'] = {
+    accepted: 0,
+    duplicate: 0,
+    filtered: 0,
+    rejected: 0,
+    limited: 0,
+    failed: 0
+  }
+  const redirects: Summary['redirects'] = { counted: 0, automatic: 0, unverified: 0, error: 0 }
+  let qualitySince = 0
   let live = 0,
     views = 0,
     clicks = 0,
@@ -51,6 +65,18 @@ export function aggregate(range: Window, now: number, dbs: Database[], compare =
       since,
       db.query<{ since: number }, []>('SELECT since FROM metric_start').get()!.since
     )
+    qualitySince = Math.max(
+      qualitySince,
+      db.query<{ since: number }, []>('SELECT since FROM metric_quality_start').get()!.since
+    )
+    for (const { state, n } of db
+      .query<{ state: string; n: number }, [number, number]>(
+        "SELECT state,sum(n) n FROM metric_health WHERE bucket>=? AND bucket<? AND state LIKE 'v2.%' GROUP BY state"
+      )
+      .all(first / hour, end / hour)) {
+      for (const k of deliveryStates) if (state === 'v2.' + k) delivery[k] += n
+      for (const k of redirectStates) if (state === 'v2.' + k) redirects[k] += n
+    }
     live += db
       .query<{ n: number }, [number]>(
         'SELECT coalesce(sum(n),0) n FROM metric_live WHERE minute>=?'
@@ -63,6 +89,11 @@ export function aggregate(range: Window, now: number, dbs: Database[], compare =
       .iterate(first / hour, end / hour)) {
       const { bucket, n, metric, label } = row
       const index = Math.floor((bucket * hour - first) / day)
+      if (metric === 'coverage' && (label === 'html' || label === 'documents')) {
+        daily[index][label] += n
+        const point = hourly[bucket - first / hour]
+        if (point) point[label] += n
+      }
       if (metric === 'views') {
         daily[index].views += n
         if (hourly.length && hourly[bucket - first / hour]) hourly[bucket - first / hour].views += n
@@ -81,6 +112,7 @@ export function aggregate(range: Window, now: number, dbs: Database[], compare =
   }
   const lists: Record<string, Rank[]> = {}
   for (const [key, group] of groups) {
+    if (key === 'coverage') continue
     const rows: Rank[] = []
     const threshold = [
       'countries',
@@ -132,6 +164,13 @@ export function aggregate(range: Window, now: number, dbs: Database[], compare =
     live,
     searches: empty + (events?.get('search') ?? 0),
     empty,
+    qualitySince,
+    delivery,
+    redirects,
+    html: groups.get('coverage')?.get('html') ?? 0,
+    documents: groups.get('coverage')?.get('documents') ?? 0,
+    measuredRssViews: groups.get('coverage')?.get('articleViews') ?? 0,
+    measuredRssClicks: groups.get('coverage')?.get('detailClicks') ?? 0,
     rssViews: groups.get('views')?.get('RSS articles') ?? 0,
     rssClicks: groups.get('clicks')?.get('RSS detail') ?? 0,
     previous: previous
@@ -151,7 +190,11 @@ export function summary(range: Window, now: number) {
   const cached = cache.get(key)
   const rss = counters()
   const result =
-    cached && now - cached.asOf < 20000 ? cached : aggregate(range, now, [local(), rss])
+    cached &&
+    now - cached.asOf < 4000 &&
+    Math.floor(now / 60000) === Math.floor(cached.asOf / 60000)
+      ? cached
+      : aggregate(range, now, [local(), rss])
   if (result !== cached) {
     if (cache.size >= 24) cache.clear()
     cache.set(key, result)

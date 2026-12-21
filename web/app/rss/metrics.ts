@@ -2,11 +2,14 @@ import {
   clean,
   dimensions,
   excluded,
+  enabled,
+  note,
   failure,
   initialize,
   write,
   type Point
 } from '../metrics/store'
+import { redirectKind, optedOut } from '../metrics/traffic'
 import { policyVersion } from '../../../shared/rss/rights'
 import { countsFor } from '../../../shared/rss/ranking'
 import type { BrowserEvent } from './events'
@@ -70,13 +73,26 @@ export function count(
 ) {
   const article = post.articleId,
     expires = post.expiresAt
-  if (!article || !expires || expires <= Date.now() || excluded(request)) return 204
+  if (!article || !expires || expires <= Date.now() || !enabled()) return 204
+  const redirect = via === 'detail' || via === 'telegram' || via === 'discord'
+  if (redirect) {
+    if (optedOut(request.headers)) return 204
+    const kind = redirectKind(request)
+    if (kind !== 'counted') {
+      note(kind)
+      return 204
+    }
+  } else if (excluded(request)) {
+    note('filtered')
+    return 204
+  }
   const event = via === 'view' || via === 'share' || via === 'save' ? via : 'open'
   const points: Point[] = [['events', 'rss_' + event]]
   const h = request.headers
   if (event === 'view')
     points.push(
       ['views', 'RSS articles'],
+      ['coverage', 'articleViews'],
       ...dimensions(
         h,
         h.get('x-view-source') ?? '',
@@ -84,17 +100,31 @@ export function count(
         h.get('x-view-mode') ?? ''
       )
     )
+  if (via === 'detail') points.push(['coverage', 'detailClicks'])
   if (event === 'open') points.push(['clicks', 'RSS ' + via])
   try {
     const handle = counters()
-    return write(handle, id, points, () => {
-      handle.run(
-        'INSERT INTO counts VALUES(?,?,?,?,?,1) ON CONFLICT(article,bucket,event,via) DO UPDATE SET n=n+1',
-        [article, Math.floor(Date.now() / hour), event, event === 'view' ? 'native' : via, expires]
-      )
-    })
+    return write(
+      handle,
+      id,
+      points,
+      () => {
+        handle.run(
+          'INSERT INTO counts VALUES(?,?,?,?,?,1) ON CONFLICT(article,bucket,event,via) DO UPDATE SET n=n+1',
+          [
+            article,
+            Math.floor(Date.now() / hour),
+            event,
+            event === 'view' ? 'native' : via,
+            expires
+          ]
+        )
+      },
+      Date.now(),
+      redirect ? 'counted' : 'accepted'
+    )
   } catch {
-    return failure(db)
+    return failure(redirect ? 'error' : 'failed')
   }
 }
 export function ranking(window: string, now = Date.now()) {

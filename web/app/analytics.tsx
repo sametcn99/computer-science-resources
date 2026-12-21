@@ -36,7 +36,7 @@ function safePath(path: string) {
   if (path.startsWith('/docs/')) return '/docs'
   if (/^\/rss\/post\/[0-9a-z]{8,10}-[a-f0-9]{32}$/.test(path)) return path
   if (/^\/(?:resource|resources)\/[\w./-]+$/.test(path)) return path
-  return /^\/(?:rss|resources|profile|analytics|stats|about|bot|docs|api-reference|agents|privacy|terms|copyright|accessibility|contact|changelog|security|faq|computer-history|sponsor)?$/.test(
+  return /^\/(?:rss|resources|profile|analytics|stats|about|bot|docs|api-reference|agents|privacy|publishers|terms|copyright|accessibility|contact|changelog|security|faq|computer-history|sponsor)?$/.test(
     path
   )
     ? path

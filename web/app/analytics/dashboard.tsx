@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, ChartNoAxesColumn, MousePointer2, Activity, Search } from 'lucide-react'
-import type { Rank, Summary } from '../metrics/schema'
+import { minimumSample, type Rank, type Summary } from '../metrics/schema'
 
 const day = 86400000
 const iso = (t: number) => new Date(t).toISOString().slice(0, 10)
@@ -81,28 +81,96 @@ function Ranking({ title, items = [] }: { title: string; items?: Rank[] }) {
     </section>
   )
 }
+function Outcomes({
+  title,
+  items,
+  help
+}: {
+  title: string
+  items: [string, number][]
+  help: string
+}) {
+  return (
+    <section className="min-w-0">
+      <h3 className="text-base! mb-2! font-semibold">{title}</h3>
+      <p className="text-xs text-(--soft) leading-relaxed">{help}</p>
+      <dl className="mt-3! text-sm">
+        {items.map(([label, n]) => (
+          <div key={label} className="flex justify-between gap-3 py-2 border-t border-(--line)">
+            <dt>{label}</dt>
+            <dd className="font-semibold">{fmt(n)}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )
+}
+function Diagnostics({ data }: { data: Summary }) {
+  const { delivery: d, redirects: r } = data
+  if (Date.parse(data.to) + day <= data.qualitySince)
+    return (
+      <p className="mt-5! text-sm text-(--soft)">
+        Delivery diagnostics were unavailable during this period.
+      </p>
+    )
+  return (
+    <div className="mt-6 border-t border-(--line) pt-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-7 md:gap-12">
+        <Outcomes
+          title="Event delivery"
+          help="Attempts received by the page and RSS collectors, including feature actions. A retry can produce a second attempt."
+          items={[
+            ['Accepted', d.accepted],
+            ['Duplicates', d.duplicate],
+            ['Filtered', d.filtered],
+            ['Rejected', d.rejected],
+            ['Rate limited', d.limited],
+            ['Write failures', d.failed]
+          ]}
+        />
+        <Outcomes
+          title="RSS redirects"
+          help="Only user-activated browser navigations count as publisher clicks. Unverified links still open."
+          items={[
+            ['Counted clicks', r.counted],
+            ['Automation or previews', r.automatic],
+            ['Unverified requests', r.unverified],
+            ['Write failures', r.error]
+          ]}
+        />
+      </div>
+      <p className="mt-4! text-xs text-(--soft)">
+        Diagnostics available from{' '}
+        {new Date(data.qualitySince).toISOString().slice(0, 16).replace('T', ' ')} UTC. Requests
+        blocked before reaching CSBuddy cannot appear here.
+      </p>
+    </div>
+  )
+}
 function Chart({ data }: { data: Summary }) {
   const [selected, setSelected] = useState<number>()
-  const [clicks, setClicks] = useState(false)
+  const [metric, setMetric] = useState('Page views')
+  const coverage = metric === 'Coverage'
   const hourly = data.hourly.length > 0
   const rows = hourly ? data.hourly : data.daily
   const label = (s: string) => (hourly ? s.slice(11, 16) : date(s))
-  const key = clicks ? 'clicks' : 'views'
-  const max = Math.max(1, ...rows.map((r) => r[key]))
+  const key = metric === 'Publisher clicks' ? 'clicks' : coverage ? 'html' : 'views'
+  const max = Math.max(1, ...rows.map((r) => (coverage ? Math.max(r.html, r.documents) : r[key])))
   const step = Math.max(1, Math.ceil(max / 4))
   const i = selected !== undefined && selected < rows.length ? selected : rows.length - 1
   const available = (s: string) =>
-    data.since !== null && Date.parse(s) + (hourly ? 3600000 : day) > data.since
+    data.since !== null &&
+    Date.parse(s) + (hourly ? 3600000 : day) > (coverage ? data.qualitySince : data.since)
   return (
     <section className={card + ' p-5 my-5'}>
       <div className="flex items-center flex-wrap gap-3 justify-between mb-6">
-        <div className="flex gap-5 text-sm">
-          {['Page views', 'Publisher clicks'].map((label, n) => (
+        <div className="flex gap-x-5 gap-y-2 flex-wrap text-sm">
+          {['Page views', 'Publisher clicks', 'Coverage'].map((label) => (
             <button
               type="button"
               key={label}
-              aria-pressed={clicks === !!n}
-              onClick={() => setClicks(!!n)}
+              aria-pressed={metric === label}
+              onClick={() => setMetric(label)}
               className="text-(--soft) aria-pressed:text-(--accent) font-semibold"
             >
               {label}
@@ -112,10 +180,39 @@ function Chart({ data }: { data: Summary }) {
         <span className="text-sm text-(--soft)">
           {label(rows[i].day)} ·{' '}
           <strong className="text-(--slate-12)">
-            {available(rows[i].day) ? fmt(rows[i][key]) : 'No data'}
+            {available(rows[i].day)
+              ? coverage
+                ? fmt(rows[i].html) + ' HTML · ' + fmt(rows[i].documents) + ' JS'
+                : fmt(rows[i][key])
+              : 'No data'}
           </strong>
         </span>
       </div>
+      {coverage && Date.parse(data.to) + day > data.qualitySince && (
+        <div className="mb-5 text-sm">
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <span className="flex gap-2 items-center">
+              <span aria-hidden className="size-3 bg-sky-400 rounded-sm" />
+              HTML navigations <strong>{fmt(data.html)}</strong>
+            </span>
+            <span className="flex gap-2 items-center">
+              <span aria-hidden className="size-3 bg-(--mint-9) rounded-sm" />
+              JS page loads <strong>{fmt(data.documents)}</strong>
+            </span>
+            {data.html >= minimumSample && (
+              <span>
+                JS loads per 100 navigations{' '}
+                <strong>{((100 * data.documents) / data.html).toFixed(1)}</strong>
+              </span>
+            )}
+          </div>
+          <p className="mt-2! text-xs leading-relaxed text-(--soft)">
+            HTML counts document requests reaching the server. JS counts full loads recorded by the
+            browser. In-app navigation is excluded. Caching, blocked scripts and missing browser
+            headers can shift either total.
+          </p>
+        </div>
+      )}
       <div className="relative h-44 ml-12 mb-3">
         {[0, 1, 2, 3, 4].map((k) => (
           <div
@@ -136,7 +233,21 @@ function Chart({ data }: { data: Summary }) {
               onPointerDown={() => setSelected(index)}
               className="relative flex-1 flex items-end justify-center hover:bg-(--slate-3)"
             >
-              {available(r.day) ? (
+              {available(r.day) && coverage ? (
+                <>
+                  <span
+                    className="w-[42%] max-w-10 bg-sky-400 rounded-t-sm"
+                    style={{ height: (100 * r.html) / (4 * step) + '%', minHeight: r.html ? 3 : 0 }}
+                  />
+                  <span
+                    className="w-[42%] max-w-10 bg-(--mint-9) rounded-t-sm"
+                    style={{
+                      height: (100 * r.documents) / (4 * step) + '%',
+                      minHeight: r.documents ? 3 : 0
+                    }}
+                  />
+                </>
+              ) : available(r.day) ? (
                 <span
                   className="w-[78%] max-w-20 rounded-t-sm bg-(--mint-9) [div:hover>&]:bg-(--mint-11)"
                   style={{ height: (100 * r[key]) / (4 * step) + '%', minHeight: r[key] ? 3 : 0 }}
@@ -159,21 +270,22 @@ function Chart({ data }: { data: Summary }) {
           <thead>
             <tr>
               <th className="text-left">Date</th>
-              <th>Views</th>
-              <th>Publisher clicks</th>
+              <th>{coverage ? 'HTML' : 'Views'}</th>
+              <th>{coverage ? 'JS loads' : 'Publisher clicks'}</th>
             </tr>
           </thead>
           <tbody>
             {rows.map((r) => (
               <tr key={r.day}>
                 <td className="text-left py-1">{hourly ? label(r.day) : r.day}</td>
-                <td>{available(r.day) ? fmt(r.views) : '—'}</td>
-                <td>{available(r.day) ? fmt(r.clicks) : '—'}</td>
+                <td>{available(r.day) ? fmt(coverage ? r.html : r.views) : '—'}</td>
+                <td>{available(r.day) ? fmt(coverage ? r.documents : r.clicks) : '—'}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </details>
+      {coverage && <Diagnostics data={data} />}
     </section>
   )
 }
@@ -192,13 +304,15 @@ export function Dashboard() {
   useEffect(() => {
     if (!valid) return
     const controller = new AbortController()
+    let busy = false
     async function refresh() {
-      if (document.hidden) return
+      if (document.hidden || busy) return
+      busy = true
       setToday(iso(Date.now()))
       try {
         const res = await fetch('/api/analytics/summary?from=' + first + '&to=' + last, {
           credentials: 'omit',
-          signal: controller.signal
+          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(8500)])
         })
         if (!res.ok) throw Error()
         const data: Summary = await res.json()
@@ -206,10 +320,12 @@ export function Dashboard() {
       } catch {
         if (!controller.signal.aborted)
           setState((s) => ({ key, failed: true, data: s.key === key ? s.data : undefined }))
+      } finally {
+        busy = false
       }
     }
     void refresh()
-    const timer = setInterval(refresh, 30000)
+    const timer = setInterval(refresh, 5000)
     document.addEventListener('visibilitychange', refresh)
     return () => {
       controller.abort()
@@ -287,12 +403,15 @@ export function Dashboard() {
                 label: 'Page views',
                 n: data.views,
                 icon: ChartNoAxesColumn,
-                note: data.previous?.views
-                  ? ((data.views / data.previous.views - 1) * 100).toFixed(1) +
-                    '% vs previous period'
-                  : 'Includes repeat views'
+                note:
+                  data.previous &&
+                  data.previous.views >= minimumSample &&
+                  data.views >= minimumSample
+                    ? ((data.views / data.previous.views - 1) * 100).toFixed(1) +
+                      '% vs previous period'
+                    : 'Includes repeat views'
               },
-              { label: 'Last 5 minutes', n: data.live, icon: Activity, note: 'Live page views' },
+              { label: 'Last 5 minutes', n: data.live, icon: Activity, note: 'Refreshes every 5s' },
               {
                 label: 'Publisher clicks',
                 n: data.clicks,
@@ -303,9 +422,10 @@ export function Dashboard() {
                 label: 'Searches',
                 n: data.searches,
                 icon: Search,
-                note: data.searches
-                  ? ((100 * data.empty) / data.searches).toFixed(1) + '% without results'
-                  : 'Catalog searches'
+                note:
+                  data.searches >= minimumSample
+                    ? ((100 * data.empty) / data.searches).toFixed(1) + '% without results'
+                    : 'Catalog searches'
               }
             ].map(({ label, n, icon: Icon, note }) => (
               <div key={label} className={card + ' p-4 md:p-5'}>
@@ -318,10 +438,10 @@ export function Dashboard() {
               </div>
             ))}
           </div>
-          {data.rssViews > 0 && (
+          {data.measuredRssViews >= minimumSample && (
             <p className="text-sm mt-4! text-(--soft)">
-              RSS · {((100 * data.rssClicks) / data.rssViews).toFixed(1)} publisher clicks from
-              article pages per 100 article views
+              RSS · {((100 * data.measuredRssClicks) / data.measuredRssViews).toFixed(1)} publisher
+              clicks from article pages per 100 article views
             </p>
           )}
           {data.previous && (
@@ -356,7 +476,7 @@ export function Dashboard() {
                     <th className="text-left font-normal">Clicks per 100 views</th>
                     {[data, data.previous].map((r) => (
                       <td key={r === data ? 'now' : 'prior'}>
-                        {r.views ? ((100 * r.clicks) / r.views).toFixed(1) : '—'}
+                        {r.views >= minimumSample ? ((100 * r.clicks) / r.views).toFixed(1) : '—'}
                       </td>
                     ))}
                   </tr>
@@ -364,7 +484,9 @@ export function Dashboard() {
                     <th className="text-left font-normal">No results</th>
                     {[data, data.previous].map((r) => (
                       <td key={r === data ? 'now' : 'prior'}>
-                        {r.searches ? ((100 * r.empty) / r.searches).toFixed(1) + '%' : '—'}
+                        {r.searches >= minimumSample
+                          ? ((100 * r.empty) / r.searches).toFixed(1) + '%'
+                          : '—'}
                       </td>
                     ))}
                   </tr>
@@ -402,7 +524,9 @@ export function Dashboard() {
         <p>
           Each recorded page load or navigation counts once. Repeat visits count again. We count
           actions without identifying people or sessions. Page views can be missed if measurement is
-          blocked. The live figure always covers the latest five minute buckets.
+          blocked. The live figure covers the latest five minute buckets. Choose Coverage to compare
+          server and browser counts and inspect event delivery. Rates require at least{' '}
+          {minimumSample} observations in the denominator.
         </p>
         <p className="mt-2!">
           This dashboard uses CSBuddy counters only. Trends cover up to 90 days. Article rankings

@@ -1,3 +1,5 @@
+import { automation, optedOut } from './traffic'
+import type { Delivery, Redirect } from './schema'
 import type { Database } from 'bun:sqlite'
 import { database } from '../search-db/common'
 import { storage } from '../../../shared/runtime/database'
@@ -15,10 +17,15 @@ export function initialize(handle: Database) {
  CREATE INDEX IF NOT EXISTS metric_expiry ON metric_seen(expires);
  CREATE TABLE IF NOT EXISTS metric_live(minute INTEGER PRIMARY KEY, n INTEGER);
  CREATE TABLE IF NOT EXISTS metric_health(bucket INTEGER, state TEXT, n INTEGER, PRIMARY KEY(bucket,state)) WITHOUT ROWID;
+ CREATE TABLE IF NOT EXISTS metric_quality_start(since INTEGER PRIMARY KEY);
  CREATE TABLE IF NOT EXISTS metric_start(since INTEGER PRIMARY KEY);`)
   handle.run('INSERT INTO metric_start SELECT ? WHERE NOT EXISTS (SELECT 1 FROM metric_start)', [
     Date.now()
   ])
+  handle.run(
+    'INSERT INTO metric_quality_start SELECT ? WHERE NOT EXISTS (SELECT 1 FROM metric_quality_start)',
+    [Date.now()]
+  )
   // Require a successful write and read before this database can supply a public summary.
   handle
     .transaction(() => {
@@ -44,23 +51,55 @@ export function clean(handle: Database, now = Date.now()) {
   handle.run('DELETE FROM metric_hourly WHERE bucket<?', [boundary])
   handle.run('DELETE FROM metric_health WHERE bucket<?', [boundary])
 }
-export function health(handle: Database, state: string, now = Date.now()) {
-  handle.run('INSERT INTO metric_health VALUES(?,?,1) ON CONFLICT DO UPDATE SET n=n+1', [
+type Outcome = Delivery | Redirect
+function health(handle: Database, state: Outcome, now: number, n = 1) {
+  handle.run('INSERT INTO metric_health VALUES(?,?,?) ON CONFLICT DO UPDATE SET n=n+excluded.n', [
     Math.floor(now / hour),
-    state
+    'v2.' + state,
+    n
   ])
 }
+// Batch dropped attempts so malformed traffic and throttling cannot cause a write per request.
+// Preserve a failed write count across short lock or disk failures, without storing requests.
+const pending = new Map<string, { state: Outcome; now: number; n: number }>()
+let timer: ReturnType<typeof setTimeout> | undefined
+export function note(state: Outcome) {
+  if (!enabled()) return
+  const now = Date.now()
+  const key = state + Math.floor(now / hour)
+  const item = pending.get(key)
+  if (item) item.n++
+  else pending.set(key, { state, now, n: 1 })
+  if (!timer) schedule()
+}
+function schedule() {
+  timer = setTimeout(() => {
+    timer = undefined
+    try {
+      const handle = local()
+      handle.transaction(() => {
+        for (const item of pending.values()) health(handle, item.state, item.now, item.n)
+      })()
+      pending.clear()
+    } catch {
+      failure()
+      for (const [key, item] of pending) if (Date.now() - item.now > hour) pending.delete(key)
+      if (pending.size) schedule()
+    }
+  }, 1000)
+  timer.unref()
+}
+export function rejected(status: number) {
+  note(status === 429 ? 'limited' : 'rejected')
+  return new Response(null, { status })
+}
 let lastError = 0
-export function failure(handle?: Database) {
+export function failure(outcome?: 'failed' | 'error') {
   if (Date.now() - lastError > 60000) {
     console.warn('CSBuddy metrics write unavailable')
     lastError = Date.now()
   }
-  try {
-    if (handle) health(handle, 'failed')
-  } catch {
-    /* No recursive logging when storage is unavailable. */
-  }
+  if (outcome) note(outcome)
   return 503
 }
 export function write(
@@ -68,7 +107,8 @@ export function write(
   id: string | undefined,
   points: Point[],
   extra?: () => void,
-  now = Date.now()
+  now = Date.now(),
+  outcome: 'accepted' | 'counted' = 'accepted'
 ) {
   if (id !== undefined && !validId(id)) return 400
   return handle
@@ -89,25 +129,13 @@ export function write(
         handle.run('INSERT INTO metric_live VALUES(?,1) ON CONFLICT DO UPDATE SET n=n+1', [
           Math.floor(now / 60000)
         ])
-      health(handle, 'accepted', now)
+      health(handle, outcome, now)
       return 204
     })
     .immediate()
 }
 export function excluded(req: Request) {
-  const h = req.headers
-  return (
-    !enabled() ||
-    req.method === 'HEAD' ||
-    h.get('dnt') === '1' ||
-    h.get('sec-gpc') === '1' ||
-    h.has('next-router-prefetch') ||
-    h.has('rsc') ||
-    /bot|spider|crawl|preview|slurp|facebookexternalhit|headless|unfurl/i.test(
-      h.get('user-agent') ?? ''
-    ) ||
-    ['purpose', 'sec-purpose', 'x-purpose'].some((k) => /prefetch|preview/i.test(h.get(k) ?? ''))
-  )
+  return !enabled() || req.method === 'HEAD' || optedOut(req.headers) || !!automation(req.headers)
 }
 // Bound request bursts without retaining a per-client key.
 let windowStart = 0
@@ -153,6 +181,7 @@ export function dimensions(h: Headers, source: string, campaign: string, mode: s
     ['traffic', sources.includes(source) ? source : 'Direct / unknown'],
     ['navigation', mode === 'spa' ? 'Site navigation' : 'Document load']
   ]
+  if (mode === 'document') points.push(['coverage', 'documents'])
   if (campaigns.includes(campaign)) points.push(['campaigns', campaign])
   const cc = h.get('cf-ipcountry') ?? ''
   if (/^[A-Z]{2}$/.test(cc) && cc !== 'XX') points.push(['countries', cc])

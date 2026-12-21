@@ -86,7 +86,7 @@ test('coverage alarms and single-day charts', () => {
   const db = initialize(new Database(':memory:'))
   write(db, crypto.randomUUID(), [
     ['views', '/'],
-    ['navigation', 'Document load']
+    ['coverage', 'documents']
   ])
   const current = sample([db], Math.floor(now / hour) + 1, 1)
   expect(current.documents).toBe(1)
@@ -151,4 +151,100 @@ test('a blocked writer or read-only disk never acknowledges an increment, retrie
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }
+})
+
+import { navigation, redirectKind } from '../web/app/metrics/traffic'
+test('navigation and RSS redirects require browser evidence, never a user identifier', () => {
+  const headers = {
+    'user-agent': 'Mozilla/5.0 Chrome/140.0',
+    accept: 'text/html,application/xhtml+xml',
+    'sec-fetch-mode': 'navigate',
+    'sec-fetch-dest': 'document'
+  }
+  const req = (extra: Record<string, string> = {}, method = 'GET') =>
+    new Request('https://csbuddy.dev/rss', { method, headers: { ...headers, ...extra } })
+  expect(navigation(req())).toBeTrue()
+  expect(redirectKind(req())).toBe('unverified')
+  expect(redirectKind(req({ 'sec-fetch-user': '?1' }))).toBe('counted')
+  for (const [key, val] of [
+    ['accept', 'text/html;q=0'],
+    ['user-agent', 'curl/8'],
+    ['user-agent', 'TelegramBot'],
+    ['sec-fetch-dest', 'iframe'],
+    ['sec-fetch-mode', 'cors'],
+    ['dnt', '1'],
+    ['sec-gpc', '1'],
+    ['rsc', '1'],
+    ['sec-purpose', 'prefetch;prerender'],
+    ['x-moz', 'prefetch'],
+    ['next-router-prefetch', '1']
+  ]) {
+    const request = req({ [key]: val, 'sec-fetch-user': '?1' })
+    expect(navigation(request)).toBeFalse()
+    expect(redirectKind(request)).not.toBe('counted')
+  }
+  expect(navigation(req({}, 'POST'))).toBeFalse()
+  expect(redirectKind(req({}, 'HEAD'))).toBe('automatic')
+})
+test('coverage uses matched counters, excludes SPA loads and keeps old redirects out of new rates', () => {
+  const db = initialize(new Database(':memory:'))
+  const rss = initialize(new Database(':memory:'))
+  const bucket = Math.floor(now / hour)
+  db.run("INSERT INTO metric_hourly VALUES(?,'requests','HTML requests',301)", [bucket])
+  db.run("INSERT INTO metric_health VALUES(?,'accepted',88)", [bucket])
+  rss.run("INSERT INTO metric_hourly VALUES(?,'clicks','RSS detail',4)", [bucket])
+  db.run("INSERT INTO metric_hourly VALUES(?,'coverage','html',2)", [bucket])
+  for (const mode of ['spa', 'document']) {
+    const payload = parse(
+      { eventId: crypto.randomUUID(), v: '1', event: 'page_view', path: '/profile', mode },
+      new Headers()
+    )!
+    write(db, payload.id, payload.points)
+    write(db, payload.id, payload.points)
+  }
+  write(
+    rss,
+    undefined,
+    [
+      ['clicks', 'RSS detail'],
+      ['coverage', 'detailClicks']
+    ],
+    undefined,
+    now,
+    'counted'
+  )
+  for (const state of [
+    'rejected',
+    'failed',
+    'filtered',
+    'limited',
+    'unverified',
+    'automatic',
+    'error'
+  ]) {
+    db.run('INSERT INTO metric_health VALUES(?,?,1)', [bucket, 'v2.' + state])
+  }
+  const s = aggregate(period(new URLSearchParams({ from: iso(now) }), now)!, now, [db, rss])
+  expect([s.html, s.documents, s.views, s.clicks, s.measuredRssClicks]).toEqual([2, 1, 2, 5, 1])
+  expect(s.daily[0]).toMatchObject({ html: 2, documents: 1 })
+  expect(s.hourly.at(-1)).toMatchObject({ html: 2, documents: 1 })
+  expect(s.delivery).toEqual({
+    accepted: 2,
+    duplicate: 2,
+    rejected: 1,
+    limited: 1,
+    filtered: 1,
+    failed: 1
+  })
+  expect(s.redirects).toEqual({ counted: 1, automatic: 1, unverified: 1, error: 1 })
+  expect(s.lists.coverage).toBeUndefined()
+  expect(sample([db, rss], bucket + 1, 1)).toMatchObject({
+    html: 2,
+    documents: 1,
+    accepted: 2,
+    duplicates: 2,
+    failed: 2
+  })
+  db.close()
+  rss.close()
 })

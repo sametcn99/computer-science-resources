@@ -57,11 +57,13 @@ export default function Privacy() {
             <p>
               Our <a href="/analytics">public analytics</a> show aggregate page views, referral
               groups, campaigns, device and country groups, scroll and visible time ranges,
-              anonymous feature use and outbound clicks. Our counters do not identify visitors or
-              sessions. They exclude raw IP addresses, search text, private links and notes. We
-              retain grouped counts for up to 90 days and random delivery IDs for up to 24 hours to
-              prevent duplicate recording. The local browser tracker respects Do Not Track and
-              Global Privacy Control.
+              anonymous feature use and outbound clicks. We compare counts of browser document
+              requests with recorded page loads. We also count delivery outcomes and distinguish
+              user-activated RSS redirects from automated or unverified requests. Our counters do
+              not identify visitors or sessions. They exclude raw IP addresses, search text, private
+              links and notes. We retain grouped counts for up to 90 days and random delivery IDs
+              for up to 24 hours to prevent duplicate recording. The local browser tracker respects
+              Do Not Track and Global Privacy Control.
             </p>
             <p>
               Umami and Cloudflare Web Analytics separately measure visits and device information,
