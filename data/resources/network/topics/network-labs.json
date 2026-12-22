@@ -2711,6 +2711,24 @@
       "description": "Reference deployment exercise. Configure VPC Flow Logs for centralization across AWS accounts.",
       "summary": "Map each AWS account’s VPC flow records to the central storage destination and its readers. AWS Prescriptive Guidance – Configure VPC Flow Logs for centralization across AWS accounts presents a reference deployment exercise.",
       "price": "freemium"
+    },
+    {
+      "name": "Future Lab – Five Labs for Curious Minds",
+      "url": "https://mm7382.github.io/pec-ai-agent-training/field-lab-en.html",
+      "addedAt": "2026-12-22T01:20:43Z",
+      "addedBy": "mm7382",
+      "addedByName": "Michael",
+      "issueNumber": 7,
+      "description": "Explore Wi-Fi coverage in a browser simulation and test explanations for failed actions in a recorded AI agent run.",
+      "summary": "Start with the Wi-Fi placement lab. A router near the desk gives one laptop a strong signal, but moving it can improve the weakest signal across six locations. Change the frequency or a wall material to see how the estimate shifts. The model estimates received signal power in dBm. In the Eden exercise, use an agent log to separate observed failures from possible causes. The collection also includes a connector fit simulator and two interactive stories.",
+      "exercise": "At 5 GHz, compare the desk and TV console placements for one laptop. Switch to the whole room and record the weakest signal for each placement. Which location wins under each goal, and by how many dB?",
+      "price": "free",
+      "productRelated": true,
+      "productRelatedFeed": true,
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-22"
+      }
     }
   ]
 }
