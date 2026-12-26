@@ -9,7 +9,7 @@ import type { Entry } from '../shared/resources'
 export type Site = Pick<
   Entry,
   'url' | 'name' | 'addedAt' | 'slug' | 'exercise' | 'description' | 'topic' | 'subtopic'
->
+> & { category?: string }
 export type CatalogSource = Source & { feedUrl?: string }
 async function load(): Promise<Site[]> {
   if (Bun.env.WORKER_CATALOG) return Bun.file(Bun.env.WORKER_CATALOG).json()
@@ -31,7 +31,17 @@ async function load(): Promise<Site[]> {
       description
     } of category.rows) {
       if (inventory.has(url)) continue
-      inventory.set(url, { url, name, addedAt, slug, exercise, description, topic, subtopic })
+      inventory.set(url, {
+        category: category.id,
+        url,
+        name,
+        addedAt,
+        slug,
+        exercise,
+        description,
+        topic,
+        subtopic
+      })
     }
   }
   return [...inventory.values()]

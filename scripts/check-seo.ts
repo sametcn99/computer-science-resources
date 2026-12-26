@@ -1,3 +1,4 @@
+import { deadline } from '../shared/rss/links'
 import { expect } from 'bun:test'
 import { chromium } from 'playwright'
 import {
@@ -87,6 +88,46 @@ for (const [path, personal, listed] of [
   expect(!!data.mainEntity, path).toBe(listed)
 }
 const xml = await (await get('/sitemap.xml')).text()
+const rssMap = await get('/rss/sitemap.xml', 'application/xml')
+expect(rssMap.status).toBe(200)
+expect(rssMap.headers.get('cache-control')).toContain('no-store')
+const indexed = [...(await rssMap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+  (m) => new URL(m[1])
+)
+expect(indexed).toHaveLength(1)
+const [{ pathname }] = indexed
+expect(indexed[0].origin).toBe(origin)
+expect(xml).not.toContain('/rss/post/')
+const expires = deadline(pathname.split('/').at(-1)!)
+const detailResponse = await get(pathname)
+expect(detailResponse.status).toBe(200)
+expect(detailResponse.headers.get('x-robots-tag')).toBeNull()
+const html = await detailResponse.text()
+expect(html).toContain('name="robots" content="index, follow"')
+expect(html).toContain(
+  'name="googlebot" content="unavailable_after:' + new Date(expires).toISOString() + '"'
+)
+expect(html).toContain('rel="canonical" href="' + origin + pathname + '"')
+const schema = JSON.parse(
+  html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)?.[1] ?? 'null'
+)
+expect(schema['@type']).toBe('WebPage')
+expect(schema.expires).toBe(new Date(expires).toISOString())
+expect(schema.mainEntity.url).toBe('https://example.org/articles/1')
+expect(schema.breadcrumb.itemListElement.at(-1).item).toBe(origin + pathname)
+expect(schema.relatedLink.length).toBeGreaterThanOrEqual(2)
+expect(html).toContain('Related concepts')
+expect(html).toContain('Practice this topic')
+expect(html).toContain('Learn this topic')
+const gone = await get('/rss/post/' + (Date.now() - 1000).toString(36) + '-' + '0'.repeat(32))
+expect(gone.status).toBe(410)
+expect(gone.headers.get('x-robots-tag')).toBe('noindex')
+const thin = (await (await get('/rss/posts.json')).json()).find(
+  (p: { url: string }) => p.url === 'https://example.org/articles/0'
+)
+expect(await (await get('/rss/post/' + thin.articleId)).text()).toContain(
+  'name="robots" content="noindex, follow"'
+)
 const hashes = revisions(all, pages, summaries, searchTitles, detailMetadata)
 const expected = pageDates(hashes)
 const dated = xml.split('<url>').filter((item) => item.includes('<lastmod>'))

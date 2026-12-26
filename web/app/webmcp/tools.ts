@@ -62,6 +62,8 @@ function details(slug: string, include?: string) {
   return {
     ...resource(row),
     summary: profile.summary,
+    labels: profile.labels,
+    checked: row.accessCheck?.date,
     exercise: row.exercise,
     topics: profile.topics,
     format: learningFormat(slug),
@@ -74,7 +76,7 @@ const tools = {
   list_resource_categories: define(inputs.list_resource_categories, () => json(directory)),
   browse_collection: define(
     inputs.browse_collection,
-    async ({ collection, query, price, sort, page }) => {
+    async ({ collection, query, price, sort, page, view }) => {
       const scope = pages.get(collection)?.collection
       if (!scope || scope.base !== collection)
         return failure('Collection not found. Use a path from list_resource_categories.', 404)
@@ -88,7 +90,10 @@ const tools = {
         nextPage: nextPage(match.page, match.total),
         total: match.total,
         suggestion: match.suggestion,
-        resources: match.rows.map(resource)
+        resources:
+          view === 'compact'
+            ? match.rows.map(({ slug, name, price, url }) => ({ slug, name, price, url }))
+            : match.rows.map(resource)
       })
     }
   ),
@@ -103,11 +108,12 @@ const tools = {
       results: slugs.map((slug) => details(slug) ?? { slug, error: 'Resource not found.' })
     })
   ),
-  get_rss_facets: define(inputs.get_rss_facets, async ({ version }) => {
+  get_rss_facets: define(inputs.get_rss_facets, async ({ version, scope }) => {
     const params = new URLSearchParams({ mode: 'facets' })
     if (version) params.set('version', version)
-    const response = searchFeed(params)
+    const response = searchFeed(params, pageSize, false, scope === 'topics' ? 'compact' : 'full')
     if (!response.ok) return rssError(response)
+    if (scope === 'topics') return response
     const data = await response.json()
     return json({ ...data, sources: data.sources.map(([url, name]: string[]) => ({ url, name })) })
   }),
@@ -139,7 +145,7 @@ const tools = {
   }),
   search_rss_posts: define(
     inputs.search_rss_posts,
-    ({ query, sources, topics, since, sort, version, after, limit }) => {
+    ({ query, sources, topics, since, sort, version, after, limit, view }) => {
       if (after !== undefined && version === undefined)
         return failure('Include the publication version when using an RSS cursor.', 400)
       const params = new URLSearchParams({ q: query, sort: sort === 'oldest' ? 'old' : 'new' })
@@ -148,7 +154,7 @@ const tools = {
       if (since) params.set('since', since)
       if (version) params.set('version', version)
       if (after !== undefined) params.set('after', String(after))
-      const response = searchFeed(params, limit)
+      const response = searchFeed(params, limit, false, view)
       return response.ok ? response : rssError(response)
     }
   )

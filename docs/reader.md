@@ -38,6 +38,10 @@ For example, choosing Databases and another subject with one publisher still res
 
 The worker keeps up to 20 dated posts per external feed from the last 30 days. A busy feed can push a story out of the list while its detail link still works. Details and tracked redirects expire 30 days after publication. A saved article keeps its link and saved metadata in your browser. You still need the publisher for the full text.
 
+On a detail page, use the topic above the title to open that subject in RSS. **Related concepts** searches the catalog for technologies mentioned in the article. **Learn this topic** and **Practice this topic** link to matching resources when available. **Further reading from other publishers** offers other perspectives.
+
+Some detail pages may appear in web search during the article window. If a result has expired, return to the RSS feed or look for the original article on the publisher’s site. External search results can take time to update.
+
 ## Back up saved items
 
 Before clearing site data or changing browsers, download a [full profile backup](#export-a-local-library). For bookmarks only, select **Saved** in [All resources](/resources) and choose **Import & export**. On a narrow screen look for **Backups** or the upload icon.
@@ -62,6 +66,14 @@ A saved view opens a filtered list when you return. For automatic updates, choos
 - Subscribe to a personal RSS, Atom or JSON feed or schedule a webhook in [RSS Connections](rss-connections.md). [Private](private-connections.md) runs on your own computer.
 - Configure [Discord subscriptions](discord.md) separately for each server channel, or follow the [official Telegram channel](telegram.md) for the shared stream.
 - If a publisher is missing or an article looks wrong, check the [RSS quality guide](rss-quality.md) for the right report form.
+
+## See more CSBuddy in search
+
+In the footer on csbuddy.dev, choose a search engine. Each link opens a new tab. You control the preference there and can change it later in the same service. Your saved resources in CSBuddy stay the same.
+
+- **Add to favorites on Google** opens [Google Favorites](https://www.google.com/preferences/favorites?q=csbuddy.dev). Sign in and select `csbuddy.dev` if it appears. If you see **No results**, Google has no matching source available to select. Check again later.
+- **Brave Search** opens results for `csbuddy.dev`. Open [Rerank](https://search.brave.com/help/rerank) and give the domain a thumbs up. Brave stores this preference in a cookie in that browser.
+- **Kagi** opens [Personalized Results](https://kagi.com/settings/user_ranked). Sign in, add `csbuddy.dev` and choose **Raise** to give the site more weight in your results.
 
 ## My profile
 

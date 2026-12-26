@@ -16,6 +16,7 @@ import * as Dialog from '@radix-ui/react-dialog'
 import {
   ArrowUpRight,
   Bookmark,
+  Bot,
   BriefcaseBusiness,
   ChevronRight,
   CodeXml,
@@ -37,7 +38,6 @@ import {
   type LucideIcon
 } from 'lucide-react'
 import type { Collection } from './catalog'
-import { AgentCard } from './agent-card'
 import { SearchBox } from './search-box'
 import { Mark } from './mark'
 import { prepareArchive, SiteLink, useSiteNavigation } from './navigation'
@@ -55,6 +55,14 @@ import {
 } from './shared'
 import { usePreferences } from './store'
 import { useReader } from './rss/state'
+
+const headerActionLabel = `header-action-label inline-flex items-center flex-none gap-[8px] whitespace-nowrap min-[951px]:max-inline-0
+  min-[951px]:overflow-hidden min-[951px]:opacity-[0]
+  min-[951px]:[transition:max-inline-size_240ms_cubic-bezier(0.2,0.65,0.3,1),opacity_160ms_ease]
+  min-[951px]:[&>span]:ms-[8px]
+  min-[951px]:[:is(.agent-trigger,.suggest-resource):is(:hover,:focus-visible)_&]:max-inline-[13em]
+  min-[951px]:[:is(.agent-trigger,.suggest-resource):is(:hover,:focus-visible)_&]:opacity-[1]
+  max-950:[.agent-trigger_&]:hidden max-700:[.suggest-resource_&]:gap-[6px]`
 
 const srClasses =
   'absolute p-0 -m-px overflow-hidden [clip-path:inset(50%)] whitespace-nowrap [border:0] size-px'
@@ -589,7 +597,18 @@ export function Shell({
 
           <div className="header-search flex items-center flex-1 min-w-0 gap-[8px] max-700:order-4 max-700:flex-[1_0_100%]">
             {searchForm ?? <SearchBox />}
-            <AgentCard />
+            <SiteLink
+              href="/agents"
+              aria-label="Agents"
+              className="agent-trigger inline-flex flex-none items-center justify-center h-[40px] px-[11px] rounded-[9px]
+                border border-solid border-(--slate-6) bg-(--slate-2) text-(--slate-12) text-[13px] font-[580]
+                hover:border-(--violet-7) hover:bg-(--violet-3) [&_svg]:text-(--violet-11) max-950:w-[42px] max-950:p-0"
+            >
+              <Bot aria-hidden="true" />
+              <span className={headerActionLabel} aria-hidden="true">
+                <span>Agents</span>
+              </span>
+            </SiteLink>
           </div>
           <div className="actions flex items-center ml-auto whitespace-nowrap">
             <a
@@ -606,16 +625,7 @@ export function Shell({
               >
                 <Plus aria-hidden="true" />
               </span>
-              <span
-                className="header-action-label inline-flex items-center flex-none gap-[8px] whitespace-nowrap min-[951px]:max-inline-0
-                  min-[951px]:overflow-hidden min-[951px]:opacity-[0]
-                  min-[951px]:[transition:max-inline-size_240ms_cubic-bezier(0.2,0.65,0.3,1),opacity_160ms_ease]
-                  min-[951px]:[&>span]:ms-[8px]
-                  min-[951px]:[:is(.agent-trigger,.suggest-resource):is(:hover,:focus-visible,[aria-expanded=true])_&]:max-inline-[13em]
-                  min-[951px]:[:is(.agent-trigger,.suggest-resource):is(:hover,:focus-visible,[aria-expanded=true])_&]:opacity-[1]
-                  max-950:[.agent-trigger_&]:hidden max-700:[.suggest-resource_&]:gap-[6px]"
-                aria-hidden="true"
-              >
+              <span className={headerActionLabel} aria-hidden="true">
                 <span className="suggest-label max-700:[&_span]:hidden">
                   Suggest<span> a collection</span>
                 </span>

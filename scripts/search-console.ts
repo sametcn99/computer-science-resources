@@ -1,9 +1,11 @@
 // Local, read-only Search Console diagnostics. Keep credentials and raw queries out of logs.
+import { rssSample, rssPerformance } from './rss-console'
 import { all } from '../shared/catalog'
 import { mkdir, writeFile } from 'node:fs/promises'
 
 const origin = 'https://csbuddy.dev'
-const root = '.performance/search-console'
+const rssOnly = Bun.argv.includes('--rss')
+const root = '.performance/search-console' + (rssOnly ? '/rss' : '')
 const selection = [
   ...[
     '/resources/articles-research/research-archives/page/8',
@@ -34,10 +36,22 @@ const selection = [
   { group: 'control', path: '/resource/sqlbolt.com' }
 ]
 
-const rss = await fetch(origin + '/rss', { signal: AbortSignal.timeout(15000), redirect: 'error' })
-const post = (await rss.text()).match(/href="(\/rss\/post\/[a-z0-9-]+)"/)?.[1]
-if (!rss.ok || !post) throw Error('No current RSS example available')
-selection.push({ group: 'rss', path: post })
+if (rssOnly) {
+  const sample = await rssSample(origin, async (url) => {
+    const response = await fetch(url, { signal: AbortSignal.timeout(15000), redirect: 'error' })
+    if (!response.ok) throw Error('RSS sitemap HTTP ' + response.status)
+    return response.text()
+  })
+  selection.splice(0, selection.length, ...sample)
+} else {
+  const rss = await fetch(origin + '/rss', {
+    signal: AbortSignal.timeout(15000),
+    redirect: 'error'
+  })
+  const post = (await rss.text()).match(/href="(\/rss\/post\/[a-z0-9-]+)"/)?.[1]
+  if (!rss.ok || !post) throw Error('No current RSS example available')
+  selection.push({ group: 'rss', path: post })
+}
 await mkdir(root, { recursive: true, mode: 0o700 })
 async function save(name: string, data: unknown) {
   await writeFile(root + '/' + name + '.json', JSON.stringify(data, null, 2) + '\n', {
@@ -100,7 +114,9 @@ const site = base + '/' + encodeURIComponent(siteUrl)
 const feeds = await request(site + '/sitemaps')
 await save(
   'sitemap',
-  feeds.sitemap?.filter((s: { path: string }) => s.path === origin + '/sitemap.xml') ?? []
+  feeds.sitemap?.filter(
+    (s: { path: string }) => s.path === origin + (rssOnly ? '/rss/sitemap.xml' : '/sitemap.xml')
+  ) ?? []
 )
 const inspections = []
 for (const item of selection) {
@@ -136,6 +152,27 @@ type Row = { keys: string[]; clicks: number; impressions: number; position: numb
 for (const end of [final, final - 28 * day, lastYear.getTime()]) {
   const startDate = date(end - 27 * day)
   const endDate = date(end)
+  if (rssOnly) {
+    const report = await rssPerformance(
+      (body) => request(site + '/searchAnalytics/query', body),
+      startDate,
+      endDate
+    )
+    await save(startDate, report)
+    console.log(
+      startDate,
+      endDate,
+      'RSS clicks',
+      report.clicks,
+      'impressions',
+      report.impressions,
+      'CTR',
+      report.ctr,
+      'position',
+      report.position
+    )
+    continue
+  }
   const output = []
   const limit = 25000
   for (let startRow = 0; ; startRow += limit) {
@@ -162,7 +199,11 @@ for (const end of [final, final - 28 * day, lastYear.getTime()]) {
       const group =
         entry?.subtopic ??
         entry?.topic ??
-        (url.pathname.startsWith('/resources') ? 'collection' : 'other')
+        (url.pathname.startsWith('/rss/post/')
+          ? 'rss'
+          : url.pathname.startsWith('/resources')
+            ? 'collection'
+            : 'other')
       output.push({
         path: url.pathname,
         group,

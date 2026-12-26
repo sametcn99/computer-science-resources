@@ -1,3 +1,4 @@
+import { installClient, waitForTools } from '../webmcp-browser'
 import { chromium } from 'playwright'
 import { options, save, snapshot, summary } from './common'
 const { base, output, runs } = options('native', 20)
@@ -6,6 +7,7 @@ const browser = await chromium.launch({ args: ['--enable-features=WebMCP'] })
 const results: Record<string, unknown> = {}
 try {
   const page = await browser.newPage({ baseURL: base, reducedMotion: 'reduce' })
+  await installClient(page)
   page.setDefaultTimeout(10000)
   for (const path of ['/', '/resource/leetcode.com']) {
     await page.goto(path)
@@ -21,44 +23,18 @@ try {
       ['search_resources', { q: 'free sql' }]
     ]
     // Hydration can replace the initial registry. Wait for the actual tools before warm-up.
-    await page.waitForFunction(
-      async (names) => {
-        const registry = (
-          document as Document & { modelContext?: { getTools(): Promise<{ name: string }[]> } }
-        ).modelContext
-        if (!registry) return false
-        const tools = await registry.getTools()
-        return names.every((name) => tools.some((tool) => tool.name === name))
-      },
+    const discovered = await waitForTools(
+      page,
       probes.map(([name]) => name)
     )
+    console.log('Tools ready', path, Math.round(discovered), 'ms')
     for (const [name, input] of probes) {
       if (path !== '/' && name !== 'search_resources') continue
       const samples = []
       for (let i = 0; i <= runs; i++) {
         const item = await page.evaluate(
-          async ({ name, input, warmup }) => {
-            type Tool = { name: string }
-            const context = (
-              document as Document & {
-                modelContext: {
-                  getTools(): Promise<Tool[]>
-                  executeTool(tool: Tool, input: object): Promise<string>
-                }
-              }
-            ).modelContext
-            const discover = async () =>
-              (await context.getTools()).find((tool) => tool.name === name)
-            let tool = await discover()
-            const deadline = performance.now() + 10000
-            while (!tool && warmup && performance.now() < deadline) {
-              await new Promise(requestAnimationFrame)
-              tool = await discover()
-            }
-            if (!tool) throw Error('Missing ' + name)
-            const start = performance.now()
-            const raw = await context.executeTool(tool, input)
-            const ms = performance.now() - start
+          async ({ name, input }) => {
+            const { raw, ms } = await window.csbuddyTest.call(name, input)
             const parsed = raw.startsWith('{') ? JSON.parse(raw) : undefined
             if (parsed?.error || !raw.length || (!parsed && !raw.includes('[Details]')))
               throw Error('Unexpected result for ' + name + ' ' + raw.slice(0, 100))
@@ -69,7 +45,7 @@ try {
               calls: 1
             }
           },
-          { name, input, warmup: i === 0 }
+          { name, input }
         )
         if (i) samples.push(item)
       }

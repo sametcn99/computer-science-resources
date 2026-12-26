@@ -52,7 +52,9 @@ export default function Publishers() {
           <p key="distribution">
             Posts and excerpts can appear on the website, in the public JSON export, in API and
             agent results, on Telegram and through personal feeds and webhooks. Publisher
-            restrictions can limit excerpts or exclude a source. The{' '}
+            restrictions can limit excerpts or exclude a source. Selected detail pages can appear in
+            search results during the article window. We exclude pages with reader-only excerpts
+            from our RSS sitemap and request that search engines skip them. The{' '}
             <a href="/terms">terms of use</a> describe rights in third-party content.
           </p>
         ],

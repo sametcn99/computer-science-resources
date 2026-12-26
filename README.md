@@ -18,6 +18,8 @@ The community also maintains a collection of English-language courses, exercises
 
 ## Developer access
 
+A [WebMCP browser agent](docs/agent-access.md#page-tools-and-previews) can show comparisons, prepare a collection or study plan and try RSS filters. Review the result before saving. Use `view=compact` for short resource and article lists or `scope=topics` for RSS topic counts.
+
 On the RSS page, [Connections WebMCP tools](docs/agent-access.md#browser-tools-for-rss-connections) can preview recipes, prepare drafts and diagnose delivery failures with your permission.
 
 Public catalog, RSS and project data are also available as JSON. The API reference includes [account-free webhook management and private feeds](docs/rss-connections.md#management-api). [Explore the API in Scalar](https://csbuddy.dev/api-reference) or [download the OpenAPI document](https://csbuddy.dev/openapi.json).
@@ -29,9 +31,10 @@ Public catalog, RSS and project data are also available as JSON. The API referen
 | Find a course or practice problem | Browse [Video Courses](https://csbuddy.dev/resources/courses/video-courses), try [free SQL practice](https://csbuddy.dev/resources/interactive/sql-practice/free) or [compare prices by topic](https://csbuddy.dev/about#coverage). |
 | Search a topic | Press `Ctrl+K` or `⌘K` and try `free python`, `k8s` or a URL. **Search all resources** broadens the scope. Pin up to three searches or topics and return with the search field empty. |
 | Explore a publisher | Open a card for the summary, source preview when available, similar resources and recent posts. Choose **View in RSS** to continue in the reader. |
+| See more CSBuddy in search | [Set your preferences in Google, Brave Search or Kagi](docs/reader.md#see-more-csbuddy-in-search). |
 | Follow a subject | Open [Personal Blogs](https://csbuddy.dev/resources/articles-research/personal-blogs), then [save a filtered RSS view](docs/reader.md#follow-a-subject). |
 | Manage your library | [My profile](https://csbuddy.dev/profile) keeps favorites, posts, follows, notes, comparisons, collections and [versioned backups](docs/reader.md#export-a-local-library) in this browser. |
-| Catch up on popular posts | Open [Most Opened](https://csbuddy.dev/rss?view=most-read&window=7d). Rankings use recorded opens, including repeat visits. Choose **Details** for total opens since publication, related posts and learning resources. |
+| Catch up on popular posts | Open [Most Opened](https://csbuddy.dev/rss?view=most-read&window=7d). Rankings use recorded opens, including repeat visits. Choose **Details** for total opens since publication, related posts and learning resources. Selected [RSS details](docs/maintenance.md#rss-search-visibility) can appear in search during the 30-day article window. |
 | Move saved items | Use **All resources → Import & export**. [Back up bookmarks and saved posts](docs/reader.md#back-up-saved-items) before clearing site data. |
 
 Numbered pages show up to 24 cards or stacks in editorial order, with at most 96 resources. Open a stack to browse entries from one host. Follow the continuation link if a host spans pages. Select **Popularity** for the latest ranking or switch on **Infinite scroll** for continuous browsing. Resources and RSS share the **Stack by source** preference. See [keyboard controls and accessibility](ACCESSIBILITY.md).

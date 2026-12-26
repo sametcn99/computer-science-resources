@@ -7,7 +7,15 @@ export function GET() {
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /`
   )
-  return new Response(groups.join('\n\n') + '\n\nSitemap: ' + origin + '/sitemap.xml\n', {
-    headers: { 'Content-Type': 'text/plain; charset=utf-8' }
-  })
+  return new Response(
+    groups.join('\n\n') +
+      '\n\nSitemap: ' +
+      origin +
+      '/sitemap.xml\nSitemap: ' +
+      origin +
+      '/rss/sitemap.xml\n',
+    {
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+    }
+  )
 }

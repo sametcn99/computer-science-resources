@@ -1,6 +1,7 @@
 import { useEffect, useEffectEvent } from 'react'
 import type { Config, Connection } from '../../../shared/connections'
-import { browserRegistry, useRegistration } from '../webmcp/register'
+import { useRegistration } from '../webmcp/register'
+import { browserRegistry, registerGroup } from '../webmcp/registry'
 
 export type ConnectionView = {
   tab: 'My connections' | 'Import' | 'Recipes'
@@ -13,29 +14,18 @@ export type Drawer = { blocked: boolean; open: (view: ConnectionView) => void }
 
 export function useConnectionTools(drawer: Drawer) {
   const current = useEffectEvent(() => drawer)
+  const management = useRegistration((s) => s.management)
+  useEffect(() => () => useRegistration.setState({ management: false, connections: 'off' }), [])
   useEffect(() => {
     const registry = browserRegistry()
     if (!registry) return
-    const registration = new AbortController()
-    const { signal } = registration
-    const ready = import('./connection-actions')
-      .then(async ({ connectionTools }) => {
-        if (signal.aborted) return
-        await Promise.all(
-          connectionTools(current, signal).map((tool) => registry.registerTool(tool, { signal }))
-        )
-        if (!signal.aborted) useRegistration.setState({ connections: 'ready' })
-      })
-      .catch(() => {
-        if (!signal.aborted) {
-          registration.abort()
-          useRegistration.setState({ connections: 'failed' })
-        }
-      })
-    registry.waitForToolsUntil?.(ready)
-    return () => {
-      registration.abort()
-      useRegistration.setState({ connections: 'off' })
-    }
-  }, [])
+    return registerGroup(
+      registry,
+      async (signal) => {
+        const { connectionTools } = await import('./connection-actions')
+        return connectionTools(current, signal, management)
+      },
+      (ok) => useRegistration.setState({ connections: ok ? 'ready' : 'failed' })
+    )
+  }, [management])
 }

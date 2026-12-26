@@ -34,12 +34,12 @@ On phones, the AI agent, RSS filters, saved views, connections and backup dialog
 | Open and save RSS posts | In grid and list views, **Details** is at the top right. The bottom row contains Save, Share and the read toggle. In compact view, **Details** follows these controls on the right. At 440px and below, the arrow alone opens details. Its accessible name includes the full post title. |
 | Read an RSS publication date | Hover over the short date or Tab to it to see the full date and time in UTC. |
 | Read later RSS pages | Press Space on **Infinite scroll** to enable automatic batches near the end of the list. **Load more** is also available for keyboard activation. |
-| Share with an agent | Open **Ask your AI agent** and choose **Copy archive URL** or expand **Example prompt**. If the clipboard is unavailable, copy the text from the fallback field. Escape closes the dialog and returns focus to its trigger without changing the page position. |
+| Share with an agent | Focus **Agents** in the header and press Enter to open the guide. Choose **Copy prompt** under **Prompts and working plans**. If the clipboard is unavailable, copy the text from the fallback field. |
 
 ## Check an interface change
 
 1. Use only the keyboard to reach search, open a topic, filter results, open a detail page and return. Check that focus stays visible and follows the task.
-2. Try a narrow viewport and browser zoom. Check long summaries, navigation, the agent card and search suggestions for clipping or horizontal scrolling.
+2. Try a narrow viewport and browser zoom. Check long summaries, navigation, the agent guide, the RSS Ask AI dialog and search suggestions for clipping or horizontal scrolling.
 3. Check the carousel with reduced motion enabled. Verify result counts, copy feedback and bookmark states with assistive technology when available.
 
 ## Supported environments and limitations

@@ -439,7 +439,7 @@ A recipient can follow the link in `X-CSBuddy-Unsubscribe` or `List-Unsubscribe`
 
 ## Use a browser agent
 
-Choose **Ask AI** on the RSS page in a WebMCP browser. The [Connections tool guide](agent-access.md#browser-tools-for-rss-connections) explains recipe lookup, sample payloads, filter checks, drafts, delivery diagnostics and confirmed actions. A draft opens this same editor. You enter the destination and verification code and save it yourself. Keep recovery keys and feed URLs out of prompts.
+Choose **Ask AI** on the RSS page in a WebMCP browser. Enable private Connections tools there to inspect or manage saved connections until you leave RSS. Each private request still requires confirmation. The [Connections tool guide](agent-access.md#browser-tools-for-rss-connections) explains recipe lookup, sample payloads, filter checks, drafts, delivery diagnostics and confirmed actions. A draft opens this same editor. You enter the destination and verification code and save it yourself. Keep recovery keys and feed URLs out of prompts.
 
 ## How Connections works
 

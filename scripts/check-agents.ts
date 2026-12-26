@@ -1,3 +1,4 @@
+import { installClient, invokeTool, waitForTools, validateOutput } from './webmcp-browser'
 import { expect } from 'bun:test'
 import { readCatalog } from '../data/catalog'
 import { CallToolResultSchema } from '@modelcontextprotocol/sdk/types.js'
@@ -78,13 +79,26 @@ const search = await get(endpoint + '?q=' + encodeURIComponent(q), 'text/markdow
 expect(search.headers.has('accept-query')).toBeTruthy()
 const results = await search.text()
 expect(results.includes('<' + new URL(sample.url).href + '>')).toBeTruthy()
+const guidePage = await (await get('/agents', 'text/html')).text()
 const skillIndex = await (
   await get('/.well-known/agent-skills/index.json', 'application/json')
 ).json()
 for (const skill of skillIndex.skills) {
   const bytes = await (await get(new URL(skill.url).pathname, 'text/markdown')).arrayBuffer()
-  if (skill.url.includes('/search-csbuddy/'))
-    expect(new TextDecoder().decode(bytes)).toContain(index.trim())
+  if (skill.url.includes('/search-csbuddy/')) {
+    const markdown = new TextDecoder().decode(bytes)
+    expect(markdown).toContain(index.trim())
+    for (const example of [
+      'Browser prompt',
+      'tools/call parameters',
+      '/api/v1/resources?query=SQL',
+      '/.well-known/search?q=free%20SQL',
+      'A2A-Version: 1.0'
+    ]) {
+      expect(guidePage).toContain(example)
+      expect(markdown).toContain(example)
+    }
+  }
   expect(skill.digest).toBe('sha256:' + Bun.SHA256.hash(bytes, 'hex'))
 }
 const ard = await get('/.well-known/ard.json', 'application/json')
@@ -111,6 +125,18 @@ try {
   })
   expect(detail.structuredContent).toHaveProperty('preview')
   expect(detail.structuredContent).toHaveProperty('related.0.slug')
+  const compactPage = await client.callTool({
+    name: 'browse_collection',
+    arguments: { query: 'SQL', view: 'compact' }
+  })
+  expect(compactPage.structuredContent).toHaveProperty('resources.0.slug')
+  expect(compactPage.structuredContent).not.toHaveProperty('resources.0.description')
+  const topicTree = await client.callTool({
+    name: 'get_rss_facets',
+    arguments: { scope: 'topics' }
+  })
+  expect(topicTree.structuredContent).toHaveProperty('topics')
+  expect(topicTree.structuredContent).not.toHaveProperty('sources')
   const batch = await client.callTool({
     name: 'get_resource_details_batch',
     arguments: { slugs: ['sqlbolt.com', 'missing-check'] }
@@ -193,7 +219,10 @@ async function callWebMcp(tool: string, input: unknown, status = 200) {
     body: JSON.stringify({ tool, input })
   })
   expect(response.status, tool).toBe(status)
-  return response.json()
+  const value = await response.json()
+  const schema = webMcpTools.find((t: { name: string }) => t.name === tool)?.outputSchema
+  if (schema) validateOutput(tool, schema, value)
+  return value
 }
 
 const webMcpNames = [
@@ -236,8 +265,59 @@ const second = await callWebMcp('browse_collection', { page: allResources.nextPa
 expect(second.page).toBe(2)
 expect(second.resources[0].slug).not.toBe(allResources.resources[0].slug)
 
+const compact = await callWebMcp('browse_collection', { view: 'compact' })
+expect(compact).toEqual({
+  ...allResources,
+  resources: allResources.resources.map(({ name, url, price, slug }: Record<string, string>) => ({
+    name,
+    url,
+    price,
+    slug
+  }))
+})
+expect(await (await get('/api/v1/resources?view=compact', 'application/json')).json()).toEqual(
+  compact
+)
+expect(webMcpTools.every((t: { outputSchema?: object }) => !!t.outputSchema)).toBeTrue()
+expect(
+  webMcpTools.find((t: { name: string }) => t.name === 'get_resource_details').annotations
+    .untrustedContentHint
+).toBeTrue()
 const rssSources = await callWebMcp('list_rss_sources', {})
 const rss = await callWebMcp('search_rss_posts', { version: rssSources.version })
+const short = await callWebMcp('search_rss_posts', { version: rss.version, view: 'compact' })
+expect(short).toEqual({
+  ...rss,
+  rows: rss.rows.map(({ title, url, published, source }: import('../shared/rss/posts').Post) => ({
+    title,
+    url,
+    published,
+    source: source.name
+  }))
+})
+const three = await callWebMcp('search_rss_posts', {
+  view: 'compact',
+  version: rss.version,
+  limit: 3
+})
+expect(three.rows).toEqual(short.rows.slice(0, 3))
+if (three.next !== null) {
+  const more = await callWebMcp('search_rss_posts', {
+    view: 'compact',
+    version: three.version,
+    limit: 3,
+    after: three.next
+  })
+  expect(more.rows).toEqual(short.rows.slice(3, 6))
+}
+const topics = await callWebMcp('get_rss_facets', { version: rss.version, scope: 'topics' })
+const fullFacets = await callWebMcp('get_rss_facets', { version: rss.version })
+expect(topics).toEqual({ version: fullFacets.version, topics: fullFacets.topics })
+expect(await (await get('/api/v1/rss/facets?scope=topics', 'application/json')).json()).toEqual(
+  topics
+)
+await callWebMcp('get_rss_facets', { scope: 'unknown' }, 400)
+await callWebMcp('search_rss_posts', { view: 'invalid' }, 400)
 expect(rss.rows.length).toBeLessThanOrEqual(24)
 if (rssSources.sources.length) {
   const source = rssSources.sources[0].url
@@ -266,42 +346,14 @@ if (process.argv.includes('--browser')) {
   const browser = await chromium.launch({ args: ['--enable-features=WebMCP'] })
   try {
     const page = await browser.newPage({ baseURL: base })
+    await installClient(page)
     await page.goto('/')
-    async function invoke(name: string, input = {}) {
-      return page.evaluate(
-        async ({ name, input }) => {
-          type Tool = { name: string; annotations?: { readOnlyHint?: boolean } }
-          const context = (
-            document as Document & {
-              modelContext?: {
-                getTools(): Promise<Tool[]>
-                executeTool(tool: Tool, input: object): Promise<string>
-              }
-            }
-          ).modelContext
-          if (!context) throw new Error('Chromium does not expose WebMCP on this origin')
-          const tool = (await context.getTools()).find((registered) => registered.name === name)
-          if (!tool?.annotations?.readOnlyHint) throw new Error('Missing read-only tool ' + name)
-          return JSON.parse(await context.executeTool(tool, input))
-        },
-        { name, input }
-      )
-    }
-    const ready = await page.evaluate(async (names) => {
-      const context = (
-        document as Document & {
-          modelContext?: { getTools(): Promise<{ name: string }[]> }
-        }
-      ).modelContext
-      const deadline = performance.now() + 10_000
-      while (context && performance.now() < deadline) {
-        const tools = await context.getTools()
-        if (names.every((name) => tools.some((tool) => tool.name === name))) return true
-        await new Promise((resolve) => setTimeout(resolve, 50))
-      }
-      return false
-    }, webMcpNames)
-    expect(ready, 'All WebMCP tools registered').toBe(true)
+    const invoke = (name: string, input = {}) => invokeTool(page, name, input)
+    console.log(
+      'Public tools discovered at',
+      Math.round(await waitForTools(page, webMcpNames)),
+      'ms'
+    )
     expect((await invoke('get_resource_details_batch', { slugs: [slug] })).results[0]).toEqual(
       profile
     )
@@ -319,6 +371,7 @@ if (process.argv.includes('--browser')) {
     )
     await page.locator('aside a[href="/rss"]').click()
     await page.waitForURL('**/rss')
+    await waitForTools(page, [...webMcpNames, 'preview_rss_view'], ['draft_collection'])
     expect((await invoke('search_rss_posts', { version: rss.version })).rows).toStrictEqual(
       rss.rows
     )

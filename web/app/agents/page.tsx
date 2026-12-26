@@ -1,10 +1,22 @@
 import { Wordmark, brandText } from '../wordmark'
-import { ArrowDown, ArrowUpRight, BookOpen, ChevronDown, Terminal } from 'lucide-react'
-import { agentGuides, connectionGuide, connectionPrompts } from '../agent-guidance'
+import {
+  ArrowDown,
+  ArrowUpRight,
+  BookOpen,
+  ChevronDown,
+  Terminal,
+  PanelsTopLeft,
+  Plug,
+  Braces,
+  FileText,
+  MessagesSquare,
+  CircleCheck
+} from 'lucide-react'
+import { localGuide, agentGuides, connectionGuide, connectionPrompts } from '../agent-guidance'
 import Image from 'next/image'
 import { EditorialPage, action, heading, overline } from '../editorial/frame'
 import { metadataFor } from '../seo'
-import { origin } from '../shared'
+import { browseExample, connections, connectionMarkdown, server } from './connections'
 import type { ToolName } from '../webmcp/schema'
 import { CopyButton } from '../copy-button'
 
@@ -21,7 +33,7 @@ const examples: Record<ToolName, object> = {
   list_resource_categories: {},
   get_resource_details_batch: { slugs: ['sqlbolt.com', 'sql-practice.com'] },
   get_rss_facets: {},
-  browse_collection: { collection: '/', query: 'SQL', price: 'free', page: 1 },
+  browse_collection: browseExample,
   get_resource_details: { slug: '<slug from browse_collection>' },
   find_related_resources: { slug: '<same resource slug>', limit: 3 },
   list_rss_sources: { query: 'The New Stack', page: 1 },
@@ -30,32 +42,102 @@ const examples: Record<ToolName, object> = {
 const panel =
   'min-w-0 rounded-2xl border border-solid border-[#3a3449] bg-[#1c1924] p-[clamp(18px,2.5vw,32px)]'
 const links = 'flex flex-wrap gap-x-5 gap-y-2 text-(--violet-11) [&_a:hover]:underline'
-const paths = [
-  [
-    'Browser agent',
-    'Open the archive or RSS reader in a WebMCP-capable browser. In the browser’s agent panel, paste a prompt below and let the agent call the registered tools. The eight site-wide tools read public data. The RSS page also offers browser-only Connections tools when enabled. Bookmarks and read history stay in your browser.',
-    'Open the archive',
-    '/resources'
-  ],
-  [
-    'Remote MCP client',
-    `Add ${origin}/mcp as a Streamable HTTP server in your client, then refresh its tool list. Call search_resources with {"q":"Linux labs"}. It returns up to 20 ranked catalog matches in Markdown. No API key is required.`,
-    'MCP server card',
-    '/.well-known/mcp/server-card.json'
-  ],
-  [
-    'Public REST API and Markdown',
-    'Open Scalar to try catalog, RSS and project endpoints without an API key. Start with GET /api/v1/categories, search /api/v1/resources and open a returned slug. For a Markdown brief, send a URL-encoded q to /.well-known/search.',
-    'Explore the public API',
-    '/api-reference'
-  ],
-  [
-    'Agent-to-agent search',
-    'Discover the JSON-RPC endpoint and supported message formats in the A2A card. Send a short text query such as “free SQL exercises” to the search skill. The response is a ranked list. Streaming and push notifications are disabled.',
-    'A2A agent card',
-    '/.well-known/agent-card.json'
-  ]
-]
+const icons = {
+  webmcp: PanelsTopLeft,
+  mcp: Plug,
+  rest: Braces,
+  markdown: FileText,
+  a2a: MessagesSquare
+}
+
+function ConnectionGuide() {
+  return (
+    <section
+      id="connect"
+      aria-labelledby="connect-title"
+      className="grid items-start gap-7 lg:grid-cols-[.8fr_1.4fr] [&_textarea]:w-full"
+    >
+      <div>
+        <h2 id="connect-title" className={heading}>
+          Choose your connection
+        </h2>
+        <p className="mt-4! max-w-[42ch] text-base text-(--soft)">
+          Pick the interface your agent can use. Each example finds free SQL resources without an
+          API key.
+        </p>
+        <div className="mt-5 flex flex-wrap items-center gap-4 [&_button]:w-fit [&_button]:px-4">
+          <CopyButton value={connectionMarkdown} label="Copy guide for agents" />
+          <a
+            className="gap-1 text-(--violet-11)! hover:underline"
+            href="/.well-known/agent-skills/search-csbuddy/SKILL.md"
+          >
+            View SKILL.md <ArrowUpRight aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+      <div className="min-w-0 border-0 border-t border-solid border-[#45394f]">
+        {connections.map(({ id, name, use, steps, label, copy, example, result, links }) => {
+          const Icon = icons[id]
+          return (
+            <details key={id} className="group border-0 border-b border-solid border-[#45394f]">
+              <summary className="flex cursor-pointer list-none items-center gap-4 py-5 hover:text-[#cfb3ff] [&::-webkit-details-marker]:hidden">
+                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#282031] text-[#cfb3ff] group-open:bg-[#cfb3ff] group-open:text-[#20152d]">
+                  <Icon aria-hidden="true" className="size-6!" />
+                </span>
+                <span className="grow">
+                  <span className="block text-xl font-semibold tracking-tight">{name}</span>
+                  <span className="mt-1 block leading-relaxed text-(--soft)">{use}</span>
+                </span>
+                <ChevronDown
+                  aria-hidden="true"
+                  className="text-[#cfb3ff] motion-safe:transition-transform group-open:rotate-180"
+                />
+              </summary>
+              <div className="grid min-w-0 gap-4 pb-6 wrap-anywhere sm:pl-15">
+                <ol className="m-0 grid gap-2 pl-5 leading-relaxed marker:font-semibold marker:text-[#cfb3ff]">
+                  {steps.map((step) => (
+                    <li key={step} className="pl-1">
+                      {step}
+                    </li>
+                  ))}
+                </ol>
+                {id === 'mcp' && (
+                  <div className="w-fit [&_button]:px-3">
+                    <CopyButton value={server} label="Copy server URL" link />
+                  </div>
+                )}
+                <div className="min-w-0 rounded-xl border border-solid border-[#3a3449] bg-[#1c1924]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-0 border-b border-solid border-[#3a3449] px-4 py-2 [&_button]:w-fit [&_button]:px-3">
+                    <span className="font-mono text-sm text-[#cfb3ff]">{label}</span>
+                    <CopyButton value={example} label={copy} />
+                  </div>
+                  <pre className="m-0 p-4 font-mono text-[13px] leading-relaxed whitespace-pre-wrap">
+                    <code>{example}</code>
+                  </pre>
+                </div>
+                <div className="flex gap-2">
+                  <CircleCheck aria-hidden="true" className="mt-0.5 text-(--mint-11)" />
+                  <p className="text-(--soft)">
+                    <strong className="block text-(--slate-12)">What to expect</strong>
+                    {result}
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-x-5 gap-y-2 text-(--violet-11)">
+                  {links.map(([title, href]) => (
+                    <a className="gap-1 hover:underline" href={href} key={href}>
+                      {title} <ArrowUpRight aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </details>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
 export default function Agents() {
   return (
     <EditorialPage path="/agents" title={title} description={description}>
@@ -111,42 +193,12 @@ export default function Agents() {
         </nav>
       </header>
       <div className="mx-auto grid max-w-[1180px] gap-[clamp(44px,6vw,86px)] pt-[clamp(36px,5vw,70px)] [&_h3]:text-xl [&_p]:leading-relaxed">
-        <section id="connect" className="grid gap-6 md:grid-cols-[.8fr_1.4fr]">
-          <div>
-            <h2 className={heading}>Choose your connection</h2>
-            <p className="mt-3! max-w-[34ch] text-(--soft)">
-              Start with the interface your agent can reach. Each route below includes a first
-              request to try.
-            </p>
-          </div>
-          <div className="border-0 border-t border-solid border-[#45394f]">
-            {paths.map(([name, body, label, url], i) => (
-              <details
-                key={name}
-                name="agent-connection"
-                open={i === 0}
-                className="group border-0 border-b border-solid border-[#45394f] py-1"
-              >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-2 py-4 text-xl font-semibold [&::-webkit-details-marker]:hidden">
-                  {name}
-                  <ChevronDown className="text-[#cfb3ff] motion-safe:transition-transform group-open:rotate-180" />
-                </summary>
-                <p className="max-w-[66ch] text-(--soft)">{body}</p>
-                <a className="my-4 w-fit gap-2 text-(--violet-11)! hover:underline" href={url}>
-                  {label}
-                  <ArrowUpRight />
-                </a>
-              </details>
-            ))}
-          </div>
-        </section>
+        <ConnectionGuide />
         <section id="tools">
           <h2 className={heading}>Browser tool reference</h2>
           <p className="my-4! max-w-[75ch] text-(--soft)">
-            These tools work with WebMCP and remote MCP. Remote MCP also supports search_resources
-            for Markdown. For REST pagination, start with
-            /api/v1/resources?query=SQL&amp;price=free&amp;page=1 and repeat with page set to
-            nextPage until it is null.
+            WebMCP and remote MCP share these eight read-only tools. Remote MCP also offers
+            search_resources for Markdown results.
           </p>
           {Object.entries(agentGuides).map(([area, guide]) => (
             <div
@@ -183,13 +235,36 @@ export default function Agents() {
             milliseconds for since.
           </p>
         </section>
+        <section id="browser-only">
+          <h2 className={heading}>Page tools · Browser only</h2>
+          <p className="my-4! text-(--soft)">
+            Open the archive for comparisons, collections and study plans. Open RSS for reader
+            previews, rankings and article lookup. Both pages can share public context after
+            confirmation. Use view="compact" for short catalog and post lists or scope="topics" for
+            topic counts.
+          </p>
+          <dl className={panel}>
+            {Object.entries(localGuide).map(([name, [description, example]]) => (
+              <div key={name} className="grid gap-2 py-3 sm:grid-cols-[1fr_1.6fr]">
+                <dt className="font-mono text-(--violet-11) wrap-anywhere">{name}</dt>
+                <dd className="m-0">
+                  {description}
+                  <code className="mt-2 block text-xs text-(--soft) wrap-anywhere">
+                    {JSON.stringify(example)}
+                  </code>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
         <section id="connections">
           <h2 className={heading}>RSS Connections · Browser only</h2>
           <p className="my-4! max-w-[75ch] text-(--soft)">
             Open <a href="/rss">RSS Feed</a> on an instance with Connections enabled. These tools
-            run in a WebMCP browser. Review drafts in the drawer. Approve private reads and actions
-            individually. Never paste management keys, destination URLs or verification codes into
-            prompts.
+            run in a WebMCP browser. Review drafts in the drawer. In Ask AI, enable private
+            Connections tools to inspect or manage saved connections until you leave RSS. Approve
+            private reads and actions individually. Never paste management keys, destination URLs or
+            verification codes into prompts.
           </p>
           <dl className={panel}>
             {Object.entries(connectionGuide).map(([name, [description, example]]) => (

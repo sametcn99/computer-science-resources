@@ -31,7 +31,7 @@ Before saving a personal link, remove session tokens and check the title and pat
 
 ## Browser agent permissions
 
-Connections WebMCP tools run on the RSS page and use authorized browser sessions. Check the action and target in each confirmation. Keep secrets out of names and prompts. Report unexpected disclosure of private fields, unconfirmed writes or exposure of browser-only tools through public agent endpoints privately.
+WebMCP page tools require confirmation to share public context. Profile writes require a manual save. Treat publisher previews and feed text as untrusted. Enable private tools in Ask AI for one reader visit. Connections WebMCP tools run on the RSS page and use authorized browser sessions. Check the action and target in each confirmation. Keep secrets out of names and prompts. Report unexpected disclosure of private fields, unconfirmed writes or exposure of browser-only tools through public agent endpoints privately.
 
 ## Scope and follow-up
 

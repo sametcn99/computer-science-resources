@@ -1,4 +1,5 @@
 'use client'
+import { useRssTools } from '../webmcp/use-rss-tools'
 import { Follow } from '../profile/follow'
 import { Invite } from '../discord-preview'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -22,7 +23,7 @@ import {
 } from 'lucide-react'
 import { Connections } from './connections'
 import { Shell } from '../library'
-import { AgentCard } from '../agent-card'
+import { RssAgentCard } from '../agent-card'
 import { BrowsingSwitches } from '../browsing-switches'
 import { PostContext } from './post-context'
 import { FeedResults } from './feed-results'
@@ -118,6 +119,14 @@ export default function Reader({
   const [filters, setFilters] = useState(() =>
     filtersFromUrl(paramsFromUrl ?? new URLSearchParams())
   )
+  const [original, setOriginal] = useState<Filters>()
+  useRssTools(filters, (next) => {
+    if (original || document.querySelector('[role=dialog]')) return false
+    setOriginal(filters)
+    setFilters(next)
+    setLimit(pageSize)
+    return true
+  })
   const { tab, query, topics: selectedTopics, sources: selectedSources, oldest } = filters
   const stackPreference = usePreferences((state) => state.stacked)
   const [needSources, setNeedSources] = useState(false)
@@ -135,6 +144,7 @@ export default function Reader({
     setMounted(true)
     useReader.persist?.rehydrate()
     function restoreFilters() {
+      setOriginal(undefined)
       setFilters(filtersFromUrl(new URLSearchParams(location.search)))
       setLimit(pageSize)
     }
@@ -281,6 +291,11 @@ export default function Reader({
     const next = { ...filters, ...patch }
     const params = filterParams(next)
     if (params.toString().length > maxFilterLength) return
+    if (original) {
+      setFilters(next)
+      setLimit(pageSize)
+      return
+    }
     const url = new URL(location.href)
     url.search = params.toString()
     if (url.href !== location.href) {
@@ -376,6 +391,34 @@ export default function Reader({
             Following
           </a>
         </div>
+        {original && (
+          <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-solid border-(--violet-7) bg-(--violet-2) p-3 [&_button]:min-h-9 [&_button]:rounded-lg [&_button]:px-3 [&_button]:bg-(--violet-4)">
+            <span role="status" className="mr-auto">
+              Agent preview · Temporary filters
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                setFilters(original)
+                setOriginal(undefined)
+                setLimit(pageSize)
+              }}
+            >
+              Undo preview
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                const url = new URL(location.href)
+                url.search = filterParams(filters).toString()
+                history.pushState(null, '', url)
+                setOriginal(undefined)
+              }}
+            >
+              Keep filters
+            </button>
+          </div>
+        )}
         <p className="collection-intro @container flex flex-wrap items-center gap-x-3 text-(--soft) max-w-[82ch] mt-[8px]">
           <span className="w-full min-h-6">
             Browse the last 30 days of articles and research. Filter by publisher topic or source
@@ -451,7 +494,7 @@ export default function Reader({
             </div>
             <div
               className={`rss-options grid gap-1.5 col-span-full @min-[480px]:grid-flow-col @min-[480px]:auto-cols-fr
-                @min-[640px]:col-span-1 @min-[640px]:flex @max-[760px]:[&>button]:px-1.5 @max-[760px]:[&>button]:text-xs
+                @min-[640px]:col-span-1 @min-[640px]:flex @max-[820px]:[&>button]:px-1 @max-[820px]:[&>button]:text-xs
                 ${connections ? '@max-[480px]:grid-cols-2' : '@max-[480px]:grid-cols-[1fr_auto_auto]'}`}
             >
               <FeedControls
@@ -476,7 +519,7 @@ export default function Reader({
                 />
               )}
             </div>
-            <AgentCard area="rss" />
+            <RssAgentCard />
           </div>
           <div className="flex flex-col gap-2 @min-[640px]:flex-row @min-[640px]:items-center @min-[640px]:justify-between @max-[640px]:[&_.scroll-mode]:flex-1">
             <BrowsingSwitches

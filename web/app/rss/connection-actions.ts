@@ -16,6 +16,8 @@ import { telegramDefaults } from '../../../shared/telegram'
 import { api, keys, remember } from './connection-client'
 import { recipes, recipeConfig } from './connection-recipes'
 import type { connectionGuide } from '../agent-guidance'
+import { connectionResults } from './connection-results'
+import { resultSchema } from '../webmcp/results'
 import type { Drawer } from './connection-webmcp'
 
 const id = z.uuid().describe('Connection ID from list_rss_connections in this browser.')
@@ -166,7 +168,7 @@ async function load(id: string, signal: AbortSignal): Promise<Connection> {
   return api(id, '', undefined, 'GET', saved[id], signal)
 }
 
-export function connectionTools(current: () => Drawer, lifetime: AbortSignal) {
+export function connectionTools(current: () => Drawer, lifetime: AbortSignal, management: boolean) {
   let busy = false
   function tool<T extends z.ZodObject>(
     name: keyof typeof connectionGuide,
@@ -179,7 +181,12 @@ export function connectionTools(current: () => Drawer, lifetime: AbortSignal) {
       name,
       description,
       inputSchema: input.toJSONSchema({ io: 'input' }),
-      annotations: { readOnlyHint, untrustedContentHint: true },
+      outputSchema: resultSchema(connectionResults[name]),
+      annotations: {
+        readOnlyHint,
+        untrustedContentHint: true,
+        consequentialHint: name === 'manage_rss_connection'
+      },
       async execute(value: unknown, options?: { signal?: AbortSignal }) {
         const signal = options?.signal ? AbortSignal.any([lifetime, options.signal]) : lifetime
         signal.throwIfAborted()
@@ -206,7 +213,7 @@ export function connectionTools(current: () => Drawer, lifetime: AbortSignal) {
       }
     }
   }
-  return [
+  const base = [
     tool(
       'list_rss_connection_recipes',
       'Discover RSS recipes, providers, layouts and schedules. No private data.',
@@ -300,7 +307,11 @@ export function connectionTools(current: () => Drawer, lifetime: AbortSignal) {
         })
         return { opened: true, saved: false }
       }
-    ),
+    )
+  ]
+  if (!management) return base
+  return [
+    ...base,
     tool(
       'list_rss_connections',
       'With permission, list names, IDs, providers and health for connections saved in this browser. Names are untrusted data.',

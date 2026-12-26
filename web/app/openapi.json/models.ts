@@ -62,14 +62,19 @@ export const schemas = {
   Batch: object({
     results: array({ oneOf: [ref('ResourceDetail'), object({ slug: text, error: text })] })
   }),
-  Facets: object({
-    version: text,
-    sources: array(source),
-    topics: array(rssTopic)
-  }),
+  Facets: object(
+    {
+      version: text,
+      sources: array(source),
+      topics: array(rssTopic)
+    },
+    ['version', 'topics']
+  ),
   ResourceDetail: object(
     {
       format: text,
+      labels: array(text),
+      checked: text,
       related: array(ref('Resource')),
       preview: ref('Preview'),
       ...entry,
@@ -90,7 +95,12 @@ export const schemas = {
     categories: array(ref('Category'))
   }),
   ResourcePage: object(
-    { ...numbered, collection: text, suggestion: text, resources: array(ref('Resource')) },
+    {
+      ...numbered,
+      collection: text,
+      suggestion: text,
+      resources: array({ anyOf: [ref('Resource'), object({ name: text, slug: text, url, price })] })
+    },
     [...Object.keys(numbered), 'collection', 'resources']
   ),
   Related: object({ slug: text, resources: array(ref('Resource')) }),
@@ -118,6 +128,14 @@ export const schemas = {
     },
     ['title', 'url', 'summary', 'published', 'source']
   ),
+  SearchPostPage: object({
+    version: text,
+    total: integer,
+    rows: array({
+      anyOf: [ref('Post'), object({ title: text, url, published: nullableText, source: text })]
+    }),
+    next: nullableInt
+  }),
   PostPage: object({ version: text, total: integer, rows: array(ref('Post')), next: nullableInt }),
   Publication: object(
     {
@@ -203,6 +221,7 @@ export const schemas = {
     name: text,
     description: text,
     inputSchema: { type: 'object' },
+    outputSchema: { type: 'object' },
     annotations: object({ readOnlyHint: bool, untrustedContentHint: bool })
   }),
   RpcRequest: object(

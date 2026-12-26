@@ -1,3 +1,4 @@
+import { indexNowScheduler } from './indexnow'
 import { preferencesVersion, startCrawler } from '../crawler-state'
 import { storage } from '../../shared/runtime/database'
 import { record } from '../metadata/schedule'
@@ -13,6 +14,7 @@ export async function runRSS() {
   const inventory = await sites()
   validateSources(rules, inventory)
   const open = () => openStore(storage, selectSources(inventory), Date.now(), inventory)
+  const sendChanges = indexNowScheduler()
   let db = open()
   let revision = preferencesVersion()
   try {
@@ -44,6 +46,7 @@ export async function runRSS() {
         if (result.checked || result.discovery) console.log(result)
         record(db, 'rss', start, result.checked + result.discovery, result.failures, result)
         if (!watch) break
+        if (db.expiresAt > Date.now() + 8000) await sendChanges(db)
         const wake = Date.now() + (result.backlog ? 5000 : 60000)
         // Expiration must not wait for a slow publisher or the next network poll.
         while (db.expiresAt <= wake) {

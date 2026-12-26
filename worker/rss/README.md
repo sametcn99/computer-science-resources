@@ -6,6 +6,8 @@ The worker copies catalog subtopics into `source.subtopic` on articles and new r
 
 Keep source-specific settings in [data/rss](../../data/rss/README.md). [rules.ts](rules.ts) checks for changes before each polling batch. [The loader](../../data/rss-config.ts) validates and indexes the files before the store applies them.
 
+[Search eligibility](search-pages.ts) runs in the publication transaction and uses the worker catalog for study matches. [IndexNow](indexnow.ts) sends changed URLs in watch mode only with the public proof configured. Read the [setup and verification guide](../../docs/maintenance.md#rss-search-visibility).
+
 ## Trace a missing article
 
 1. Check the [robots policy](../robots.ts) on both the source and feed hosts. Check [feeds.ts](feeds.ts) for RSS, Atom and JSON Feed 1.0/1.1 discovery and parsing. Discovery follows one level of subscription links within the existing probe budget. All formats use the same URL, date, attribution and editorial filters. Inspect [quality.ts](quality.ts) for section rules and summary cleanup. [indexes.ts](indexes.ts) reads dated article indexes and section links. [posts.ts](posts.ts) applies [publisher attribution](publishers.ts) and deduplicates entries before [permalinks.ts](permalinks.ts) assigns article IDs.

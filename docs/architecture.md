@@ -272,7 +272,7 @@ The publisher evaluates categories from the build-time catalog and uses the same
 
 The worker adds optional `articleId` and `expiresAt` (Unix milliseconds) to external posts. The canonical `url` remains the deduplication and local bookmark key. Optional `publisherUrl` preserves publisher campaign parameters. Referral links append missing UTM fields, skipping recognizable signed URLs. Resource announcements keep their own catalog URLs.
 
-[Publisher controls](publisher-requests.md) use [shared rules](../shared/rss/rights.ts) and schema 11. The worker reconciles retained events, feed caches and both search generations in the publication transaction. Display text can differ from the compressed export. Versions track the reader snapshot. Public exports and API responses omit restricted excerpts. The reader requests display data using `X-CSBuddy-Reader` with a separate response variant. Display text is public and the header is not an access control.
+[Publisher controls](publisher-requests.md) use [shared rules](../shared/rss/rights.ts) and schema 12. The worker reconciles retained events, feed caches and both search generations in the publication transaction. Display text can differ from the compressed export. Versions track the reader snapshot. Public exports and API responses omit restricted excerpts. The reader requests display data using `X-CSBuddy-Reader` with a separate response variant. Display text is public and the header is not an access control.
 
 The app sweeps orphan counters after policy changes. Telegram and Hosted recheck pending work against the policy version. Encrypted delivery envelopes include the constituent posts so a digest can be rendered again without a withdrawn item. Updated Private clients refresh restrictions through the public event endpoint. Article and publisher blocks use deterministic hashes, which can be matched against known URLs. Independent copies remain with their recipients.
 
@@ -280,12 +280,16 @@ Schema 6 indexes the existing event payload. Active events gain IDs in place wit
 
 | Route | Behavior |
 | --- | --- |
-| `GET /rss/post/{articleId}` | Non-indexed summary with social metadata and related links |
+| `GET /rss/post/{articleId}` | Temporary detail page with conditional indexing, a canonical URL and related links |
+| `GET /rss/sitemap.xml` | Active eligible details, with numbered parts above 10,000 URLs |
+| `GET /indexnow.txt` | Optional public proof for RSS notifications, otherwise 404 |
 | `GET /go/{articleId}?via=telegram` | 302 to the stored destination. Discord uses `via=discord`. Detail buttons use `via=detail`. |
 | `POST /api/rss/events?id={articleId}&via=reader` | Same-origin browser notification. Other accepted values are `homepage`, `most_read`, `view`, `share` and `save`. |
 | `GET /rss/most-read.json?window=7d` | Ranked rows with `opens`, `outboundOpens`, `detailViews`, `shares` and `saves`, total and next offset. Defaults to `24h`. Supports reader search, topic and source filters. |
 
-Article pages show up to five recent unexpired posts from the same publisher. The current feed supplies up to four additional posts from distinct other publishers. SQLite FTS5 matches headline terms against titles and summaries, giving titles more weight. Recent posts in the same topic fill any remaining slots. Related learning resources retain up to six of the highest-ranked catalog matches, one per registered domain. Private suffixes keep independently hosted sites such as distinct GitHub Pages sites separate. These recommendations use the existing indexes and create no additional stored data.
+Article pages show up to five recent unexpired posts from the same publisher. The current feed supplies up to four additional posts from distinct other publishers. SQLite FTS5 matches headline terms against titles and summaries, giving titles more weight. Recent posts in the same topic fill any remaining slots. Eligible posts have a study guide with up to three concepts, three learning resources and three practice resources. Other posts retain catalog full-text search recommendations. Both paths select at most one resource per registered domain. Private suffixes keep independently hosted sites such as distinct GitHub Pages sites separate.
+
+Schema 12 stores decisions, hashes and study links in `rss_search`. Event edits invalidate the decision and deletions cascade. The [publication transaction](../worker/rss/store.ts) fills missing decisions and rebuilds them when the worker inventory reloads. The `rss_search_visible` view deduplicates results. The app and [IndexNow scheduler](../worker/rss/indexnow.ts) also check expiry at read time. The scheduler compares current IDs and digests to `rss_indexnow_sent` and removes acknowledged withdrawals. See [RSS search visibility](maintenance.md#rss-search-visibility) for thresholds and reporting.
 
 The [request classifier](../web/app/metrics/traffic.ts) requires a GET document navigation with an HTML Accept header, a browser agent and user activation (`Sec-Fetch-User: ?1`) to count a redirect. It excludes recognizable crawlers, prefetch, link previews, RSC traffic and opt-outs. An unverified request still reaches the publisher. Browser requests without these headers can be missed and forged headers can pass. Previous totals are preserved. The new RSS rate uses only views and detail clicks collected since the classification change.
 
@@ -377,7 +381,7 @@ CSBuddy has no account database. Resource bookmarks and RSS read history stay in
 
 ## Agent and crawler interfaces
 
-The public `/agents` guide documents connection options, browser tools, prompts and workflows. Both agent dialogs link to their corresponding guide section. The guide, sponsorship and about pages serve WebP covers in their initial HTML. Cover entrance animations respect reduced-motion preferences.
+The public `/agents` guide documents connection options, browser tools, prompts and workflows. The header links directly to `/agents`. The RSS reader keeps its own Ask AI dialog for reader prompts and private tool permissions. The guide, sponsorship and about pages serve WebP covers in their initial HTML. Cover entrance animations respect reduced-motion preferences.
 
 All catalog representations use the same editorial source and search index. [The request proxy](../web/proxy.ts) serves Markdown for matching archive and resource routes when the client prefers `text/markdown`. HTML and Markdown share the same collection and detail identities. The site advertises discovery links and exposes these surfaces.
 
@@ -387,8 +391,9 @@ All catalog representations use the same editorial source and search index. [The
 - Remote MCP shares the eight structured tools and also returns Markdown through `search_resources`. Immutable tool schemas are shared across requests. Each request has its own server and transport. The MCP server card, agent skill index and checksum, ARD and AI catalog documents help clients discover the service.
 - `/mcp` exposes one stateless, public Streamable HTTP tool named `search_resources`. It validates a query and uses the same search function as the public Markdown endpoint.
 - The search form exposes `search_resources` declaratively where catalog search is available. The root layout registers eight structured WebMCP tools for category discovery, filtered catalog browsing, single and batch profiles, recommendations, RSS source discovery, facets and post search. Browsers with WebMCP load the tool definitions from `GET /api/webmcp`. The browser sends bounded, validated arguments to `POST /api/webmcp`. The handler uses the compiled catalog, its SQLite search index and the same runtime RSS query as the reader. The tools read public data without cookies or access to browser storage. [Tool definitions](../web/app/webmcp/schema.ts) · [Agent access guide](agent-access.md)
-- The RSS drawer registers a separate set of [browser-only tools](../web/app/rss/connection-actions.ts) on Connections-enabled instances. They share the drawer's API client and recipe builder, request user approval for private results and management actions, and unregister on unmount. They never enter the public REST tool dispatcher, remote MCP registry or A2A. [Connection tool guide](agent-access.md#browser-tools-for-rss-connections)
-- The sidebar's agent card copies the public URL or a sample prompt.
+- The [browser registry](../web/app/webmcp/registry.ts) selects one registration API and aborts an entire group on failure or unmount. [Client instrumentation](../web/instrumentation-client.ts) signals pending hydration when supported. Shared reads carry standalone output schemas derived from OpenAPI. Catalog reviews share the profile comparison table and only write on explicit user action. Reader previews keep temporary filters out of navigation history until accepted.
+- The RSS drawer registers a separate set of [browser-only tools](../web/app/rss/connection-actions.ts) on Connections-enabled instances. Four setup tools load by default. The user can enable six private tools for the current reader visit. They share the drawer's API client and recipe builder, request user approval for private results and management actions, and unregister on unmount. They never enter the public REST tool dispatcher, remote MCP registry or A2A. [Connection tool guide](agent-access.md#browser-tools-for-rss-connections)
+- The agent guide offers copyable prompts for the public archive and RSS reader.
 
 ## Security boundaries
 

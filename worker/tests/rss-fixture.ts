@@ -1,4 +1,4 @@
-import { catalogSources } from '../catalog'
+import { catalogSources, sites } from '../catalog'
 import { existsSync } from 'node:fs'
 import { openStore, publish } from '../rss/store'
 
@@ -6,7 +6,7 @@ import { openStore, publish } from '../rss/store'
 export async function fixture(root: string, now: number) {
   if (existsSync(root + '/csbuddy.sqlite')) throw Error('Fixture requires an unused RSS directory')
   const rows = await catalogSources()
-  const db = openStore(root, rows, now)
+  const db = openStore(root, rows, now, await sites())
   const unpinned = rows.filter((row) => !row.feedUrl)
   const sample = [
     ...unpinned.filter((row) => !row.subtopic).slice(0, 4),
@@ -21,7 +21,10 @@ export async function fixture(root: string, now: number) {
       return {
         title: 'Offline test article ' + n,
         url: 'https://example.org/articles/' + n,
-        summary: 'Python and JavaScript examples',
+        summary:
+          n === 1
+            ? 'Python and JavaScript examples show how to parse a file, validate individual records and handle missing values in a data pipeline.'
+            : 'Python and JavaScript examples',
         published: new Date(now - 60000 * (position + 1)).toISOString()
       }
     })

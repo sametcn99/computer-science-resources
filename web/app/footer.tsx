@@ -3,7 +3,7 @@ import { discordInvite } from '../../shared/discord-bot'
 import { policies, policyNames } from './editorial/policies'
 import { publicChannel } from '../../shared/telegram-channel'
 import { Wordmark } from './wordmark'
-import { ArrowRight, ArrowUp, ArrowUpRight, HeartHandshake, Send } from 'lucide-react'
+import { ArrowRight, ArrowUp, ArrowUpRight, HeartHandshake, Send, Star } from 'lucide-react'
 import { all, sections } from './catalog'
 import { SiteLink } from './navigation'
 import { SponsorDirectory } from './sponsor/directory'
@@ -43,6 +43,24 @@ const project = [
   ['AI agent guide', '/agents'],
   ['Markdown index', '/llms.txt'],
   ['Sitemap', '/sitemap.xml']
+]
+
+const searchPreferences = [
+  {
+    label: 'Add to favorites on Google',
+    href: 'https://www.google.com/preferences/favorites?q=csbuddy.dev',
+    hint: 'Select csbuddy.dev if Google lists it.'
+  },
+  {
+    label: 'Brave Search',
+    href: 'https://search.brave.com/search?q=csbuddy.dev',
+    hint: 'Open Rerank and give csbuddy.dev a thumbs up.'
+  },
+  {
+    label: 'Kagi',
+    href: 'https://kagi.com/settings/user_ranked',
+    hint: 'Add csbuddy.dev and choose Raise.'
+  }
 ]
 
 export default function Footer() {
@@ -193,6 +211,34 @@ export default function Footer() {
               ))}
             </ul>
           </nav>
+          {origin === 'https://csbuddy.dev' && (
+            <section
+              aria-labelledby="footer-search"
+              className="col-span-full grid grid-cols-[auto_1fr] gap-x-10 border-t border-(--line) pt-5
+                max-1200:grid-cols-1 max-1200:gap-y-1"
+            >
+              <h2 id="footer-search" className="flex items-center self-start gap-2">
+                <Star className="text-(--amber-11)" aria-hidden="true" />
+                See more CSBuddy in search
+              </h2>
+              <ul className="grid grid-cols-[1fr_1.3fr_1fr] gap-x-5 max-730:grid-cols-1 max-730:gap-y-2">
+                {searchPreferences.map(({ label, href, hint }) => (
+                  <li key={href}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-(--mint-11) font-[570]"
+                    >
+                      {label} <ArrowUpRight aria-hidden="true" />
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                    <p>{hint}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           <nav
             aria-label="Policies"
             className="col-span-full flex flex-wrap items-center justify-center gap-x-6 border-t border-(--line) pt-3"

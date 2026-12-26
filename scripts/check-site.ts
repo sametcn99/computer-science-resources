@@ -39,6 +39,8 @@ expect(urls.length > 0).toBeTruthy()
 expect(new Set(urls.map((u) => u.href)).size).toBe(urls.length)
 const robots = await get('/robots.txt')
 expect(robots.includes(urls[0].origin + '/sitemap.xml')).toBeTruthy()
+expect(robots).toContain('Sitemap: ' + urls[0].origin + '/rss/sitemap.xml')
+expect(sitemap).not.toContain('/rss/post/')
 const rules = (agent: string) => robots.split('User-agent: ' + agent + '\n')[1]?.split('\n\n')[0]
 expect(rules('Googlebot')).toContain('Allow: /')
 expect(rules('Googlebot')).toBe(rules('*'))
@@ -464,6 +466,13 @@ expect(
 for (const category of categories)
   expect(footerLinks.has('/resources/' + category.id), category.id).toBeTruthy()
 expect(footerLinks.has('/analytics')).toBeTrue()
+for (const href of [
+  'https://www.google.com/preferences/favorites?q=csbuddy.dev',
+  'https://search.brave.com/search?q=csbuddy.dev',
+  'https://kagi.com/settings/user_ranked'
+]) {
+  expect(footerLinks.has(href), href).toBe(urls[0].origin === 'https://csbuddy.dev')
+}
 expect(paths.has('/analytics')).toBeTrue()
 for (const href of footerLinks) {
   if (!href.startsWith('/')) continue

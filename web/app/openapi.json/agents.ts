@@ -139,6 +139,35 @@ export const agentPaths = {
     [...blogPath, subtopic, price, page]
   ),
   '/sitemap.xml': download('getSitemap', 'List canonical site URLs', 'application/xml'),
+  '/rss/sitemap.xml': {
+    get: operation(
+      docs,
+      'getRssSitemap',
+      'List indexable RSS articles or sitemap parts',
+      text,
+      [
+        parameter(
+          'page',
+          { type: 'integer', minimum: 1, maximum: 99999 },
+          'One-based sitemap part number.'
+        )
+      ],
+      {
+        media: 'application/xml',
+        errors: { 404: empty('Unknown sitemap part.'), 503: empty('RSS search index unavailable.') }
+      }
+    )
+  },
+  '/indexnow.txt': {
+    get: operation(
+      docs,
+      'getIndexNowVerification',
+      'Read the public IndexNow verification file',
+      text,
+      [],
+      { media: 'text/plain', errors: { 404: empty('IndexNow is not configured.') } }
+    )
+  },
   '/robots.txt': download('getCrawlerPolicy', 'Read crawler directives', 'text/plain'),
   '/.well-known/ai-catalog.json': download(
     'getAiCatalog',

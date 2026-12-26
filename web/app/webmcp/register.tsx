@@ -1,34 +1,40 @@
 'use client'
-
 import { useEffect } from 'react'
-import type { definitions } from './schema'
-
 import { create } from 'zustand'
+import { browserRegistry, registerGroup, type Tool } from './registry'
+
 export const useRegistration = create<{
   connections: 'ready' | 'off' | 'failed'
   status: 'pending' | 'unsupported' | 'failed' | 'ready'
-}>(() => ({ status: 'pending', connections: 'off' }))
+  management: boolean
+  local: 'archive' | 'rss' | 'off' | 'failed'
+}>(() => ({ status: 'pending', connections: 'off', management: false, local: 'off' }))
 const endpoint = '/api/webmcp'
-
-type Definition = (typeof definitions)[number]
-type Registry = {
-  registerTool: (
-    tool: {
-      name: string
-      description: string
-      inputSchema: object
-      annotations: { readOnlyHint: boolean; untrustedContentHint: boolean }
-      execute: (input: unknown, options?: { signal?: AbortSignal }) => Promise<unknown>
-    },
-    options: { signal: AbortSignal }
-  ) => void | Promise<void>
-  waitForToolsUntil?: (ready: Promise<unknown>) => void
+async function load(signal: AbortSignal): Promise<Tool[]> {
+  const response = await fetch(endpoint + '?v=2', { credentials: 'omit', signal })
+  if (!response.ok) throw Error()
+  const tools: Omit<Tool, 'execute'>[] = await response.json()
+  return tools.map((tool) => ({
+    ...tool,
+    async execute(input, options) {
+      const request = options?.signal ? AbortSignal.any([signal, options.signal]) : signal
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          credentials: 'omit',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ tool: tool.name, input }),
+          signal: request
+        })
+        const data = await response.json()
+        return response.ok ? data : { ...data, status: response.status }
+      } catch (error) {
+        if (request.aborted) throw error
+        return { error: 'CSBuddy could not load this result. Try again.' }
+      }
+    }
+  }))
 }
-
-export function browserRegistry() {
-  return (document as Document & { modelContext?: Registry }).modelContext
-}
-
 export function WebMcpTools() {
   useEffect(() => {
     const registry = browserRegistry()
@@ -36,51 +42,12 @@ export function WebMcpTools() {
       useRegistration.setState({ status: 'unsupported' })
       return
     }
-    const registration = new AbortController()
-    const { signal } = registration
-    const ready = fetch(endpoint, { credentials: 'omit', signal })
-      .then(async (response) => {
-        if (!response.ok) throw new Error('Could not load WebMCP tool definitions')
-        const tools: Definition[] = await response.json()
-        if (signal.aborted) return
-        await Promise.all(
-          tools.map(async (tool) =>
-            registry.registerTool(
-              {
-                ...tool,
-                async execute(input, options) {
-                  const signal = options?.signal
-                  try {
-                    const response = await fetch(endpoint, {
-                      method: 'POST',
-                      credentials: 'omit',
-                      headers: { 'Content-Type': 'application/json' },
-                      body: JSON.stringify({ tool: tool.name, input }),
-                      signal
-                    })
-                    const data = await response.json()
-                    return response.ok ? data : { ...data, status: response.status }
-                  } catch (error) {
-                    if (signal?.aborted) throw error
-                    return { error: 'CSBuddy could not load this result. Try again.' }
-                  }
-                }
-              },
-              { signal }
-            )
-          )
-        )
-      })
-      .then(() => {
-        if (!signal.aborted) useRegistration.setState({ status: 'ready' })
-      })
-      .catch((error: unknown) => {
-        if (!signal.aborted) useRegistration.setState({ status: 'failed' })
-        if (!signal.aborted) console.warn('Could not register CSBuddy WebMCP tools', error)
-      })
-    registry.waitForToolsUntil?.(ready)
+    const stop = registerGroup(registry, load, (ok) =>
+      useRegistration.setState({ status: ok ? 'ready' : 'failed' })
+    )
+    queueMicrotask(() => window.dispatchEvent(new Event('csbuddy:tools-mounted')))
     return () => {
-      registration.abort()
+      stop()
       useRegistration.setState({ status: 'pending' })
     }
   }, [])

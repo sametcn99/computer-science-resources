@@ -482,6 +482,7 @@ export default function Archive({
           archive={{
             title: savedOnly ? 'saved resources' : c.title,
             base: archiveBase,
+            price: selectedPrice ?? 'all',
             saved: savedOnly,
             value: query,
             onChange: (value) => update({ query: value }, true),

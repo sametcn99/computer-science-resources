@@ -110,7 +110,21 @@ const migrations = [
   runtimeV8,
   runtimeV9,
   runtimeV10,
-  'CREATE TABLE IF NOT EXISTS crawler_public_key(id INTEGER PRIMARY KEY CHECK(id=1),kid TEXT NOT NULL,x TEXT NOT NULL)'
+  'CREATE TABLE IF NOT EXISTS crawler_public_key(id INTEGER PRIMARY KEY CHECK(id=1),kid TEXT NOT NULL,x TEXT NOT NULL)',
+  `CREATE TABLE IF NOT EXISTS rss_search(
+    sequence INTEGER PRIMARY KEY REFERENCES rss_events(sequence) ON DELETE CASCADE,
+    id TEXT NOT NULL, expires INTEGER NOT NULL, reason TEXT NOT NULL, identity TEXT NOT NULL,
+    title TEXT NOT NULL, guide TEXT NOT NULL, digest TEXT NOT NULL);
+  CREATE INDEX IF NOT EXISTS rss_search_identity ON rss_search(identity,reason,sequence);
+  CREATE INDEX IF NOT EXISTS rss_search_title ON rss_search(title,reason,sequence);
+  CREATE INDEX IF NOT EXISTS rss_search_id ON rss_search(id);
+  CREATE TRIGGER IF NOT EXISTS rss_search_changed AFTER UPDATE OF payload ON rss_events
+    WHEN OLD.payload IS NOT NEW.payload BEGIN DELETE FROM rss_search WHERE sequence=OLD.sequence; END;
+  CREATE VIEW IF NOT EXISTS rss_search_visible AS SELECT s.* FROM rss_search s
+    WHERE s.reason='eligible'
+    AND NOT EXISTS(SELECT 1 FROM rss_search p WHERE p.identity=s.identity AND p.reason='eligible' AND p.sequence<s.sequence)
+    AND NOT EXISTS(SELECT 1 FROM rss_search p WHERE p.title=s.title AND p.reason='eligible' AND p.sequence<s.sequence);
+  CREATE TABLE IF NOT EXISTS rss_indexnow_sent(id TEXT PRIMARY KEY, digest TEXT NOT NULL) WITHOUT ROWID;`
 ]
 
 function migrate(db: Database) {

@@ -1,5 +1,5 @@
 import { expect } from 'bun:test'
-import { chromium, type Locator } from 'playwright'
+import { chromium } from 'playwright'
 import { pageSize } from '../web/app/shared'
 
 const baseURL = Bun.env.SITE_URL ?? 'http://127.0.0.1:3000'
@@ -111,56 +111,20 @@ try {
   expect(await staticPage.locator('.results .card').count()).toBeGreaterThan(pageSize)
   await staticPage.close()
 
-  // Click the sticky agent trigger after scrolling, then check every way to dismiss its dialog.
-  const agentPage = await browser.newPage({
-    baseURL,
-    viewport: { width: 1400, height: 800 },
-    reducedMotion: 'reduce'
-  })
-  await agentPage.goto('/resources')
-  const agent = agentPage.getByRole('button', { name: 'Ask your AI agent' })
-  const dialog = agentPage.getByRole('dialog', { name: 'Ask your AI agent' })
-  async function clickInPlace(target: Locator) {
-    const box = await target.boundingBox()
-    if (!box) throw Error('Expected a visible agent dialog control')
-    // Locator.click may scroll a sticky header before dispatching pointer events.
-    await agentPage.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
-  }
+  // The sticky header opens the agent guide directly, even when the archive is scrolled.
+  const agentPage = await browser.newPage({ baseURL, reducedMotion: 'reduce' })
   for (const width of [1400, 390]) {
     await agentPage.setViewportSize({ width, height: 800 })
-    await agentPage.evaluate(async () => {
-      scrollTo(0, 700)
-      await new Promise(requestAnimationFrame)
-      await new Promise(requestAnimationFrame)
-    })
-    const position = await agentPage.evaluate(() => scrollY)
-    expect(position).toBeGreaterThan(300)
-    for (const dismiss of [
-      () => clickInPlace(dialog.getByRole('button', { name: 'Close AI agent card' })),
-      () => agentPage.keyboard.press('Escape'),
-      async () => {
-        const box = await dialog.boundingBox()
-        if (!box) throw Error('Expected the AI agent dialog to be visible')
-        await agentPage.mouse.click(box.x > 10 ? 10 : box.width / 2, box.y / 2)
-      }
-    ]) {
-      await clickInPlace(agent)
-      await dialog.waitFor()
-      if (width === 390) {
-        const height = await dialog.evaluate((element) => element.getBoundingClientRect().height)
-        expect(height).toBeLessThanOrEqual(800 * 0.7 + 1)
-      }
-      await agentPage.waitForFunction(() => document.activeElement?.closest('.agent-card'))
-      await agentPage.evaluate(async () => {
-        await new Promise(requestAnimationFrame)
-        await new Promise(requestAnimationFrame)
-      })
-      expect(await agentPage.evaluate(() => scrollY)).toBe(position)
-      await dismiss()
-      await dialog.waitFor({ state: 'hidden' })
-      await agentPage.waitForFunction(() => document.activeElement?.matches('.agent-trigger'))
-      expect(await agentPage.evaluate(() => scrollY)).toBe(position)
-    }
+    await agentPage.goto('/resources')
+    const agents = agentPage.locator('.header-search').getByRole('link', { name: 'Agents' })
+    await agentPage.evaluate(() => scrollTo(0, 700))
+    await agentPage.waitForFunction(() => scrollY > 300)
+    const box = await agents.boundingBox()
+    if (!box) throw Error('Expected the Agents link in the header')
+    await agentPage.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+    await agentPage.waitForURL('**/agents', { timeout: 8000 })
+    await agentPage.locator('#tools').waitFor()
+    expect(await agentPage.getByRole('dialog').count()).toBe(0)
   }
   await agentPage.close()
 

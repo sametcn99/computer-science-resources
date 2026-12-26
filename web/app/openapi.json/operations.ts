@@ -113,11 +113,13 @@ const restReads: Record<ToolName, [string, string, string, string, number[]]> = 
     '/api/v1/rss/posts',
     'RSS reader',
     'Search articles with a versioned cursor',
-    'PostPage',
+    'SearchPostPage',
     [400, 409]
   ]
 }
 const hints: Record<string, string> = {
+  view: 'Use compact for a list without descriptions or summaries. Defaults to full.',
+  scope: 'Use topics for topic counts without the publisher directory.',
   query: queryHint,
   collection: 'Collection path from the category directory.',
   price: 'Access price filter.',

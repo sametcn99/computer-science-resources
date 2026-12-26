@@ -47,8 +47,9 @@ try {
         await page.keyboard.press('Escape')
       }
       if (name === 'resources') {
-        await page.getByRole('button', { name: 'Ask your AI agent' }).click()
-        await page.getByRole('dialog').waitFor()
+        await page.locator('.header-search').getByRole('link', { name: 'Agents' }).click()
+        await page.waitForURL('**/agents')
+        await page.locator('#prompts').scrollIntoViewIfNeeded()
         await capture('prompt')
       }
     }

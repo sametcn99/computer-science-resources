@@ -62,7 +62,7 @@
     "refresh:rss": "bun worker/rss/loop.ts",
     "check:bot-ui": "bun scripts/check-bot-ui.ts",
     "audit:crawler": "bun scripts/crawler-impact.ts",
-    "check:rss": "bun worker/tests/check-signatures.ts && bun worker/tests/check-pacing.ts && bun worker/tests/check-robots.ts && bun worker/tests/check-rss.ts && bun worker/tests/check-rss-config.ts && bun worker/tests/check-rss-store.ts && bun worker/tests/check-runtime.ts && bun scripts/check-rss-links.ts && bun worker/tests/check-rights.ts",
+    "check:rss": "bun worker/tests/check-signatures.ts && bun worker/tests/check-pacing.ts && bun worker/tests/check-robots.ts && bun worker/tests/check-rss.ts && bun worker/tests/check-rss-config.ts && bun worker/tests/check-rss-store.ts && bun worker/tests/check-runtime.ts && bun scripts/check-rss-links.ts && bun worker/tests/check-rights.ts && bun worker/tests/check-rss-search.ts",
     "check:forms": "bun test scripts/issue-forms.test.ts scripts/collection-evidence.test.ts",
     "check:analytics": "bun test scripts/analytics.test.ts",
     "compare:analytics": "bun scripts/compare-analytics.ts",
@@ -93,13 +93,16 @@
     "check:site": "bun scripts/check-site.ts",
     "check:seo": "bun scripts/check-seo.ts",
     "seo:backfill": "bun scripts/backfill-revisions.ts",
+    "seo:rss": "bun scripts/rss-search.ts",
     "seo:console": "bun scripts/search-console.ts",
     "seo:changes": "bun scripts/seo-changes.ts",
     "check:compose": "bun scripts/check-compose.ts",
     "check:social": "bun scripts/check-social.ts",
     "check:api": "bun scripts/check-public-api.ts && bun run check:api-reference",
     "check:api-reference": "bun scripts/check-api-reference.ts",
-    "check:agents": "bun scripts/check-agents.ts"
+    "check:agents": "bun scripts/check-agents.ts",
+    "check:webmcp": "bun test scripts/webmcp.test.ts && bun scripts/check-webmcp.ts",
+    "eval:webmcp": "bun scripts/webmcp-evals.ts"
   },
   "keywords": [
     "computer-science",

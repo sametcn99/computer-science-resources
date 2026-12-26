@@ -1,3 +1,4 @@
+import { refreshSearchPages, studyIndex } from './search-pages'
 import { publicationPolicy } from './rights'
 import { redistribute, type Removal, activePolicy } from '../../shared/rss/rights'
 import { parserPolicy, rules } from './rules'
@@ -83,6 +84,7 @@ export function openStore(
   const db = openRuntime(root)
   const store = Object.assign(db, {
     rows,
+    matchStudy: studyIndex(inventory ?? []),
     single: singleHost(rows),
     expiresAt: Infinity,
     announcements: [] as Post[]
@@ -178,6 +180,8 @@ export function openStore(
           )
         save.run(url, next)
       }
+      // A new inventory or rule set can change recommendations for existing events.
+      db.run('DELETE FROM rss_search')
       publish(store, now)
     })()
   } catch (error) {
@@ -332,6 +336,7 @@ export function publish(db: ReturnType<typeof openStore>, now = Date.now()) {
         )
         .get()?.published
       if (first) oldest = Math.min(oldest, Date.parse(first))
+      refreshSearchPages(db, db.matchStudy, now)
       return { manifest, expiresAt: oldest + retention }
     })
     .immediate()

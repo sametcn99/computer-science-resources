@@ -7,10 +7,9 @@ import {
   Link2,
   PencilLine,
   Plus,
-  Trash2,
-  X
+  Trash2
 } from 'lucide-react'
-import { dimension } from '../../../shared/resource-facets'
+import { ComparisonTable } from './comparison-table'
 import { useReader } from '../rss/state'
 import { notify } from '../notice'
 import { type Reference, link } from './local'
@@ -75,81 +74,10 @@ function Comparison() {
         <Plus />
         Browse resources
       </a>
-      {!!p.compared.length && (
-        <div className="mt-4 overflow-x-auto rounded-xl border border-solid border-(--line)">
-          <table className="w-full text-sm text-left border-collapse @max-[500px]:[&_td]:min-w-[95px] @max-[500px]:[&_td]:p-2 @max-[500px]:[&_th]:p-2 @max-[500px]:text-xs [&_td]:min-w-40 [&_td]:max-w-64 [&_td]:p-3 [&_th]:p-3 [&_th]:font-medium [&_tr:nth-child(even)]:bg-(--slate-3)">
-            <caption className="sr-only">Side-by-side comparison of selected resources</caption>
-            <thead>
-              <tr>
-                <th scope="col" className="text-(--soft)">
-                  Resource
-                </th>
-                {p.compared.map((r) => (
-                  <th scope="col" key={r.url}>
-                    <div className="flex gap-2 justify-between items-center @max-[500px]:flex-col @max-[500px]:items-start @max-[500px]:gap-0">
-                      <a className="text-(--accent) hover:underline" href={destination(r)}>
-                        {r.name}
-                      </a>
-                      <button
-                        type="button"
-                        className="mini"
-                        aria-label={'Remove ' + r.name + ' from comparison'}
-                        onClick={() =>
-                          change({ ...p, compared: p.compared.filter((x) => x.url !== r.url) })
-                        }
-                      >
-                        <X />
-                      </button>
-                    </div>
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {[
-                'Price',
-                'Access',
-                'Setup',
-                'Level',
-                'Format',
-                'Duration',
-                'Language',
-                'Maintenance',
-                'License',
-                'Technology',
-                'Last access check'
-              ].map((field) => (
-                <tr key={field}>
-                  <th
-                    scope="row"
-                    className="sticky left-0 bg-(--slate-2) min-w-24 @max-[500px]:min-w-[70px] text-(--soft)"
-                  >
-                    {field}
-                  </th>
-                  {p.compared.map((r) => {
-                    const value =
-                      field === 'Price'
-                        ? r.price
-                        : field === 'Last access check'
-                          ? r.checked
-                          : dimension(r.labels, field)
-                    return (
-                      <td
-                        key={r.url}
-                        className={
-                          !value || value === 'Unknown' ? 'text-(--soft)' : 'first-letter:uppercase'
-                        }
-                      >
-                        {value || 'Unknown'}
-                      </td>
-                    )
-                  })}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+      <ComparisonTable
+        items={p.compared}
+        remove={(url) => change({ ...p, compared: p.compared.filter((r) => r.url !== url) })}
+      />
     </>
   )
 }

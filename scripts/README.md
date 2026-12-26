@@ -17,6 +17,7 @@ Batch imports check that all listings of a URL agree on the price, access check,
 | Assess cached crawler rules offline | `bun run audit:crawler` | [Inventory](crawler-impact.ts) |
 | Test bot controls after a web build | `bun run check:bot-ui` | [Local browser checks](check-bot-ui.ts) |
 | Check feed processing and storage | `bun run check:rss` | [Worker checks](../worker/tests/README.md) |
+| Review RSS eligibility locally or sample the published RSS sitemap | `bun run seo:rss` or `bun run seo:console --rss` | [Worker storage and Search Console](../docs/maintenance.md#rss-search-visibility) |
 | Prepare the Search Console sample or read the verified property | `bun run seo:console` or `bun run seo:console --run` | [Search diagnostics](../docs/maintenance.md#search-diagnostics) |
 | Export review candidates | `bun scripts/validate.ts --review` | Local catalog |
 | Check grouped pages, expansion and navigation | `bun run check:pagination` and `bun run check:result-windows` | Running site with the [RSS fixture](../worker/tests/README.md) |
@@ -25,6 +26,10 @@ Batch imports check that all listings of a URL agree on the price, access check,
 | Scan local pages for accessibility issues | `bun scripts/scan-accessibility.ts` | Local site and [axe-core setup](../.agents/skills/fix-accessibility/SKILL.md) |
 | Render guides, check navigation and validate diagrams | `bun scripts/check-guides.ts` | [Documentation workflow](../docs/maintenance.md#keep-documentation-in-sync) |
 | Exercise both publishers offline | `bun run check:discord` and `bun run check:telegram` | [Discord](../discord/README.md) and [Telegram](../telegram/README.md) tests use fixtures |
+| Check shared agent discovery and native calls | `bun run check:agents --browser` | Local production server, Playwright Chromium and `SITE_URL` |
+| Exercise preview tools, schema validation and browser fallbacks | `bun run check:webmcp` | [Browser fixture](../docs/maintenance.md#webmcp-verification) |
+| Verify private tool opt-in and mocked writes | `bun run check:connections:webmcp` | Local Connections demo on port 3010 or local `SITE_URL` |
+| Generate bilingual tool selection evaluations | `bun run eval:webmcp` | [Offline cases and optional model runs](../docs/maintenance.md#webmcp-verification) |
 | Check public routes and API reference | `bun run check:api` | Running site with `SITE_URL` set to its origin |
 | Test the container stack | `bun run check:compose` | Docker with Compose and the [smoke fixtures](smoke/README.md) |
 

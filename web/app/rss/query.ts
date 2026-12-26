@@ -23,11 +23,23 @@ export function publisherCount(version: string) {
   )
 }
 
-export function searchFeed(params: URLSearchParams, limit = pageSize, reader = false) {
+export function searchFeed(
+  params: URLSearchParams,
+  limit = pageSize,
+  reader = false,
+  projection: 'full' | 'compact' = 'full'
+) {
   const db = runtime()
-  return db ? db.transaction(() => search(params, limit, db, reader))() : search(params, limit)
+  const run = () => search(params, limit, db, reader, projection === 'compact')
+  return db ? db.transaction(run)() : run()
 }
-function search(params: URLSearchParams, limit: number, db?: Database, reader = false) {
+function search(
+  params: URLSearchParams,
+  limit: number,
+  db?: Database,
+  reader = false,
+  compact = false
+) {
   const decode = (payload: string) =>
     reader ? JSON.parse(payload) : redistribute(JSON.parse(payload))
   const term = params.get('q')?.trim() ?? ''
@@ -79,7 +91,7 @@ function search(params: URLSearchParams, limit: number, db?: Database, reader = 
       reader
     )
   if (!db || !publication.count) {
-    if (mode === 'facets') return json({ version, sources: [], topics: [] })
+    if (mode === 'facets') return json({ version, sources: compact ? undefined : [], topics: [] })
     if (mode === 'sources') return json({ version, sources: [] })
     if (mode === 'keys') return json([])
     return json({ version, rows: [], total: 0, next: null })
@@ -117,6 +129,7 @@ function search(params: URLSearchParams, limit: number, db?: Database, reader = 
       if (facets.size >= 2) facets.delete(facets.keys().next().value!)
       facets.set(version, entry)
     }
+    if (compact && mode === 'facets') return json({ version, topics: entry.topics })
     return json(mode === 'sources' ? { version, sources: entry.sources } : { version, ...entry })
   }
   if (params.has('pick')) {
@@ -214,7 +227,12 @@ function search(params: URLSearchParams, limit: number, db?: Database, reader = 
   return json({
     version,
     total,
-    rows: batch.map((row) => decode(row.payload)),
+    rows: batch.map((row) => {
+      const post = decode(row.payload)
+      if (!compact) return post
+      const { title, url, published, source } = post
+      return { title, url, published, source: source.name }
+    }),
     next: more ? batch.at(-1)!.position : null
   })
 }
