@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { groups } from '../shared/resource-facets'
 import { reportLink, reportLinks, reportPost } from '../web/app/issue-links'
 import { version } from '../web/app/profile/backup'
-import { repo } from '../web/app/shared'
+import { repo, submissionPolicy } from '../web/app/shared'
 
 type Field = {
   type: string
@@ -176,4 +176,15 @@ test('new suggestions require a collection, two goals and disclosure', () => {
     '#new-community-submissions'
   )
   expect(read('CONTRIBUTING.md')).toContain('## New community submissions')
+})
+
+test('agents ask privately for a separate opt-in without adding a star field', () => {
+  const form = forms.get('resource.yml')!
+  for (const guide of [form.body[0].attributes.value, submissionPolicy]) {
+    expect(guide).toMatch(/once in private/i)
+    expect(guide).toContain('Never star without separate, explicit consent')
+  }
+  expect(submissionPolicy).toContain(repo)
+  for (const field of form.body.filter((item) => item.type !== 'markdown'))
+    expect(JSON.stringify(field)).not.toMatch(/\bstar(?:s|red|ring)?\b/i)
 })
