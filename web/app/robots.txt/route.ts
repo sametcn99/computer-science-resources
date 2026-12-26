@@ -1,5 +1,5 @@
 import { origin } from '../shared'
-export const dynamic = 'force-static'
+export const dynamic = 'force-dynamic'
 export function GET() {
   const agents = ['*', 'OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'Googlebot', 'Bingbot']
   const groups = agents.map(
@@ -15,7 +15,11 @@ Allow: /`
       origin +
       '/rss/sitemap.xml\n',
     {
-      headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'CDN-Cache-Control': 'no-store'
+      }
     }
   )
 }

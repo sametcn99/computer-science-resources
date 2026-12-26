@@ -17,6 +17,7 @@ Batch imports check that all listings of a URL agree on the price, access check,
 | Assess cached crawler rules offline | `bun run audit:crawler` | [Inventory](crawler-impact.ts) |
 | Test bot controls after a web build | `bun run check:bot-ui` | [Local browser checks](check-bot-ui.ts) |
 | Check feed processing and storage | `bun run check:rss` | [Worker checks](../worker/tests/README.md) |
+| Check crawl directives and RSS hydration with publisher email text | `bun run check:seo` | Running production build with the [RSS fixture](../worker/tests/README.md) and Chromium |
 | Review RSS eligibility locally or sample the published RSS sitemap | `bun run seo:rss` or `bun run seo:console --rss` | [Worker storage and Search Console](../docs/maintenance.md#rss-search-visibility) |
 | Prepare the Search Console sample or read the verified property | `bun run seo:console` or `bun run seo:console --run` | [Search diagnostics](../docs/maintenance.md#search-diagnostics) |
 | Export review candidates | `bun scripts/validate.ts --review` | Local catalog |

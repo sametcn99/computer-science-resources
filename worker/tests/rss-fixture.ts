@@ -23,7 +23,7 @@ export async function fixture(root: string, now: number) {
         url: 'https://example.org/articles/' + n,
         summary:
           n === 1
-            ? 'Python and JavaScript examples show how to parse a file, validate individual records and handle missing values in a data pipeline.'
+            ? 'Python and JavaScript examples show how to parse a file, validate individual records and handle missing values in a data pipeline. Contact editor@example.org for the sample.'
             : 'Python and JavaScript examples',
         published: new Date(now - 60000 * (position + 1)).toISOString()
       }

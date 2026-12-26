@@ -28,6 +28,8 @@ The [guide catalog](app/docs/catalog.ts) discovers Markdown under [docs](../docs
 
 [RSS details](app/rss/post/%5Bid%5D/page.tsx) use the worker’s study matches for related concepts, study links and time-limited search metadata. The [RSS sitemap](app/rss/sitemap.xml/route.ts) and [optional IndexNow proof](app/indexnow.txt/route.ts) are dynamic. See [verification and reporting](../docs/maintenance.md#rss-search-visibility).
 
+The [proxy](proxy.ts) sets `private, no-store, no-transform` on the reader and article pages. This prevents [Cloudflare email rewriting](https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/) from changing publisher text before React hydrates. The [robots route](app/robots.txt/route.ts) sends `no-store` to keep sitemap discovery current.
+
 ## Traffic analytics
 
 The Coverage chart compares candidate HTML requests and full JavaScript loads. It shows in-app views separately. The [HTTP listener](app/metrics/responses.ts) records final status groups on Bun 1.5.0. The [event gate](app/metrics/gate.ts) and traffic rules classify rejections, automation and prefetches. The panel shows the start time of each diagnostic series and separates RSS redirect classifications. The visible panel refreshes every five seconds. Rates require 20 denominator events.

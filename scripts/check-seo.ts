@@ -87,6 +87,13 @@ for (const [path, personal, listed] of [
   expect(data?.['@type'], path).toBe('CollectionPage')
   expect(!!data.mainEntity, path).toBe(listed)
 }
+const robots = await get('/robots.txt', 'text/plain')
+expect(robots.headers.get('cache-control')).toContain('no-store')
+expect(robots.headers.get('cdn-cache-control')).toBe('no-store')
+const directives = (await robots.text()).split('\n')
+for (const path of ['/sitemap.xml', '/rss/sitemap.xml']) {
+  expect(directives).toContain('Sitemap: ' + origin + path)
+}
 const xml = await (await get('/sitemap.xml')).text()
 const rssMap = await get('/rss/sitemap.xml', 'application/xml')
 expect(rssMap.status).toBe(200)
@@ -185,11 +192,39 @@ for (const row of coverage) {
 }
 const browser = await chromium.launch()
 try {
-  const p = await browser.newPage({
-    baseURL,
-    viewport: { width: 390, height: 844 },
-    reducedMotion: 'reduce'
+  const newPage = () =>
+    browser.newPage({
+      baseURL,
+      viewport: { width: 390, height: 844 },
+      reducedMotion: 'reduce'
+    })
+  const rss = await newPage()
+  rss.setDefaultTimeout(12000)
+  const rssErrors: string[] = []
+  rss.on('pageerror', (error) => {
+    rssErrors.push(error.message)
   })
+  for (const path of ['/rss', pathname]) {
+    const response = await rss.goto(path)
+    const cache = response
+      ?.headers()
+      ['cache-control']?.split(',')
+      .map((v) => v.trim())
+    for (const directive of ['private', 'no-store', 'no-transform'])
+      expect(cache, path).toContain(directive)
+    expect(await response!.text()).toContain('editor@example.org')
+    if (path === '/rss') {
+      const toggle = rss.getByRole('switch', { name: 'Stack by source' })
+      if ((await toggle.getAttribute('aria-checked')) === 'true') await toggle.click()
+    }
+    await rss.locator('main p').filter({ hasText: 'editor@example.org' }).first().waitFor()
+    await rss.locator('.header-search a[href="/agents"]').click()
+    await rss.waitForURL('**/agents')
+  }
+  await rss.close()
+  expect(rssErrors).toEqual([])
+  // The reader and archive share a persistent stacking preference.
+  const p = await newPage()
   p.setDefaultTimeout(12000)
   const sql = '/resources/interactive/sql-practice'
   async function verify(path: string) {
