@@ -2467,6 +2467,22 @@
       "description": "Technical interview practice. What technical contributions have you made to a project?.",
       "summary": "Separate your personal implementation work from the wider team’s contribution and quantify its effect. Aced – What technical contributions have you made to a project? is an interview rehearsal prompt.",
       "price": "freemium"
+    },
+    {
+      "name": "CodingReady",
+      "url": "https://codingready.com/",
+      "addedAt": "2026-12-26T20:08:47Z",
+      "addedBy": "FrancoisBit",
+      "issueNumber": 8,
+      "description": "Practice technical interview questions and diagnose bugs in short code examples.",
+      "summary": "Choose a topic such as React or follow a role-based path such as Java Backend Developer, which starts with SQL and progresses to system design. Each answer comes with an explanation you can compare with your reasoning. You can complete one session as a guest. Continuing practice and saving progress require a free account.",
+      "exercise": "A React component fetches a profile when it mounts. Predict what happens when the selected user changes, then explain how you would update the effect and test the result.",
+      "price": "free",
+      "productRelated": false,
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-26"
+      }
     }
   ]
 }
