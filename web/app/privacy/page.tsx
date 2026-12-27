@@ -55,6 +55,16 @@ export default function Privacy() {
               within 30 days. Separate totals without article IDs may remain for up to 90 days.
             </p>
             <p>
+              For public rankings and article totals, we count one website open per article in 30
+              minutes in the same browser. We use a different random key for each article and
+              window. The server expires the key within 30 minutes. Your browser keeps up to 256
+              entries in local storage and removes expired entries on subsequent activity. Verified
+              Telegram and Discord redirects use a separate 30-minute cookie restricted to the
+              article’s redirect path. It contains only the value 1. These protections respect Do
+              Not Track and Global Privacy Control. Separate browsers, blocked storage and cleared
+              data can affect totals.
+            </p>
+            <p>
               Our <a href="/analytics">public analytics</a> show aggregate page views, referral
               groups, campaigns, device and country groups, scroll and visible time ranges,
               anonymous feature use and outbound clicks. We compare counts of browser document

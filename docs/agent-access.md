@@ -80,7 +80,7 @@ curl -fsSG "$base/api/v1/rss/posts" --data-urlencode 'topics=Personal Blogs / Da
 curl -fsSG "$base/rss/most-read.json" --data-urlencode 'topic=Personal Blogs / Databases' --data 'window=7d'
 ```
 
-A fresh fixture can return an empty ranking until an article receives a tracked open. The `opens` field combines `detailViews` and `outboundOpens`. Shares and saves are separate. Use the returned article URL for attribution. Following a tracked `/go/{id}` redirect can change the ranking.
+A fresh fixture can return an empty ranking until an article receives a tracked open. The `opens` field combines credited `detailViews` and `outboundOpens`. The first eligible website action per article and browser sets the category for a 30-minute window. Shares and saves are separate. Use the returned article URL for attribution. Verified Telegram and Discord redirects use a separate 30-minute cookie scoped to the article.
 
 ## Read the catalog
 

@@ -37,7 +37,7 @@ const readerFilters = [
   parameter(
     'window',
     choice('24h', '7d'),
-    'Rank by detail views plus outbound opens in hourly buckets. Most Read defaults to 24h. Search uses chronological order when omitted.'
+    'Rank by credited detail views plus outbound opens in hourly buckets. Repeat website opens in one browser count once in 30 minutes. Most Read defaults to 24h. Search uses chronological order when omitted.'
   ),
   parameter('after', { ...integer, minimum: 0 }, 'Position from the previous response.'),
   parameter('version', text, 'Publication version. Rankings can change as opens arrive.'),

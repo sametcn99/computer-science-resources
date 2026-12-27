@@ -34,7 +34,7 @@ For example, choosing Databases and another subject with one publisher still res
 | **Details** | Shows opens, saves and shares since publication, the available excerpt, related posts and learning resources. Some publishers restrict excerpts. |
 | **Mark all as read** | Applies to the matching set, including posts beyond the first batch. **Undo** reverses the changes while preserving earlier reads and later visits. |
 | **Load more** | Fetches another batch. Turn on **Infinite scroll** to load as you approach the end. **Stop after this batch** pauses it until you resume or leave. |
-| **Most Opened** | Ranks articles by recorded opens over 24 hours or seven days. Opening Details and then following its tracked publisher link contributes two opens. Shares and saves have separate counts. |
+| **Most Opened** | Ranks articles by recorded opens over 24 hours or seven days. In one browser, opening Details, refreshing and following the publisher link within 30 minutes together contribute one open. Later visits can count again. Shares and saves have separate counts. |
 
 The worker keeps up to 20 dated posts per external feed from the last 30 days. A busy feed can push a story out of the list while its detail link still works. Details and tracked redirects expire 30 days after publication. A saved article keeps its link and saved metadata in your browser. You still need the publisher for the full text.
 

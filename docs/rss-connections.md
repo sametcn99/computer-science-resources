@@ -215,7 +215,7 @@ For example, select **Engineering Publications**, enter `rust, go` under **Inclu
 
 In **Filters → Article selection**, choose **Most Read · Last 24 hours** or **Most Read · Last 7 days**. Set **Top articles** to a number from 1 to 50. Starting from the reader’s Most Read tab or applying a saved Most Read view also carries over the period.
 
-CSBuddy ranks articles by opens in the selected period. Both article detail views and tracked publisher opens count. Shares and saves do not affect the order. A post needs at least one open. Topic, source, keyword and age filters apply before the limit. For example, a week-old article opened today can appear in the 24-hour ranking if you leave **Maximum age** at 0.
+CSBuddy ranks articles by opens in the selected period. The first website detail view or tracked publisher open per article and browser in a 30-minute window counts. Telegram and Discord redirects use a separate article cookie for the same duration. Shares and saves do not affect the order. A post needs at least one open. Topic, source, keyword and age filters apply before the limit. For example, a week-old article opened today can appear in the 24-hour ranking if you leave **Maximum age** at 0.
 
 - **Personal feed** lists the current top matches. A reader that sorts by publication date may display them in another order.
 - **Scheduled webhook** sends the top matches at each scheduled time. The same article can appear in consecutive digests. Empty rankings produce no message. Interval schedules start when the connection is activated, edited or resumed.

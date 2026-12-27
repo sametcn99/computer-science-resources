@@ -37,7 +37,7 @@ A missing, malformed or rejected token disables publishing for any channel. Loca
 
 ## Most Read reports
 
-The publisher reads the same public `/rss/most-read.json` endpoint as Home at `NEXT_PUBLIC_SITE_URL`. It preserves API order and uses the [anonymous open counts](architecture.md#article-details-redirects-and-most-read). Each visit to Details and each tracked outbound open contributes to the ranking. Telegram channel views do not count. Nonzero share and save counts appear separately for each listed article and do not affect rank. A story can qualify even if it never appeared on Telegram.
+The publisher reads the same public `/rss/most-read.json` endpoint as Home at `NEXT_PUBLIC_SITE_URL`. It preserves API order and uses the [anonymous open counts](architecture.md#article-details-redirects-and-most-read). Website opens of an article share a 30-minute window per browser. Verified Telegram and Discord redirects share a separate 30-minute article cookie when accepted by the browser. Telegram channel views do not count. Nonzero share and save counts appear separately for each listed article and do not affect rank. A story can qualify even if it never appeared on Telegram.
 
 | Time in Europe/Istanbul | Window        | Articles |
 | ----------------------- | ------------- | -------- |

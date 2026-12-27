@@ -114,7 +114,8 @@ export const schemas = {
       author: text,
       opens: {
         ...integer,
-        description: 'Detail views plus outbound opens in the selected period.'
+        description:
+          'Credited detail views plus outbound opens. Website actions share one open per article per browser for 30 minutes. Verified social redirects have a separate 30-minute window.'
       },
       detailViews: integer,
       outboundOpens: integer,

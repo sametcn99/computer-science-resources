@@ -13,6 +13,8 @@ import {
 import { redirectKind, optedOut } from '../metrics/traffic'
 import { policyVersion } from '../../../shared/rss/rights'
 import { countsFor } from '../../../shared/rss/ranking'
+import { validId } from '../metrics/schema'
+import { openWindow } from './open-window'
 import type { BrowserEvent } from './events'
 import type { Database } from 'bun:sqlite'
 import { database } from '../search-db/common'
@@ -28,8 +30,12 @@ export function counters() {
     handle.run(`PRAGMA busy_timeout=150; PRAGMA journal_mode=WAL; PRAGMA secure_delete=ON;
  CREATE TABLE IF NOT EXISTS counts(article TEXT,bucket INTEGER,event TEXT,via TEXT,expires INTEGER,n INTEGER,
  PRIMARY KEY(article,bucket,event,via)) WITHOUT ROWID;
- CREATE INDEX IF NOT EXISTS expiry ON counts(expires);`)
+ CREATE INDEX IF NOT EXISTS expiry ON counts(expires);
+ CREATE TABLE IF NOT EXISTS recent_opens(article TEXT, token TEXT, expires INTEGER,
+ PRIMARY KEY(article,token)) WITHOUT ROWID;
+ CREATE INDEX IF NOT EXISTS recent_expiry ON recent_opens(expires);`)
     handle.run('DELETE FROM counts WHERE expires<=?', [Date.now()])
+    handle.run('DELETE FROM recent_opens WHERE expires<=?', [Date.now()])
     db = initialize(handle)
     return handle
   } catch (error) {
@@ -42,6 +48,7 @@ export function purge(now = Date.now()) {
   try {
     const db = counters()
     clean(db, now)
+    db.run('DELETE FROM recent_opens WHERE expires<=?', [now])
     db.run('DELETE FROM counts WHERE expires<=?', [now])
     const source = runtime()
     const version = source && policyVersion(source)
@@ -56,10 +63,15 @@ export function purge(now = Date.now()) {
         .query<{ id: string }, [string]>(`SELECT value id FROM json_each(?) j WHERE NOT EXISTS
        (SELECT 1 FROM rss_events WHERE json_extract(payload,'$.articleId')=j.value)`)
         .all(JSON.stringify(ids))
-      if (removed.length)
-        db.run('DELETE FROM counts WHERE article IN (SELECT value FROM json_each(?))', [
-          JSON.stringify(removed.map((r) => r.id))
-        ])
+      if (removed.length) {
+        const keys = JSON.stringify(removed.map((r) => r.id))
+        db.transaction(() => {
+          db.run('DELETE FROM recent_opens WHERE article IN (SELECT value FROM json_each(?))', [
+            keys
+          ])
+          db.run('DELETE FROM counts WHERE article IN (SELECT value FROM json_each(?))', [keys])
+        }).immediate()
+      }
     }
     lastPolicy = version
   } catch {
@@ -70,11 +82,13 @@ export function count(
   request: Request,
   post: Post,
   via: 'discord' | 'telegram' | 'detail' | BrowserEvent,
-  id?: string
+  id?: string,
+  response = new Headers(),
+  now = Date.now()
 ) {
   const article = post.articleId,
     expires = post.expiresAt
-  if (!article || !expires || expires <= Date.now() || !enabled()) return 204
+  if (!article || !expires || expires <= now || !enabled()) return 204
   const redirect = via === 'detail' || via === 'telegram' || via === 'discord'
   if (redirect) {
     if (optedOut(request.headers)) return 204
@@ -88,7 +102,9 @@ export function count(
     return 204
   }
   const event = via === 'view' || via === 'share' || via === 'save' ? via : 'open'
-  const points: Point[] = [['events', 'rss_' + event]]
+  // The verified detail redirect records the analytics click. Its companion
+  // browser POST only competes for public credit with the other site actions.
+  const points: Point[] = via === 'publisher' ? [] : [['events', 'rss_' + event]]
   const h = request.headers
   if (event === 'view')
     points.push(
@@ -102,28 +118,73 @@ export function count(
       )
     )
   if (via === 'detail') points.push(['coverage', 'detailClicks'])
-  if (event === 'open') points.push(['clicks', 'RSS ' + via])
+  if (event === 'open' && via !== 'publisher') points.push(['clicks', 'RSS ' + via])
   try {
     const handle = counters()
-    return write(
+    const guarded = process.env.CSBUDDY_OPEN_COOLDOWN !== '0'
+    const opening = event === 'view' || event === 'open'
+    const key = h.get('x-open-key')
+    const social = via === 'telegram' || via === 'discord'
+    let mark = false
+    const status = write(
       handle,
       id,
       points,
       () => {
+        if (opening) {
+          if (!guarded) {
+            if (via === 'publisher') return
+          } else if (social) {
+            if (/(?:^|;\s*)csb_open=1(?:;|$)/.test(h.get('cookie') ?? '')) return
+            mark = true
+          } else {
+            // Older clients still contribute analytics. Never treat missing keys
+            // or a detail GET as new independent readers.
+            if (redirect || !id || !key || !validId(key)) return
+            const claimed = handle.run(
+              `INSERT INTO recent_opens VALUES(?,?,?)
+               ON CONFLICT(article,token) DO UPDATE SET expires=excluded.expires
+               WHERE recent_opens.expires<=?`,
+              [article, key, Math.min(now + openWindow, expires), now]
+            ).changes
+            points.push(['rss_activity', claimed ? 'credited' : 'repeat'])
+            if (!claimed) return
+          }
+        }
         handle.run(
           'INSERT INTO counts VALUES(?,?,?,?,?,1) ON CONFLICT(article,bucket,event,via) DO UPDATE SET n=n+1',
           [
             article,
-            Math.floor(Date.now() / hour),
+            Math.floor(now / hour),
             event,
-            event === 'view' ? 'native' : via,
+            event === 'view' ? 'native' : via === 'publisher' ? 'detail' : via,
             expires
           ]
         )
       },
-      Date.now(),
+      now,
       redirect ? 'counted' : 'accepted'
     )
+    if (status === 204 && mark) {
+      const ttl = Math.floor(Math.min(openWindow, expires - now) / 1000)
+      response.set(
+        'Set-Cookie',
+        `csb_open=1; Path=/go/${article}; Max-Age=${ttl}; HttpOnly; Secure; SameSite=Lax`
+      )
+    }
+    if (status === 204 && !redirect && opening) {
+      const activity = articleActivity(article, now)
+      if (activity) response.set('x-article-opens', String(activity.opens))
+      if (key && validId(key) && guarded) {
+        const claim = handle
+          .query<{ expires: number }, [string, string]>(
+            'SELECT expires FROM recent_opens WHERE article=? AND token=?'
+          )
+          .get(article, key)
+        if (claim) response.set('x-open-remaining', String(claim.expires - now))
+      }
+    }
+    return status
   } catch {
     return failure(redirect ? 'error' : 'failed')
   }

@@ -8,18 +8,16 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   if (!post) return expired(id) ?? new Response(null, { status: 404 })
   const via = new URL(request.url).searchParams.get('via')
   const channel = via === 'discord' || via === 'telegram' ? via : undefined
-  count(request, post, channel ?? 'detail')
-  return new Response(null, {
-    status: 302,
-    headers: {
-      Location: referralUrl(
-        post.publisherUrl ?? post.url,
-        channel ?? 'rss',
-        channel ? 'read_article' : 'article_detail'
-      ),
-      'Cache-Control': 'no-store',
-      'X-Robots-Tag': 'noindex',
-      'Referrer-Policy': 'no-referrer'
-    }
+  const headers = new Headers({
+    Location: referralUrl(
+      post.publisherUrl ?? post.url,
+      channel ?? 'rss',
+      channel ? 'read_article' : 'article_detail'
+    ),
+    'Cache-Control': 'no-store',
+    'X-Robots-Tag': 'noindex',
+    'Referrer-Policy': 'no-referrer'
   })
+  count(request, post, channel ?? 'detail', undefined, headers)
+  return new Response(null, { status: 302, headers })
 }

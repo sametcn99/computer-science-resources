@@ -53,11 +53,15 @@ export function deliveryId() {
     hex.slice(20)
   ].join('-')
 }
-export function send(event: string, fields: Record<string, string> = {}, rss?: string) {
+export function send(
+  event: string,
+  fields: Record<string, string> = {},
+  rss?: { url: string; key?: string; received?: (headers: Headers) => void }
+) {
   if (optedOut()) return
   const eventId = deliveryId()
   if (!eventId) return
-  const target = rss ?? '/api/metrics'
+  const target = rss?.url ?? '/api/metrics'
   const init: RequestInit = {
     method: 'POST',
     keepalive: true,
@@ -66,6 +70,7 @@ export function send(event: string, fields: Record<string, string> = {}, rss?: s
     headers: rss
       ? {
           'x-event-id': eventId,
+          ...(rss.key ? { 'x-open-key': rss.key } : {}),
           'x-view-source': fields.source ?? '',
           'x-view-mode': fields.mode ?? '',
           'x-view-campaign': fields.campaign ?? ''
@@ -76,6 +81,7 @@ export function send(event: string, fields: Record<string, string> = {}, rss?: s
   async function attempt(retry: boolean) {
     try {
       const res = await fetch(target, init)
+      if (res.status === 204) rss?.received?.(res.headers)
       if (res.status < 500) return
     } catch {
       /* Retry only this delivery. */

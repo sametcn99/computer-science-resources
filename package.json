@@ -67,7 +67,7 @@
     "check:analytics": "bun test scripts/analytics.test.ts",
     "compare:analytics": "bun scripts/compare-analytics.ts",
     "check:analytics-live": "bun scripts/check-analytics-live.ts",
-    "check:analytics-ui": "bun scripts/check-analytics.ts",
+    "check:analytics-ui": "bun scripts/check-analytics.ts && bun scripts/check-article-opens.ts",
     "check:profile": "bun test scripts/profile.test.ts scripts/backup.test.ts",
     "check:profile-ui": "bun scripts/check-profile.ts && bun scripts/check-backup.ts && bun scripts/check-personal.ts",
     "check:rss-ui": "bun scripts/check-rss-ui.ts",

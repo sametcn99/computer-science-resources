@@ -22,7 +22,7 @@ const { current } = await import('../shared/rss/publication')
 const { GET } = await import('../web/app/go/[id]/route')
 const { POST } = await import('../web/app/api/rss/events/route')
 const { searchFeed } = await import('../web/app/rss/query')
-const { purge, ranking, articleActivity } = await import('../web/app/rss/metrics')
+const { purge, ranking, articleActivity, count, counters } = await import('../web/app/rss/metrics')
 const now = Date.now()
 let clock = now
 const queue = store(':memory:', 'test', () => clock)
@@ -174,13 +174,25 @@ try {
       params: Promise.resolve({ id: key })
     })
   expect((await go('missing')).status).toBe(404)
-  const event = (via: string, origin = webOrigin) =>
+  const openId = crypto.randomUUID()
+  const submit = (
+    via: string,
+    token: string | null = openId,
+    extra: Record<string, string> = {},
+    origin = webOrigin
+  ) =>
     POST(
       new Request(webOrigin + '/api/rss/events?id=' + id + '&via=' + via, {
         method: 'POST',
-        headers: { origin }
+        headers: {
+          origin,
+          'x-event-id': crypto.randomUUID(),
+          ...(token === null ? {} : { 'x-open-key': token }),
+          ...extra
+        }
       })
     )
+  const event = (via: string, origin = webOrigin) => submit(via, openId, {}, origin)
   expect(event('reader', 'https://other.test').status).toBe(403)
   expect(event('unknown').status).toBe(400)
   expect(event('save', 'https://other.test').status).toBe(403)
@@ -189,7 +201,15 @@ try {
   expect(event('save').status).toBe(204)
   expect(articleActivity(id)).toEqual({ opens: 0, shares: 2, saves: 1 })
   expect(ranking('24h')).toHaveLength(0)
-  expect(event('view').status).toBe(204)
+  expect(submit('view', 'invalid').status).toBe(400)
+  expect(submit('homepage', null).status).toBe(204)
+  for (const header of ['dnt', 'sec-gpc'])
+    expect(submit('view', openId, { [header]: '1' }).headers.has('x-article-opens')).toBe(false)
+  expect(articleActivity(id)?.opens).toBe(0)
+  const firstView = submit('view')
+  expect(firstView.status).toBe(204)
+  expect(firstView.headers.get('x-article-opens')).toBe('1')
+  expect(firstView.headers.get('x-open-remaining')).toBe('1800000')
   expect(articleActivity(id)?.opens).toBe(1)
   expect(ranking('24h')).toMatchObject([{ opens: 1, detailViews: 1, shares: 2, saves: 1 }])
   const navigationHeaders = {
@@ -208,7 +228,44 @@ try {
     expect((await go(id, { headers })).status).toBe(302)
     expect(articleActivity(id)?.opens).toBe(1)
   }
+  const detail = () =>
+    GET(new Request(webOrigin + '/go/' + id + '?via=detail', { headers: navigationHeaders }), {
+      params: Promise.resolve({ id })
+    })
+  for (let n = 0; n < 10; n++) {
+    expect((await detail()).status).toBe(302)
+    expect(submit('publisher').headers.get('x-article-opens')).toBe('1')
+  }
+  const stats = counters()
+    .query(
+      "SELECT label,sum(n) FROM metric_hourly WHERE metric='coverage' GROUP BY label ORDER BY label"
+    )
+    .values()
+  expect(stats).toEqual([
+    ['articleViews', 1],
+    ['detailClicks', 10]
+  ])
+  for (const via of ['reader', 'view', 'most_read', 'homepage'])
+    expect(submit(via).headers.get('x-article-opens')).toBe('1')
+  const retry = crypto.randomUUID()
+  expect(submit('view', openId, { 'x-event-id': retry }).status).toBe(204)
+  expect(
+    submit('view', crypto.randomUUID(), { 'x-event-id': retry }).headers.get('x-article-opens')
+  ).toBe('1')
+  expect(ranking('7d')[0].opens).toBe(1)
   const result = await go(id, { headers: navigationHeaders })
+  expect(result.headers.get('set-cookie')).toContain(
+    'Path=/go/' + id + '; Max-Age=1800; HttpOnly; Secure; SameSite=Lax'
+  )
+  const repeated = await go(id, {
+    headers: { ...navigationHeaders, cookie: 'other=a; csb_open=1' }
+  })
+  expect(repeated.status).toBe(302)
+  expect(repeated.headers.has('set-cookie')).toBe(false)
+  expect(articleActivity(id)?.opens).toBe(2)
+  const privateGo = await go(id, { headers: { ...navigationHeaders, 'sec-gpc': '1' } })
+  expect(privateGo.headers.has('set-cookie')).toBe(false)
+  expect(privateGo.status).toBe(302)
   expect(result.status).toBe(302)
   expect(result.headers.get('location')).toContain('foo=a%20b&utm_medium=email&utm_source=')
   expect(result.headers.get('location')).toEndWith(
@@ -224,7 +281,7 @@ try {
   await go(id, { method: 'HEAD' })
   await go(id, { headers: { 'User-Agent': 'TelegramBot' } })
   await go(id, { headers: { 'Sec-Purpose': 'prefetch' } })
-  expect(event('reader').status).toBe(204)
+  expect(submit('reader', crypto.randomUUID()).status).toBe(204)
   expect(articleActivity(id)).toEqual({ opens: 3, shares: 2, saves: 1 })
   expect(articleActivity(id, item.expiresAt)).toEqual({ opens: 0, shares: 0, saves: 0 })
   expect(articleActivity(id, now + 8 * 86400000)?.opens).toBe(3)
@@ -241,6 +298,39 @@ try {
   expect(searchFeed(new URLSearchParams('window=30d')).status).toBe(400)
   expect(ranking('24h', now + 25 * 3600000)).toHaveLength(0)
   expect(ranking('7d', now + 25 * 3600000)).toHaveLength(1)
+  // Crossing a bucket boundary must not reset or extend a window.
+  const start = Math.ceil(now / 3600000) * 3600000 - 1000
+  const token = crypto.randomUUID()
+  const at = (offset: number, articleId = id) => {
+    const response = new Headers()
+    const request = new Request(webOrigin, { method: 'POST', headers: { 'x-open-key': token } })
+    expect(
+      count(
+        request,
+        { ...item, articleId },
+        'publisher',
+        crypto.randomUUID(),
+        response,
+        start + offset
+      )
+    ).toBe(204)
+    return response.get('x-article-opens')
+  }
+  expect(at(0)).toBe('4')
+  expect(at(2000)).toBe('4')
+  expect(at(2000, 'another')).toBe('1')
+  expect(at(1799999)).toBe('4')
+  expect(at(1800000)).toBe('5')
+  process.env.CSBUDDY_OPEN_COOLDOWN = '0'
+  try {
+    expect((await detail()).status).toBe(302)
+    expect(submit('publisher').headers.get('x-article-opens')).toBe('6')
+  } finally {
+    delete process.env.CSBUDDY_OPEN_COOLDOWN
+  }
+  counters().run("DELETE FROM counts WHERE article='another'")
+  purge(start + 3600000)
+  expect(counters().query('SELECT count(*) FROM recent_opens').values()).toEqual([[0]])
   // Include a stale generation and a topic-only match to exercise both selection paths.
   const candidates = [
     'Query plans',
@@ -329,6 +419,7 @@ try {
   expect(db.query('SELECT count(*) FROM rss_events').values()).toEqual([[0]])
   expect(queue.db.query('SELECT count(*) FROM queue').values()).toEqual([[0]])
   const counts = new Database(process.env.CSBUDDY_OUTBOUND_DB, { readonly: true })
+  expect(counts.query('SELECT count(*) FROM recent_opens').values()).toEqual([[0]])
   expect(counts.query('SELECT count(*) FROM counts').values()).toEqual([[0]])
   counts.close()
   expect((await go((now - 1).toString(36) + id.slice(id.indexOf('-')))).status).toBe(410)

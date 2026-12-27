@@ -4,6 +4,7 @@ import { origin } from './shared'
 import { useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
 import { acquisition, optedOut, send } from './metrics/client'
+import { reportArticle } from './rss/events'
 import { times, depths } from './metrics/schema'
 
 type Payload = Record<string, unknown>
@@ -87,7 +88,7 @@ export function Analytics({ url, siteId }: { url?: string; siteId?: string }) {
       const mode = old || restored ? 'spa' : 'document'
       const referrer = old ? location.origin + old : externalReferrer()
       const fields = { mode, ...acquisition(old ? referrer : document.referrer) }
-      if (article) send('view', fields, '/api/rss/events?via=view&id=' + current.split('/').pop())
+      if (article) void reportArticle(current.split('/').pop()!, 'view', fields)
       else send('page_view', { path: current, ...fields })
       umami(undefined, undefined, referrer)
       previous.current = current

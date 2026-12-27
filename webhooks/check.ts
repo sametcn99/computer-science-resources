@@ -604,7 +604,14 @@ try {
   const [first, second, third, fourth] = current(rss).initial
   const request = new Request('https://example.org/')
   for (const [index, post] of [first, second, third].entries())
-    for (let n = 0; n <= index; n++) count(request, post, n ? 'reader' : 'view')
+    for (let n = 0; n <= index; n++) {
+      request.headers.set('x-open-key', crypto.randomUUID())
+      count(request, post, n ? 'reader' : 'view', crypto.randomUUID())
+      // Repeated clicks on the first post must not move it above the second.
+      if (index === 0)
+        for (let repeat = 0; repeat < 5; repeat++)
+          count(request, post, 'publisher', crypto.randomUUID())
+    }
   count(request, fourth, 'share')
   const counters = new Database(Bun.env.CSBUDDY_OUTBOUND_DB!)
   counters.run('UPDATE counts SET bucket=bucket-26 WHERE article=?', [third.articleId!])

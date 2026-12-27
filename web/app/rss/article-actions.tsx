@@ -1,7 +1,7 @@
 'use client'
 import { Organize, articleReference } from '../profile/organize'
 import { Follow } from '../profile/follow'
-import { useEffect, useReducer, useRef, useState } from 'react'
+import { useEffect, useReducer, useState } from 'react'
 import {
   Library,
   ChartNoAxesColumn,
@@ -15,7 +15,7 @@ import type { Post } from '../../../shared/rss/posts'
 import { origin } from '../shared'
 import { useReader } from './state'
 import { copyText } from '../notice'
-import { report } from './events'
+import { report, activityEvent, type OpenTotal } from './events'
 
 export function ArticleDetails({ post }: { post: Post }) {
   return (
@@ -86,23 +86,26 @@ export function Actions({
   post: Post
   initialActivity: { opens: number; saves: number; shares: number } | null
 }) {
-  const [activity, increment] = useReducer(
-    (current: typeof initialActivity, key: 'opens' | 'saves' | 'shares') =>
-      current && { ...current, [key]: current[key] + 1 },
+  const [activity, updateActivity] = useReducer(
+    (current: typeof initialActivity, key: number | 'saves' | 'shares') =>
+      current &&
+      (typeof key === 'number'
+        ? { ...current, opens: Math.max(current.opens, key) }
+        : { ...current, [key]: current[key] + 1 }),
     initialActivity
   )
   const { saved, save, mark } = useReader()
   const [ready, setReady] = useState(false)
-  const viewed = useRef('')
   useEffect(() => {
     useReader.persist?.rehydrate()
     setReady(true)
-    if (viewed.current !== post.url) {
-      viewed.current = post.url
-      // The shared navigation tracker submits the single detail view.
-      increment('opens')
+    function update(event: Event) {
+      const { article, opens } = (event as CustomEvent<OpenTotal>).detail
+      if (article === post.articleId) updateActivity(opens)
     }
-  }, [post])
+    window.addEventListener(activityEvent, update)
+    return () => window.removeEventListener(activityEvent, update)
+  }, [post.articleId])
   const marked = ready && saved.some((p) => p.url === post.url)
   return (
     <>
@@ -140,12 +143,13 @@ export function Actions({
       <div className="grid grid-cols-[1fr_1fr_auto] [&>a]:col-span-full [&>a]:justify-center @min-[620px]:flex @min-[620px]:flex-wrap items-center gap-2 text-[13px] font-medium [&_button]:min-h-[44px] [&_button]:px-2 @min-[620px]:[&_button]:px-3 [&_button]:rounded-lg [&_button]:[border:1px_solid_var(--line)] [&_button:hover]:bg-(--slate-3)">
         <a
           href={'/go/' + post.articleId + '?via=detail'}
-          onClick={() => {
+          onClick={(event) => {
+            if (event.defaultPrevented) return
             mark([post.url], true)
-            increment('opens')
+            report(post, 'publisher')
           }}
           onAuxClick={(event) => {
-            if (event.button === 1) increment('opens')
+            if (!event.defaultPrevented && event.button === 1) report(post, 'publisher')
           }}
           target="_blank"
           rel="noopener"
@@ -170,14 +174,14 @@ export function Actions({
           aria-pressed={marked}
           onClick={() => {
             save(post)
-            if (!marked) increment('saves')
+            if (!marked) updateActivity('saves')
           }}
         >
           <Bookmark size={16} fill={marked ? 'currentColor' : 'none'} />
           {marked ? 'Saved' : 'Save'}
         </button>
         <Organize item={articleReference(post)} label />
-        <Share post={post} onShared={() => increment('shares')} />
+        <Share post={post} onShared={() => updateActivity('shares')} />
         <button
           type="button"
           className="gap-2 text-(--soft) hover:text-(--accent)"
