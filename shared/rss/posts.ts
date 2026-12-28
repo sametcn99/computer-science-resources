@@ -1,3 +1,15 @@
+import { platforms } from '../../data/rss/views.json'
+
+// Include the trailing slash so similarly named hosts cannot match a platform.
+export const platformTopics = platforms.map(({ name, host }) => ({
+  name,
+  prefix: 'https://' + host + '/'
+}))
+
+export function platformTopic(source: Source) {
+  return platformTopics.find(({ prefix }) => source.url.startsWith(prefix))?.name
+}
+
 export type Source = { name: string; url: string; topic: string; subtopic?: string }
 
 export function topicLabel({ topic, subtopic }: Pick<Source, 'topic' | 'subtopic'>) {
@@ -5,7 +17,10 @@ export function topicLabel({ topic, subtopic }: Pick<Source, 'topic' | 'subtopic
 }
 
 export function matchesTopic(topics: string[], source: Source) {
-  return !topics.length || topics.includes(source.topic) || topics.includes(topicLabel(source))
+  if (!topics.length || topics.includes(source.topic) || topics.includes(topicLabel(source)))
+    return true
+  const platform = platformTopic(source)
+  return platform !== undefined && topics.includes(platform)
 }
 export type Post = {
   author?: string

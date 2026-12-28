@@ -1,7 +1,7 @@
 import { Follow } from '../profile/follow'
 import * as Dialog from '@radix-ui/react-dialog'
 import { ArrowDownUp, Bookmark, Check, Plus, SlidersHorizontal, X } from 'lucide-react'
-import { useMemo, useRef, useState, type ReactNode } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
   dateLabel,
   dateRanges,
@@ -11,6 +11,7 @@ import {
   maxSources,
   maxTopics,
   presets,
+  quickTopics,
   toggle,
   toggleTopic,
   type FeedFilters,
@@ -20,13 +21,10 @@ import { useReader } from './state'
 
 const rssPanelInputClasses = `w-full min-w-0 min-h-[40px] p-[8px_10px] [border:1px_solid_var(--slate-7)] rounded-[8px] [background:var(--slate-1)]
     text-inherit [font:inherit]`
-const rssControlClasses = `inline-flex items-center gap-[6px] p-[6px_10px] min-h-[34px] min-w-0 [border:1px_solid_var(--slate-6)] rounded-[8px]
-    [background:var(--slate-2)] text-(--slate-12) text-[13px] wrap-anywhere [&_svg]:shrink-0 [&_svg]:size-[15px]
-    [&:hover]:border-(--slate-8) [&:hover]:[background:var(--slate-4)]`
 const rssPanelBodyClasses =
   'overflow-auto overscroll-contain grid [align-content:start] gap-[20px] p-[16px_18px]'
 const rssChipsClasses = 'flex flex-wrap items-center gap-[6px] min-w-0'
-const rssChipClasses = `min-h-[30px] inline-flex items-center gap-[6px] p-[6px_10px] min-w-0 [border:1px_solid_var(--slate-6)]
+const rssChipClasses = `min-h-[32px] pointer-coarse:min-h-[44px] max-700:min-h-[44px] inline-flex items-center gap-[6px] p-[6px_10px] min-w-0 [border:1px_solid_var(--slate-6)]
     [background:var(--slate-2)] text-(--slate-12) text-[13px] wrap-anywhere rounded-[999px] [&_svg]:shrink-0 [&_svg]:size-[15px]
     aria-pressed:border-(--mint-8) aria-pressed:[background:var(--mint-3)] aria-pressed:text-(--mint-12)
     [&:hover]:border-(--slate-8) [&:hover]:[background:var(--slate-4)]`
@@ -64,7 +62,7 @@ function Panel({ title, children }: { title: string; children: ReactNode }) {
           grid-rows-[auto_minmax(0,1fr)_auto] [border-left:1px_solid_var(--slate-6)] [background:var(--slate-2)]
           [&_legend]:m-[0_0_8px] [&_legend]:text-[14px] [&_legend]:font-[650] [&_h3]:m-[0_0_8px] [&_h3]:text-[14px]
           [&_h3]:font-[650] max-700:[--panel-offset-x:0] max-700:[--panel-offset-y:100%] max-700:inset-[auto_0_0]
-          max-700:w-full max-700:max-h-mobile-dialog max-700:[border:1px_solid_var(--slate-6)]
+          max-700:[&_button:not(nav_button)]:min-h-[44px] max-700:[&_input]:text-[16px] max-700:[&_button[aria-label^=Close]]:min-w-[44px] max-700:w-full max-700:max-h-mobile-dialog max-700:[border:1px_solid_var(--slate-6)]
           max-700:rounded-[14px_14px_0_0]"
         aria-describedby={undefined}
       >
@@ -192,7 +190,7 @@ function SourcePicker({
                 type="button"
                 key={letter}
                 disabled={!groups[letter]}
-                className="size-6 rounded-md text-xs font-semibold text-(--accent) enabled:cursor-pointer enabled:hover:bg-(--mint-5) focus-visible:-outline-offset-2 disabled:text-(--soft) disabled:opacity-45"
+                className="size-[24px] rounded-md text-xs font-semibold text-(--accent) enabled:cursor-pointer enabled:hover:bg-(--mint-5) focus-visible:-outline-offset-2 disabled:text-(--soft) disabled:opacity-45"
                 onClick={() => {
                   const heading = headings.current.get(letter)
                   heading?.scrollIntoView({ block: 'start' })
@@ -248,14 +246,42 @@ function FilterPanel({
         setOpen(next)
       }}
     >
-      <Dialog.Trigger type="button" className={`rss-control ${rssControlClasses}`}>
+      <Dialog.Trigger
+        type="button"
+        id="rss-filters"
+        className="rss-control"
+        aria-label={filterCount ? 'Filters (' + filterCount + ')' : 'Filters'}
+      >
         <SlidersHorizontal aria-hidden="true" /> Filters
-        {filterCount > 0 && ' (' + filterCount + ')'}
+        {filterCount > 0 && (
+          <span className="min-w-4 rounded-full bg-(--mint-4) px-1 text-xs text-(--mint-12)">
+            {filterCount}
+          </span>
+        )}
       </Dialog.Trigger>
       <Panel title="Filters">
         <div className={`rss-panel-body ${rssPanelBodyClasses}`}>
+          {draft.days || draft.sources.length || draft.topics.length ? (
+            <section>
+              <h3>Selected filters</h3>
+              <div className={rssChipsClasses}>
+                {selectionChips(draft, sources).map(({ id, label, patch }) => (
+                  <button
+                    type="button"
+                    className={rssChipClasses}
+                    key={id}
+                    aria-label={'Remove ' + label}
+                    onClick={() => setDraft({ ...draft, ...patch })}
+                  >
+                    {label}
+                    <X aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
+            </section>
+          ) : null}
           <fieldset>
-            <legend>Publisher topics</legend>
+            <legend>Topics and platforms</legend>
             <div className={`rss-chips ${rssChipsClasses}`}>
               <TopicChips
                 topics={topics.filter((t) => !t.includes(' / '))}
@@ -377,11 +403,68 @@ function ViewsPanel({ filters, sources, apply }: Pick<Props, 'filters' | 'source
         setOpen(next)
       }}
     >
-      <Dialog.Trigger type="button" className={`rss-control ${rssControlClasses}`}>
-        <Bookmark aria-hidden="true" /> Views
+      <Dialog.Trigger type="button" className="rss-control">
+        <Bookmark className="@max-[350px]:hidden" aria-hidden="true" /> Feed views
       </Dialog.Trigger>
       <Panel title="Feed views">
         <div className={`rss-panel-body ${rssPanelBodyClasses}`}>
+          <form
+            className="rss-save-view [&_label]:m-[0_0_8px] [&_label]:text-[14px] [&_label]:font-[650] grid gap-[6px] p-0 [list-style:none]
+              [&_button]:[justify-self:start]"
+            onSubmit={(event) => {
+              event.preventDefault()
+              if (!name.trim() || alreadyUsed) return
+              addView({ id: crypto.randomUUID(), name: name.trim(), filters })
+              setName('')
+            }}
+          >
+            <label htmlFor="rss-view-name">Save current view</label>
+            <input
+              id="rss-view-name"
+              className={`rss-panel-input ${rssPanelInputClasses}`}
+              placeholder="e.g. Weekend reading"
+              value={name}
+              maxLength={48}
+              onChange={(event) => setName(event.target.value)}
+            />
+            {alreadyUsed && (
+              <p className="rss-hint text-(--soft)">A view already uses that name.</p>
+            )}
+            <button
+              type="submit"
+              className={`rss-primary ${rssPrimaryClasses}`}
+              disabled={!name.trim() || alreadyUsed}
+            >
+              Save view
+            </button>
+          </form>
+          <section>
+            <h3>Saved in this browser</h3>
+            {savedViews.length ? (
+              <ul className={`rss-view-list ${rssViewListClasses}`}>
+                {savedViews.map((view) => (
+                  <li key={view.id}>
+                    <button
+                      type="button"
+                      aria-pressed={active === filterParams(view.filters).toString()}
+                      onClick={() => activate(view.filters)}
+                    >
+                      {view.name}
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={'Delete view ' + view.name}
+                      onClick={() => removeView(view.id)}
+                    >
+                      <X aria-hidden="true" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="rss-hint text-(--soft)">No saved views yet.</p>
+            )}
+          </section>
           {viewGroups.map(([group, views]) => (
             <section key={group}>
               <h3>{group}</h3>
@@ -418,63 +501,6 @@ function ViewsPanel({ filters, sources, apply }: Pick<Props, 'filters' | 'source
               </div>
             </section>
           ))}
-          <section>
-            <h3>Saved on this browser</h3>
-            {savedViews.length ? (
-              <ul className={`rss-view-list ${rssViewListClasses}`}>
-                {savedViews.map((view) => (
-                  <li key={view.id}>
-                    <button
-                      type="button"
-                      aria-pressed={active === filterParams(view.filters).toString()}
-                      onClick={() => activate(view.filters)}
-                    >
-                      {view.name}
-                    </button>
-                    <button
-                      type="button"
-                      aria-label={'Delete view ' + view.name}
-                      onClick={() => removeView(view.id)}
-                    >
-                      <X aria-hidden="true" />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="rss-hint text-(--soft)">No saved views yet.</p>
-            )}
-          </section>
-          <form
-            className="rss-save-view [&_label]:m-[0_0_8px] [&_label]:text-[14px] [&_label]:font-[650] grid gap-[6px] p-0 [list-style:none]
-              [&_button]:[justify-self:start]"
-            onSubmit={(event) => {
-              event.preventDefault()
-              if (!name.trim() || alreadyUsed) return
-              addView({ id: crypto.randomUUID(), name: name.trim(), filters })
-              setName('')
-            }}
-          >
-            <label htmlFor="rss-view-name">Save current view</label>
-            <input
-              id="rss-view-name"
-              className={`rss-panel-input ${rssPanelInputClasses}`}
-              placeholder="e.g. Weekend reading"
-              value={name}
-              maxLength={48}
-              onChange={(event) => setName(event.target.value)}
-            />
-            {alreadyUsed && (
-              <p className="rss-hint text-(--soft)">A view already uses that name.</p>
-            )}
-            <button
-              type="submit"
-              className={`rss-primary ${rssPrimaryClasses}`}
-              disabled={!name.trim() || alreadyUsed}
-            >
-              Save view
-            </button>
-          </form>
         </div>
       </Panel>
     </Dialog.Root>
@@ -484,10 +510,8 @@ function ViewsPanel({ filters, sources, apply }: Pick<Props, 'filters' | 'source
 function TopicChips({
   topics,
   selected,
-  quick = false,
   onChange
 }: {
-  quick?: boolean
   topics: string[]
   selected: string[]
   onChange: (topic: string) => void
@@ -497,7 +521,7 @@ function TopicChips({
     return (
       <button
         type="button"
-        className={`rss-chip rss-topic-chip cursor-pointer disabled:cursor-default disabled:opacity-50 ${quick ? 'max-700:aria-[pressed=false]:hidden!' : ''} ${rssChipClasses}`}
+        className={`rss-chip rss-topic-chip cursor-pointer disabled:cursor-default disabled:opacity-50 ${rssChipClasses}`}
         key={topic}
         disabled={
           !active && selected.length >= maxTopics && toggleTopic(selected, topic).length > maxTopics
@@ -505,16 +529,9 @@ function TopicChips({
         aria-pressed={active}
         onClick={() => onChange(topic)}
       >
-        {!quick &&
-          topic.includes(' / ') &&
+        {topic.includes(' / ') &&
           (active ? <Check aria-hidden="true" /> : <Plus aria-hidden="true" />)}
         {topic.split(' / ').at(-1)}
-        {quick && active && (
-          <X
-            className="rss-topic-remove hidden max-700:[.rss-filter-strip_&]:block"
-            aria-hidden="true"
-          />
-        )}
       </button>
     )
   })
@@ -528,94 +545,190 @@ export function FeedControls(props: Props) {
       <ViewsPanel filters={filters} sources={props.sources} apply={apply} />
       {filters.tab === 'Most Read' ? (
         <select
-          className="rounded-lg bg-(--slate-3) text-xs px-2 min-h-9"
-          aria-label="Most read period"
+          className="rounded-lg bg-(--slate-3) text-xs px-2 min-h-9 @max-[491px]:min-h-[44px] @max-[491px]:px-1 pointer-coarse:min-h-[44px]"
+          aria-label="Most opened period"
+          title="Rank by opens in the last 24 hours or 7 days"
           value={filters.window ?? '24h'}
           onChange={(e) => apply({ window: e.target.value === '7d' ? '7d' : '24h' })}
         >
-          <option value="24h">Last 24 hours</option>
-          <option value="7d">Last 7 days</option>
+          <option value="24h">24h</option>
+          <option value="7d">7d</option>
         </select>
       ) : (
         <button
           type="button"
-          className={`rss-control ${rssControlClasses}`}
-          aria-label="Sort posts"
+          className="rss-control"
+          aria-label={filters.oldest ? 'Sort posts · Oldest first' : 'Sort posts · Newest first'}
           onClick={() => apply({ oldest: !filters.oldest })}
         >
           <ArrowDownUp aria-hidden="true" />
-          {filters.oldest ? 'Oldest first' : 'Newest first'}
+          <span className="@max-[491px]:hidden">
+            {filters.oldest ? 'Oldest first' : 'Newest first'}
+          </span>
         </button>
       )}
     </>
   )
 }
 
-export function ActiveFilters({ filters, topics, sources, apply }: Props) {
+function selectionChips(filters: FeedFilters, sources: Props['sources']) {
   const labels = new Map(sources)
-  const visibleTopics = [
-    ...new Set([
-      ...filters.topics.filter((topic) => !topic.includes(' / ') || !topics.includes(topic)),
-      ...topics.filter((topic) => !topic.includes(' / '))
-    ])
+  const chips: { id: string; label: string; patch: Partial<FeedFilters> }[] = [
+    ...filters.topics.map((topic) => ({
+      id: 'topic:' + topic,
+      label: topic,
+      patch: { topics: toggle(filters.topics, topic) }
+    })),
+    ...filters.sources.map((url) => ({
+      id: 'source:' + url,
+      label: labels.get(url) ?? displayHost(url),
+      patch: { sources: toggle(filters.sources, url) }
+    }))
   ]
-  const chips = filters.sources.map((url) => ({
-    id: url,
-    label: labels.get(url) ?? displayHost(url),
-    remove: () => apply({ sources: toggle(filters.sources, url) })
-  }))
-  if (filters.days)
-    chips.push({ id: 'days', label: dateLabel(filters.days), remove: () => apply({ days: '' }) })
-  const hasFilters = filters.topics.length > 0 || chips.length > 0
+  if (filters.days) chips.push({ id: 'days', label: dateLabel(filters.days), patch: { days: '' } })
+  return chips
+}
+
+// Measure once per width or selection change. Reserve the clear action and
+// overflow button before deciding which choices can stay within two lines.
+function useChipRows() {
+  const strip = useRef<HTMLFieldSetElement>(null)
+  useLayoutEffect(() => {
+    const node = strip.current!
+    const more = node.querySelector<HTMLButtonElement>('[data-more]')!
+    const choices = Array.from(node.querySelectorAll<HTMLElement>('[data-choice]'))
+    let width = -1
+    function fit() {
+      const available = node.getBoundingClientRect().width
+      if (width === available) return
+      width = available
+      for (const choice of choices) choice.hidden = false
+      more.hidden = true
+      const children = Array.from(node.children) as HTMLElement[]
+      const gap = parseFloat(getComputedStyle(node).columnGap)
+      const sizes = children.map((child) => child.getBoundingClientRect().width)
+      const order = children.map((child) => Number(getComputedStyle(child).order))
+      const positions = children.map((_, i) => i).sort((a, b) => order[a] - order[b])
+      function fits() {
+        let rows = 1,
+          space = width
+        for (const i of positions) {
+          if (children[i].hidden || !sizes[i]) continue
+          if (sizes[i] > space) {
+            rows++
+            space = width
+          }
+          space -= sizes[i] + gap
+        }
+        return rows <= 2
+      }
+      if (fits()) return
+      more.hidden = false
+      sizes[children.indexOf(more)] = more.getBoundingClientRect().width
+      const priority = choices.sort((a, b) => Number(b.dataset.choice) - Number(a.dataset.choice))
+      let hidden = 0
+      while (hidden < priority.length && !fits()) {
+        const choice = priority[priority.length - 1 - hidden++]
+        if (choice === document.activeElement) document.getElementById('rss-filters')?.focus()
+        choice.hidden = true
+      }
+      more.textContent = '+' + hidden + ' more'
+    }
+    fit()
+    const observer = new ResizeObserver(fit)
+    observer.observe(node)
+    let live = true
+    if (document.fonts.status !== 'loaded')
+      void document.fonts.ready.then(() => {
+        if (live) {
+          width = -1
+          fit()
+        }
+      })
+    return () => {
+      live = false
+      observer.disconnect()
+    }
+  })
+  return strip
+}
+
+export function ActiveFilters({ filters, topics, sources, apply }: Props) {
+  const strip = useChipRows()
+  const selected = selectionChips(filters, sources)
+  const subjects = topics.filter(
+    (topic) =>
+      topic.includes(' / ') &&
+      !filters.topics.includes(topic) &&
+      filters.topics.some((active) => active.split(' / ')[0] === topic.split(' / ')[0])
+  )
+  function change(patch: Partial<FeedFilters>, restore = false) {
+    if (restore) document.getElementById('rss-filters')?.focus()
+    apply(patch)
+  }
+  function shortcut(topic: string, subject = false) {
+    const active = filters.topics.includes(topic)
+    const next = toggleTopic(filters.topics, topic)
+    return (
+      <button
+        key={topic}
+        type="button"
+        data-choice={active ? 2 : subject ? 0 : 1}
+        className={`rss-chip rss-topic-chip disabled:opacity-50 @max-[685px]:aria-pressed:order-first ${rssChipClasses}`}
+        disabled={
+          next.length > maxTopics ||
+          filterParams({ ...filters, topics: next }).toString().length > maxFilterLength
+        }
+        aria-pressed={active}
+        onClick={() => change({ topics: next }, active && selected.length === 1)}
+      >
+        <span className="truncate">{topic.split(' / ').at(-1)}</span>
+        {active && <X aria-hidden="true" />}
+      </button>
+    )
+  }
   return (
     <fieldset
-      className="rss-chips rss-filter-strip @container min-inline-0 m-[0_0_16px] p-0 [border:0]"
       aria-label="Feed filters"
+      ref={strip}
+      className="rss-filter-strip min-inline-0 m-0 border-0 p-0 flex min-w-0 flex-[1_1_360px] flex-wrap items-center gap-1.5 [&>[hidden]]:hidden! [&>button]:flex-none [&>button]:max-w-[min(100%,230px)] @max-[491px]:[&>button]:text-[12px] @max-[491px]:[&>button]:px-2 @max-[491px]:[&>button]:min-h-[44px]"
     >
-      <div className="flex items-center gap-1.5 overflow-x-auto overscroll-x-contain @max-[800px]:[&>button]:text-xs @max-[800px]:[&>button]:px-1.5 [scrollbar-width:thin] [&>button]:shrink-0 [&>button:focus-visible]:outline-offset-[-3px]">
-        <TopicChips
-          quick
-          topics={visibleTopics}
-          selected={filters.topics}
-          onChange={(topic) => apply({ topics: toggleTopic(filters.topics, topic) })}
-        />
-        {chips.map(({ id, label, remove }) => (
+      <span className="pr-1 text-[12px] text-(--soft) @max-[685px]:hidden">Quick filters</span>
+      {quickTopics.map((topic) => shortcut(topic))}
+      {selected
+        .filter(({ id, label }) => id !== 'topic:' + label || !quickTopics.includes(label))
+        .map(({ id, label, patch }) => (
           <button
             type="button"
-            className={`rss-chip rss-applied border-(--mint-8) [background:var(--mint-3)] text-(--mint-12) ${rssChipClasses}`}
             key={id}
+            data-choice="2"
             aria-label={'Remove filter ' + label}
-            onClick={remove}
+            title={label}
+            className={`rss-chip rss-applied @max-[685px]:order-first border-(--mint-8)! bg-(--mint-3)! text-(--mint-12)! ${rssChipClasses}`}
+            onClick={() => change(patch, true)}
           >
-            {label} <X aria-hidden="true" />
+            <span className="truncate">{label}</span>
+            <X aria-hidden="true" />
           </button>
         ))}
-        {hasFilters && (
-          <button
-            type="button"
-            className="rss-clear text-(--accent) p-[4px_8px] text-[13px]"
-            onClick={() => apply({ topics: [], sources: [], days: '' })}
-          >
-            Clear filters
-          </button>
-        )}
-      </div>
-      {subtopicGroups(topics).map(
-        ([parent, children]) =>
-          filters.topics.some((topic) => topic === parent || topic.startsWith(parent + ' / ')) && (
-            <fieldset
-              key={parent}
-              aria-label={parent + ' subtopics'}
-              className={`mt-2 min-inline-0 border-0 p-0 ${rssChipsClasses}`}
-            >
-              <span className="text-xs text-(--soft)">{parent}</span>
-              <TopicChips
-                topics={children ?? []}
-                selected={filters.topics}
-                onChange={(topic) => apply({ topics: toggleTopic(filters.topics, topic) })}
-              />
-            </fieldset>
-          )
+      {subjects.map((topic) => shortcut(topic, true))}
+      <button
+        type="button"
+        data-more
+        hidden
+        className="w-[80px] text-[13px] text-(--accent) min-h-9 pointer-coarse:min-h-[44px]"
+        onClick={() => document.getElementById('rss-filters')?.click()}
+      >
+        More
+      </button>
+      {selected.length > 0 && (
+        <button
+          type="button"
+          className="rss-clear min-h-9 text-(--accent) px-2 text-[13px] pointer-coarse:min-h-[44px]"
+          onClick={() => change({ topics: [], sources: [], days: '' }, true)}
+        >
+          Clear filters
+        </button>
       )}
     </fieldset>
   )

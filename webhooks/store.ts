@@ -1,4 +1,5 @@
 import { activePolicy, policyVersion, redistribute } from '../shared/rss/rights'
+import { platformTopic } from '../shared/rss/posts'
 import { mostRead } from './most-read'
 import { initMetrics, recordAttempt } from './metrics'
 import { notificationHeaders, perArticle, tooLarge } from '../shared/payloads'
@@ -434,15 +435,21 @@ export const ingest = db.transaction(() => {
   const batch = events(cursor.sequence)
   for (const event of batch) {
     const post = article(event)
+    // A single subscription can match both the publisher topic and its platform.
+    const platform = platformTopic(post.source)
     const candidates = db
-      .query<{ id: string; config: string }, [string, string, string, number, number]>(
-        `SELECT c.id,c.config FROM routes r JOIN connections c ON c.id=r.connection
- WHERE r.selector IN ('*',?,?) AND r.connection>? AND c.status='active' AND c.cursor<?
+      .query<
+        { id: string; config: string },
+        [string, string, string | null, string, number, number]
+      >(
+        `SELECT DISTINCT c.id,c.config FROM routes r JOIN connections c ON c.id=r.connection
+ WHERE r.selector IN ('*',?,?,?) AND r.connection>? AND c.status='active' AND c.cursor<?
  ORDER BY r.connection LIMIT ?`
       )
       .all(
         'source:' + post.source.url,
         'topic:' + post.source.topic,
+        platform ? 'topic:' + platform : null,
         cursor.after_id,
         event.sequence,
         remaining

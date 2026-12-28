@@ -10,10 +10,10 @@ export async function fixture(root: string, now: number) {
   const unpinned = rows.filter((row) => !row.feedUrl)
   const sample = [
     ...unpinned.filter((row) => !row.subtopic).slice(0, 4),
-    unpinned.find((row) => row.topic === 'Personal Blogs' && row.subtopic === 'Databases')!
+    rows.find((row) => row.url.startsWith('https://dev.to/') && row.subtopic === 'Databases')!
   ]
   for (const [group, row] of sample.entries()) {
-    const url = 'https://example.org/feed/' + group
+    const url = row.feedUrl ?? 'https://example.org/feed/' + group
     const rows = Array.from({ length: 20 }, (_, index) => {
       const n = group * 20 + index
       // Two long runs followed by interleaved publishers exercise grouped cursor boundaries.
@@ -28,12 +28,13 @@ export async function fixture(root: string, now: number) {
         published: new Date(now - 60000 * (position + 1)).toISOString()
       }
     })
-    db.run('INSERT INTO feeds(url,posts,due,checked,success) VALUES(?,?,?,?,?)', [
-      url,
+    db.run('INSERT OR IGNORE INTO feeds(url,posts,due) VALUES(?, ?, ?)', [url, '[]', now])
+    db.run('UPDATE feeds SET posts=?,due=?,checked=?,success=? WHERE url=?', [
       JSON.stringify(rows),
       now,
       now,
-      now
+      now,
+      url
     ])
     db.run('UPDATE sources SET feed=? WHERE url=?', [url, row.url])
   }

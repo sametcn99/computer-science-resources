@@ -183,10 +183,7 @@ export function RssAgentCard() {
       <Dialog.Root open={open} onOpenChange={setOpen}>
         <Dialog.Trigger
           ref={trigger}
-          className="h-[34px] gap-[6px] px-[10px] [border:1px_solid_var(--slate-6)] rounded-[9px]
-            [background:var(--slate-2)] text-(--slate-12) whitespace-nowrap text-[13px] font-[580] [&:hover]:border-(--violet-7)
-            [&:hover]:[background:var(--violet-3)] aria-expanded:border-(--violet-7) aria-expanded:[background:var(--violet-3)]
-            [&_svg]:text-(--violet-11) [&_svg]:size-[16px]"
+          className="font-medium whitespace-nowrap aria-expanded:bg-(--violet-3) [&_svg]:text-(--violet-11) @max-[491px]:[&_span]:hidden"
           aria-label="Ask AI about RSS"
         >
           <Bot aria-hidden="true" />

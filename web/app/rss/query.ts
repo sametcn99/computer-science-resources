@@ -1,3 +1,4 @@
+import { platformTopics } from '../../../shared/rss/posts'
 import { redistribute } from '../../../shared/rss/rights'
 import { ranked } from './ranked'
 import type { Database } from 'bun:sqlite'
@@ -10,7 +11,10 @@ import { limitQuery } from '../../../shared/search'
 import { maxFilterLength, maxSources, maxTopics } from './filters'
 
 type TopicCount = { name: string; count: number; subtopics?: { name: string; count: number }[] }
-const facets = new Map<string, { sources: [string, string][]; topics: TopicCount[] }>()
+const facets = new Map<
+  string,
+  { sources: [string, string][]; topics: TopicCount[]; platforms: TopicCount[] }
+>()
 export function publisherCount(version: string) {
   const cached = facets.get(version)
   if (cached) return cached.sources.length
@@ -91,7 +95,13 @@ function search(
       reader
     )
   if (!db || !publication.count) {
-    if (mode === 'facets') return json({ version, sources: compact ? undefined : [], topics: [] })
+    if (mode === 'facets')
+      return json({
+        version,
+        sources: compact ? undefined : [],
+        topics: [],
+        platforms: platformTopics.map(({ name }) => ({ name, count: 0 }))
+      })
     if (mode === 'sources') return json({ version, sources: [] })
     if (mode === 'keys') return json([])
     return json({ version, rows: [], total: 0, next: null })
@@ -125,11 +135,20 @@ function search(
         parent.subtopics ??= []
         parent.subtopics.push({ name, count })
       }
-      entry = { sources, topics }
+      // Platform counts overlap the primary topics. Keep their totals separate.
+      const byPlatform = db.query<{ count: number }, [number, string]>(
+        'SELECT count(*) AS count FROM positions i JOIN articles a ON a.id=i.article WHERE i.slot=? AND a.source GLOB ?'
+      )
+      const platforms = platformTopics.map(({ name, prefix }) => ({
+        name,
+        count: byPlatform.get(slot, prefix + '*')!.count
+      }))
+      entry = { sources, topics, platforms }
       if (facets.size >= 2) facets.delete(facets.keys().next().value!)
       facets.set(version, entry)
     }
-    if (compact && mode === 'facets') return json({ version, topics: entry.topics })
+    if (compact && mode === 'facets')
+      return json({ version, topics: entry.topics, platforms: entry.platforms })
     return json(mode === 'sources' ? { version, sources: entry.sources } : { version, ...entry })
   }
   if (params.has('pick')) {
@@ -163,6 +182,12 @@ function search(
     const children = topics.filter((t) => t.includes(' / '))
     const clauses = ['a.topic IN (' + topics.map(() => '?').join(',') + ')']
     args.push(...topics)
+    for (const { name, prefix } of platformTopics) {
+      if (topics.includes(name)) {
+        clauses.push('a.source GLOB ?')
+        args.push(prefix + '*')
+      }
+    }
     if (children.length) {
       clauses.push(
         `(a.topic || ' / ' || json_extract(a.payload,'$.source.subtopic')) IN (${children.map(() => '?').join(',')})`

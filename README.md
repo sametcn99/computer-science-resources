@@ -34,6 +34,7 @@ Public catalog, RSS and project data are also available as JSON. The API referen
 | See more CSBuddy in search | [Set your preferences in Google, Brave Search or Kagi](docs/reader.md#see-more-csbuddy-in-search). |
 | Follow a subject | Open [Personal Blogs](https://csbuddy.dev/resources/articles-research/personal-blogs), then [save a filtered RSS view](docs/reader.md#follow-a-subject). |
 | Manage your library | [My profile](https://csbuddy.dev/profile) keeps favorites, posts, follows, notes, comparisons, collections and [versioned backups](docs/reader.md#export-a-local-library) in this browser. |
+| Filter the feed | Open [Hacker News](https://csbuddy.dev/rss?topic=Hacker%20News) or [DEV.to](https://csbuddy.dev/rss?topic=DEV.to) in one click. Save combinations in **Feed views** and choose a layout in **Display**. |
 | Catch up on popular posts | Open [Most Opened](https://csbuddy.dev/rss?view=most-read&window=7d). Website opens of the same article in one browser count once per 30-minute window. Choose **Details** for total opens since publication, related posts and learning resources. Selected [RSS details](docs/maintenance.md#rss-search-visibility) can appear in search during the 30-day article window. |
 | Move saved items | Use **All resources → Import & export**. [Back up bookmarks and saved posts](docs/reader.md#back-up-saved-items) before clearing site data. |
 

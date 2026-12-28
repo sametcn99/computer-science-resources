@@ -33,7 +33,9 @@ Bun.env.CSBUDDY_DEMO = '1'
 const { metrics } = await import('./metrics')
 const { fixture } = await import('../worker/tests/rss-fixture')
 const { publish } = await import('../worker/rss/store')
-const { db, box, activate, encrypt, tick, due, day, cleanup, queue } = await import('./store')
+const { db, box, activate, encrypt, tick, due, day, cleanup, queue, ingest } = await import(
+  './store'
+)
 const { handle } = await import('./main')
 const { schema, demo, send, challenge, validate } = await import('./config')
 const now = Date.now()
@@ -681,6 +683,28 @@ try {
   console.log(
     'Verified Most Read periods, filters, ranked feeds, scheduled snapshots and instant deduplication.'
   )
+  for (const topics of [['DEV.to'], ['DEV.to', 'Personal Blogs']]) {
+    const config = { ...initial, topics }
+    db.run("INSERT INTO connections(id,config,status) VALUES('platform',?,'pending')", [
+      encrypt('platform', config)
+    ])
+    activate('platform', config)
+    const entry = {
+      ...post,
+      url: 'https://dev.to/author/test-' + topics.length,
+      source: { name: 'Author', url: 'https://dev.to/author', topic: 'Personal Blogs' }
+    }
+    rss.run('INSERT INTO rss_events(url,payload,discovered) VALUES(?,?,?)', [
+      entry.url,
+      JSON.stringify(entry),
+      now
+    ])
+    ingest()
+    expect(db.query("SELECT count(*) FROM items WHERE connection='platform'").values()).toEqual([
+      [1]
+    ])
+    db.run("DELETE FROM connections WHERE id='platform'")
+  }
   for (const provider of Object.keys(templates) as Provider[]) {
     const config = {
       ...c,

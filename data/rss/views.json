@@ -1,5 +1,7 @@
 {
   "$schema": "../schemas/rss/views.json",
+  "platforms": [{ "name": "DEV.to", "host": "dev.to" }],
+  "quickTopics": ["Personal Blogs", "Hacker News", "DEV.to"],
   "views": [
     {
       "id": "most-read-day",
@@ -46,6 +48,14 @@
       "name": "Hacker News today",
       "filters": {
         "topics": ["Hacker News"],
+        "days": "1"
+      }
+    },
+    {
+      "id": "dev-to-today",
+      "name": "DEV.to today",
+      "filters": {
+        "topics": ["DEV.to"],
         "days": "1"
       }
     },

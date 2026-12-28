@@ -7,6 +7,36 @@
       "type": "string",
       "const": "../schemas/rss/views.json"
     },
+    "platforms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "host": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?:[a-z0-9-]+\\.)+[a-z0-9-]+$"
+          }
+        },
+        "required": ["name", "host"],
+        "additionalProperties": false
+      }
+    },
+    "quickTopics": {
+      "minItems": 1,
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
     "views": {
       "type": "array",
       "items": {
@@ -71,6 +101,6 @@
       }
     }
   },
-  "required": ["$schema", "views"],
+  "required": ["$schema", "platforms", "quickTopics", "views"],
   "additionalProperties": false
 }

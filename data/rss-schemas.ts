@@ -3,12 +3,16 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import Ajv from 'ajv'
 import { z } from 'zod'
 import { schema as connection } from '../shared/connection-schema'
-import { schemas, schemaPath } from './rss-config'
+import { host, schemas, schemaPath } from './rss-config'
 
 const text = z.string().trim().min(1)
 const topics = z.array(text).max(12)
 const views = z.strictObject({
   $schema: z.literal(schemaPath('views')),
+  platforms: z.array(
+    z.strictObject({ name: text.max(256).refine((s) => !s.includes(' / ')), host })
+  ),
+  quickTopics: z.array(text).min(1).max(3).meta({ uniqueItems: true }),
   views: z.array(
     z.strictObject({
       id: text.regex(/^[a-z0-9-]+$/),
@@ -119,7 +123,16 @@ export function validateRssFiles(knownTopics: Set<string>, urls: ReadonlyMap<str
     for (const topic of topics)
       if (!knownTopics.has(topic)) throw Error('Unknown RSS topic ' + topic)
   }
-  for (const view of views.parse(read('views.json')).views) {
+  const reader = views.parse(read('views.json'))
+  const hosts = new Set<string>()
+  for (const { name, host } of reader.platforms) {
+    if (knownTopics.has(name) || hosts.has(host)) throw Error('Duplicate RSS platform ' + name)
+    if (!urls.has('https://' + host + '/')) throw Error('Unknown RSS platform ' + host)
+    knownTopics.add(name)
+    hosts.add(host)
+  }
+  checkTopics(reader.quickTopics)
+  for (const view of reader.views) {
     if (ids.has(view.id)) throw Error('Duplicate RSS view ' + view.id)
     ids.add(view.id)
     checkTopics(view.filters.topics)

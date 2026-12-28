@@ -66,7 +66,8 @@ export const schemas = {
     {
       version: text,
       sources: array(source),
-      topics: array(rssTopic)
+      topics: array(rssTopic),
+      platforms: array(rssTopic)
     },
     ['version', 'topics']
   ),
@@ -148,7 +149,7 @@ export const schemas = {
     },
     ['count', 'updated', 'version']
   ),
-  RssTopics: object({ version: text, topics: array(rssTopic) }),
+  RssTopics: object({ version: text, topics: array(rssTopic), platforms: array(rssTopic) }),
   Preset: object({ id: text, name: text, filters }),
   Preview: {
     anyOf: [object({ title: text, description: text, site: text }, ['title']), { type: 'null' }]

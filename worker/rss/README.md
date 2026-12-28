@@ -2,7 +2,7 @@
 
 [loop.ts](loop.ts) opens the store with sources from [the worker catalog](../catalog.ts), polls due feeds and publishes when data changes or the current publication expires.
 
-The worker copies catalog subtopics into `source.subtopic` on articles and new resource announcements. Publisher overrides retain this field only when the parent topic stays the same. Rebuild the worker inventory and republish after changing the catalog. Earlier saved posts and historical events without a subtopic still match their parent filter.
+The worker copies catalog subtopics into `source.subtopic` on articles and new resource announcements. Publisher overrides retain this field only when the parent topic stays the same. Rebuild the worker inventory and republish after changing the catalog. Earlier saved posts and historical events without a subtopic still match their parent filter. When an author and a pinned aggregator publish the same article, the worker keeps the author’s source and subject.
 
 Keep source-specific settings in [data/rss](../../data/rss/README.md). [rules.ts](rules.ts) checks for changes before each polling batch. [The loader](../../data/rss-config.ts) validates and indexes the files before the store applies them.
 

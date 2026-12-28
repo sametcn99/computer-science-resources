@@ -12,17 +12,21 @@ Start with [free SQL exercises](/resources/interactive/sql-practice/free) for a 
 
 1. Open [Personal Blogs](/resources/articles-research/personal-blogs) and choose **Databases**. Open a resource to see its summary, related resources and any recent posts. **Visit website** takes you to the original site.
 2. For a broader reading list, open [database posts from the last seven days](/rss?topic=Personal%20Blogs%20%2F%20Databases&days=7). To build this view yourself, start from **All** in RSS, open **Filters**, choose **Personal Blogs → Databases** and **Last 7 days**, then **Apply filters**.
-3. Open **Views**, enter `Database reading` under **Save current view** and choose **Save view**. Select the name next time to run the same filters against the latest posts. The seven-day window moves with you.
+3. Open **Feed views**, enter `Database reading` under **Save current view** and choose **Save view**. Select the name next time to run the same filters against the latest posts. The seven-day window moves with you.
 4. To see only posts you have yet to open, switch to **Unread**. To keep a particular post, use its bookmark and return to **Saved**.
 
 Subject filters use the publisher’s catalog classification. For an article about databases on a general programming blog, clear the subject and search for `PostgreSQL` instead. If the week is quiet, try **Last 30 days**.
 
+Choose [DEV.to](/rss?topic=DEV.to) to see posts from the DEV Community feed and individual DEV.to authors tracked by CSBuddy. The same shortcut is available on phones. For the last 24 hours, choose [DEV.to today](/rss?topic=DEV.to&days=1) under **Feed views**. A post from an individual author also matches its Personal Blogs subject. Selecting both shows each matching post once.
+
 ## Narrow the results
 
-- **Topics** above the results apply immediately. In **Filters** you can change several criteria before applying them. Selecting a subject replaces its parent. Selecting the parent again includes every subject in that group.
+- **Personal Blogs**, **Hacker News** and **DEV.to** apply immediately. Select a shortcut again to remove it. When space runs out, **+N more** opens the full selection.
+- **Clear filters** removes topics, publishers and the publication date range. Your search, reading mode and order stay in place. Use **Clear search** in the search box to remove the text.
+- Find research, engineering and other topics in **Filters**. Change several criteria together and choose **Apply filters**, or press Escape to discard the draft. Selecting a subject replaces its parent. Selecting the parent again includes every subject in that group.
 - **Sources** lets you search by name or domain. Use the alphabetical index to jump through the matching names. Select a publisher on an article card to focus on that source. A single-source view shows separate articles even when **Stack by source** is on.
 - Choose up to 12 topics and 12 sources. A post can match any selected topic and any selected source. It must also satisfy your search and date filters. If the encoded filter is too long, remove a source and try again.
-- **Views** includes recommended searches and your own combinations. Use a unique name of up to 48 characters. Deleting a view leaves bookmarks and read status intact.
+- **Feed views** includes recommended searches and your own combinations. Use a unique name of up to 48 characters. Deleting a view leaves bookmarks and read status intact.
 
 For example, choosing Databases and another subject with one publisher still restricts the result to that publisher. If it belongs to neither subject, remove the topic filter. To start over, clear the search, reset the filters and return to **All**.
 
@@ -32,9 +36,11 @@ For example, choosing Databases and another subject with one publisher still res
 | --- | --- |
 | Article title | Opens the publisher for an external article. A **New resource** announcement leads to a catalog entry. |
 | **Details** | Shows opens, saves and shares since publication, the available excerpt, related posts and learning resources. Some publishers restrict excerpts. |
-| **Mark all as read** | Applies to the matching set, including posts beyond the first batch. **Undo** reverses the changes while preserving earlier reads and later visits. |
-| **Load more** | Fetches another batch. Turn on **Infinite scroll** to load as you approach the end. **Stop after this batch** pauses it until you resume or leave. |
-| **Most Opened** | Ranks articles by recorded opens over 24 hours or seven days. In one browser, opening Details, refreshing and following the publisher link within 30 minutes together contribute one open. Later visits can count again. Shares and saves have separate counts. |
+| **Display** | Choose Grid, List or Compact. **Stack by source** also changes grouping in Resources. Layout and scrolling preferences stay out of shared URLs. |
+| **More feed actions** | Find publisher and community links here. On narrow screens, this also contains **Following** and **Connections** when available. |
+| **Mark all as read** | In **Unread**, choose this above the results. In other modes, open **More feed actions**. Review the matching count and confirm to include posts beyond the first batch. **Undo** reverses the changes while preserving earlier reads and later visits. |
+| **Load more** | Fetches another batch. Turn on **Display → Infinite scroll** to load as you approach the end. **Pause scrolling** pauses it until you resume or leave. |
+| **Most Opened** | Choose **24h** or **7d** in place of sorting to rank by opens during that period. The publication date filter still applies independently. In one browser, opening Details, refreshing and following the publisher link within 30 minutes together contribute one open. Later visits can count again. Shares and saves have separate counts. |
 
 The worker keeps up to 20 dated posts per external feed from the last 30 days. A busy feed can push a story out of the list while its detail link still works. Details and tracked redirects expire 30 days after publication. A saved article keeps its link and saved metadata in your browser. You still need the publisher for the full text.
 

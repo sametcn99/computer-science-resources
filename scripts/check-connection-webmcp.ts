@@ -105,6 +105,7 @@ try {
   const close = async () => {
     await page.getByRole('button', { name: 'Close connections' }).click()
     await page.getByRole('dialog').waitFor({ state: 'hidden' })
+    await page.locator('button[aria-label="More feed actions"]:focus').waitFor()
   }
   const publicTools = await (await page.request.get('/api/webmcp')).json()
   expect(publicTools).toHaveLength(8)

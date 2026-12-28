@@ -1,5 +1,6 @@
 import { expect } from 'bun:test'
 import { chromium } from 'playwright'
+import { displayClick, openDisplay, closeDisplay } from './rss-controls'
 import { pageSize } from '../web/app/shared'
 
 const baseURL = Bun.env.SITE_URL ?? 'http://127.0.0.1:3000'
@@ -316,6 +317,28 @@ try {
   await page.locator('.results.list[aria-busy=false]').waitFor()
   expect(await mode.getAttribute('aria-checked')).toBe('false')
   expect(await cards.count()).toBe(24)
+  // The reader shares source grouping, but maintains its own scrolling mode.
+  await page.goto('/rss')
+  await page.locator('.rss-more').waitFor()
+  await openDisplay(page)
+  expect(await mode.getAttribute('aria-checked')).toBe('false')
+  if ((await stacks.getAttribute('aria-checked')) === 'true') await stacks.click()
+  await mode.press('Space')
+  await closeDisplay(page)
+  const pause = page.getByRole('button', { name: 'Pause scrolling' })
+  await pause.click()
+  const more = page.locator('.rss-more')
+  await more.scrollIntoViewIfNeeded()
+  const back = page.getByRole('button', { name: 'Back to filters' })
+  await back.waitFor()
+  expect(await page.locator('.rss .card[data-post-url]').count()).toBe(23)
+  await more.click()
+  await page.locator('.rss .card[data-post-url]').nth(46).waitFor()
+  await back.click()
+  await page.locator('#rss-filters:focus').waitFor()
+  await page.getByRole('button', { name: 'Resume scrolling' }).click()
+  await pause.waitFor()
+  await displayClick(page, 'Infinite scroll')
   expect(errors).toStrictEqual([])
   console.log('Scrolling checks passed for ' + total + ' resources.')
 } finally {

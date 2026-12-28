@@ -1,3 +1,4 @@
+import { openDisplay, closeDisplay, displayClick } from './rss-controls'
 import { expect } from 'bun:test'
 import { chromium } from 'playwright'
 
@@ -50,6 +51,10 @@ try {
       }
     })
   })
+  let directoryRequests = 0
+  page.on('request', (req) => {
+    if (new URL(req.url()).searchParams.get('mode') === 'facets') directoryRequests++
+  })
   await page.goto('/rss')
   const cards = page.locator('.rss .card[data-post-url]')
   const first = cards.first()
@@ -58,69 +63,66 @@ try {
   const view = (name: string) => page.getByRole('radio', { name, exact: true })
   await button('Load more').waitFor()
   const stacks = page.getByRole('switch', { name: 'Stack by source' })
+  await openDisplay(page)
   expect(await stacks.getAttribute('aria-checked')).toBe('true')
-  // Opening the sidebar at 951px reduces the space available to the toolbar.
-  // Keep the reading switches together and the bulk action aligned with the view picker.
+  expect(await view('Grid view').getAttribute('aria-checked')).toBe('true')
+  await closeDisplay(page)
+  // The sidebar reopens at 951px. Assert against actual space inside the reader.
   for (const width of [
-    320, 390, 511, 512, 671, 672, 768, 820, 950, 951, 1024, 1100, 1180, 1280, 1366, 1440, 1680, 1920
+    320, 360, 390, 440, 490, 511, 512, 540, 671, 685, 720, 768, 820, 950, 951, 1024, 1100, 1180,
+    1280, 1366, 1440, 1680, 1920
   ]) {
     await page.setViewportSize({ width, height: 850 })
-    const intro = page.locator('.rss .collection-intro')
-    const aligned = await intro.evaluate((el) => {
-      const center = (item: Element) => {
-        const box = item.getBoundingClientRect()
-        return box.top + box.height / 2
-      }
-      const row = center(el.querySelector('a[href="/publishers"]')!)
-      return (
-        el.scrollWidth <= el.clientWidth &&
-        Array.from(el.querySelectorAll('a')).every((link) => Math.abs(center(link) - row) < 2) &&
-        (el.clientWidth < 640 || Math.abs(center(el.querySelector('time')!) - row) < 2)
-      )
-    })
-    expect(aligned, 'RSS header links at ' + width + 'px').toBe(true)
-    const toolbar = page.locator('.rss .toolbar')
-    const bounds = await toolbar.evaluate((bar) => {
-      const rect = (selector: string) => bar.querySelector(selector)!.getBoundingClientRect()
-      const center = (box: DOMRect) => box.y + box.height / 2
-      const mark = rect('.rss-mark')
-      const views = rect('.views')
-      const switches = Array.from(bar.querySelectorAll('.scroll-mode'), (el) =>
-        el.getBoundingClientRect()
-      )
+    const header = page.locator('.rss-header')
+    const bounds = await header.evaluate((el) => {
+      const rect = (selector: string) => el.querySelector(selector)!.getBoundingClientRect()
       const tabs = rect('.filters')
       const options = rect('.rss-options')
-      const assistant = rect('.rss-agent-control')
-      const wide = bar.clientWidth >= 640
-      const sameRow = (a: DOMRect, b: DOMRect) => Math.abs(center(a) - center(b)) < 2
+      const mobile = el.clientWidth < 491
       return {
-        actions:
-          sameRow(tabs, assistant) && (wide ? sameRow(tabs, options) : options.top > tabs.bottom),
-        aligned: sameRow(mark, views) && sameRow(switches[0], switches[1]),
-        separated:
-          options.bottom < switches[0].top &&
-          mark.right < views.left &&
-          (wide
-            ? sameRow(switches[0], mark) && switches[1].right < mark.left
-            : switches[0].bottom < mark.top),
-        end: Math.abs(views.right - bar.getBoundingClientRect().right) < 2,
         fits:
-          bar.scrollWidth <= bar.clientWidth &&
-          Array.from(bar.querySelectorAll('.rss-options button')).every(
-            (button) => button.clientHeight <= 36 && button.scrollWidth <= button.clientWidth + 1
-          )
+          el.scrollWidth <= el.clientWidth + 1 &&
+          Array.from(el.querySelectorAll('.rss-options button,.filters button')).every(
+            (button) =>
+              button.scrollWidth <= button.clientWidth + 1 &&
+              (!mobile || button.getBoundingClientRect().height >= 44)
+          ),
+        aligned:
+          el.clientWidth < 685
+            ? options.top >= tabs.bottom
+            : el.clientWidth < 830 || Math.abs(tabs.top - options.top) < 2,
+        following: !!rect('a[href="/profile#following"]').width === el.clientWidth >= 830,
+        compact: el.clientWidth < 830 || el.clientHeight <= 200
       }
     })
-    expect(bounds, 'RSS toolbar at ' + width + 'px').toEqual({
-      actions: true,
+    expect(bounds, 'RSS header at ' + width + 'px').toEqual({
+      fits: true,
       aligned: true,
-      separated: true,
-      end: true,
-      fits: true
+      following: true,
+      compact: true
     })
+    expect(await header.locator('.rss-filter-strip button:visible').allInnerTexts()).toEqual([
+      'Personal Blogs',
+      'Hacker News',
+      'DEV.to'
+    ])
+    if (width === 390 || width === 1440) {
+      await openDisplay(page)
+      const dialog = page.getByRole('dialog', { name: 'Display' })
+      expect(await dialog.getAttribute('data-sheet')).toBe(String(width === 390))
+      await closeDisplay(page)
+      await button('More feed actions').click()
+      const more = page.getByRole('dialog', { name: 'More feed actions' })
+      await more.getByRole('link', { name: 'For publishers' }).waitFor()
+      expect(await more.getByRole('link', { name: 'Following' }).isVisible()).toBe(width === 390)
+      await more.getByRole('button', { name: 'Mark all as read' }).click()
+      await page.getByRole('button', { name: 'Cancel', exact: true }).click()
+      await page.locator('.rss-header button[aria-label="More feed actions"]:focus').waitFor()
+    }
   }
+  expect(directoryRequests).toBe(0)
   // The compact preview, publisher and post count must occupy separate cells.
-  await view('Compact view').click()
+  await displayClick(page, 'Compact view')
   const stack = results.locator('.source-stack summary').first()
   for (const width of [320, 1440]) {
     await page.setViewportSize({ width, height: 940 })
@@ -138,8 +140,10 @@ try {
     })
     expect(separate, 'Compact stack at ' + width + 'px').toBe(true)
   }
+  await openDisplay(page)
   await view('Grid view').click()
   await stacks.click()
+  await closeDisplay(page)
   const feed = await page.request.get('/rss/posts.json')
   expect(feed.ok()).toBeTruthy()
   const posts: { source: { name: string } }[] = await feed.json()
@@ -149,7 +153,6 @@ try {
   const gridItems = cards.or(results.locator('.feed-sponsor'))
   expect(await results.locator('.feed-sponsor').count()).toBe(1)
   expect(await gridItems.count()).toBe(24)
-  expect(await view('Grid view').getAttribute('aria-checked')).toBe('true')
   const details = first.getByRole('link', { name: /^Details for/ })
   async function checkActions(compact = false) {
     const layout = await first.evaluate((el) => {
@@ -206,9 +209,11 @@ try {
     page.evaluate(async () => {
       for (let frame = 0; frame < 4; frame++) await new Promise(requestAnimationFrame)
     })
+  await openDisplay(page)
   expect(await scrollMode.getAttribute('aria-checked')).toBe('false')
   await scrollMode.press('Space')
   expect(await scrollMode.getAttribute('aria-checked')).toBe('true')
+  await closeDisplay(page)
   await settleScroll()
   expect(continuation).toEqual([])
   await button('Load more').scrollIntoViewIfNeeded()
@@ -218,8 +223,10 @@ try {
   await page.evaluate(() => scrollTo(0, 0))
   await settleScroll()
   await page.reload()
-  await page.locator('.rss [role="switch"][aria-checked="true"]').waitFor()
+  await openDisplay(page)
+  expect(await scrollMode.getAttribute('aria-checked')).toBe('true')
   await scrollMode.click()
+  await closeDisplay(page)
   await button('Load more').scrollIntoViewIfNeeded()
   await settleScroll()
   expect(continuation).toEqual(['24'])
@@ -243,16 +250,18 @@ try {
   await search.fill(title.slice(0, 25))
   expect(await first.locator('h2 a').getAttribute('href')).toBe(href)
   await search.clear()
+  await openDisplay(page)
   await view('Grid view').press('ArrowRight')
   await page.waitForFunction(
     () => document.activeElement?.getAttribute('aria-label') === 'List view'
   )
   await page.keyboard.press('Space')
+  await closeDisplay(page)
   await page.locator('.rss .results[data-view="list"]').waitFor()
   expect((await cards.locator('p').count()) > 0).toBeTruthy()
   const listBox = await first.boundingBox()
   if (!listBox) throw new Error('Expected listBox')
-  await view('Compact view').click()
+  await displayClick(page, 'Compact view')
   expect(await results.getAttribute('data-view')).toBe('compact')
   expect(await cards.locator('p').count()).toBe(0)
   const compactBox = await first.boundingBox()
@@ -276,7 +285,7 @@ try {
   expect(await first.getAttribute('data-read')).toBe('true')
   await first.locator('.rss-toggle').click()
   expect(await first.getAttribute('data-read')).toBe('false')
-  await view('List view').click()
+  await displayClick(page, 'List view')
   await button('Unread').click()
   const openFilters = () => page.getByRole('button', { name: /^Filters/ }).click()
   const filters = page.getByRole('dialog', { name: 'Filters' })
@@ -320,12 +329,16 @@ try {
   expect(
     (await cards.locator('strong').allInnerTexts()).every((name) => name === source)
   ).toBeTruthy()
+  await openDisplay(page)
+  expect(await stacks.count()).toBe(0)
+  await closeDisplay(page)
   await button('Mark all as read').click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Mark as read', exact: true }).click()
   await page.getByText('No matching posts').waitFor()
-  await button('Clear filters').click()
+  await page.locator('.rss-filter-strip').getByRole('button', { name: 'Clear filters' }).click()
   await button('All').click()
   await first.waitFor()
-  const topic = await first.locator('.details span').innerText()
+  const topic = 'DEV.to'
   const strip = page.getByRole('group', { name: 'Feed filters' })
   const quickTopic = strip.getByRole('button', { name: topic, exact: true })
   await quickTopic.click()
@@ -333,15 +346,38 @@ try {
   expect(await strip.locator('button').filter({ hasText: topic }).count()).toBe(1)
   await page.setViewportSize({ width: 390, height: 850 })
   expect(await quickTopic.isVisible()).toBe(true)
-  expect(await strip.locator('button[aria-pressed="false"]:visible').count()).toBe(0)
+  expect(new URL(page.url()).searchParams.getAll('topic')).toEqual(['DEV.to'])
   await quickTopic.click()
   expect(new URL(page.url()).searchParams.getAll('topic')).toEqual([])
   await page.setViewportSize({ width: 1440, height: 940 })
   await quickTopic.click()
   await first.waitFor()
   expect(
-    (await cards.locator('.details span').allInnerTexts()).every((name) => name === topic)
+    (await cards.locator('.details span').allInnerTexts()).every(
+      (name) => name === 'Personal Blogs / Databases'
+    )
   ).toBeTruthy()
+  const hackerNews = strip.getByRole('button', { name: 'Hacker News', exact: true })
+  await hackerNews.click()
+  await strip.getByRole('button', { name: 'Personal Blogs', exact: true }).click()
+  expect(new URL(page.url()).searchParams.getAll('topic')).toEqual([
+    'DEV.to',
+    'Hacker News',
+    'Personal Blogs'
+  ])
+  await openFilters()
+  await filters.getByRole('button', { name: 'Last 7 days', exact: true }).click()
+  await filters.getByRole('button', { name: 'Apply filters' }).click()
+  await button('Filters (4)').waitFor()
+  await cards.nth(19).waitFor()
+  expect(await cards.count()).toBe(20)
+  const combined = page.url()
+  await page.goBack()
+  await button('Filters (3)').waitFor()
+  await page.goForward()
+  await button('Filters (4)').waitFor()
+  expect(page.url()).toBe(combined)
+  await strip.getByRole('button', { name: 'Clear filters' }).click()
   await openFilters()
   const beforeApply = page.url()
   const sourceSearch = filters.getByRole('searchbox', { name: 'Search sources' })
@@ -358,7 +394,7 @@ try {
   await filters.getByRole('button', { name: 'Apply filters' }).click()
   expect(new URL(page.url()).searchParams.getAll('source')).toHaveLength(2)
   const savedUrl = page.url()
-  await button('Views').click()
+  await button('Feed views').click()
   await views.getByLabel('Save current view').fill('Weekend reading')
   await views.getByRole('button', { name: 'Save view' }).click()
   await views.getByRole('button', { name: 'Weekend reading', exact: true }).waitFor()
@@ -366,17 +402,17 @@ try {
   expect(new URL(page.url()).searchParams.get('view')).toBe('unread')
   expect(new URL(page.url()).searchParams.get('days')).toBe('1')
   await page.reload()
-  await button('Views').click()
+  await button('Feed views').click()
   await views.getByRole('button', { name: 'Weekend reading', exact: true }).click()
   expect(page.url()).toBe(savedUrl)
   await page.goBack()
   await button('Unread').waitFor()
   expect(await button('Unread').getAttribute('aria-pressed')).toBe('true')
-  await button('Views').click()
+  await button('Feed views').click()
   await views.getByRole('button', { name: 'Delete view Weekend reading' }).click()
   await views.getByText('No saved views yet.').waitFor()
   await page.keyboard.press('Escape')
-  await button('Clear filters').click()
+  await page.locator('.rss-filter-strip').getByRole('button', { name: 'Clear filters' }).click()
   await button('All').click()
   await openFilters()
   const subjects = filters.getByRole('group', { name: 'Personal Blogs', exact: true })
@@ -391,28 +427,41 @@ try {
   expect(await subjects.locator('button[aria-pressed=true]').count()).toBe(0)
   await filters.getByRole('button', { name: 'Apply filters' }).click()
   expect(new URL(page.url()).searchParams.getAll('topic')).toEqual(['Personal Blogs'])
-  const blogTopics = strip.getByRole('group', { name: 'Personal Blogs subtopics' })
-  const quickDatabase = blogTopics.getByRole('button', { name: 'Databases', exact: true })
-  for (const width of [390, 1440]) {
-    await page.setViewportSize({ width, height: 940 })
-    await quickDatabase.click()
-    expect(await quickDatabase.getAttribute('aria-pressed')).toBe('true')
-    expect(new URL(page.url()).searchParams.getAll('topic')).toEqual(['Personal Blogs / Databases'])
-    await first.getByText('Personal Blogs / Databases', { exact: true }).waitFor()
-    await quickDatabase.click()
-    expect(await blogTopics.count()).toBe(0)
-    if (width === 390) {
-      await openFilters()
-      await parent.click()
-      await filters.getByRole('button', { name: 'Apply filters' }).click()
-    }
-  }
-  await button('Views').click()
+  await page.setViewportSize({ width: 320, height: 850 })
+  await strip.getByRole('button', { name: /^\+\d+ more/ }).click()
+  await filters.getByText('Selected filters').waitFor()
+  await databases.click()
+  await page.keyboard.press('Escape')
+  expect(new URL(page.url()).searchParams.getAll('topic')).toEqual(['Personal Blogs'])
+  await page.setViewportSize({ width: 1440, height: 940 })
+  await strip.getByRole('button', { name: 'Databases', exact: true }).click()
+  expect(new URL(page.url()).searchParams.getAll('topic')).toEqual(['Personal Blogs / Databases'])
+  await first.getByText('Personal Blogs / Databases', { exact: true }).waitFor()
+  await strip.getByRole('button', { name: 'Remove filter Personal Blogs / Databases' }).click()
+  await page.locator('#rss-filters:focus').waitFor()
+  const dev = strip.getByRole('button', { name: 'DEV.to', exact: true })
+  await dev.click()
+  await first.getByText('Personal Blogs / Databases', { exact: true }).waitFor()
+  expect(new URL(page.url()).searchParams.getAll('topic')).toEqual(['DEV.to'])
+  await page.setViewportSize({ width: 390, height: 940 })
+  await openFilters()
+  expect(
+    await filters.getByRole('button', { name: 'DEV.to', exact: true }).getAttribute('aria-pressed')
+  ).toBe('true')
+  await filters.getByRole('button', { name: 'Reset filters' }).click()
+  await filters.getByRole('button', { name: 'Apply filters' }).click()
+  await button('Feed views').click()
+  await views.getByRole('button', { name: /^DEV\.to today/ }).click()
+  expect(new URL(page.url()).searchParams.get('days')).toBe('1')
+  expect(await dev.getAttribute('aria-pressed')).toBe('true')
+  await first.getByText('Personal Blogs / Databases', { exact: true }).waitFor()
+  await page.setViewportSize({ width: 1440, height: 940 })
+  await button('Feed views').click()
   await views.getByRole('button', { name: /^Databases Last 30 days/ }).click()
   expect(new URL(page.url()).searchParams.getAll('topic')).toEqual(['Personal Blogs / Databases'])
   expect(new URL(page.url()).searchParams.get('days')).toBe('30')
   await first.getByText('Personal Blogs / Databases', { exact: true }).waitFor()
-  await button('Clear filters').click()
+  await page.locator('.rss-filter-strip').getByRole('button', { name: 'Clear filters' }).click()
   await page.getByRole('button', { name: 'Sort posts' }).click()
   await first.waitFor()
   const dates = await cards
@@ -431,7 +480,7 @@ try {
       ['List view', 1],
       ['Compact view', 1]
     ] as const) {
-      await view(name).click()
+      await displayClick(page, name)
       await checkActions(name === 'Compact view')
       expect(await details.innerText()).toBe(width <= 440 ? '' : 'Details')
       expect(await details.locator('svg').isVisible()).toBe(true)
@@ -482,10 +531,11 @@ try {
   await page.route('**/rss/search.json?*mode=facets*', (route) => route.abort(), { times: 1 })
   await page.reload()
   await button('Filters').click()
-  await page.keyboard.press('Escape')
-  await button('Retry').waitFor()
+  await filters.getByRole('button', { name: 'Retry publishers' }).waitFor()
   expect(await cards.count()).toBe(24)
-  await button('Retry').click()
+  await filters.getByRole('button', { name: 'Retry publishers' }).click()
+  await filters.locator('.rss-source-option').first().waitFor()
+  await page.keyboard.press('Escape')
   await button('Load more').waitFor()
   await page.route('**/rss/search.json?*after=*', (route) => route.abort())
   await button('Load more').click()
@@ -496,8 +546,15 @@ try {
   await first.locator('.bookmark').click()
   await page.getByText('No saved posts yet').waitFor()
   await page.unroute('**/rss/search.json?*after=*')
+  await page.goto('/rss?view=unread&q=python&topic=DEV.to&days=7&sort=old')
+  await strip.getByRole('button', { name: 'Clear filters' }).click()
+  expect(new URL(page.url()).searchParams.toString()).toBe('q=python&sort=old&view=unread')
+  await button('Most Opened').click()
+  await page.getByRole('combobox', { name: 'Most opened period' }).waitFor()
+  await button('All').click()
+  await button('Sort posts · Oldest first').waitFor()
   await page.goto('/rss?view=most-read&window=7d')
-  await page.getByRole('combobox', { name: 'Most read period' }).selectOption('24h')
+  await page.getByRole('combobox', { name: 'Most opened period' }).selectOption('24h')
   await page.waitForURL((url) => url.searchParams.get('window') === '24h')
   await page.goto('/rss')
   await first.waitFor()

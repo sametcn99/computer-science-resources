@@ -1,7 +1,7 @@
 import { discordInvite } from '../../../shared/discord-bot'
 import publications from '../../../data/catalog-settings/publications.json'
 import { publisherCount, searchFeed } from './query'
-import { topicLabel, type Post } from '../../../shared/rss/posts'
+import { platformTopics, topicLabel, type Post } from '../../../shared/rss/posts'
 import { all, categories, sections } from '../catalog'
 import { metadataFor, schemaPage } from '../seo'
 import { publicChannel } from '../../../shared/telegram-channel'
@@ -16,6 +16,7 @@ const topics = categories
     t.name,
     ...(t.subtopics ?? []).map((child) => topicLabel({ topic: t.name, subtopic: child.name }))
   ])
+  .concat(platformTopics.map(({ name }) => name))
 const title = 'Computer Science News and Engineering Blogs | ' + siteName + ' RSS'
 const description =
   'Follow the latest computer science articles, engineering publications and research papers. Filter by source or topic and save posts for later.'

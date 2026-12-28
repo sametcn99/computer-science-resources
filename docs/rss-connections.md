@@ -4,7 +4,7 @@ Choose **Hosted** to run personal feeds and webhook deliveries continuously on C
 
 [Personal feeds](#personal-feeds) · [Recipes](#automation-recipes) · [Webhook setup](#create-a-connection) · [Filters](#choose-articles) · [Schedules](#schedule-deliveries) · [Templates](#customize-the-payload) · [Manage connections](#manage-existing-connections) · [History](#check-delivery-history) · [Lifecycle](#connection-lifecycle) · [Recovery](#recover-access) · [Unsubscribe](#stop-deliveries) · [How it works](#how-connections-works) · [Delivery queue](#inside-the-delivery-queue) · [Operations](#operating-the-service) · [API](#management-api) · [Local setup](#run-locally)
 
-To keep a list in the browser, [save an RSS view](reader.md#follow-a-subject). For delivery to another reader or app, open **RSS → Connections**. Choose **New connection → Continue with Hosted** or **Continue with Private**. Choose **Import** for Hosted recovery files, pairing links and webhook recovery.
+To keep a list in the browser, [save an RSS view](reader.md#follow-a-subject). For delivery to another reader or app, open **RSS → Connections**. On narrow screens, choose **More feed actions → Connections**. Choose **New connection → Continue with Hosted** or **Continue with Private**. Choose **Import** for Hosted recovery files, pairing links and webhook recovery.
 
 When you have unsaved edits, clicking outside the Connections drawer, pressing Escape, closing it with × or choosing **Cancel** in the first step asks for confirmation. Dismiss the prompt to keep editing. Moving between steps keeps your changes.
 
@@ -39,6 +39,7 @@ Open **Recipes**. Search by app, schedule or keyword and filter by Messaging, Au
 | Telegram Most Read | Top 5 by opens in the last 24 hours | Daily at 09:00 |
 | Slack Most Read in Engineering | Top 10 from Engineering Publications by opens in the last 7 days | Mondays at 09:00 |
 | Hacker News Daily | Hacker News, last 24 hours | Daily at 09:00 |
+| DEV.to Daily | DEV Community and individual DEV.to authors, last 24 hours | Daily at 09:00 or **Use as RSS** |
 | AI Research Radar | Academic journals and research archives with AI, machine learning, artificial intelligence, LLM or deep learning, last 30 days | Instant |
 | Engineering Weekly | Engineering publications, last seven days | Mondays at 09:00 |
 | Show HN Projects | Show HN source, last seven days | Instant |

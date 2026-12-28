@@ -3,6 +3,7 @@ import { parseRobots } from '../robots'
 import './check-rss-quality'
 import { expect, spyOn } from 'bun:test'
 import { catalogSources, sites } from '../catalog'
+import { matchesTopic } from '../../shared/rss/posts'
 import { collectPosts } from '../rss/posts'
 import { discover, discoverFeed, parseFeed, safeUrl } from '../rss/feeds'
 
@@ -84,6 +85,28 @@ expect(
 ).toEqual([])
 const inventory = await sites()
 const rssSources = await catalogSources()
+const platform = rssSources.find((row) => row.url === 'https://dev.to/')!
+expect(platform.feedUrl).toBe('https://dev.to/feed')
+const authors = rssSources.filter((row) => row.url.startsWith(platform.url) && row !== platform)
+expect(authors.length).toBeGreaterThan(0)
+for (const author of authors) {
+  expect(matchesTopic(['DEV.to'], author)).toBeTrue()
+  expect(matchesTopic(['Personal Blogs'], author)).toBeTrue()
+}
+expect(matchesTopic(['DEV.to'], platform)).toBeTrue()
+expect(matchesTopic(['DEV.to'], aggregator)).toBeFalse()
+expect(matchesTopic(['DEV.to'], { ...publisher, url: 'https://dev.to.example.org/' })).toBeFalse()
+const [author] = authors
+const story = { ...post, url: author.url + '/test' }
+const links = { [platform.url]: platform.feedUrl!, [author.url]: author.feedUrl! }
+for (const entries of [
+  { [platform.feedUrl!]: [story], [author.feedUrl!]: [story] },
+  { [author.feedUrl!]: [story], [platform.feedUrl!]: [story] }
+]) {
+  const result = collectPosts([platform, author], links, entries)
+  expect(result).toHaveLength(1)
+  expect(result[0].source).toMatchObject({ url: author.url, subtopic: author.subtopic })
+}
 const blog = rssSources.find((source) => source.url === 'https://jvns.ca/')!
 expect(blog.topic).toBe('Personal Blogs')
 expect(blog.subtopic).toBeTruthy()

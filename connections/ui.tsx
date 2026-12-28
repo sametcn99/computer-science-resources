@@ -5,7 +5,7 @@ import { Editor } from '../web/app/rss/connection-editor'
 import { defaults } from '../web/app/rss/filters'
 import { decodeRecipe, encodeRecipe } from '../shared/connection-transfer'
 import type { Config } from '../shared/connections'
-import type { Post } from '../shared/rss/posts'
+import { platformTopics, type Post } from '../shared/rss/posts'
 
 type Item = { id: string; config: Config; status: string; feedToken?: string }
 function App() {
@@ -116,7 +116,12 @@ function App() {
               posts={data.posts}
               loadRanking={loadRanking}
               sources={sources}
-              topics={[...new Set(data.posts.map((p) => p.source.topic))]}
+              topics={[
+                ...new Set([
+                  ...data.posts.map((p) => p.source.topic),
+                  ...platformTopics.map(({ name }) => name)
+                ])
+              ]}
               onSources={() => {}}
               demo={false}
               existing={draft?.config}

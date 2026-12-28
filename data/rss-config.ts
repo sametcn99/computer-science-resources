@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { z } from 'zod'
 
 const text = z.string().trim().min(1)
-const host = text.regex(/^(?:[a-z0-9-]+\.)+[a-z0-9-]+$/)
+export const host = text.regex(/^(?:[a-z0-9-]+\.)+[a-z0-9-]+$/)
 const hosts = z.array(host).min(1)
 const resourceUrl = text
   .max(4096)
@@ -37,6 +37,7 @@ const pin = z
   .strictObject({
     url: resourceUrl,
     feedUrl: url,
+    aggregator: z.boolean().optional(),
     datedIndex: pattern.optional(),
     sectionIndex: z.strictObject({ url, pathPrefix: path }).optional()
   })

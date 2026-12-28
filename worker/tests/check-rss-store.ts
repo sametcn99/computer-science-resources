@@ -24,13 +24,13 @@ try {
   expect(db.query('SELECT count(*) n FROM positions').get()).toEqual({ n: initial.count })
   const ready = db
     .query<{ url: string; posts: string }, []>(
-      'SELECT url,posts FROM feeds WHERE json_array_length(posts)>0 ORDER BY url LIMIT 1'
+      "SELECT url,posts FROM feeds WHERE url='https://example.org/feed/0'"
     )
     .get()!
   const items: FeedPosts = JSON.parse(ready.posts)
   const validators = { etag: '"v1"', modified: null }
   db.run('UPDATE feeds SET due=?', [now + 1])
-  db.run('UPDATE sources SET discovery=?', [now + 1])
+  db.run('UPDATE sources SET discovery=? WHERE feed IS NULL', [now + 1])
   const due = () => db.run('UPDATE feeds SET due=? WHERE url=?', [now, ready.url])
   const state = () =>
     db

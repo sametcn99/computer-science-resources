@@ -243,15 +243,17 @@ export function useFeed(
       setMarking(false)
     }
   }
-  const error = (failure && needsPage) || sourceError || markError === query || expiredError
+  const error = (failure && needsPage) || markError === query || expiredError
   return {
     page,
     newer,
     refresh: () => setRefresh(true),
     facets: facets?.version === latest.version ? facets : undefined,
     latest,
+    sourceError,
     marking,
     markAll,
+    knownKeys: keys.current?.query === query ? keys.current.data : undefined,
     error,
     loading: !error && (needsPage || refresh),
     retry: () => {

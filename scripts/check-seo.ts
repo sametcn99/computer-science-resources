@@ -1,3 +1,4 @@
+import { openDisplay, closeDisplay } from './rss-controls'
 import { deadline } from '../shared/rss/links'
 import { expect } from 'bun:test'
 import { chromium } from 'playwright'
@@ -214,8 +215,10 @@ try {
       expect(cache, path).toContain(directive)
     expect(await response!.text()).toContain('editor@example.org')
     if (path === '/rss') {
+      await openDisplay(rss)
       const toggle = rss.getByRole('switch', { name: 'Stack by source' })
       if ((await toggle.getAttribute('aria-checked')) === 'true') await toggle.click()
+      await closeDisplay(rss)
     }
     await rss.locator('main p').filter({ hasText: 'editor@example.org' }).first().waitFor()
     await rss.locator('.header-search a[href="/agents"]').click()

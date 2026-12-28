@@ -79,6 +79,9 @@
             "pattern": "^https:\\/\\/[^\\s@#/?]+(?:[/?][^\\s#]*)?$",
             "format": "uri"
           },
+          "aggregator": {
+            "type": "boolean"
+          },
           "datedIndex": {
             "format": "regex",
             "description": "Case-insensitive JavaScript regular expression without delimiters.",

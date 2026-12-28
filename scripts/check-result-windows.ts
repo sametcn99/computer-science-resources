@@ -1,3 +1,4 @@
+import { displayClick } from './rss-controls'
 import { expect } from 'bun:test'
 import { chromium, type Page } from 'playwright'
 import { pageSize } from '../shared/resources'
@@ -287,7 +288,7 @@ async function liveCursors() {
   await p.reload()
   await p.getByRole('button', { name: 'Load more' }).waitFor()
   cursors.length = 0
-  await p.getByRole('switch', { name: 'Stack by source' }).click()
+  await displayClick(p, 'Stack by source')
   const more = p.getByRole('button', { name: 'Load more' })
   const posts = p.locator('.feed-results .card[data-post-url]')
   await posts.nth(22).waitFor()
@@ -310,7 +311,7 @@ async function liveCursors() {
     await gate
     await route.continue()
   })
-  await p.getByRole('switch', { name: 'Infinite scroll' }).click()
+  await displayClick(p, 'Infinite scroll')
   await more.scrollIntoViewIfNeeded()
   await p.locator('.rss-more-skeleton').waitFor()
   const anchor = await p.locator('.feed-results .card[data-post-url]').evaluateAll((cells) => {
@@ -416,7 +417,7 @@ async function feedWindows() {
     })
   }
   for (const view of ['Compact view', 'List view', 'Grid view']) {
-    await p.getByRole('radio', { name: view }).click()
+    await displayClick(p, view)
     await waitForFeedLayout()
     await p.keyboard.press('Control+End')
     await feed.locator('.source-stack[data-position="239"]').waitFor()
@@ -621,7 +622,7 @@ try {
   await grouped.goto('/rss')
   const sponsor = grouped.getByRole('link', { name: 'Sponsor this spot' })
   for (const view of ['Grid view', 'List view', 'Compact view']) {
-    await grouped.getByRole('radio', { name: view }).click()
+    await displayClick(grouped, view)
     expect(await sponsor.getAttribute('href')).toBe('/sponsor#rss-spot')
   }
   await sponsor.click()

@@ -33,7 +33,7 @@ import {
   ShieldCheck,
   LoaderCircle
 } from 'lucide-react'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 import type { Config, Connection } from '../../../shared/connections'
 import { Recipes } from './connection-recipes'
 import { Editor, providers, type Props } from './connection-editor'
@@ -42,7 +42,12 @@ import { ModePicker, SecurityTools } from './security-tools'
 import { storageKey, keys, remember, api, initialize, backupKeys } from './connection-client'
 import { useConnectionTools } from './connection-webmcp'
 
-export function Connections(props: Props) {
+export function Connections(
+  props: Props & {
+    trigger: RefObject<HTMLButtonElement | null>
+    fallback: RefObject<HTMLButtonElement | null>
+  }
+) {
   const [channel] = useState(createNotifications)
   const { notify, clear, copyText } = channel
   const focusId = useRef('')
@@ -272,13 +277,19 @@ export function Connections(props: Props) {
         }
       }}
     >
-      <Dialog.Trigger className="inline-flex items-center gap-1.5 rounded-lg [border:1px_solid_var(--slate-6)] bg-(--slate-2) px-2.5 min-h-[34px] text-[13px] hover:bg-(--slate-4) motion-safe:transition-colors">
-        <Webhook size={15} className="text-(--mint-11)" />
+      <Dialog.Trigger ref={props.trigger} className="@max-[830px]:hidden!">
+        <Webhook aria-hidden="true" />
         Connections
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-20 bg-black/55 backdrop-blur-[3px] motion-safe:data-[state=open]:animate-overlay-enter motion-safe:data-[state=closed]:animate-overlay-exit" />
         <Dialog.Content
+          onCloseAutoFocus={(event) => {
+            if (!props.trigger.current?.getClientRects().length) {
+              event.preventDefault()
+              props.fallback.current?.focus()
+            }
+          }}
           className="fixed inset-y-0 right-0 z-21 w-full max-w-[540px] flex flex-col bg-(--slate-2) text-(--slate-12) text-[13px] shadow-2xl [border-left:1px_solid_var(--slate-6)]
           [--panel-offset-x:100%] motion-safe:data-[state=open]:animate-panel-enter motion-safe:data-[state=closed]:animate-panel-exit
           max-620:top-auto max-620:h-mobile-dialog max-620:max-w-none max-620:rounded-t-2xl max-620:[--panel-offset-x:0] max-620:[--panel-offset-y:100%]

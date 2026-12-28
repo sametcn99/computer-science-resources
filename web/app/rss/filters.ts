@@ -2,6 +2,7 @@ import type { View } from '../../../data/rss-schemas'
 import viewData from '../../../data/rss/views.json'
 import { limitQuery } from '../../../shared/search'
 
+export const quickTopics = viewData.quickTopics
 export const tabs = ['All', 'Unread', 'Saved', 'Most Read'] as const
 export const dateRanges = [
   ['', 'Any time'],

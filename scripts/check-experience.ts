@@ -1,3 +1,4 @@
+import { displayClick } from './rss-controls'
 import { expect } from 'bun:test'
 import { chromium } from 'playwright'
 import { parseBackup } from '../web/app/transfer'
@@ -362,7 +363,7 @@ try {
   await page.getByText('Resume SQL', { exact: false }).waitFor()
   await button('Clear pins').click()
   await page.goto('/rss')
-  await page.getByRole('switch', { name: 'Stack by source' }).click()
+  await displayClick(page, 'Stack by source')
   const posts = page.locator('.rss .card[data-post-url]')
   const post = posts.first()
   await post.locator('.rss-toggle').click()
@@ -371,7 +372,9 @@ try {
   const before = await page.evaluate(
     () => JSON.parse(localStorage.getItem('cs-resources-rss')!).state.read
   )
-  await button('Mark all as read').click()
+  await button('More feed actions').click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Mark all as read' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Mark as read', exact: true }).click()
   await page.waitForFunction(
     () => JSON.parse(localStorage.getItem('cs-resources-rss')!).state.read.length > 1
   )
@@ -380,7 +383,9 @@ try {
     await page.evaluate(() => JSON.parse(localStorage.getItem('cs-resources-rss')!).state.read)
   ).toEqual(before)
   // Opening an article after the bulk action should preserve that later choice on Undo.
-  await button('Mark all as read').click()
+  await button('More feed actions').click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Mark all as read' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Mark as read', exact: true }).click()
   await page.waitForFunction(
     () => JSON.parse(localStorage.getItem('cs-resources-rss')!).state.read.length > 1
   )
@@ -395,7 +400,7 @@ try {
   expect(
     await page.evaluate(() => JSON.parse(localStorage.getItem('cs-resources-rss')!).state.read)
   ).toEqual([...before, url])
-  await button('Views').click()
+  await button('Feed views').click()
   expect(await page.getByLabel('Save current view').inputValue()).not.toBe('')
   await page.keyboard.press('Escape')
   await noOverflow()

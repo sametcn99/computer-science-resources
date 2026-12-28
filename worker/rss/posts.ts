@@ -11,6 +11,12 @@ import {
   revisionTarget
 } from './quality'
 
+function isAggregator(source: Source) {
+  return (
+    rules.sources.aggregatorTopics.includes(source.topic) || rules.pins.get(source.url)?.aggregator
+  )
+}
+
 export function collectPosts(
   articleRows: CatalogSource[],
   links: Record<string, string | null>,
@@ -37,10 +43,8 @@ export function collectPosts(
       const key = articleKey(article)
       const previous = unique.get(key)
       if (previous) {
-        const aggregators = rules.sources.aggregatorTopics
         const preferred = rules.identities.get(article.hostname)?.preferredHost
-        const direct =
-          aggregators.includes(previous.source.topic) && !aggregators.includes(source.topic)
+        const direct = isAggregator(previous.source) && !isAggregator(source)
         const canonical =
           preferred === article.hostname && new URL(previous.url).hostname !== preferred
         const newer = task && (item.published ?? '') > (previous.published ?? '')

@@ -376,7 +376,7 @@ export const dataPaths = {
       {
         errors: unchanged,
         description:
-          'Returns topic counts with optional subtopics. Filter by parent name or combine the names as Personal Blogs / Databases. Parent counts include all children.'
+          'Returns topic counts with optional subtopics. Filter by parent name or combine the names as Personal Blogs / Databases. Parent counts include all children. Pass a platform name such as DEV.to as a topic to match its publishers. Platform counts overlap topic counts.'
       }
     )
   },
@@ -473,7 +473,8 @@ export const dataPaths = {
           object({
             version: text,
             sources: listOfPairs(text, text),
-            topics: array(rssTopic)
+            topics: array(rssTopic),
+            platforms: array(rssTopic)
           }),
           object({ version: text, sources: listOfPairs(text, text) }),
           object({ rows: array(ref('Post')) }),

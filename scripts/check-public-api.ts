@@ -303,6 +303,10 @@ console.log(
 
 const facets = await read('/api/v1/rss/facets')
 expect(facets.topics).toEqual(topics.topics)
+expect(facets.platforms).toEqual(topics.platforms)
+const dev = topics.platforms.find((p: { name: string }) => p.name === 'DEV.to')
+const devPosts = await read('/api/v1/rss/posts', '/api/v1/rss/posts?topics=DEV.to')
+expect(devPosts.total).toBe(dev.count)
 expect(facets.sources.length).toBe(sources.total)
 await read('/api/v1/rss/facets', '/api/v1/rss/facets?version=expired-test', 409)
 for (const path of ['/api/v1/categories', '/api/v1/rss/facets', '/api/v1/rss/topics']) {

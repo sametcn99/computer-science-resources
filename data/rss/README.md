@@ -33,7 +33,7 @@ The resource page and OPML export prefer pinned feed URLs. Unpinned sources qual
 
 Remove the pin to resume discovery. To keep the listing out of RSS, remove its pin and add the readable URL to `catalogOnly`. Use `blockedFeeds` for a shared feed that should never be attached to another listing. Supply the base URL and an optional `query` object of required parameter values. Additional parameters do not bypass the block.
 
-- `pinnedOnlyTopics` restricts a topic to explicitly mapped URLs. Direct publications take precedence over duplicates from `aggregatorTopics`.
+- `pinnedOnlyTopics` restricts a topic to explicitly mapped URLs. Direct publications take precedence over duplicates from `aggregatorTopics`. Set `"aggregator": true` on a single pin for a community feed that shares its catalog topic with direct publishers.
 - A pin may specify one HTML index mode. `datedIndex` matches article paths in a page with article headings and timestamps. `sectionIndex` restricts XML entries to links in a separate section page.
 - Publisher rules match the catalog hostname. Use `onlyPaths` to limit reassignment, or `keepPaths` and `keepSourcePath` to preserve original credits.
 - Regular expressions are case-insensitive. Write patterns without delimiters and escape backslashes in JSON. Each exclusion combines its conditions. A matching exclusion removes the article. Section exclusions run before inclusions and before the per-feed limit.
@@ -50,6 +50,10 @@ The default `excerpts` mode preserves existing descriptions across the website, 
 Use exact lowercase hostnames. Check the article, credited source and feed host separately. The strictest applicable restriction wins. A source exclusion in `sources.json` alone does not revoke historical links. Follow [publisher requests](../../docs/publisher-requests.md) for urgent removals.
 
 ## Validate and apply
+
+Set the ordered `quickTopics` list in `views.json` to choose immediate shortcuts for the reader. Use existing topic or platform names. Rebuild the site to update the shortcuts. Other topics remain available in Filters.
+
+Define a platform in `views.json` with a unique name and the exact hostname of a catalog home page. The reader and Connections match the credited HTTPS source on that host, including individual authors. Keep each author’s original subject. Rebuild the web app, Hosted service and Private client after changing platforms.
 
 Use the parent label or a qualified label such as `Personal Blogs / Databases` in a view’s `filters.topics`. A single qualified topic groups the view under its parent in the reader. Keep one 30-day preset per personal blog subject and preserve existing preset IDs when renaming subjects. Parent counts include all child posts.
 

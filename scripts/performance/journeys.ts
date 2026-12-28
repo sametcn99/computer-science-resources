@@ -1,3 +1,4 @@
+import { displayClick } from '../rss-controls'
 import { chromium, type Page } from 'playwright'
 import { options, save, snapshot, summary } from './common'
 
@@ -207,7 +208,7 @@ async function run(page: Page) {
     page.getByRole('button', { name: 'Unread', exact: true }).click()
   )
   await step('rss.compact', { selector: '.feed-results[data-view=compact] .results' }, () =>
-    page.getByRole('radio', { name: 'Compact view' }).click()
+    displayClick(page, 'Compact view')
   )
   await nav('rss.resources', '/resources')
   const search = page.getByRole('searchbox')

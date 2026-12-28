@@ -1,3 +1,4 @@
+import { displayClick } from './rss-controls'
 import { expect } from 'bun:test'
 import { chromium, type Page, type Route } from 'playwright'
 
@@ -88,12 +89,12 @@ try {
   await page.getByRole('heading', { name: 'RSS Feed' }).waitFor()
   // Wait for the reader to take over the server-rendered, expandable publisher groups.
   await page.locator('.feed-results .stack-members').first().waitFor({ state: 'detached' })
-  await page.getByRole('switch', { name: 'Stack by source' }).click()
+  await displayClick(page, 'Stack by source')
   await page.waitForFunction(
     () => document.querySelectorAll('.rss .card[data-post-url]').length === 23
   )
   expect(await page.locator('.rss .card[data-post-url]').count()).toBe(23)
-  await page.getByRole('radio', { name: 'Compact view' }).click()
+  await displayClick(page, 'Compact view')
   await page.getByRole('searchbox').fill('python')
   await page.waitForURL('**/rss?q=python')
   await results.waitFor()

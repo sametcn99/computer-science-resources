@@ -50,6 +50,13 @@
       "schedule": "Daily"
     },
     {
+      "preset": "dev-to-today",
+      "title": "DEV.to Daily",
+      "icon": "Newspaper",
+      "description": "Recent articles from DEV Community and individual DEV.to blogs every morning.",
+      "schedule": "Daily"
+    },
+    {
       "preset": "research",
       "title": "AI Research Radar",
       "icon": "BrainCircuit",

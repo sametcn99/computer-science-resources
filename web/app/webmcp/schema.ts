@@ -91,7 +91,7 @@ const descriptions: Record<ToolName, string> = {
   get_resource_details_batch:
     'Compare one to six catalog slugs in order. Missing slugs return an error in their own slot.',
   get_rss_facets:
-    'Discover topic counts with scope=topics. For one publisher use list_rss_sources. Omit scope only for the full directory.',
+    'Discover topic and platform counts with scope=topics. Filter by either name in topics. For one publisher use list_rss_sources. Omit scope only for the full directory.',
   find_related_resources: 'Find alternative resources for a specific catalog resource.',
   list_rss_sources:
     'Discover publishers in the current RSS feed and get the source URLs for filtering posts.',

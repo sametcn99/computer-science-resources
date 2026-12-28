@@ -5,13 +5,15 @@ import { usePreferences } from './store'
 function Switch({
   label,
   checked,
-  onChange
+  onChange,
+  description
 }: {
+  description?: string
   label: string
   checked: boolean
   onChange: (value: boolean) => void
 }) {
-  return (
+  const control = (
     <button
       type="button"
       className="scroll-mode min-h-[36px] p-[4px_11px_4px_7px] gap-[8px] [border:1px_solid_var(--slate-6)] rounded-[999px]
@@ -21,6 +23,7 @@ function Switch({
         [@media(hover:_hover)]:[&[aria-checked=true]:hover]:border-(--mint-9)
         motion-safe:[transition:background-color_160ms,border-color_160ms]"
       role="switch"
+      aria-label={label}
       aria-checked={checked}
       onClick={() => onChange(!checked)}
     >
@@ -44,20 +47,49 @@ function Switch({
       {label}
     </button>
   )
+  return description ? (
+    <div className="grid justify-items-start gap-1">
+      {control}
+      <p className="px-1 text-xs text-(--soft)">{description}</p>
+    </div>
+  ) : (
+    control
+  )
 }
 
 export function BrowsingSwitches({
   infinite,
   showStack = true,
+  descriptions = false,
   setInfinite,
   children
 }: {
   children?: ReactNode
   infinite: boolean
   showStack?: boolean
+  descriptions?: boolean
   setInfinite: (value: boolean) => void
 }) {
   const { stacked, setStacked } = usePreferences()
+  if (descriptions)
+    return (
+      <div className="grid gap-3">
+        {showStack && (
+          <Switch
+            label="Stack by source"
+            checked={stacked}
+            onChange={setStacked}
+            description="Group consecutive posts from the same publisher."
+          />
+        )}
+        <Switch
+          label="Infinite scroll"
+          checked={infinite}
+          onChange={setInfinite}
+          description="Load more articles as you scroll."
+        />
+      </div>
+    )
   return (
     <div
       className="flex flex-wrap items-center gap-2 @max-[780px]:[&_.scroll-mode]:px-1.5 @max-[780px]:[&_.scroll-mode]:gap-1.5
