@@ -136,6 +136,7 @@ try {
     arguments: { scope: 'topics' }
   })
   expect(topicTree.structuredContent).toHaveProperty('topics')
+  expect(topicTree.structuredContent).toHaveProperty('platforms')
   expect(topicTree.structuredContent).not.toHaveProperty('sources')
   const batch = await client.callTool({
     name: 'get_resource_details_batch',
@@ -312,7 +313,14 @@ if (three.next !== null) {
 }
 const topics = await callWebMcp('get_rss_facets', { version: rss.version, scope: 'topics' })
 const fullFacets = await callWebMcp('get_rss_facets', { version: rss.version })
-expect(topics).toEqual({ version: fullFacets.version, topics: fullFacets.topics })
+expect(topics).toEqual({
+  version: fullFacets.version,
+  topics: fullFacets.topics,
+  platforms: fullFacets.platforms
+})
+const devPosts = await callWebMcp('search_rss_posts', { topics: ['DEV.to'], version: rss.version })
+expect(topics.platforms).toContainEqual({ name: 'DEV.to', count: devPosts.total })
+for (const post of devPosts.rows) expect(new URL(post.source.url).hostname).toBe('dev.to')
 expect(await (await get('/api/v1/rss/facets?scope=topics', 'application/json')).json()).toEqual(
   topics
 )
