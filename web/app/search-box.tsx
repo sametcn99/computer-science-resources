@@ -39,22 +39,6 @@ export function SearchBox({ archive }: { archive?: ArchiveSearch }) {
   const selected = options[active]
   useEffect(() => {
     if (/Mac|iPhone|iPad/.test(navigator.platform)) setModifier('⌘')
-    function focusSearch(e: KeyboardEvent) {
-      if (
-        e.key.toLowerCase() !== 'k' ||
-        !(e.ctrlKey || e.metaKey) ||
-        e.altKey ||
-        e.isComposing ||
-        document.querySelector('[role=dialog],[role=listbox]:not(#quick-results)')
-      )
-        return
-      e.preventDefault()
-      input.current?.focus()
-      input.current?.select()
-      setOpen(true)
-    }
-    document.addEventListener('keydown', focusSearch)
-    return () => document.removeEventListener('keydown', focusSearch)
   }, [])
   useEffect(() => {
     if (!show) return
@@ -146,7 +130,6 @@ export function SearchBox({ archive }: { archive?: ArchiveSearch }) {
           autoComplete="off"
           enterKeyHint="search"
           spellCheck={false}
-          aria-keyshortcuts="Control+k Meta+k"
           {...{ toolparamdescription: 'A keyword, topic, or platform name' }}
           aria-label={'Search ' + (archive?.title ?? 'all resources')}
           placeholder={

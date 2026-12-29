@@ -2,7 +2,7 @@ import { platformTopics } from '../../../shared/rss/posts'
 import { redistribute } from '../../../shared/rss/rights'
 import { ranked } from './ranked'
 import type { Database } from 'bun:sqlite'
-import { runtime } from '../../../shared/runtime/database'
+import { runtime, schemaVersion } from '../../../shared/runtime/database'
 import { current } from '../../../shared/rss/publication'
 import { expression, invalid, json } from '../search-db/common'
 import { groupedLength } from '../../../shared/source-runs'
@@ -202,6 +202,24 @@ function search(
   }
   const scoped = sources.length || topics.length || since
   const from = positions + join + filter
+  if (mode === 'keys' && params.get('stories') === '1' && reader) {
+    if (schemaVersion(db) < 13) return invalid(503)
+    // Membership is private to the reader presentation. Keep the standard keys
+    // and ungrouped pagination contracts unchanged for external consumers.
+    return json(
+      db
+        .query(
+          "SELECT i.id,a.url,a.source,s.story,s.reason,json_extract(a.payload,'$.title'),json_extract(a.payload,'$.author'),d.expires" +
+            positions +
+            join +
+            ' LEFT JOIN rss_story_members s ON s.slot=i.slot AND s.position=i.id LEFT JOIN discovery_dates d ON d.item=a.id' +
+            filter +
+            ' AND (d.expires IS NULL OR d.expires>?) ORDER BY ' +
+            column
+        )
+        .values(...args, Date.now())
+    )
+  }
   if (mode === 'keys')
     return json(
       db

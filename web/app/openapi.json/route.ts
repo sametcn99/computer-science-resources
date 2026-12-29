@@ -1,6 +1,7 @@
 import { analyticsPaths } from './analytics'
 import { origin, siteName } from '../shared'
 import { agentPaths } from './agents'
+import { discoveryPaths } from './discovery'
 import { dataPaths } from './feeds'
 import { connectionPaths, connectionSchemas } from './connections'
 import { schemas } from './models'
@@ -122,6 +123,7 @@ export function GET() {
       paths: {
         ...resourceOperations(),
         ...dataPaths,
+        ...discoveryPaths,
         ...analyticsPaths,
         ...connectionPaths,
         ...syncPaths,

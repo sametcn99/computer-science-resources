@@ -1,3 +1,4 @@
+import { articleIdentity } from '../../../shared/rss/links'
 import { currentResource } from './moves'
 import { z } from 'zod'
 import { topics, type Writer } from './model'
@@ -68,8 +69,29 @@ const personalFields = {
     .refine((items) => Object.entries(items).every(([url, item]) => url === item.url)),
   snoozed: z.record(link, time)
 }
-export const profileFields = { ...legacyFields, ...personalFields }
+// Store only the metadata needed to open an original article after its RSS detail expires.
+const queued = z.strictObject({
+  url: link,
+  title: z.string().min(1).max(4096),
+  publisher: text.min(1),
+  publisherUrl: link.optional(),
+  queuedAt: time,
+  articleId: text.regex(/^[a-zA-Z0-9_-]+$/).optional(),
+  expiresAt: time.optional()
+})
+export type Queued = z.infer<typeof queued>
+const queue = z
+  .array(queued)
+  .max(5000)
+  .refine(
+    (rows) =>
+      new Set(rows.map((row) => (URL.canParse(row.url) ? articleIdentity(row.url) : row.url)))
+        .size === rows.length
+  )
+export const v4Fields = { ...legacyFields, ...personalFields }
+export const profileFields = { ...v4Fields, queue }
 export const settings = z.object({
+  queue: queue.default([]),
   ...legacyFields,
   remember: personalFields.remember.default(true),
   recent: personalFields.recent.default([]),
@@ -84,6 +106,7 @@ export const settings = z.object({
 })
 export type Settings = z.infer<typeof settings>
 export const initial: Settings = {
+  queue: [],
   recent: [],
   remember: true,
   notes: {},

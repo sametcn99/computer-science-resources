@@ -1,5 +1,5 @@
 name: Report a backup or recovery problem
-description: JSON v1–v4, OPML, Markdown, local versions, failed imports and recovery in this browser.
+description: JSON v1–v5, OPML, Markdown, local versions, failed imports and recovery in this browser.
 title: '[Backup] '
 type: Bug
 labels: ['bug']
@@ -30,6 +30,7 @@ body:
       label: Which format did you use?
       description: Read the version from the filename or preview if available. You can choose Unsure.
       options:
+        - JSON v5
         - JSON v4
         - JSON v3
         - JSON v2

@@ -24,7 +24,7 @@ test('new persisted store fields must have a corresponding backup field', () => 
 
 const file = revision(library)
 const read = (value: unknown) => readBackup(JSON.stringify(value), library).data
-test('v4 round-trips every field, including ordered lists, Unicode, snapshot data and history', () => {
+test('v5 round-trips every field, including ordered lists, Unicode, snapshot data and history', () => {
   expect(read(file)).toEqual(library)
   expect(contents(file)).toEqual(library)
   expect(read(Object.fromEntries(Object.entries(file).reverse()))).toEqual(library)
@@ -78,7 +78,7 @@ test('v3 files validate before migration and complete files recover without a re
     expect(() => readBackup(JSON.stringify({ version }))).toThrow(/Recovery requires/)
 })
 test('reject tampered, incomplete, unknown and oversized backups', () => {
-  for (const v of [null, [], {}, '4', 5, 0]) {
+  for (const v of [null, [], {}, '5', 6, 0]) {
     expect(() => read({ ...file, version: v })).toThrow()
   }
   expect(() => read({ ...file, view: 'grid' })).toThrow(/Checksum/)
@@ -298,4 +298,80 @@ test('moving a listing never overwrites an existing note or rewrites a personal 
   from.settings.custom[0].url = previous
   expect(read(revision(from)).settings.collections[0].urls).toEqual([previous, current])
   expect(read(revision(from)).settings.custom).toEqual(from.settings.custom)
+})
+test('frozen v4 checksums and v1–v4 imports preserve an independent ordered queue', () => {
+  const queued = {
+    url: 'https://example.org/b',
+    title: 'Second article',
+    publisher: 'Example',
+    queuedAt: Date.parse('2026-12-01T00:00:00Z')
+  }
+  const data = {
+    ...library,
+    settings: {
+      ...library.settings,
+      queue: [queued, { ...queued, url: 'https://example.org/a', title: 'First article' }]
+    }
+  }
+  const full = revision(data)
+  expect(read(full)).toEqual(data)
+  expect(readBackup(JSON.stringify(full)).data.settings.queue).toEqual(data.settings.queue)
+  expect(() =>
+    read({ ...full, settings: { ...full.settings, queue: full.settings.queue.toReversed() } })
+  ).toThrow(/Checksum/)
+  const { queue, ...settings } = data.settings
+  const {
+    snapshots,
+    reader: { readAt, ...reader },
+    ...v2
+  } = library
+  const body = {
+    ...library,
+    settings,
+    format: 'csbuddy-library',
+    version: 4,
+    exportedAt: '2026-12-01T00:00:00.000Z'
+  }
+  function signed(old: object) {
+    const canonical = JSON.stringify(old, (_, v) =>
+      v && typeof v === 'object' && !Array.isArray(v)
+        ? Object.fromEntries(
+            Object.keys(v)
+              .sort()
+              .map((k) => [k, v[k]])
+          )
+        : v
+    )
+    return { ...old, checksum: createHash('sha256').update(canonical).digest('hex') }
+  }
+  const fourth = signed(body)
+  const third = signed({
+    ...body,
+    version: 3,
+    reader,
+    settings: Object.fromEntries(
+      Object.keys(legacyFields).map((k) => [k, Reflect.get(settings, k)])
+    )
+  })
+  for (const sample of [
+    { version: 1, resources: [], posts: [] },
+    { ...v2, settings, version: 2, reader },
+    third,
+    fourth
+  ]) {
+    expect(readBackup(JSON.stringify(sample), data).data.settings.queue).toEqual(queue)
+  }
+  expect(readBackup(JSON.stringify(fourth)).data.settings.queue).toEqual([])
+  expect(() => read({ ...fourth, view: 'grid' })).toThrow(/Checksum/)
+  expect(() => read(signed({ ...body, settings: { ...settings, queue } }))).toThrow()
+  for (const invalid of [
+    [{ ...queued, url: 'javascript:alert(1)' }],
+    [{ ...queued, publisherUrl: 'file:///bad' }],
+    [{ ...queued, publisherUrl: 'https://user:pass@example.org/' }],
+    [{ ...queued, summary: 'Restricted excerpt' }],
+    [{ ...queued, queuedAt: -1 }],
+    [queued, queued],
+    [queued, { ...queued, url: queued.url + '?utm_source=site' }]
+  ])
+    expect(() => revision({ ...data, settings: { ...settings, queue: invalid } })).toThrow()
 })

@@ -7,12 +7,17 @@ import { change, useProfile } from './state'
 import { toggle } from './local'
 import { OfflineStatus, shortcuts } from './browser'
 import { Snooze } from './subscriptions'
+import { enabled } from '../discovery/features'
+import { useDeviceOption, setOption, VisitSettings } from '../discovery/device'
 import { topics } from './model'
 
 export function Preferences() {
   const r = useReader(),
     l = usePreferences(),
     { prefs: p } = useProfile()
+  const counts = useDeviceOption('discovery-counts') === '1'
+  const key = useDeviceOption('random-key', 'j')
+  const hidden = useDeviceOption('hide-personal') === '1'
   const [phrase, setPhrase] = useState('')
   const fields = {
     bylines: 'Followed authors',
@@ -32,6 +37,40 @@ export function Preferences() {
           Resources
         </h2>
         <OfflineStatus />
+        <VisitSettings />
+        <label>
+          Share discovery action counts
+          <input
+            type="checkbox"
+            checked={counts}
+            onChange={(e) => setOption('discovery-counts', e.target.checked ? '1' : '0')}
+          />
+        </label>
+        <p className="hint">
+          Optional totals for Start visits, public result opens, random article opens and completed
+          queue items. Queries and item details stay private.
+        </p>
+        {enabled('start') && (
+          <label>
+            Hide personal items on Start
+            <input
+              type="checkbox"
+              checked={hidden}
+              onChange={(e) => setOption('hide-personal', e.target.checked ? '1' : '0')}
+            />
+          </label>
+        )}
+        {enabled('random') && (
+          <label>
+            Random article shortcut
+            <select value={key} onChange={(e) => setOption('random-key', e.target.value)}>
+              <option value="j">Alt + J</option>
+              <option value="y">Alt + Y</option>
+              <option value="u">Alt + U</option>
+              <option value="off">Off</option>
+            </select>
+          </label>
+        )}
         <details className="mb-3">
           <summary>Keyboard shortcuts</summary>
           {shortcuts.map(([keys, text]) => (

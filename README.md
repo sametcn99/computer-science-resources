@@ -29,7 +29,9 @@ Public catalog, RSS and project data are also available as JSON. The API referen
 | I want to… | Start here |
 | --- | --- |
 | Find a course or practice problem | Browse [Video Courses](https://csbuddy.dev/resources/courses/video-courses), try [free SQL practice](https://csbuddy.dev/resources/interactive/sql-practice/free) or [compare prices by topic](https://csbuddy.dev/about#coverage). |
-| Search a topic | Press `Ctrl+K` or `⌘K` and try `free python`, `k8s` or a URL. **Search all resources** broadens the scope. Pin up to three searches or topics and return with the search field empty. |
+| Search a topic | Press `Ctrl+K` or `⌘K`. Try `postgresql indexing type:benchmark`, `tech:k8s` or a URL. Choose **Library** for private notes and saved links. See [search operators and actions](docs/reader.md#search-across-everything). |
+| Resume reading | Open [Start](https://csbuddy.dev/start) for your queue and changes since the last visit. Press `Alt+J` for an unread suggestion. [Review queue controls](docs/reader.md#build-a-reading-queue). |
+| Compare coverage | Open a publisher’s activity calendar or opt into [duplicate story grouping](docs/reader.md#compare-publishers-and-copies) under RSS **Display**. |
 | Explore a publisher | Open a card for the summary, source preview when available, similar resources and recent posts. Choose **View in RSS** to continue in the reader. |
 | See more CSBuddy in search | [Set your preferences in Google, Brave Search or Kagi](docs/reader.md#see-more-csbuddy-in-search). |
 | Follow a subject | Open [Personal Blogs](https://csbuddy.dev/resources/articles-research/personal-blogs), then [save a filtered RSS view](docs/reader.md#follow-a-subject). |
@@ -92,7 +94,7 @@ bun run build:catalog
 bun run dev
 ```
 
-Open [Resources](http://localhost:3000/resources) and search for `SQL`. Rebuild the catalog after editing resource data. Stop the development server before switching modes or running `bun run build` followed by `bun run start` for a production preview.
+Open [Resources](http://localhost:3000/resources) and search for `SQL`. Try [Start](http://localhost:3000/start) for a lightweight dashboard. Run `bun run check:discovery` for isolated discovery tests and `bun run check:discovery-ui` against the local 100-post fixture. Rebuild the catalog after editing resource data. Stop the development server before switching modes or running `bun run build` followed by `bun run start` for a production preview.
 
 ### Choose a local data source
 

@@ -2,9 +2,10 @@
 import { useEffect, useState } from 'react'
 import { usePreferences } from '../store'
 import { useReader } from '../rss/state'
+import { useProfile } from './state'
 
 let installing: Promise<boolean> | undefined
-function offline() {
+export function prepareOfflineReader() {
   if (!('serviceWorker' in navigator) || !window.isSecureContext) return Promise.resolve(false)
   installing ??= navigator.serviceWorker
     .register('/library-worker.js', { scope: '/profile' })
@@ -29,20 +30,20 @@ function offline() {
 export function OfflineStatus() {
   const [ready, setReady] = useState<boolean>()
   useEffect(() => {
-    void offline().then(setReady)
+    void prepareOfflineReader().then(setReady)
   }, [])
   return (
     <p className="hint">
       {ready === undefined
         ? 'Preparing offline reader…'
         : ready
-          ? 'Open /profile offline for saved titles, available summaries and notes. Original sites require a connection.'
+          ? 'Open /profile offline for your queue, saved titles, available summaries and notes. Original sites require a connection.'
           : 'Offline reader unavailable. Check browser storage and service worker permissions.'}
     </p>
   )
 }
 export const shortcuts = [
-  ['Ctrl / ⌘ + K', 'Focus search'],
+  ['Ctrl / ⌘ + K', 'Search and run commands'],
   ['Alt + ↓ / ↑', 'Focus the next or previous result'],
   ['Alt + S', 'Save or remove the focused result'],
   ['Alt + O', 'Organize the focused result'],
@@ -51,9 +52,10 @@ export const shortcuts = [
 export function useBrowserTools() {
   const saved = usePreferences((s) => s.saved.length > 0)
   const posts = useReader((s) => s.saved.length > 0)
+  const queued = useProfile((s) => s.prefs.queue.length > 0)
   useEffect(() => {
-    if (saved || posts || location.pathname === '/profile') void offline()
-  }, [saved, posts])
+    if (saved || posts || queued || location.pathname === '/profile') void prepareOfflineReader()
+  }, [saved, posts, queued])
   useEffect(() => {
     function key(e: KeyboardEvent) {
       if (

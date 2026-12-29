@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   CheckCheck,
   Ellipsis,
+  Shuffle,
   Info,
   LayoutGrid,
   List,
@@ -15,7 +16,11 @@ import {
 } from 'lucide-react'
 import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { RssAgentCard } from '../agent-card'
-import { BrowsingSwitches } from '../browsing-switches'
+import { enabled } from '../discovery/features'
+import { useDeviceOption, setOption } from '../discovery/device'
+import { openFinder } from '../discovery/launcher'
+import { usePreferences } from '../store'
+import { BrowsingSwitches, Switch } from '../browsing-switches'
 import { Invite } from '../discord-preview'
 import { Connections } from './connections'
 import type { Props as ConnectionProps } from './connection-editor'
@@ -97,13 +102,19 @@ const layouts = [
   ['compact', 'Compact', AlignJustify]
 ] as const
 export function Display({
+  reset,
+  storiesAvailable,
   single,
   setInfinite
 }: {
+  reset: () => void
+  storiesAvailable: boolean
   single: boolean
   setInfinite: (value: boolean) => void
 }) {
   const { view, setView, infinite } = useReader()
+  const { stacked, setStacked } = usePreferences()
+  const stories = useDeviceOption('stories') === '1' && !stacked
   const anchor = useRef<HTMLButtonElement>(null)
   const [, label, Icon] = layouts.find(([id]) => id === view) ?? layouts[0]
   return (
@@ -143,6 +154,26 @@ export function Display({
             showStack={!single}
             descriptions
           />
+          {enabled('stories') && (
+            <div className="mt-3">
+              {storiesAvailable ? (
+                <Switch
+                  label="Group duplicate stories"
+                  checked={stories}
+                  description="Show likely cross-posts together. Applies your content controls and turns off source stacking."
+                  onChange={(value) => {
+                    if (value) setStacked(false)
+                    setOption('stories', value ? '1' : '0')
+                    reset()
+                  }}
+                />
+              ) : (
+                <p className="text-xs text-(--soft)">
+                  Story grouping is available in All and Unread.
+                </p>
+              )}
+            </div>
+          )}
         </ToolPanel>
       </Dialog.Portal>
     </Dialog.Root>
@@ -217,6 +248,7 @@ export function FeedActions({
   const more = useRef<HTMLButtonElement>(null)
   const connect = useRef<HTMLButtonElement>(null)
   const pending = useRef(false)
+  const pick = useRef(false)
   const [confirm, setConfirm] = useState(false)
   const cancel = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
@@ -255,7 +287,10 @@ export function FeedActions({
             title={confirm ? 'Mark all as read' : 'More feed actions'}
             anchor={more}
             onCloseAutoFocus={(event) => {
-              if (pending.current) {
+              if (pick.current) {
+                pick.current = false
+                requestAnimationFrame(() => openFinder({ random: true, query: '' }))
+              } else if (pending.current) {
                 pending.current = false
                 event.preventDefault()
                 connect.current?.click()
@@ -268,6 +303,17 @@ export function FeedActions({
               </div>
             ) : (
               <div className="grid gap-1 [&_a]:min-h-[44px] [&_a]:rounded-lg [&_a]:gap-2 [&_a]:px-2 [&_a:hover]:bg-(--slate-4) [&_button]:justify-start [&_button]:gap-2 [&_button]:px-2">
+                {enabled('random') && (
+                  <Dialog.Close
+                    type="button"
+                    onClick={() => {
+                      pick.current = true
+                    }}
+                  >
+                    <Shuffle />
+                    Discover a random article
+                  </Dialog.Close>
+                )}
                 <div className="hidden gap-1 [[data-compact=true]_&]:grid">
                   <a href="/profile#following">
                     <UserRoundCheck aria-hidden="true" />

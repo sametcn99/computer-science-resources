@@ -84,7 +84,7 @@ async function take(p: Page, button = 'Export library') {
   const download = p.waitForEvent('download')
   await btn(p, button).click()
   const file = await download
-  expect(file.suggestedFilename()).toMatch(/^csbuddy-library-v4-.*\.json$/)
+  expect(file.suggestedFilename()).toMatch(/^csbuddy-library-v5-.*\.json$/)
   const raw = await Bun.file(await file.path()).text()
   expect(raw).not.toContain('excluded-placeholder')
   return JSON.parse(raw)

@@ -17,7 +17,7 @@ import {
 } from '../../shared'
 import { Mark } from '../../mark'
 import { subscriptionFeed } from '../../rss/resource-feeds'
-import { resourcePosts } from '../../rss/resource-posts'
+import { resourcePosts, hasPublisher } from '../../rss/resource-posts'
 import { Related } from '../../related'
 import { dimension } from '../../../../shared/resource-facets'
 import { ResourceTools } from '../../profile/resource-tools'
@@ -306,6 +306,7 @@ export default async function Detail(props: Props) {
         slug={row.slug}
         initial={related}
         productRelatedFeed={metadata?.productRelatedFeed}
+        publisher={row.topic === 'Personal Blogs' || hasPublisher(row.url) ? row.url : undefined}
         articles={resourcePosts(row.url, related)}
         sections={sections}
         hasMore={matches.length > 6}

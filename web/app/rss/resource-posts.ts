@@ -33,6 +33,10 @@ export function resourcePublishers(version: string, db = runtime(), now = Date.n
   return [...groups.values()]
 }
 
+export function hasPublisher(url: string, db = runtime()) {
+  return !!db?.query('SELECT 1 FROM sources WHERE url=? AND feed IS NOT NULL').get(url)
+}
+
 export function resourcePosts(
   url: string,
   related: Pick<Entry, 'url'>[],

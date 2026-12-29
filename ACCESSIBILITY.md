@@ -12,7 +12,7 @@ On phones, the AI agent, RSS filters, saved views, connections and backup dialog
 | Control the home illustration | Use the button above the computer to pause, resume or replay the sequence. Reduced motion displays the final laptop without playback controls. |
 | Explore Home | Use Tab and Enter or Space to select a topic, sample feed view, delivery recipe or AI agent task. Expand **Full prompt** to review the text before copying. The selected button stays focused and the preview announces its contents. Reduced motion skips the entrance and delivery animations. |
 | Browse topics | Press Enter or Space on a category’s disclosure to expand or collapse its topics. Reduced motion makes this transition instant. On mobile, choose **Open navigation** and press `Escape` to close the drawer. |
-| Search a collection | Press `Ctrl+K` or `⌘K` to focus search. Type a query and press `Enter` or `↓` to focus the first match. **Search all resources** expands a scoped search. |
+| Search a collection | Use the existing search field and press `Enter` or `↓` to focus the first match. **Search all resources** expands a scoped search. |
 | Search from a detail page | Use `↑` and `↓` to select a suggestion, then `Enter` to open it. Press `Enter` without a selection for all results. `Escape` dismisses suggestions. |
 | Return to a result | Use **Jump to results** on mobile. Returning from a detail opened with the keyboard restores the resource link when it is still available. |
 | Undo an action | The most recent Undo action stays available until used, dismissed, superseded by another undoable action or reversed directly. Temporary notices leave it available. |
@@ -38,6 +38,13 @@ On phones, the AI agent, RSS filters, saved views, connections and backup dialog
 | Read later RSS pages | **Back to filters** focuses **Filters**. In **Display**, press Space on **Infinite scroll** to enable automatic batches near the end of the list. **Load more** is also available for keyboard activation. |
 | Share with an agent | Focus **Agents** in the header and press Enter to open the guide. Choose **Copy prompt** under **Prompts and working plans**. If the clipboard is unavailable, copy the text from the fallback field. |
 
+## Reading tools
+
+- In Profile → Queue, use Move up and Move down to reorder items. Opening an article keeps it in the queue. Done and Remove offer Undo.
+- Open an **Also published by** disclosure to reach each matching article and its controls. Grouping and source stacking are mutually exclusive.
+- **Publisher activity** includes a list of the same 30 dates as the calendar. Date buttons announce the UTC date, retained count and partial day. Counts are visible without color. **Back to calendar** returns focus to the selected date.
+- Start renders the clock after hydration and updates it once per visible minute. Counters open the corresponding lists. A plus sign marks partial counts. The page leaves the keyboard closed on load.
+
 ## Check an interface change
 
 1. Use only the keyboard to reach search, open a topic, filter results, open a detail page and return. Check that focus stays visible and follows the task.
@@ -62,4 +69,4 @@ Use **Pause desk animation** in the upper-right corner of the profile banner to 
 
 Open Profile from the sidebar or the mobile navigation drawer. Use the Profile sections links to switch between the overview, favorites, saved posts, followed publishers and collections. Follow and bookmark controls announce their pressed state. Settings includes labeled layout and scrolling controls. Review the import summary before confirming a restore. Import status changes are announced. The preview focuses **Cancel**. The **Organize** dialog supports keyboard selection, named collection creation and note editing. Escape closes the dialog. Use the labeled up and down buttons to reorder items without dragging.
 
-Use Ctrl or Command + K to focus search. Outside text fields and dialogs, Alt + Down and Alt + Up focus adjacent mounted results. With a result focused, use Alt + S to toggle the bookmark, Alt + O to organize it and Alt + M to toggle an RSS read mark. The corresponding buttons remain available when a browser or operating system reserves a key combination.
+Use Ctrl or Command + K or the **Advanced search and commands** button to open the current search scope. Choose Library for private searches. Enter submits the query. Use Up and Down to move through matches. Type `>` for actions. Enter runs the selected command and Escape returns focus. Alt + J previews a random unread article. Change or disable it in Settings. Outside text fields and dialogs, Alt + Down and Alt + Up focus adjacent mounted results. With a result focused, use Alt + S to toggle the bookmark, Alt + O to organize it and Alt + M to toggle an RSS read mark. The corresponding buttons remain available when a browser or operating system reserves a key combination.

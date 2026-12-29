@@ -1,4 +1,9 @@
 'use client'
+import { useDeviceOption } from '../discovery/device'
+import { enabled } from '../discovery/features'
+import { useProfile } from '../profile/state'
+import { PublisherCalendar } from '../discovery/calendar'
+import { StoryCopies } from './story-copies'
 import { useRssTools } from '../webmcp/use-rss-tools'
 import { Follow } from '../profile/follow'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -24,15 +29,17 @@ import { ArticleDetails, Share } from './article-actions'
 import { Mark } from '../mark'
 import { pageSize, referralUrl, type NavigationSection } from '../shared'
 import { ResultsSkeleton, Skeleton } from '../skeleton'
-import { activity, matchesTopic, topicLabel, type Post } from '../../../shared/rss/posts'
+import { activity, topicLabel, type Post } from '../../../shared/rss/posts'
 import { focusAfterRemoval } from '../archive-position'
 import { useFeed } from './use-feed'
-import { limitQuery, normalize } from '../../../shared/search'
+import { filterSaved } from '../discovery/picker'
+import { limitQuery } from '../../../shared/search'
 import { usePreferences } from '../store'
 import { gridPosts } from './grid-posts'
 import { groupedLength } from '../../../shared/source-runs'
 import { useReader } from './state'
 import { SourceStatus } from '../profile/subscriptions'
+import { QueueButton } from '../profile/queue'
 import { Organize, articleReference } from '../profile/organize'
 import { ActiveFilters, FeedControls } from './filter-controls'
 import { defaults, filterParams, maxFilterLength, readFilters, tabs, type Filters } from './filters'
@@ -121,6 +128,9 @@ export default function Reader({
   })
   const { tab, query, topics: selectedTopics, sources: selectedSources, oldest } = filters
   const stackPreference = usePreferences((state) => state.stacked)
+  const storyMode = useDeviceOption('stories') === '1' && enabled('stories') && !stackPreference
+  const canGroup = tab === 'All' || tab === 'Unread'
+  const storyPrefs = useProfile((s) => (storyMode && canGroup && s.ready ? s.prefs : undefined))
   const [needSources, setNeedSources] = useState(false)
   const [paused, setPaused] = useState(false)
   const [mounted, setMounted] = useState(false)
@@ -143,22 +153,9 @@ export default function Reader({
     window.addEventListener('popstate', restoreFilters)
     setNow(Date.now())
     const timer = setInterval(() => setNow(Date.now()), 60000)
-    function shortcut(e: KeyboardEvent) {
-      if (
-        (e.ctrlKey || e.metaKey) &&
-        e.key.toLowerCase() === 'k' &&
-        !document.querySelector('[role=dialog]')
-      ) {
-        e.preventDefault()
-        input.current?.focus()
-        input.current?.select()
-      }
-    }
-    document.addEventListener('keydown', shortcut)
     return () => {
       clearInterval(timer)
       window.removeEventListener('popstate', restoreFilters)
-      document.removeEventListener('keydown', shortcut)
     }
   }, [])
   const readSet = useMemo(() => new Set(read), [read])
@@ -182,7 +179,8 @@ export default function Reader({
     stacked,
     needSources || selectedSources.length > 0,
     seed,
-    infinite ? resetLimit : undefined
+    infinite ? resetLimit : undefined,
+    storyPrefs
   )
   const updated = feed.latest.updated || initialUpdated
   const sources = useMemo(
@@ -198,18 +196,8 @@ export default function Reader({
   const active = feed.facets?.sources.length ?? sourceCount
   const local = useMemo(() => {
     if (!isSaved) return []
-    const words = normalize(query).split(' ')
-    return orderPosts(
-      saved.filter((p) => {
-        if (!matchesTopic(selectedTopics, p.source)) return false
-        if (selectedSources.length && !selectedSources.includes(p.source.url)) return false
-        if (since && (!p.published || p.published < since)) return false
-        const text = normalize([p.title, p.summary, p.source.name, p.source.topic].join(' '))
-        return words.every((word) => text.includes(word))
-      }),
-      oldest
-    )
-  }, [saved, isSaved, selectedTopics, selectedSources, since, query, oldest])
+    return orderPosts(filterSaved(saved, filters, since), oldest)
+  }, [saved, isSaved, filters, since, oldest])
   const filtered = isSaved ? local : (feed.page?.rows ?? [])
   const sponsoredLimit =
     tab === 'All' && view === 'grid' && feed.page?.next != null ? feed.page.limit : undefined
@@ -307,16 +295,17 @@ export default function Reader({
     observer.observe(header.current)
     return () => observer.disconnect()
   }, [infinite])
+  const articleTotal = feed.page?.articleTotal ?? matches
   const bulk = {
-    count: matches,
+    count: articleTotal,
     disabled:
       status !== 'ready' ||
       feed.marking ||
       !matches ||
-      (matches === filtered.length && filtered.every((p) => readSet.has(p.url))) ||
+      (articleTotal === filtered.length && filtered.every((p) => readSet.has(p.url))) ||
       (!isSaved && !!feed.knownKeys?.length && feed.knownKeys.every(([, url]) => readSet.has(url))),
     run: () => {
-      if (isSaved || matches === filtered.length)
+      if (isSaved || articleTotal === filtered.length)
         mark(
           filtered.map((p) => p.url),
           true,
@@ -403,6 +392,12 @@ export default function Reader({
                   <Skeleton className="js-skeleton [@media(scripting:_none)]:hidden" width={54} />
                   <noscript>{rssCount.toLocaleString('en')} posts</noscript>
                 </>
+              ) : storyPrefs ? (
+                matches.toLocaleString('en') +
+                (matches === 1 ? ' story' : ' stories') +
+                ' · ' +
+                articleTotal.toLocaleString('en') +
+                (articleTotal === 1 ? ' post' : ' posts')
               ) : (
                 matches.toLocaleString('en') + (matches === 1 ? ' post' : ' posts')
               )}
@@ -504,6 +499,8 @@ export default function Reader({
                 ]}
               />
               <Display
+                storiesAvailable={canGroup}
+                reset={resetLimit}
                 single={selectedSources.length === 1}
                 setInfinite={(value) => {
                   setPaused(false)
@@ -546,6 +543,9 @@ export default function Reader({
             <ArrowUp aria-hidden="true" />
           </button>
         )}
+        {selectedSources.length === 1 && !isSaved && (
+          <PublisherCalendar publisher={selectedSources[0]} />
+        )}
         {feed.newer && (
           <button
             type="button"
@@ -587,6 +587,7 @@ export default function Reader({
           >
             {(post) => {
               const { url, title, source, published, summary } = post
+              const copies = feed.page?.copies?.get(url)
               const posted = published ? age(published, now) : ''
               const publishedAt = published ? fullDate.format(new Date(published)) + ' UTC' : ''
               const seen = readSet.has(url)
@@ -751,6 +752,7 @@ export default function Reader({
                       >
                         <Bookmark />
                       </button>
+                      {!post.kind && <QueueButton post={post} />}
                       <Organize item={articleReference(post)} />
                       {active && <Share post={post} compact />}
                       <button
@@ -768,6 +770,7 @@ export default function Reader({
                     </div>
                     {active && view === 'compact' && <ArticleDetails post={post} />}
                   </div>
+                  {copies && <StoryCopies copies={copies} now={now} />}
                 </li>
               )
             }}

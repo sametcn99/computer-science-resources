@@ -5,6 +5,7 @@ const article = site + 'article'
 const at = Date.parse('2026-01-01T00:00:00Z')
 export const library: Library = {
   settings: {
+    queue: [],
     remember: true,
     recent: [{ url, name: 'Course', kind: 'resource', slug: 'course', at }],
     notes: { [url]: { name: 'Course', body: 'Başlangıç\nödevi ✅', at } },

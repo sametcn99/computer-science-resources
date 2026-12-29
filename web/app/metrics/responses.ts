@@ -24,7 +24,7 @@ function subscribeRequest(message: unknown) {
     const path = req.url?.split('?', 1)[0]
     if (
       !path ||
-      !/^\/(?:profile|analytics|about|agents|bot|copyright|privacy|publishers|sponsor|stats|terms|rss|rss\/post\/[^/]+|(?:resources|docs)(?:\/.*)?|resource\/[^/]+)?$/.test(
+      !/^\/(?:profile|start|analytics|about|agents|bot|copyright|privacy|publishers|sponsor|stats|terms|rss|rss\/post\/[^/]+|(?:resources|docs)(?:\/.*)?|resource\/[^/]+)?$/.test(
         path
       )
     )

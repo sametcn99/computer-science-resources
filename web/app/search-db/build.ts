@@ -1,3 +1,5 @@
+import { indexDiscovery, discoverySchema } from '../../../shared/discovery-index'
+import { resourceEvidence } from '../../../shared/discovery'
 import { facets } from '../../../shared/catalog-facets'
 import { pages, sections, summaries, searchTitles } from '../../../shared/catalog'
 import { ftsSchema, normalize } from '../../../shared/search'
@@ -24,6 +26,7 @@ export function buildCatalog(
     CREATE TABLE collections(base TEXT PRIMARY KEY,total INTEGER);
   `
   )
+  db.run(discoverySchema('items'))
   const ids = new Map<Entry, number>()
   const names = new Intl.Collator('en')
   db.transaction(() => {
@@ -55,6 +58,7 @@ export function buildCatalog(
         order,
         JSON.stringify({ ...row, labels: tags })
       )
+      indexDiscovery(db, id, resourceEvidence(row, summaries.get(row.url)), Date.parse(row.addedAt))
       db.query('INSERT INTO terms(rowid,title,subject,body,compact) VALUES(?,?,?,?,?)').run(
         id,
         name,

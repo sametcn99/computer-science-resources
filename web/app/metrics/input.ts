@@ -8,6 +8,7 @@ export const categoryNames = new Map(sections.map((s) => [s.id, s.name]))
 const fixed = new Set([
   '/',
   '/profile',
+  '/start',
   '/analytics',
   '/resources',
   '/rss',

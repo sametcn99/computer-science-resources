@@ -18,7 +18,7 @@ The worker and webhook clients share [destination validation](../shared/public-d
 
 [State](crawler-state.ts) persists deadlines, parsed rules, publisher excerpt restrictions and daily totals. Rules are valid for an hour. Expired entries and totals older than 30 UTC days are swept on startup and periodically during use. [Publisher settings](../docs/publisher-requests.md) can only narrow rights. Run `bun run audit:crawler` to evaluate local coverage without network requests.
 
-The RSS loop also maintains [search visibility and optional IndexNow notifications](../docs/maintenance.md#rss-search-visibility). The worker requires schema 12.
+The RSS loop also maintains [search visibility and optional IndexNow notifications](../docs/maintenance.md#rss-search-visibility). The worker requires schema 13. Opening the database backfills [advanced search and story grouping](rss/discovery.ts) for retained publications. Rebuild the web catalog and keep a consistent pre-migration backup.
 
 ## Run from the repository root
 

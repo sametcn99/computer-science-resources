@@ -8,6 +8,8 @@ Keep source-specific settings in [data/rss](../../data/rss/README.md). [rules.ts
 
 [Search eligibility](search-pages.ts) runs in the publication transaction and uses the worker catalog for study matches. [IndexNow](indexnow.ts) sends changed URLs in watch mode only with the public proof configured. Read the [setup and verification guide](../../docs/maintenance.md#rss-search-visibility).
 
+[Discovery](discovery.ts) maintains dates, facets, permitted text and story evidence in the same publication transaction. Rebuild memberships per slot even when articles are reused. These derived rows follow the existing removal and expiry rules. [Story matching](../../shared/rss/stories.ts) has no effect on feeds or deliveries. Run `bun run check:discovery` after changing these rules.
+
 ## Trace a missing article
 
 1. Check the [robots policy](../robots.ts) on both the source and feed hosts. Check [feeds.ts](feeds.ts) for RSS, Atom and JSON Feed 1.0/1.1 discovery and parsing. Discovery follows one level of subscription links within the existing probe budget. All formats use the same URL, date, attribution and editorial filters. Inspect [quality.ts](quality.ts) for section rules and summary cleanup. [indexes.ts](indexes.ts) reads dated article indexes and section links. [posts.ts](posts.ts) applies [publisher attribution](publishers.ts) and deduplicates entries before [permalinks.ts](permalinks.ts) assigns article IDs.

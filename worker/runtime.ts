@@ -1,6 +1,7 @@
 import { Database } from 'bun:sqlite'
 import { mkdirSync } from 'node:fs'
 import { storage, schemaVersion } from '../shared/runtime/database'
+import { backfillDiscovery, discoveryMigration } from './rss/discovery'
 import { ftsSchema } from '../shared/search'
 
 // Version 1 adopts the unversioned installation in place. Append future changes below.
@@ -124,7 +125,8 @@ const migrations = [
     WHERE s.reason='eligible'
     AND NOT EXISTS(SELECT 1 FROM rss_search p WHERE p.identity=s.identity AND p.reason='eligible' AND p.sequence<s.sequence)
     AND NOT EXISTS(SELECT 1 FROM rss_search p WHERE p.title=s.title AND p.reason='eligible' AND p.sequence<s.sequence);
-  CREATE TABLE IF NOT EXISTS rss_indexnow_sent(id TEXT PRIMARY KEY, digest TEXT NOT NULL) WITHOUT ROWID;`
+  CREATE TABLE IF NOT EXISTS rss_indexnow_sent(id TEXT PRIMARY KEY, digest TEXT NOT NULL) WITHOUT ROWID;`,
+  discoveryMigration
 ]
 
 function migrate(db: Database) {
@@ -136,6 +138,7 @@ function migrate(db: Database) {
     if (version === migrations.length) return
     for (let i = version; i < migrations.length; i++) {
       db.run(migrations[i])
+      if (i + 1 === 13) backfillDiscovery(db)
       db.run('PRAGMA user_version = ' + (i + 1))
     }
     if (db.query('PRAGMA foreign_key_check').get()) throw Error('Broken runtime foreign key')

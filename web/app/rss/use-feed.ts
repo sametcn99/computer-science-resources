@@ -1,12 +1,26 @@
+import { type Copy, type FeedKey, visibleKeys, storyGroups } from './story-view'
+import type { Settings } from '../profile/local'
 import { notify } from '../notice'
 import { useCallback, useEffect, useMemo, useState, useRef } from 'react'
 import { groupedLength } from '../../../shared/source-runs'
 import { pageSize } from '../shared'
 import type { Post } from '../../../shared/rss/posts'
 
-type Page = { rows: Post[]; total: number; next: number | null }
-type Batch = Page & { key: string; read?: Set<string>; ids?: Keys; limit: number }
-type Keys = [number, string, string?][]
+type Page = {
+  rows: Post[]
+  total: number
+  next: number | null
+  copies?: Map<string, Copy[]>
+  articleTotal?: number
+}
+type Batch = Page & {
+  key: string
+  read?: Set<string>
+  ids?: Keys
+  limit: number
+  storyPrefs?: Settings
+}
+type Keys = FeedKey[]
 type Facets = {
   sources: [string, string][]
   topics: { name: string; count: number }[]
@@ -33,7 +47,8 @@ export function useFeed(
   stacked: boolean,
   needSources: boolean,
   seed?: { extra: Post[]; next: number | null },
-  onRefresh?: () => void
+  onRefresh?: () => void,
+  storyPrefs?: Settings
 ) {
   const [attempt, retry] = useState(0)
   const [facets, setFacets] = useState<Facets>()
@@ -48,7 +63,11 @@ export function useFeed(
   const attempted = useRef<string | null>(null)
   const [refresh, setRefresh] = useState(false)
   const [latest, setLatest] = useState({ version, count, initial, updated: '' })
-  const query = 'version=' + latest.version + (key ? '&' + key : '') + (stacked ? '&stack=1' : '')
+  const query =
+    'version=' +
+    latest.version +
+    (key ? '&' + key : '') +
+    (stacked ? '&stack=1' : storyPrefs ? '&stories=1' : '')
   const expire = useCallback(() => {
     if (attempted.current === latest.version) {
       setExpiredError(true)
@@ -69,7 +88,10 @@ export function useFeed(
     [latest, grouped]
   )
   const page =
-    batch?.key === query && batch.read === read && batch.limit <= limit
+    batch?.key === query &&
+    batch.read === read &&
+    batch.storyPrefs === storyPrefs &&
+    batch.limit <= limit
       ? batch
       : query === first.key && !read
         ? first
@@ -146,7 +168,7 @@ export function useFeed(
       const after = page?.next ?? 0
       let result: Page
       let ids = page?.ids
-      if (read) {
+      if (read || storyPrefs) {
         // Intersect only public identities locally. Read history never leaves the browser.
         if (!ids) {
           const data =
@@ -155,11 +177,13 @@ export function useFeed(
               : await request<Keys>(query + '&mode=keys', signal)
           if (signal.aborted) return
           keys.current = { query, data }
-          ids = data.filter(([, url]) => !read.has(url))
+          ids = visibleKeys(data, read, storyPrefs)
         }
+        const groups = storyPrefs ? storyGroups(ids) : undefined
+        const slots = groups?.slice(after, after + pageSize)
         const remaining = ids.slice(after)
         const end = stacked ? groupedLength(remaining, pageSize, (key) => key[2]!) : pageSize
-        const pick = remaining.slice(0, end)
+        const pick = slots?.flat() ?? remaining.slice(0, end)
         // Reuse public rows already displayed in this publication, even across filters.
         const known = new Map(
           [
@@ -182,17 +206,38 @@ export function useFeed(
         }
         const rows = pick.map(([, url]) => known.get(url)!)
         if (rows.some((row) => !row)) throw Error('Incomplete feed window')
-        result = {
-          rows,
-          total: ids.length,
-          next: after + pick.length < ids.length ? after + pick.length : null
-        }
+        if (slots && groups) {
+          const copies = new Map(page?.copies)
+          const firsts = slots.map(([representative, ...others]) => {
+            const main = known.get(representative[1])!
+            if (others.length)
+              copies.set(
+                main.url,
+                others.map((key) => ({ post: known.get(key[1])!, reason: key[4]! }))
+              )
+            return main
+          })
+          const next = after + slots.length
+          result = {
+            rows: firsts,
+            copies,
+            total: groups.length,
+            articleTotal: ids.length,
+            next: next < groups.length ? next : null
+          }
+        } else
+          result = {
+            rows,
+            total: ids.length,
+            next: after + pick.length < ids.length ? after + pick.length : null
+          }
       } else result = await request<Page>(query + '&after=' + after, signal)
       if (!signal.aborted)
         setBatch({
           ...result,
           key: query,
           read,
+          storyPrefs,
           ids,
           limit: (page?.limit ?? 0) + pageSize,
           rows: key.includes('window=')
@@ -221,6 +266,7 @@ export function useFeed(
     attempt,
     refresh,
     expiredError,
+    storyPrefs,
     stacked
   ])
   async function markAll(mark: (urls: string[], seen: boolean, explicit?: boolean) => void) {
@@ -232,7 +278,7 @@ export function useFeed(
           : await request<Keys>(query + '&mode=keys')
       keys.current = { query, data }
       mark(
-        data.map(([, url]) => url),
+        visibleKeys(data, read, storyPrefs).map(([, url]) => url),
         true,
         true
       )
@@ -253,7 +299,11 @@ export function useFeed(
     sourceError,
     marking,
     markAll,
-    knownKeys: keys.current?.query === query ? keys.current.data : undefined,
+    knownKeys: storyPrefs
+      ? page?.ids
+      : keys.current?.query === query
+        ? keys.current.data
+        : undefined,
     error,
     loading: !error && (needsPage || refresh),
     retry: () => {

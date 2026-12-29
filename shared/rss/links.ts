@@ -25,3 +25,12 @@ export function signed(url: URL) {
     /^(?:.*[-_])?(signature|sig|token|policy|expires|auth|hmac|jwt)$/i.test(k)
   )
 }
+
+export function articleIdentity(value: string) {
+  const url = new URL(value)
+  url.hash = ''
+  if (!signed(url))
+    for (const key of [...url.searchParams.keys()])
+      if (/^(utm_|fbclid$|gclid$)/i.test(key)) url.searchParams.delete(key)
+  return url.search ? url.href : url.href.replace(/\/$/, '')
+}

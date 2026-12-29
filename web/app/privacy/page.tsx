@@ -9,21 +9,36 @@ export default function Privacy() {
           'browser',
           'Reading and saved items',
           <p key="browser">
-            Follows, collections, notes, personal links and comparisons stay in this browser.
-            Following filters public pages of posts locally. Recently viewed keeps up to 50 resource
-            pages. You can pause or clear it. The offline reader caches its interface and reads
-            saved items from browser storage. Sharing a collection copies public resource
-            identifiers into the URL fragment. With confirmation, it includes post titles and URLs.
-            Personal links and notes stay out of shared links. Markdown includes link addresses.
-            Browser history may retain shared links. Full library downloads are unencrypted and
-            include personal notes, links, reading history and settings. Exports, manual saves and
-            imports keep up to five recovery copies in this browser. Restoring an older version
-            replaces your current library after confirmation. Recovery may store unreadable records
-            as a private raw copy. Delete individual copies under Profile → Import &amp; export.
-            Clearing site data removes local copies. Downloaded files remain on your device. Save
-            any connection recovery files first. Search terms and selected filters travel to the
-            server to retrieve results. Visiting an external link sends a request to that site and
-            may include CSBuddy referral parameters.
+            Your reading queue, follows, collections, notes, personal links and comparisons stay in
+            this browser. Following filters public pages of posts locally. Recently viewed keeps up
+            to 50 resource pages. You can pause or clear it. The offline reader caches its interface
+            and reads the queue and saved items from browser storage. Sharing a collection copies
+            public resource identifiers into the URL fragment. With confirmation, it includes post
+            titles and URLs. Personal links and notes stay out of shared links. Markdown includes
+            link addresses. Browser history may retain shared links. Full library downloads are
+            unencrypted and include your queue, personal notes, links, reading history and settings.
+            Exports, manual saves and imports keep up to five recovery copies in this browser.
+            Restoring an older version replaces your current library after confirmation. Recovery
+            may store unreadable records as a private raw copy. Delete individual copies under
+            Profile → Import &amp; export. Clearing site data removes local copies. Downloaded files
+            remain on your device. Save any connection recovery files first. Public searches send
+            search terms and filters to CSBuddy. The Library search and the saved-only filter run
+            locally. Your visit times, follows and read list stay in this browser when filtering
+            public results. Visiting an external link sends a request to that site and may include
+            CSBuddy referral parameters.
+          </p>
+        ],
+        [
+          'discovery',
+          'Reading suggestions and visits',
+          <p key="discovery">
+            To avoid repeating random picks, this browser remembers up to 50 suggested article
+            links. Start compares the previous activity time with the start of your current visit
+            after 30 minutes away. You can reset or disable this in Profile settings and hide
+            personal items on Start. Visit times and suggestions stay out of backups. If you enable
+            discovery action counts, CSBuddy receives totals for Start use, public result opens,
+            random article opens and queue completions without queries, item identifiers or your
+            visit times.
           </p>
         ],
         [

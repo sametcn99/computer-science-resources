@@ -3,6 +3,7 @@
 import { LoaderCircle, Plus, RotateCcw } from 'lucide-react'
 import { gridViewClasses, resultsClasses } from './result-classes'
 import { useState, type ReactNode } from 'react'
+import { PublisherCalendar } from './discovery/calendar'
 import { ResourceArticles } from './resource-articles'
 import type { PostLink } from './rss/resource-posts'
 import { Card } from './library'
@@ -11,6 +12,7 @@ import { getJson } from './load-resource-rows'
 
 export function Related({
   name,
+  publisher,
   articles,
   productRelatedFeed,
   children,
@@ -22,6 +24,7 @@ export function Related({
   hasMore
 }: {
   name: string
+  publisher?: string
   productRelatedFeed?: boolean
   articles: { own: PostLink[]; similar: PostLink[] }
   children: ReactNode
@@ -70,6 +73,9 @@ export function Related({
           own={articles.own}
           similar={posts}
         />
+      )}
+      {(articles.own[0] || publisher) && (
+        <PublisherCalendar publisher={articles.own[0]?.source.url ?? publisher!} />
       )}
       {rows.length > 0 && (
         <section aria-labelledby="similar">

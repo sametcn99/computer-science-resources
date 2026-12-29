@@ -6,6 +6,8 @@ These modules define data formats and behavior used across CSBuddy services. Kee
 
 ## Find a shared contract
 
+[Discovery](discovery.ts) shares query parsing, evidence rules and local matching. [Discovery indexes](discovery-index.ts) run in SQLite on the server. [Stories](rss/stories.ts) groups only matching originals or corroborated cross-posts. [Article identity](rss/links.ts) provides the common URL key for saved links and queue entries.
+
 [public-destination.ts](public-destination.ts) validates HTTPS destinations and pins public IPv4 addresses for the crawler and webhook clients. It has no worker dependencies.
 
 [inspection.ts](inspection.ts) validates public URLs and defines the worker response for the bot checker, including discovery status, individual feed permissions and XML or JSON verification. [robots.ts](robots.ts) shares the robots.txt parser and path matching between the worker and the current source coverage counter. [crawler.ts](crawler.ts) defines the User-Agent sent by the worker and displayed on the bot and publisher pages. [bot-signature.ts](bot-signature.ts) contains the RFC 9421 signature base and Web Crypto verifier. Private signing material stays in the worker.

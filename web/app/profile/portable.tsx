@@ -44,6 +44,7 @@ function summary(data: Library) {
     data.resources.length + ' favorites',
     data.reader.saved.length + ' posts',
     data.reader.read.length + ' read',
+    data.settings.queue.length + ' queued',
     data.settings.follows.length + ' publishers',
     data.settings.bylines.length + ' authors',
     data.settings.collections.length + ' collections',
@@ -168,6 +169,7 @@ export function Portable({ writers, prefs }: { writers: Writer[]; prefs: Setting
         data: result.data,
         label:
           label +
+          (result.version < version && current ? ' Your existing reading queue stays.' : '') +
           (result.version === 2 || result.version === 3
             ? ' Missing newer settings, notes and activity will reset to defaults.'
             : '')
@@ -189,9 +191,10 @@ export function Portable({ writers, prefs }: { writers: Writer[]; prefs: Setting
         <div className="portable">
           <h3>Full library · JSON v{version}</h3>
           <p>
-            All favorites, saved posts, read history, collections, follows, filters, pins, views and
-            display settings, including personal links, notes, comparisons, snoozes and recent
-            activity. Keep this file private. Connection keys have a separate recovery file.
+            All favorites, saved posts, reading queue, read history, collections, follows, filters,
+            pins, views and display settings, including personal links, notes, comparisons, snoozes
+            and recent activity. Keep this file private. Connection keys have a separate recovery
+            file.
           </p>
           <div className="tools">
             <button type="button" disabled={busy} onClick={() => save(false)}>
@@ -214,7 +217,7 @@ export function Portable({ writers, prefs }: { writers: Writer[]; prefs: Setting
             publisher-restricted excerpts.
           </p>
           <label className="file-picker">
-            <FileUp /> JSON v1–v4 or OPML · up to 20 MB
+            <FileUp /> JSON v1–v5 or OPML · up to 20 MB
             <input
               type="file"
               accept=".json,.opml,.xml"

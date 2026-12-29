@@ -10,9 +10,11 @@ export const useProfile = create<{ prefs: Settings; ready: boolean; failed: bool
   failed: false
 }))
 
+let loadedRaw: string | null = null
 export function loadProfile() {
   try {
-    const raw = localStorage.getItem(key) ?? localStorage.getItem('csbuddy-discover-v1')
+    loadedRaw = localStorage.getItem(key)
+    const raw = loadedRaw ?? localStorage.getItem('csbuddy-discover-v1')
     const prefs = raw !== null ? migrateProfile(settings.parse(JSON.parse(raw))) : initial
     useProfile.setState({ prefs, ready: true, failed: false })
   } catch {
@@ -31,7 +33,14 @@ export function change(next: Settings) {
     const members = new Set(next.collections.flatMap((c) => c.urls))
     const items = Object.fromEntries(Object.entries(next.items).filter(([url]) => members.has(url)))
     const value = settings.parse({ ...next, items })
-    localStorage.setItem(key, JSON.stringify(value))
+    if (localStorage.getItem(key) !== loadedRaw) {
+      loadProfile()
+      notify('Profile changed in another tab. Check your changes and try again.', 'warning')
+      return false
+    }
+    const raw = JSON.stringify(value)
+    localStorage.setItem(key, raw)
+    loadedRaw = raw
     useProfile.setState({ prefs: value, ready: true, failed: false })
     return true
   } catch {

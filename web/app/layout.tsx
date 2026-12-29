@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import { Notifications } from './notice'
 import Footer from './footer'
+import { Launcher } from './discovery/launcher'
 import { NavigationProvider } from './navigation'
 import { WebMcpTools } from './webmcp/register'
 import { agentSearch, origin, siteName } from './shared'
@@ -33,6 +34,7 @@ export const metadata: Metadata = {
   manifest: '/site.webmanifest',
   icons: { icon: '/logo.svg', apple: '/apple-touch-icon.png?v=3' }
 }
+import { VisitTracker } from './discovery/device'
 import { Analytics } from './analytics'
 export const viewport: Viewport = { colorScheme: 'dark', themeColor: '#111113' }
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -69,6 +71,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <Notifications />
         <WebMcpTools />
         <NavigationProvider>
+          <VisitTracker />
+          <Launcher />
           {children}
           <Footer />
         </NavigationProvider>

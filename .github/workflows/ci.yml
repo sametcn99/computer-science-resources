@@ -51,7 +51,7 @@ jobs:
         run: bun run check:profile && bun run check:analytics
 
       - name: Verify resource search and ranking
-        run: bun run check:search && bun run check:ranking
+        run: bun run check:search && bun run check:ranking && bun run check:discovery
 
       - name: Verify RSS discovery, persistence and worker scheduling
         run: bun run check:rss && bun run check:telegram && bun run check:discord
@@ -106,6 +106,7 @@ jobs:
           curl --retry 12 --retry-connrefused --retry-delay 1 --fail --silent --output /dev/null http://127.0.0.1:3000/robots.txt
           bun run check:analytics-ui
           bun run check:profile-ui
+          bun run check:discovery-ui
           bun run check:preview-ui
           bun run check:site
           bun run check:pagination

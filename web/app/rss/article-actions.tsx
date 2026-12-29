@@ -1,4 +1,5 @@
 'use client'
+import { QueueButton } from '../profile/queue'
 import { Organize, articleReference } from '../profile/organize'
 import { Follow } from '../profile/follow'
 import { useEffect, useReducer, useState } from 'react'
@@ -180,6 +181,7 @@ export function Actions({
           <Bookmark size={16} fill={marked ? 'currentColor' : 'none'} />
           {marked ? 'Saved' : 'Save'}
         </button>
+        {!post.kind && <QueueButton post={post} label />}
         <Organize item={articleReference(post)} label />
         <Share post={post} onShared={() => updateActivity('shares')} />
         <button

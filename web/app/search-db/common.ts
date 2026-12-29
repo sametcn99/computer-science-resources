@@ -9,7 +9,7 @@ export function database(path?: string, readOnly = false): SQLite {
 }
 
 // Quote every token. User input never becomes an FTS operator or column name.
-export function expression(query: string, resources = false) {
+export function expression(query: string, resources = false, columns = 'title subject body') {
   const phrase = normalize(query.replace(/^https?:\/\/(www\.)?/i, ''))
   if (!phrase) return '""'
   const tokens = [...new Set(phrase.split(' '))]
@@ -19,7 +19,7 @@ export function expression(query: string, resources = false) {
     const alias = aliases.get(word)
     return alias ? '(' + literal + ' OR "' + alias + '")' : literal
   })
-  const body = '{title subject body}:(' + words.join(' AND ') + ')'
+  const body = '{' + columns + '}:(' + words.join(' AND ') + ')'
   return resources
     ? body + ' OR compact:"' + phrase.replaceAll(' ', '') + '"' + (wholeWord(phrase) ? '' : '*')
     : body

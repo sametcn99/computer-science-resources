@@ -4,10 +4,10 @@ import { sha256 } from '@noble/hashes/sha2.js'
 import { bytesToHex } from '@noble/hashes/utils.js'
 import { oldReader, reader, resources, snapshot, post } from './store-schema'
 import { migrateLibrary, migrateSaved } from './moves'
-import { link, profileFields, settings, legacyFields } from './local'
+import { link, profileFields, settings, legacyFields, v4Fields } from './local'
 
 export const maxBytes = 20_000_000
-export const version = 4
+export const version = 5
 export class BackupError extends Error {}
 
 // Keep the old reader contract separate. Missing history in v2 means preserve.
@@ -30,6 +30,12 @@ const v3Body = z.strictObject({
   snapshots: z.record(link, snapshot),
   reader: oldReader,
   settings: z.strictObject(legacyFields)
+})
+const v4Body = z.strictObject({
+  ...resources,
+  snapshots: z.record(link, snapshot),
+  reader,
+  settings: z.strictObject(v4Fields)
 })
 const library = z
   .strictObject({
@@ -96,11 +102,13 @@ export function revision(data: Library, exportedAt = new Date().toISOString()): 
 export function contents({ format, version, exportedAt, checksum, ...data }: Revision) {
   return data
 }
-export type OldRevision = z.infer<typeof v3Body> &
-  Omit<z.infer<typeof envelope>, 'version'> & { version: 3 }
+export type OldRevision =
+  | (z.infer<typeof v3Body> & Omit<z.infer<typeof envelope>, 'version'> & { version: 3 })
+  | (z.infer<typeof v4Body> & Omit<z.infer<typeof envelope>, 'version'> & { version: 4 })
 // Check the original schema and checksum before resolving any dated catalog URLs.
 export function readBackup(raw: string, current?: Library) {
   const checked = decodeBackup(raw, current)
+  if (checked.version < version && current) checked.data.settings.queue = current.settings.queue
   return { ...checked, data: library.parse(migrateLibrary(checked.data)) }
 }
 
@@ -111,7 +119,7 @@ function decodeBackup(raw: string, current?: Library) {
     case 1: {
       if (!current)
         throw new BackupError(
-          'Local data is unreadable. Recovery requires a complete v3 or v4 backup.'
+          'Local data is unreadable. Recovery requires a complete v3, v4 or v5 backup.'
         )
       const legacy = bookmarks.parse(value)
       const posts = new Map(current.reader.saved.map((p) => [p.url, p]))
@@ -128,7 +136,7 @@ function decodeBackup(raw: string, current?: Library) {
     case 2: {
       if (!current)
         throw new BackupError(
-          'Local data is unreadable. Recovery requires a complete v3 or v4 backup.'
+          'Local data is unreadable. Recovery requires a complete v3, v4 or v5 backup.'
         )
       const { version, ...old } = backup.parse(value)
       if (!distinct(old.resources)) throw new BackupError('Duplicate favorite in backup.')
@@ -162,6 +170,17 @@ function decodeBackup(raw: string, current?: Library) {
       })
       return { version: 3 as const, data, exportedAt: String(exportedAt) }
     }
+    case 4: {
+      const { format, version, exportedAt, checksum, ...body } = value
+      const meta = envelope
+        .extend({ version: z.literal(4) })
+        .parse({ format, version, exportedAt, checksum })
+      const old = v4Body.parse(body)
+      if (digest({ format, version, exportedAt, ...old }) !== meta.checksum)
+        throw new BackupError('Checksum mismatch. This file has changed or is damaged.')
+      const data = library.parse({ ...old, settings: { ...old.settings, queue: [] } })
+      return { version: meta.version, data, exportedAt: meta.exportedAt }
+    }
     case version: {
       const { format, version, exportedAt, checksum, ...body } = value
       const meta = envelope.parse({ format, version, exportedAt, checksum })
@@ -171,7 +190,7 @@ function decodeBackup(raw: string, current?: Library) {
       return { version: meta.version, data, exportedAt: meta.exportedAt }
     }
     default:
-      throw new BackupError('Unsupported backup version. Choose a CSBuddy v1–v4 file.')
+      throw new BackupError('Unsupported backup version. Choose a CSBuddy v1–v5 file.')
   }
 }
 

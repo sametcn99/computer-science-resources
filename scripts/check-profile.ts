@@ -166,7 +166,7 @@ try {
   expect(data.reader.saved.length).toBe(1)
   expect(data.resources.length).toBe(1)
   expect(data.settings.collections[0].urls).toEqual(data.resources)
-  expect(data.version).toBe(4)
+  expect(data.version).toBe(5)
   expect(data.reader.read).toEqual([])
   expect(data.snapshots[data.resources[0]].row.url).toBe(data.resources[0])
   await shot('profile-transfer')

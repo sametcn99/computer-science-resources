@@ -37,6 +37,8 @@ function element(parent, tag, text) {
 }
 const prefs = read('csbuddy-profile-v1')
 const resources = read('cs-resources').state ?? {}
+for (const item of array(prefs.queue))
+  add(item?.publisherUrl ?? item?.url, 'Reading queue', item?.title, item?.publisher)
 for (const url of array(resources.saved).reverse()) {
   const row = resources.snapshots?.[url]?.row
   add(url, 'Favorites', row?.name, row?.description)
@@ -59,7 +61,7 @@ function show() {
   const matches = [...rows.values()].filter(
     (r) =>
       (!select.value || r.groups.has(select.value)) &&
-      [r.title, r.detail, r.url, r.note].join(' ').toLowerCase().includes(term)
+      [r.title, r.detail, r.url, r.note, ...r.groups].join(' ').toLowerCase().includes(term)
   )
   document.querySelector('#status').textContent =
     matches.length +

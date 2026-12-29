@@ -1,7 +1,7 @@
 // Only the read-only viewer is cached. Authored pages, feeds and user
 // data always stay out of Cache Storage.
 const namePrefix = 'csbuddy-viewer-'
-const cacheName = namePrefix + '1'
+const cacheName = namePrefix + '2'
 const viewer = '/offline-library.html'
 const script = '/offline-library.js'
 self.addEventListener('install', (event) => {

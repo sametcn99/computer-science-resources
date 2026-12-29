@@ -1,21 +1,13 @@
 import type { Database } from 'bun:sqlite'
 import type { Rules } from '../../data/rss-config'
 import type { Post } from './posts'
-import { signed } from './links'
+import { articleIdentity } from './links'
+export { articleIdentity } from './links'
 
 export type Removal = { kind: 'publisher' | 'article'; target: string }
 // A suppression must outlive the article without retaining its plaintext URL.
 export const fingerprint = (value: string) => Bun.SHA256.hash(value, 'hex')
 export type Policy = Rules['policy'] & { removals: Removal[] }
-
-export function articleIdentity(value: string) {
-  const url = new URL(value)
-  url.hash = ''
-  if (!signed(url))
-    for (const key of [...url.searchParams.keys()])
-      if (/^(utm_|fbclid$|gclid$)/i.test(key)) url.searchParams.delete(key)
-  return url.search ? url.href : url.href.replace(/\/$/, '')
-}
 
 export function compilePolicy(config: Policy) {
   const hosts = new Map(

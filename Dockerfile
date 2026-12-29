@@ -86,6 +86,7 @@ ARG DISCORD_APPLICATION_ID
 ARG UMAMI_SCRIPT_URL
 ARG UMAMI_WEBSITE_ID
 ARG CSBUDDY_BUILD_WORKERS=2
+ARG NEXT_PUBLIC_CSBUDDY_DISABLED=""
 ENV NEXT_TELEMETRY_DISABLED=1 CSBUDDY_STANDALONE=1
 RUN --mount=type=cache,id=csbuddy-turbopack-${TARGETARCH},target=/app/web/.next/cache/turbopack,sharing=locked \
     sh web/run-next.sh build

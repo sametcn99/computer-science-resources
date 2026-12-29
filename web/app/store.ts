@@ -1,3 +1,4 @@
+import { setOption, readOption } from './discovery/device'
 import { feature } from './metrics/client'
 import { storage } from './profile/storage'
 import { resourcePatch } from './profile/store-schema'
@@ -42,7 +43,10 @@ export const usePreferences = create<Preferences>()(
           }
         }),
       stacked: true,
-      setStacked: (stacked) => set({ stacked }),
+      setStacked: (stacked) => {
+        if (stacked && readOption('stories') === '1') setOption('stories', '0')
+        set({ stacked })
+      },
       infinite: false,
       setInfinite: (infinite) => set({ infinite }),
       view: 'grid',

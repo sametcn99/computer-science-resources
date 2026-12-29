@@ -9,6 +9,7 @@ Follow the [editorial workflow](../docs/editorial-workflow.md) to review a candi
 - [RSS quality reports](../docs/rss-quality.md) explain how to choose an issue form and verify an editorial change.
 - [RSS settings](rss/README.md) control feed selection, publisher names, filters, article cleanup, reader views and Connections recipes.
 - [Resource moves](resource-moves.json) keep detail redirects, saved links and announcement history consistent.
+- [Independent publishers](catalog-settings/independent.json) is a deliberately partial list of reviewed Personal Blogs catalog URLs on author-controlled sites. Keep shared platform profiles out of this list. It narrows `is:independent` without changing the broader `source:personal-blog` classification.
 - [Catalog settings](catalog-settings/) control [editorial priority](catalog-settings/editorial-priority.json), the preferred publication category, shared ranking hosts, brand names, preview rules, video platforms, study guides, [publisher reading links](catalog-settings/reading.json) and learning formats. Rebuild the affected web or worker image after editing these files.
 
 Use [study guides](catalog-settings/study-guides.json) for a first-page practice sequence. Set `searchTitle` on the topic to describe the whole collection, including later pages.

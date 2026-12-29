@@ -8,6 +8,51 @@ Try [SQL practice without signup](/resources?q=SQL+practice+without+signup). **M
 
 Start with [free SQL exercises](/resources/interactive/sql-practice/free) for a guided sequence. On the first page of a price filter, look below the results to compare other available prices and resource counts.
 
+## Search across everything
+
+Open **Search & commands** with `Ctrl+K`, `⌘K` or the command button beside the search field. It opens in the current scope. Choose **All** for an online search of resources and current articles plus local library matches. Press **Enter** to submit. Each group has its own **More** button. A saved item that also appears in public results has one row with a **Saved** label. Its private note can appear separately.
+
+Choose **Library** before typing sensitive text. It searches saved and queued article links, favorites, personal links, collections and notes on your device. Queue entries alone do not match `is:saved`. Switching back to an online scope clears a private draft. An older saved article still opens its original site after the public detail has expired. Favorites outside the last 150 snapshots may only have a URL available offline.
+
+| Try this query | What it finds |
+| --- | --- |
+| `postgresql indexing type:benchmark` | PostgreSQL indexing articles with a benchmark headline or tag |
+| `redis distributed locks -site:dev.to` | Results containing the three words outside DEV.to and its subdomains |
+| `go memory leak type:postmortem` | Incident reports about memory leaks matching Go or Golang |
+| `docker networking source:personal-blog` | Docker networking material from the Personal Blogs category, including hosted blogs |
+| `"transactional outbox" language:typescript` | The consecutive phrase in one field with TypeScript evidence |
+| `author:"Julia Evans" after:2026-12-01 before:2026-12-15` | Credited articles from December 1 through 14 UTC within the available window |
+| `tech:postgresql is:following is:unread` | Unread PostgreSQL articles from followed publishers or bylines after content controls |
+| `site:jvns.ca is:independent` | Results hosted on a reviewed independent personal site |
+| `is:saved "connection pool"` | Saved resources or posts with that phrase on this device |
+
+Combine words and different fields to narrow the search. Repeat a positive field for alternatives, such as `tech:docker tech:k8s`. Excluded domains win. A hostname includes its subdomains. Dates apply to published articles. The lower bound includes midnight UTC and the upper bound excludes it. Repeating a date filter with a different value produces an error. Article type, writing credit, read marks and follows apply to articles only.
+
+Use straight quotes for a phrase or to search for literal text such as `"type:benchmark"`. Quotes disable prefix matching and aliases. Use up to 200 characters and 32 terms. Technology and type labels are estimates. `language:` selects a programming language, including `C++` and `C#`. The reading language in Profile is separate. Use `tech:go` to narrow ambiguous mentions of Go. **Search syntax and limits** lists supported tags. Independent sites have partial coverage. Unknown values stay out of filtered results.
+
+Type `>` or choose **Actions**, then use the arrow keys and Enter. Focus an article before opening the panel for actions such as **Queue this article**. Escape returns focus to the previous control. Existing search fields, pins, saved RSS views and Connections use their original keyword filters. Advanced operators apply inside the panel. Set delivery criteria with the Connections controls.
+
+## Start a reading session
+
+Open [Start](/start) and choose **Copy start URL** under **Use this page as your homepage**. Set that URL in the browser’s homepage or startup settings. The page leaves the normal CSBuddy home and your browser’s new-tab behavior unchanged. It needs a connection on first load.
+
+- **Reading today** starts with up to three queued items, then unread articles from followed sources. With no follows, it offers recent posts. **Worth discovering** rotates daily using your device’s date. It includes blogs, practice resources and unread papers when a scholarly source links directly to one. Otherwise it suggests a research collection.
+- Open an activity counter to inspect its list. A `+` means only part of the feed or catalog has been checked. Load more batches in that list. Saved items include favorites and bookmarked posts. The unread count applies to retained articles after content controls.
+- **Published since** compares the previous visible reading activity with the start of this visit. A new visit starts after 30 minutes of inactivity. Reloading or opening another tab keeps that interval. The previous instant is excluded and the start is included. Articles use publication time and resources use their addition time. A late feed entry with an older date can fall outside the interval. Resource announcements only count as resources. Opening a list leaves all read marks alone.
+- **Hide personal items** replaces the rails with public suggestions and hides personal counters on this device. It is a display preference. Anyone using the same browser can still open Profile. In **Settings**, reset or disable visit times. Restricted browser storage may limit changes to the current page.
+
+## Build a reading queue
+
+Choose **Queue next** or **Queue last** on an article. Repeat the action to move an existing entry. Open [Profile → Queue](/profile#queue) to drag an item or move it with the arrow buttons. **Open next article** records a read and leaves the entry in place. **Done** and **Remove** take it out. Use **Undo** to restore its position. Bookmarks stay independent. The queue stores up to 5,000 links with publisher and timing metadata. It contains no excerpts.
+
+Press `Alt+J` outside an editor or choose **Discover a random article** from Actions or More feed actions. The picker tries the current RSS view or the current feed from Start. It chooses a publisher and then an eligible article in the first available batch. It skips announcements, read, queued, hidden, snoozed, muted and recently suggested links. **Another** changes the preview. Only opening a link marks it read. Change the shortcut or switch it off in [Settings](/profile#settings).
+
+## Compare publishers and copies
+
+In RSS **Display**, enable **Group duplicate stories** for All or Unread. This turns off **Stack by source**. Matching copies share an original link or a distinctive title, byline and opening text. **Also published by** explains the match and shows each eligible copy. Each copy keeps its own actions. Filters and hiding apply before grouping. The count shows visible groups and the posts they contain. Saved, Most Opened and external deliveries stay separate.
+
+Open **Publisher activity** on a resource with a feed or in a single-publisher RSS view. Select a date or use the list to see that UTC day’s articles before personal filters or grouping. Today is partial. The last 30 UTC dates can exclude part of the preceding date in the rolling 30-day window. Each feed contributes up to 20 dated posts. An empty day means CSBuddy retained no posts for it. A cap, failed refresh or missing feed can leave gaps.
+
 ## Follow a subject
 
 1. Open [Personal Blogs](/resources/articles-research/personal-blogs) and choose **Databases**. Open a resource to see its summary, related resources and any recent posts. **Visit website** takes you to the original site.
@@ -96,13 +141,13 @@ Open [Profile](/profile) in the sidebar. On mobile, choose **Open navigation** a
 
 ## Export a local library
 
-Under **Profile → Import & export**, choose **Export library** for a timestamped JSON v4 file. It contains your current favorites and available resource snapshots, saved posts, full read history, pins, RSS views, publisher and author follows, hidden items, muted publishers, authors, domains and phrases, collections, language and subject preferences, duplicate filtering, layouts, scrolling and stacking. It also includes notes, personal links, comparisons, snoozes, recent resources, reading timestamps and collection order. Downloads omit reader-only excerpts. Keep this file private. It is unencrypted. Connection credentials use [separate recovery files](rss-connections.md).
+Under **Profile → Import & export**, choose **Export library** for a timestamped JSON v5 file. It contains your current favorites and available resource snapshots, saved posts, ordered queue, full read history, pins, RSS views, publisher and author follows, hidden items, muted publishers, authors, domains and phrases, collections, language and subject preferences, duplicate filtering, layouts, scrolling and stacking. It also includes notes, personal links, comparisons, snoozes, recent resources, reading timestamps and collection order. Downloads omit reader-only excerpts. Keep this file private. It is unencrypted. Connection credentials use [separate recovery files](rss-connections.md).
 
 **Local versions** keeps the five most recent copies in this browser. **Save version** takes a manual snapshot. A full export saves a copy and each confirmed import saves the previous state before writing. You can restore, download or delete individual versions. CSBuddy checks each complete version before downloading or restoring it. Deleting site data removes local versions. Keep an external file for recovery. Each download contains one version.
 
-Choose a file up to 20 MB and review the preview before confirming. A full restore replaces the library. A SHA-256 checksum detects changes to v3 and v4 backups. It cannot verify who created the file. Older full backups reset fields they did not contain to defaults. A v2 file without history keeps the current read list. A v1 file merges bookmarks by URL. **Bookmarks only** and the Resources dialog still support JSON v1 (5 MB) and Markdown export.
+Choose a file up to 20 MB and review the preview before confirming. A full restore replaces the library. A SHA-256 checksum detects changes to v3, v4 and v5 backups. It cannot verify who created the file. Older files preserve your current queue when the library is readable. A recovery without access to the current library starts with an empty queue for v3 or v4. Visit times, shared-screen settings, random suggestions, device shortcuts and optional action counting stay outside the file. A v2 file without history keeps the current read list. A v1 file merges bookmarks by URL. **Bookmarks only** and the Resources dialog still support JSON v1 (5 MB) and Markdown export.
 
-If current records cannot be read, choose a complete v3 or v4 file or a valid local version. Review **Download damaged records** for a raw copy. Keep it private. This file is for manual repair. **Confirm recovery** saves a local recovery copy and replaces the three stores. Cancelling leaves them alone. If local storage changes during the preview, choose the file again.
+If current records cannot be read, choose a complete v3, v4 or v5 file or a valid local version. Review **Download damaged records** for a raw copy. Keep it private. This file is for manual repair. **Confirm recovery** saves a local recovery copy and replaces the three stores. Cancelling leaves them alone. If local storage changes during the preview, choose the file again.
 
 CSBuddy applies reviewed [catalog moves](../data/resource-moves.json) when opening a library or importing a backup. Favorites, resource notes and collections follow the new address. Separate notes at both addresses remain visible under **Personal notes**. Personal links and article URLs keep their original addresses.
 

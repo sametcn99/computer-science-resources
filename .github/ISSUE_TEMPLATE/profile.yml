@@ -15,6 +15,8 @@ body:
       label: Which part of your library is affected?
       options:
         - Favorites or saved posts
+        - Reading queue, reordering or Undo
+        - Start page, visit timing or random article suggestions
         - Collections, ordering, sharing or Markdown
         - Personal links or notes
         - Resource comparison
@@ -33,6 +35,7 @@ body:
       options:
         - Resource card or detail page
         - RSS reader or article
+        - Start page or command palette
         - Profile
         - Shared collection
         - Offline library

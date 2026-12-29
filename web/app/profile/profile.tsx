@@ -36,6 +36,8 @@ import type { Writer, Material } from './model'
 import { Personal, personal, PersonalLinks } from './personal'
 import { Organize, reference, articleReference } from './organize'
 import type { Reference } from './local'
+import { enabled } from '../discovery/features'
+import { QueueButton, ReadingQueue } from './queue'
 import { Portable } from './portable'
 import { Preferences } from './settings'
 import Collections from './collections'
@@ -43,12 +45,15 @@ import { Panel } from './panel'
 import { balance } from './model'
 import './profile.css'
 
-const tabs = ['overview', 'resources', 'posts', 'following', 'collections'] as const
+const tabs = (
+  ['overview', 'resources', 'posts', 'queue', 'following', 'collections'] as const
+).filter((t) => t !== 'queue' || enabled('queue'))
 const titles = {
   ...personal,
   overview: 'Overview',
   resources: 'Favorites',
   posts: 'Saved posts',
+  queue: 'Queue',
   following: 'Following',
   collections: 'Collections',
   settings: 'Settings',
@@ -213,6 +218,7 @@ export default function Profile() {
     overview: 0,
     resources: library.saved.length,
     posts: reader.saved.length,
+    queue: prefs.queue.length,
     following: prefs.follows.length + prefs.bylines.length,
     collections: prefs.collections.length
   }
@@ -414,6 +420,7 @@ export default function Profile() {
             {read.has(p.url) ? <MailOpen /> : <Mail />}
           </button>
         )}
+        {!p.kind && <QueueButton post={p} />}
         <Organize item={articleReference(p)} />
         {recent && active === 'following' && <Controls post={p} />}
       </Line>
@@ -767,6 +774,8 @@ export default function Profile() {
         favorites
       ) : active === 'posts' ? (
         savedPosts
+      ) : active === 'queue' ? (
+        <ReadingQueue />
       ) : active === 'following' ? (
         publishers
       ) : active === 'collections' ? (

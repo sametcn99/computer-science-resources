@@ -1,4 +1,6 @@
 import facts from '../data/catalog-settings/resource-facts.json'
+import independent from '../data/catalog-settings/independent.json'
+import sharedHosts from '../data/catalog-settings/shared-hosts.json'
 import reading from '../data/catalog-settings/reading.json'
 import priority from '../data/catalog-settings/editorial-priority.json'
 import moved from '../data/resource-moves.json'
@@ -21,6 +23,20 @@ const categories = await readCatalog(validateFile)
 const topics = categories.flatMap((c) => c.subcategories)
 const entries = topics.flatMap((t) => t.resources)
 const summaries = validateSummaries(entries)
+const personalBlogs = new Set(
+  topics
+    .filter((topic) => topic.id === 'personal-blogs')
+    .flatMap((t) => t.resources.map((r) => r.url))
+)
+if (new Set(independent).size !== independent.length) throw Error('Repeated independent publisher')
+for (const url of independent) {
+  const host = new URL(url).hostname
+  if (
+    !personalBlogs.has(url) ||
+    sharedHosts.some((platform) => host === platform || host.endsWith('.' + platform))
+  )
+    throw Error('Check the independent publisher classification for ' + url)
+}
 validateFacts(facts, new Map(entries.map(({ url, accessCheck }) => [url, accessCheck])))
 for (const [url, articles] of Object.entries(reading)) {
   if (!summaries.has(url) || !articles.length) throw Error('Unknown reading source ' + url)

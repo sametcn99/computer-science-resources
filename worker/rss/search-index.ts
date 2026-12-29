@@ -1,5 +1,6 @@
 import type { Database } from 'bun:sqlite'
 import type { Post } from '../../shared/rss/posts'
+import { indexArticle, indexStories } from './discovery'
 import { normalize } from '../../shared/search'
 
 // Keep two cursor generations but index each unchanged article only once.
@@ -24,6 +25,7 @@ export function buildFeed(db: Database, posts: Post[], slot: number) {
           .query('INSERT INTO articles(url,source,name,topic,payload) VALUES(?,?,?,?,?)')
           .run(url, source.url, source.name, source.topic, payload).lastInsertRowid
       )
+      indexArticle(db, id, post)
       db.query('INSERT INTO terms(rowid,title,subject,body,compact) VALUES(?,?,?,?,?)').run(
         id,
         normalize(title),
@@ -34,6 +36,7 @@ export function buildFeed(db: Database, posts: Post[], slot: number) {
     }
     db.query('INSERT INTO positions VALUES(?,?,?,?)').run(slot, index + 1, order.get(post)!, id)
   }
+  indexStories(db, slot, posts)
 }
 
 export function removeUnpublishedArticles(db: Database) {

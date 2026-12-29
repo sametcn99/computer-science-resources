@@ -6,6 +6,8 @@ Batch imports check that all listings of a URL agree on the price, access check,
 
 | Task | Command | Setup |
 | --- | --- | --- |
+| Test discovery filters, stories, calendar, visits and article selection | `bun run check:discovery` | [Discovery fixtures](discovery.test.ts) |
+| Check the command palette, queue, start page and storage recovery | `bun run check:discovery-ui` | Chromium, `SITE_URL` and a local production build with the [RSS fixture](../worker/tests/README.md#start-an-offline-reader-fixture) |
 | Compare seven completed UTC days | `bun run compare:analytics` | Local desktop with project-specific provider access |
 | Check parallel tabs, one publisher click per button action, redirect diagnostics, refresh and opt-out with [real article events](check-article-opens.ts) | `bun run check:analytics-ui` | Local production build and RSS fixture |
 | Check analytics counters, request classification, response codes, expiry, opt-outs and alerts | `bun run check:analytics` | Isolated SQLite databases |

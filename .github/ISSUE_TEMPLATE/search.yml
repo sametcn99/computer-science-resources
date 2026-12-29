@@ -15,6 +15,9 @@ body:
       label: Where did you search?
       options:
         - Global search or keyboard shortcuts
+        - Advanced search, operators or commands
+        - Private Library search (use fictional examples)
+        - Start page or RSS articles
         - All resources or a category
         - Add resources or search within a collection
         - Compare resources or find alternatives

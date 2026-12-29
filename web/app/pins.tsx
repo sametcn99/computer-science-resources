@@ -24,11 +24,17 @@ export function Pin({ label }: { label: string }) {
   )
 }
 
-export function Pins({ close }: { close: () => void }) {
+export function Pins({ close, inline = false }: { close: () => void; inline?: boolean }) {
   const pins = usePreferences((state) => state.pins)
   if (!pins.length) return null
   return (
-    <div className="absolute top-full inset-x-0 z-5 bg-(--slate-2) border border-(--line) p-3 rounded-lg shadow-lg text-sm">
+    <div
+      className={
+        inline
+          ? 'rounded-lg bg-(--slate-3) p-3 mb-3 text-sm'
+          : 'absolute top-full inset-x-0 z-5 bg-(--slate-2) border border-(--line) p-3 rounded-lg shadow-lg text-sm'
+      }
+    >
       <p className="text-xs">Pinned on this browser</p>
       {pins.map((pin) => (
         <div key={pin.href} className="flex gap-2 items-center justify-between">

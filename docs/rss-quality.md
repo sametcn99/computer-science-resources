@@ -78,6 +78,10 @@ bun run check:rss
 
 Link the issue in the pull request. Include the rule you changed, before and after results for both examples, and any other sources affected. Identify local results separately from live observations. After rollout, recheck the public reader following a successful refresh. If a useful post disappears, narrow or revert the rule and repeat the checks. See [worker operations](maintenance.md#rss-reader) for reload and deployment behavior.
 
+## Inspecting retained activity
+
+On a publisher resource or a single-source RSS view, open **Publisher activity**. Select the same UTC day as the example. Compare the ungrouped titles with the credited publisher URL, even if two feeds credit the same publisher. This is a count of retained dated articles before personal filters. Today is partial. A blank date can reflect the 20-post feed cap, retention or a refresh failure. Catalog announcements are excluded. For a suspected cross-post, expand **Also published by** and check the evidence and original URLs. Grouping does not change delivery or calendar counts.
+
 ## Checking followed publishers
 
 Open Profile → Following. Compare the last successful fetch, if available, with the latest visible article. A quiet blog may be healthy. Check whether a publisher is snoozed, then select **Load earlier posts** to look farther back. A match may be outside the current feed window. Check Settings for title mutes and language preferences, then compare with the unfiltered RSS feed. Following preferences do not affect worker ingestion or delivery.

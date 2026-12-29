@@ -3,7 +3,10 @@ import { useBrowserTools } from './profile/browser'
 import { Follow } from './profile/follow'
 import { Organize, reference } from './profile/organize'
 import { Highlight } from './facet-controls'
-import { loadProfile } from './profile/state'
+import { useLibraryHydration } from './discovery/hydrate'
+import { FinderButton } from './discovery/launcher'
+import { enabled } from './discovery/features'
+import { PanelTop } from 'lucide-react'
 import { CircleUserRound } from 'lucide-react'
 import { NewResource } from './new-resource'
 import { Wordmark } from './wordmark'
@@ -210,6 +213,11 @@ function Sidebar({
       >
         <CircleUserRound /> Profile
       </SiteLink>
+      {enabled('start') && (
+        <SiteLink href="/start" beforeNavigate={close}>
+          <PanelTop /> Start page
+        </SiteLink>
+      )}
       <h2>Categories</h2>
       {sections.map((s) => {
         const Icon = icons[s.id] ?? FolderCode
@@ -500,24 +508,7 @@ export function Shell({
     }
   }, [c.base, showSidebar])
 
-  useEffect(() => {
-    function refresh() {
-      loadProfile()
-      usePreferences.persist?.rehydrate()
-      useReader.persist?.rehydrate()
-    }
-    function storage(e: StorageEvent) {
-      if (!e.key || ['csbuddy-profile-v1', 'cs-resources', 'cs-resources-rss'].includes(e.key))
-        refresh()
-    }
-    refresh()
-    window.addEventListener('storage', storage)
-    window.addEventListener('pageshow', refresh)
-    return () => {
-      window.removeEventListener('storage', storage)
-      window.removeEventListener('pageshow', refresh)
-    }
-  }, [])
+  useLibraryHydration()
   return (
     <>
       <a
@@ -597,6 +588,7 @@ export function Shell({
 
           <div className="header-search flex items-center flex-1 min-w-0 gap-[8px] max-700:order-4 max-700:flex-[1_0_100%]">
             {searchForm ?? <SearchBox />}
+            <FinderButton />
             <SiteLink
               href="/agents"
               aria-label="Agents"

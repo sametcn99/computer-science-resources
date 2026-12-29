@@ -478,7 +478,13 @@ export const dataPaths = {
           }),
           object({ version: text, sources: listOfPairs(text, text) }),
           object({ rows: array(ref('Post')) }),
-          array({ anyOf: [tuple(integer, url), tuple(integer, url, url)] }),
+          array({
+            anyOf: [
+              tuple(integer, url),
+              tuple(integer, url, url),
+              tuple(integer, url, url, nullableInt, nullableText, text, nullableText, nullableInt)
+            ]
+          }),
           object({ version: text, updated: text, count: integer, initial: array(ref('Post')) })
         ]
       },
@@ -489,6 +495,11 @@ export const dataPaths = {
           'mode',
           choice('page', 'keys', 'sources', 'facets', 'initial'),
           'Page of articles, ID/URL keys, URL/name publisher pairs, or initial publication manifest.'
+        ),
+        parameter(
+          'stories',
+          choice('1'),
+          'For the browser reader in chronological keys mode with X-CSBuddy-Reader set to 1. Returns position, URL, publisher, optional group, reason, title, optional author and expiry. The browser filters and groups these keys.'
         ),
         ids
       ],
