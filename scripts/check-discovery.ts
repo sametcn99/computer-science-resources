@@ -556,6 +556,36 @@ try {
   await button('Search resources, articles and your library').click()
   await panel.waitFor()
   await capture('panel-mobile')
+  // The software keyboard can leave the layout viewport at 820px while the
+  // visible area shrinks and pans. Resizing the browser alone misses this.
+  await input.focus()
+  await page.evaluate(() => {
+    const viewport = window.visualViewport!
+    Object.defineProperties(viewport, {
+      height: { configurable: true, value: 300 },
+      offsetTop: { configurable: true, value: 72 }
+    })
+    viewport.dispatchEvent(new Event('resize'))
+    viewport.dispatchEvent(new Event('scroll'))
+  })
+  await page.waitForFunction(() => {
+    const rect = document.querySelector('[role=dialog]')!.getBoundingClientRect()
+    return rect.top >= 72 && rect.bottom <= 372
+  })
+  const field = await input.boundingBox()
+  const syntax = panel.getByText('Search syntax and limits', { exact: true })
+  await syntax.scrollIntoViewIfNeeded()
+  const end = await syntax.boundingBox()
+  expect(end!.y).toBeGreaterThanOrEqual(field!.y + field!.height)
+  expect(end!.y + end!.height).toBeLessThanOrEqual(372)
+  expect((await input.boundingBox())!.y).toBe(field!.y)
+  await page.evaluate(() => {
+    const viewport = window.visualViewport!
+    Reflect.deleteProperty(viewport, 'height')
+    Reflect.deleteProperty(viewport, 'offsetTop')
+    viewport.dispatchEvent(new Event('resize'))
+  })
+  await page.waitForFunction(() => document.querySelector('[role=dialog]')!.clientHeight > 300)
   await scope('Actions').click()
   await panel.getByText('Discover a random article').click()
   await button('Another').waitFor()

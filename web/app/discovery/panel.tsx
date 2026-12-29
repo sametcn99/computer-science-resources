@@ -1,7 +1,7 @@
 'use client'
 import * as Dialog from '@radix-ui/react-dialog'
 import { ArrowRight, ArrowUpRight, Command, Compass, Search, X } from 'lucide-react'
-import { useRef, useState, type KeyboardEvent } from 'react'
+import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { parseQuery, technologies, languages } from '../../../shared/discovery'
 import { Pins } from '../pins'
 import { enabled } from './features'
@@ -31,9 +31,34 @@ type Action = { name: string; href?: string; run?: () => void; hint?: string }
 
 export default function Panel({ launch, close }: { launch: Launch; close: () => void }) {
   useLibraryHydration()
+  // A mobile keyboard can shrink and pan the visual viewport without changing dvh.
+  const [bounds, setBounds] = useState<{ top: number; maxHeight: number }>()
+  useLayoutEffect(() => {
+    const viewport = window.visualViewport
+    function update() {
+      const height = viewport?.height ?? window.innerHeight
+      const top = viewport?.offsetTop ?? 0
+      setBounds(
+        height < 520 || height < window.innerHeight - 1 || top > 0
+          ? { top: top + 8, maxHeight: Math.max(0, height - 16) }
+          : undefined
+      )
+    }
+    update()
+    viewport?.addEventListener('resize', update)
+    viewport?.addEventListener('scroll', update)
+    window.addEventListener('resize', update)
+    return () => {
+      viewport?.removeEventListener('resize', update)
+      viewport?.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
   const [scope, setScope] = useState(launch.scope)
   const [draft, setDraft] = useState(launch.query)
   const [random, showRandom] = useState(launch.random)
+  const compact = !!bounds && !random
+  const scrollArea = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLInputElement>(null)
   const [error, setError] = useState('')
   const [plan, setPlan] = useState<ReturnType<typeof parseQuery>>()
@@ -41,6 +66,7 @@ export default function Panel({ launch, close }: { launch: Launch; close: () => 
   const privateOnly = scope === 'Library' || /(^|\s)is:saved(\s|$)/i.test(draft)
   const focus = () => input.current?.focus()
   function edit(value: string) {
+    scrollArea.current?.scrollTo(0, 0)
     setDraft(value)
     setError('')
     setPlan(undefined)
@@ -48,6 +74,7 @@ export default function Panel({ launch, close }: { launch: Launch; close: () => 
   function choose(next: Scope) {
     if (actions || (scope === 'Library' && next !== 'Library')) edit('')
     else setPlan(undefined)
+    scrollArea.current?.scrollTo(0, 0)
     setScope(next)
     showRandom(false)
     focus()
@@ -142,6 +169,7 @@ export default function Panel({ launch, close }: { launch: Launch; close: () => 
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-30 bg-black/65 backdrop-blur-[3px]" />
         <Dialog.Content
+          style={bounds}
           onKeyDown={keyboard}
           onOpenAutoFocus={(e) => {
             if (input.current) {
@@ -159,13 +187,17 @@ export default function Panel({ launch, close }: { launch: Launch; close: () => 
           }}
           className="fixed top-[min(10vh,84px)] max-700:top-3 left-1/2 z-31 flex w-[min(680px,94vw)] -translate-x-1/2 flex-col overflow-hidden rounded-[20px] border border-solid border-(--slate-7) bg-(--slate-2) shadow-2xl max-h-[80dvh] max-700:max-h-[calc(100dvh-24px)]"
         >
-          <div className="flex items-center gap-2 px-5 pt-4 pb-3">
-            {random ? (
+          <div
+            className={
+              compact ? 'absolute top-3 right-2' : 'flex shrink-0 items-center gap-2 px-5 pt-4 pb-3'
+            }
+          >
+            {compact ? null : random ? (
               <Compass className="text-(--accent)" />
             ) : (
               <Command className="text-(--accent)" />
             )}
-            <Dialog.Title className="text-base font-semibold">
+            <Dialog.Title className={compact ? 'sr-only' : 'text-base font-semibold'}>
               {random ? 'Discover an article' : 'Search & commands'}
             </Dialog.Title>
             <Dialog.Close
@@ -187,7 +219,10 @@ export default function Panel({ launch, close }: { launch: Launch; close: () => 
           ) : (
             <>
               <form
-                className="mx-4 flex shrink-0 items-center gap-2 rounded-xl border border-solid border-(--slate-6) bg-(--slate-1) px-3 focus-within:border-(--mint-8)"
+                className={
+                  (compact ? 'mt-2 ml-2 mr-12' : 'mx-4') +
+                  ' flex shrink-0 items-center gap-2 rounded-xl border border-solid border-(--slate-6) bg-(--slate-1) px-3 focus-within:border-(--mint-8)'
+                }
                 onSubmit={(e) => {
                   e.preventDefault()
                   if (!actions) submit()
@@ -230,152 +265,160 @@ export default function Panel({ launch, close }: { launch: Launch; close: () => 
                   </button>
                 )}
               </form>
-              <div className="flex flex-wrap px-4 max-440:px-2 gap-1 max-440:gap-0 mt-3 max-440:justify-between">
-                {scopes.map((s) => (
+              <div
+                className={compact ? 'min-h-0 overflow-y-auto overscroll-contain' : 'contents'}
+                ref={scrollArea}
+              >
+                <div className="flex flex-wrap px-4 max-440:px-2 gap-1 max-440:gap-0 mt-3 max-440:justify-between">
+                  {scopes.map((s) => (
+                    <button
+                      key={s}
+                      type="button"
+                      className={control}
+                      aria-pressed={!actions && scope === s}
+                      onClick={() => choose(s)}
+                    >
+                      {s}
+                    </button>
+                  ))}
                   <button
-                    key={s}
                     type="button"
                     className={control}
-                    aria-pressed={!actions && scope === s}
-                    onClick={() => choose(s)}
+                    aria-pressed={actions}
+                    onClick={() => {
+                      edit('>')
+                      focus()
+                    }}
                   >
-                    {s}
+                    Actions
                   </button>
-                ))}
-                <button
-                  type="button"
-                  className={control}
-                  aria-pressed={actions}
-                  onClick={() => {
-                    edit('>')
-                    focus()
-                  }}
+                </div>
+                <div className="px-5 pt-2 pb-3 text-xs text-(--soft) [border-bottom:1px_solid_var(--line)]">
+                  {actions
+                    ? 'Use ↑ ↓ to choose, Enter to run and Esc to close.'
+                    : privateOnly
+                      ? 'Private · Only data stored in this browser.'
+                      : 'Online · Enter submits public terms. Notes, read history and follows stay here.'}
+                </div>
+                <div
+                  className={compact ? 'p-3' : 'min-h-0 overflow-y-auto overscroll-contain p-3'}
+                  key={scope + draft}
                 >
-                  Actions
-                </button>
-              </div>
-              <div className="px-5 pt-2 pb-3 text-xs text-(--soft) [border-bottom:1px_solid_var(--line)]">
-                {actions
-                  ? 'Use ↑ ↓ to choose, Enter to run and Esc to close.'
-                  : privateOnly
-                    ? 'Private · Only data stored in this browser.'
-                    : 'Online · Enter submits public terms. Notes, read history and follows stay here.'}
-              </div>
-              <div className="min-h-0 overflow-y-auto overscroll-contain p-3" key={scope + draft}>
-                {actions ? (
-                  <div>
-                    {filtered.map((a) =>
-                      a.href ? (
-                        <a
-                          key={a.name}
-                          className={row}
-                          data-choice=""
-                          href={a.href}
-                          onClick={close}
-                        >
-                          {a.name}
-                          <ArrowUpRight className="text-(--soft)" />
-                        </a>
-                      ) : (
-                        <button
-                          type="button"
-                          data-choice=""
-                          key={a.name}
-                          className={row}
-                          onClick={a.run}
-                        >
-                          {a.name}
-                          <span className="ml-auto text-(--soft)">{a.hint}</span>
-                        </button>
-                      )
-                    )}
-                    {!filtered.length && (
-                      <p role="status" className="p-3">
-                        No matching commands.
-                      </p>
-                    )}
-                  </div>
-                ) : error ? (
-                  <p role="alert" className="text-(--amber-11) px-2 py-3 wrap-anywhere">
-                    {error}
-                  </p>
-                ) : plan ? (
-                  <SearchResults plan={plan} scope={scope} close={close} />
-                ) : (
-                  <>
-                    {!draft && scope !== 'Library' && <Pins close={close} inline />}
-                    <div className="flex items-center justify-between px-3 pb-2">
-                      <b className="text-xs text-(--soft)">Try a search</b>
-                      {enabled('random') && (
-                        <button
-                          className="gap-2 text-xs text-(--mint-11) min-h-9"
-                          type="button"
-                          onClick={() => showRandom(true)}
-                        >
-                          <Compass /> Surprise me
-                        </button>
+                  {actions ? (
+                    <div>
+                      {filtered.map((a) =>
+                        a.href ? (
+                          <a
+                            key={a.name}
+                            className={row}
+                            data-choice=""
+                            href={a.href}
+                            onClick={close}
+                          >
+                            {a.name}
+                            <ArrowUpRight className="text-(--soft)" />
+                          </a>
+                        ) : (
+                          <button
+                            type="button"
+                            data-choice=""
+                            key={a.name}
+                            className={row}
+                            onClick={a.run}
+                          >
+                            {a.name}
+                            <span className="ml-auto text-(--soft)">{a.hint}</span>
+                          </button>
+                        )
+                      )}
+                      {!filtered.length && (
+                        <p role="status" className="p-3">
+                          No matching commands.
+                        </p>
                       )}
                     </div>
-                    {examples.slice(0, 5).map((example) => (
-                      <button
-                        className={row + ' font-mono! wrap-anywhere'}
-                        type="button"
-                        data-choice=""
-                        key={example}
-                        onClick={() => {
-                          edit(example)
-                          focus()
-                        }}
-                      >
-                        {example}
-                        <ArrowUpRight className="ml-auto size-4! text-(--soft)" />
-                      </button>
-                    ))}
-                    <details className="p-3 text-sm wrap-anywhere text-(--soft) [&_p]:mt-3">
-                      <summary className="text-(--mint-11) cursor-pointer">
-                        Search syntax and limits
-                      </summary>
-                      <p>
-                        Combine words and “quoted phrases” using straight quotes. Repeat a field to
-                        accept any value. Excluded hosts always win. Use up to 200 characters and 32
-                        terms.
-                      </p>
-                      {examples.slice(5).map((example) => (
+                  ) : error ? (
+                    <p role="alert" className="text-(--amber-11) px-2 py-3 wrap-anywhere">
+                      {error}
+                    </p>
+                  ) : plan ? (
+                    <SearchResults plan={plan} scope={scope} close={close} />
+                  ) : (
+                    <>
+                      {!draft && scope !== 'Library' && <Pins close={close} inline />}
+                      <div className="flex items-center justify-between px-3 pb-2">
+                        <b className="text-xs text-(--soft)">Try a search</b>
+                        {enabled('random') && (
+                          <button
+                            className="gap-2 text-xs text-(--mint-11) min-h-9"
+                            type="button"
+                            onClick={() => showRandom(true)}
+                          >
+                            <Compass /> Surprise me
+                          </button>
+                        )}
+                      </div>
+                      {examples.slice(0, 5).map((example) => (
                         <button
+                          className={row + ' font-mono! wrap-anywhere'}
                           type="button"
+                          data-choice=""
                           key={example}
-                          className={row + ' font-mono!'}
                           onClick={() => {
                             edit(example)
                             focus()
                           }}
                         >
                           {example}
+                          <ArrowUpRight className="ml-auto size-4! text-(--soft)" />
                         </button>
                       ))}
-                      <p>
-                        Use after: for an inclusive date and before: for an exclusive date in UTC.
-                        Articles cover up to 20 dated posts per feed in 30 days. Saved links may be
-                        older.
-                      </p>
-                      <p>
-                        Search the credited byline with author:. Use type:benchmark or
-                        type:postmortem for matching headlines. An independent site must be listed
-                        as such in the catalog.
-                      </p>
-                      <p>Programming languages supported by language: {languages.join(', ')}.</p>
-                      <p>
-                        Technology filters also accept{' '}
-                        {technologies.slice(languages.length).join(', ')}. Use quotes for multiword
-                        values. Tags are estimates. Missing metadata can limit matches.
-                      </p>
-                      <p>
-                        Advanced filters apply only to this panel. Feed views and Connections keep
-                        their existing keyword rules.
-                      </p>
-                    </details>
-                  </>
-                )}
+                      <details className="p-3 text-sm wrap-anywhere text-(--soft) [&_p]:mt-3">
+                        <summary className="text-(--mint-11) cursor-pointer">
+                          Search syntax and limits
+                        </summary>
+                        <p>
+                          Combine words and “quoted phrases” using straight quotes. Repeat a field
+                          to accept any value. Excluded hosts always win. Use up to 200 characters
+                          and 32 terms.
+                        </p>
+                        {examples.slice(5).map((example) => (
+                          <button
+                            type="button"
+                            key={example}
+                            className={row + ' font-mono!'}
+                            onClick={() => {
+                              edit(example)
+                              focus()
+                            }}
+                          >
+                            {example}
+                          </button>
+                        ))}
+                        <p>
+                          Use after: for an inclusive date and before: for an exclusive date in UTC.
+                          Articles cover up to 20 dated posts per feed in 30 days. Saved links may
+                          be older.
+                        </p>
+                        <p>
+                          Search the credited byline with author:. Use type:benchmark or
+                          type:postmortem for matching headlines. An independent site must be listed
+                          as such in the catalog.
+                        </p>
+                        <p>Programming languages supported by language: {languages.join(', ')}.</p>
+                        <p>
+                          Technology filters also accept{' '}
+                          {technologies.slice(languages.length).join(', ')}. Use quotes for
+                          multiword values. Tags are estimates. Missing metadata can limit matches.
+                        </p>
+                        <p>
+                          Advanced filters apply only to this panel. Feed views and Connections keep
+                          their existing keyword rules.
+                        </p>
+                      </details>
+                    </>
+                  )}
+                </div>
               </div>
             </>
           )}
