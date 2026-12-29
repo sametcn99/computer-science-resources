@@ -87,7 +87,7 @@ function Outcomes({
   help
 }: {
   title: string
-  items: [string, number][]
+  items: [string, number | null][]
   help: string
 }) {
   return (
@@ -95,12 +95,14 @@ function Outcomes({
       <h3 className="text-base! mb-2! font-semibold">{title}</h3>
       <p className="text-xs text-(--soft) leading-relaxed">{help}</p>
       <dl className="mt-3! text-sm">
-        {items.map(([label, n]) => (
-          <div key={label} className="flex justify-between gap-3 py-2 border-t border-(--line)">
-            <dt>{label}</dt>
-            <dd className="font-semibold">{fmt(n)}</dd>
-          </div>
-        ))}
+        {items.map(([label, n]) =>
+          n === null ? null : (
+            <div key={label} className="flex justify-between gap-3 py-2 border-t border-(--line)">
+              <dt>{label}</dt>
+              <dd className="font-semibold">{fmt(n)}</dd>
+            </div>
+          )
+        )}
       </dl>
     </section>
   )
@@ -223,9 +225,9 @@ function Diagnostics({ data }: { data: Summary }) {
         />
         <Outcomes
           title="RSS redirects"
-          help="Only user-activated browser navigations count as publisher clicks. Unverified links still open."
+          help="Navigation headers qualify a redirect for diagnostics. They cannot confirm a button press. Unverified links still open."
           items={[
-            ['Counted clicks', r.counted],
+            ['Counted redirects', r.counted],
             ['Automation or previews', r.automatic],
             ['Unverified requests', r.unverified],
             ['Write failures', r.error]
@@ -241,6 +243,69 @@ function Diagnostics({ data }: { data: Summary }) {
     </div>
   )
 }
+function PublisherQuality({ data }: { data: Summary }) {
+  const redirects = data.lists.publisher_redirects ?? []
+  const count = (source: string) => redirects.find((r) => r.label === source)?.n ?? 0
+  const started = Date.parse(data.to) + day > data.publisherSince
+  return (
+    <section className={card + ' p-5 mb-5'}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-lg!">Publisher traffic quality</h2>
+        <strong className="text-sm text-(--accent)">
+          {fmt(data.publisherRedirects)} counted redirects
+        </strong>
+      </div>
+      <p className="text-sm text-(--soft) mt-2! leading-relaxed">
+        Publisher clicks come from browser actions on catalog and RSS links. A single action can
+        also trigger a redirect. Direct links and automated requests can produce redirects without a
+        click.
+      </p>
+      {Date.parse(data.from) < data.publisherSince && (
+        <p className="mt-3! rounded-lg bg-(--slate-3) p-3 text-sm">
+          Article button measurement started{' '}
+          {new Date(data.publisherSince).toISOString().slice(0, 16).replace('T', ' ')} UTC. Earlier
+          click totals cover catalog and RSS list links only. We show the{' '}
+          {fmt(data.legacyRedirects)} earlier redirects separately. Their original counts are
+          preserved.
+        </p>
+      )}
+      <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-5">
+        <Outcomes
+          title="RSS actions"
+          help="Article views and button clicks can repeat. Website opens count once per browser and article in 30 minutes. Earlier periods may have partial open data."
+          items={[
+            ['Article views', data.rssViews],
+            ['Article button clicks', started ? data.rssClicks : null],
+            ['Credited website opens', data.websiteOpens.credited],
+            ['Repeat website opens', data.websiteOpens.repeat]
+          ]}
+        />
+        <Outcomes
+          title="Redirect sources"
+          help="Sources come from the link. Older detail links included unknown sources. Filtered requests are excluded from the counted total."
+          items={[
+            ['Article detail', started ? count('detail') : null],
+            ['Unknown source', started ? count('unknown') : null],
+            ['Telegram', count('telegram')],
+            ['Discord', count('discord')],
+            ['Earlier detail or unknown', count('legacy') || null]
+          ]}
+        />
+      </div>
+      <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-xs text-(--soft)">
+        <span>Automation or previews excluded · {fmt(data.redirects.automatic)}</span>
+        <span>Unverified redirects excluded · {fmt(data.redirects.unverified)}</span>
+        {started && (
+          <span>
+            Social opens since the change · {fmt(data.socialOpens.credited)} credited ·{' '}
+            {fmt(data.socialOpens.repeat)} repeats
+          </span>
+        )}
+      </div>
+    </section>
+  )
+}
+
 function Chart({ data }: { data: Summary }) {
   const [selected, setSelected] = useState<number>()
   const [metric, setMetric] = useState('Page views')
@@ -248,7 +313,14 @@ function Chart({ data }: { data: Summary }) {
   const hourly = data.hourly.length > 0
   const rows = hourly ? data.hourly : data.daily
   const label = (s: string) => (hourly ? s.slice(11, 16) : date(s))
-  const key = metric === 'Publisher clicks' ? 'clicks' : coverage ? 'html' : 'views'
+  const key =
+    metric === 'Publisher clicks'
+      ? 'clicks'
+      : metric === 'Publisher redirects'
+        ? 'redirects'
+        : coverage
+          ? 'html'
+          : 'views'
   const max = Math.max(1, ...rows.map((r) => (coverage ? Math.max(r.html, r.documents) : r[key])))
   const step = Math.max(1, Math.ceil(max / 4))
   const i = selected !== undefined && selected < rows.length ? selected : rows.length - 1
@@ -259,7 +331,7 @@ function Chart({ data }: { data: Summary }) {
     <section className={card + ' p-5 my-5'}>
       <div className="flex items-center flex-wrap gap-3 justify-between mb-6">
         <div className="flex gap-x-5 gap-y-2 flex-wrap text-sm">
-          {['Page views', 'Publisher clicks', 'Coverage'].map((label) => (
+          {['Page views', 'Publisher clicks', 'Publisher redirects', 'Coverage'].map((label) => (
             <button
               type="button"
               key={label}
@@ -369,6 +441,7 @@ function Chart({ data }: { data: Summary }) {
               <th className="text-left">Date</th>
               <th>{coverage ? 'HTML' : 'Views'}</th>
               <th>{coverage ? 'JS loads' : 'Publisher clicks'}</th>
+              {!coverage && <th>Redirects</th>}
             </tr>
           </thead>
           <tbody>
@@ -377,6 +450,7 @@ function Chart({ data }: { data: Summary }) {
                 <td className="text-left py-1">{hourly ? label(r.day) : r.day}</td>
                 <td>{available(r.day) ? fmt(coverage ? r.html : r.views) : '—'}</td>
                 <td>{available(r.day) ? fmt(coverage ? r.documents : r.clicks) : '—'}</td>
+                {!coverage && <td>{available(r.day) ? fmt(r.redirects) : '—'}</td>}
               </tr>
             ))}
           </tbody>
@@ -417,6 +491,7 @@ export function Dashboard() {
         })
         if (!res.ok) throw Error()
         const data: Summary = await res.json()
+        if (!data.publisherSince) throw Error('Publisher breakdown unavailable')
         if (!controller.signal.aborted) setState({ key, data })
       } catch {
         if (!controller.signal.aborted)
@@ -438,6 +513,8 @@ export function Dashboard() {
   }, [key, first, last, valid])
   const data = state.key === key ? state.data : undefined
   const failed = state.key === key && state.failed
+  const comparableClicks =
+    data && Date.parse(first) - data.daily.length * day >= data.publisherSince
   const has = data && data.since !== null && Date.parse(last) + day > data.since
   return (
     <div className="[font-variant-numeric:tabular-nums]">
@@ -519,7 +596,7 @@ export function Dashboard() {
                 label: 'Publisher clicks',
                 n: data.clicks,
                 icon: MousePointer2,
-                note: 'Catalog and RSS'
+                note: 'Catalog and RSS browser actions'
               },
               {
                 label: 'Searches',
@@ -562,27 +639,31 @@ export function Dashboard() {
                   </tr>
                 </thead>
                 <tbody>
-                  {(['views', 'clicks', 'searches'] as const).map((k) => (
-                    <tr key={k}>
-                      <th className="text-left font-normal">
-                        {k === 'views'
-                          ? 'Page views'
-                          : k === 'clicks'
-                            ? 'Publisher clicks'
-                            : 'Searches'}
-                      </th>
-                      <td>{fmt(data[k])}</td>
-                      <td>{fmt(data.previous![k])}</td>
-                    </tr>
-                  ))}
-                  <tr>
-                    <th className="text-left font-normal">Clicks per 100 views</th>
-                    {[data, data.previous].map((r) => (
-                      <td key={r === data ? 'now' : 'prior'}>
-                        {r.views >= minimumSample ? ((100 * r.clicks) / r.views).toFixed(1) : '—'}
-                      </td>
+                  {(['views', 'clicks', 'searches'] as const)
+                    .filter((k) => k !== 'clicks' || comparableClicks)
+                    .map((k) => (
+                      <tr key={k}>
+                        <th className="text-left font-normal">
+                          {k === 'views'
+                            ? 'Page views'
+                            : k === 'clicks'
+                              ? 'Publisher clicks'
+                              : 'Searches'}
+                        </th>
+                        <td>{fmt(data[k])}</td>
+                        <td>{fmt(data.previous![k])}</td>
+                      </tr>
                     ))}
-                  </tr>
+                  {comparableClicks && (
+                    <tr>
+                      <th className="text-left font-normal">Clicks per 100 views</th>
+                      {[data, data.previous].map((r) => (
+                        <td key={r === data ? 'now' : 'prior'}>
+                          {r.views >= minimumSample ? ((100 * r.clicks) / r.views).toFixed(1) : '—'}
+                        </td>
+                      ))}
+                    </tr>
+                  )}
                   <tr>
                     <th className="text-left font-normal">No results</th>
                     {[data, data.previous].map((r) => (
@@ -595,6 +676,11 @@ export function Dashboard() {
                   </tr>
                 </tbody>
               </table>
+              {!comparableClicks && (
+                <p className="mt-3!">
+                  Click comparisons require two full periods with article button tracking.
+                </p>
+              )}
               <p className="mt-3!">
                 Top resource · {data.lists.resources?.[0]?.label ?? '—'} · previously{' '}
                 {data.previous.top?.label ?? '—'}
@@ -602,6 +688,7 @@ export function Dashboard() {
             </details>
           )}
           <Chart data={data} />
+          <PublisherQuality data={data} />
           <div className="flex flex-wrap gap-x-5 gap-y-2 mb-4 text-sm">
             {(Object.keys(sections) as Tab[]).map((k) => (
               <button

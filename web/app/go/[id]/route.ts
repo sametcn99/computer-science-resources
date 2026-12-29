@@ -6,18 +6,20 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   const { id } = await params
   const post = article(id)
   if (!post) return expired(id) ?? new Response(null, { status: 404 })
-  const via = new URL(request.url).searchParams.get('via')
+  const sources = new URL(request.url).searchParams.getAll('via')
+  const via = sources.length === 1 ? sources[0] : undefined
   const channel = via === 'discord' || via === 'telegram' ? via : undefined
+  const source = channel ?? (via === 'detail' ? 'detail' : 'unknown')
   const headers = new Headers({
     Location: referralUrl(
       post.publisherUrl ?? post.url,
       channel ?? 'rss',
-      channel ? 'read_article' : 'article_detail'
+      channel ? 'read_article' : source === 'detail' ? 'article_detail' : undefined
     ),
     'Cache-Control': 'no-store',
     'X-Robots-Tag': 'noindex',
     'Referrer-Policy': 'no-referrer'
   })
-  count(request, post, channel ?? 'detail', undefined, headers)
+  count(request, post, source, undefined, headers)
   return new Response(null, { status: 302, headers })
 }

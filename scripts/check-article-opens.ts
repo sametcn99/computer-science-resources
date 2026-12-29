@@ -61,6 +61,8 @@ try {
   await check(page)
   await check(second)
   await second.close()
+  const summary = async () => (await context.request.get('/api/analytics/summary')).json()
+  const before = await summary()
   const link = page.getByRole('link', { name: 'Read original article' })
   for (const action of ['left', 'middle', 'keyboard'] as const) {
     const receipt = page.waitForResponse(matches('publisher'))
@@ -74,6 +76,13 @@ try {
     await check(page)
   }
   expect(redirects).toEqual([302, 302, 302])
+  // The summary cache expires after four seconds. Each delivery and its GET
+  // should produce exactly one browser click, even during the open cooldown.
+  await page.waitForTimeout(4200)
+  const after = await summary()
+  expect(after.rssClicks - before.rssClicks).toBe(3)
+  expect(after.clicks - before.clicks).toBe(3)
+  expect(after.websiteOpens.repeat - before.websiteOpens.repeat).toBeGreaterThanOrEqual(3)
   const reload = page.waitForResponse(matches('view'))
   await page.reload()
   const refreshed = await reload

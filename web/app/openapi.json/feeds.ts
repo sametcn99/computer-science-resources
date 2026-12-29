@@ -415,18 +415,18 @@ export const dataPaths = {
     get: {
       tags: ['RSS reader'],
       operationId: 'openRssPublisher',
-      summary: 'Open a stored publisher link and record an anonymous open',
+      summary: 'Redirect to a stored publisher link',
       parameters: [
         parameter('id', text, 'Article ID from the RSS feed.', undefined, true, 'path'),
         parameter(
           'via',
-          { ...choice('telegram', 'discord', 'detail'), default: 'detail' },
-          'Link placement. Missing or unrecognized values count as detail links.'
+          choice('telegram', 'discord', 'detail'),
+          'Link placement. Missing, repeated or unrecognized values have an unknown source.'
         )
       ],
       responses: {
         302: empty(
-          'Redirect to the article. Only user-activated document navigations count toward clicks.'
+          'Redirect to the article. Eligible navigations count as redirects. Only Telegram and Discord can also receive public open credit here.'
         ),
         404: empty('Unknown article.'),
         410: content('Article expired.', text, 'text/html')
@@ -443,8 +443,8 @@ export const dataPaths = {
         parameter('id', text, 'Active article ID.', undefined, true),
         parameter(
           'via',
-          choice('reader', 'most_read', 'homepage', 'view', 'share', 'save'),
-          'Click placement, detail view, successful share or new save.',
+          choice('reader', 'most_read', 'homepage', 'publisher', 'view', 'share', 'save'),
+          'Use publisher for the original article button. Other events cover list clicks, detail views, successful shares and new saves.',
           undefined,
           true
         )

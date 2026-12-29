@@ -32,6 +32,8 @@ The [proxy](proxy.ts) sets `private, no-store, no-transform` on the reader and a
 
 ## Traffic analytics
 
+The [analytics dashboard](app/analytics/dashboard.tsx) separates publisher clicks reported by the browser from counted RSS redirects. **Publisher traffic quality** shows article views, button actions, credited and repeat opens, redirect sources and excluded traffic. The [summary](app/metrics/summary.ts) identifies earlier redirects by their stored labels so a deployment partway through an hour preserves both series.
+
 The Coverage chart compares candidate HTML requests and full JavaScript loads. It shows in-app views separately. The [HTTP listener](app/metrics/responses.ts) records final status groups on Bun 1.5.0. The [event gate](app/metrics/gate.ts) and traffic rules classify rejections, automation and prefetches. The panel shows the start time of each diagnostic series and separates RSS redirect classifications. The visible panel refreshes every five seconds. Rates require 20 denominator events.
 
 The [RSS counter](app/rss/metrics.ts) credits one public open per [article key](app/rss/open-keys.ts) for 30 minutes. The reader, homepage and detail page share the browser key. Verified Telegram and Discord redirects use a separate article cookie. See [counting rules](../docs/architecture.md#article-details-redirects-and-most-read).

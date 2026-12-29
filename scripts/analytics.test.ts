@@ -17,7 +17,7 @@ test('one receipt per delivery, rollback on failure, isolated RSS detail counts'
   for (let i = 0; i < 3; i++) expect(write(db, id, [['views', '/rss']])).toBe(204)
   const detail = crypto.randomUUID()
   for (let i = 0; i < 3; i++) write(rss, detail, [['views', 'RSS articles']])
-  write(rss, crypto.randomUUID(), [['clicks', 'RSS detail']])
+  write(rss, crypto.randomUUID(), [['clicks', 'RSS publisher']])
   const report = aggregate(dates, now, [db, rss])
   expect(report.views).toBe(2)
   expect(report.live).toBe(2)
@@ -28,6 +28,66 @@ test('one receipt per delivery, rollback on failure, isolated RSS detail counts'
   expect(write(db, 'bad', [])).toBe(400)
   db.close()
   rss.close()
+})
+test('a mixed deployment hour separates old redirects, new GETs and browser clicks without rewriting history', () => {
+  const db = initialize(new Database(':memory:'))
+  const range = period(new URLSearchParams({ from: iso(now) }), now)!
+  const bucket = Math.floor(now / hour)
+  const start = aggregate(range, now, [db]).publisherSince
+  for (const [label, n] of [
+    ['RSS detail', 3774],
+    ['RSS telegram', 5],
+    ['RSS discord', 6],
+    ['RSS reader', 2],
+    ['Catalog', 3]
+  ] as const)
+    db.run("INSERT INTO metric_hourly VALUES(?,'clicks',?,?)", [bucket, label, n])
+  write(
+    db,
+    undefined,
+    [
+      ['coverage', 'articleViews'],
+      ['coverage', 'detailClicks'],
+      ['publisher_redirects', 'unknown']
+    ],
+    undefined,
+    now,
+    'counted'
+  )
+  write(
+    db,
+    crypto.randomUUID(),
+    [
+      ['clicks', 'RSS publisher'],
+      ['coverage', 'publisherArticleViews']
+    ],
+    undefined,
+    now
+  )
+  initialize(db)
+  const s = aggregate(range, now, [db])
+  expect(s.publisherSince).toBe(start)
+  expect(s).toMatchObject({
+    clicks: 6,
+    rssClicks: 1,
+    measuredRssViews: 1,
+    measuredRssClicks: 1,
+    publisherRedirects: 3786,
+    legacyRedirects: 3785
+  })
+  expect(s.hourly.at(-1)).toMatchObject({ clicks: 6, redirects: 3786 })
+  expect(s.daily[0]).toMatchObject({ clicks: 6, redirects: 3786 })
+  expect(s.lists.clicks.map((r) => r.label)).toEqual(['Catalog', 'RSS reader', 'RSS publisher'])
+  expect(s.lists.publisher_redirects.map((r) => r.label)).toEqual([
+    'legacy',
+    'discord',
+    'telegram',
+    'unknown'
+  ])
+  expect(db.query("SELECT n FROM metric_hourly WHERE label='RSS detail'").values()).toEqual([
+    [3774]
+  ])
+  db.close()
 })
 test('bounded history, automatic expiry, low volume suppression and no personal fields', () => {
   const db = initialize(new Database(':memory:'))
@@ -109,7 +169,7 @@ test('comparison requires two full periods and separates article click density',
   db.run('UPDATE metric_start SET since=?', [today - 3 * day])
   write(db, crypto.randomUUID(), [['views', '/profile']], undefined, today - 2 * day)
   write(db, crypto.randomUUID(), [['views', 'RSS articles']], undefined, today - day)
-  write(db, crypto.randomUUID(), [['clicks', 'RSS detail']], undefined, today - day)
+  write(db, crypto.randomUUID(), [['clicks', 'RSS publisher']], undefined, today - day)
   const data = aggregate(yesterday, now, [db])
   expect(data.previous?.views).toBe(1)
   expect(data.rssViews).toBe(1)
@@ -225,7 +285,10 @@ test('coverage uses matched counters, excludes SPA loads and keeps old redirects
     db.run('INSERT INTO metric_health VALUES(?,?,1)', [bucket, 'v2.' + state])
   }
   const s = aggregate(period(new URLSearchParams({ from: iso(now) }), now)!, now, [db, rss])
-  expect([s.html, s.documents, s.views, s.clicks, s.measuredRssClicks]).toEqual([2, 1, 2, 5, 1])
+  expect([s.html, s.documents, s.views, s.clicks, s.measuredRssClicks]).toEqual([2, 1, 2, 0, 0])
+  expect(s.publisherRedirects).toBe(5)
+  expect(s.legacyRedirects).toBe(5)
+  expect(s.lists.publisher_redirects).toEqual([{ label: 'legacy', n: 5 }])
   expect(s.daily[0]).toMatchObject({ html: 2, documents: 1 })
   expect(s.hourly.at(-1)).toMatchObject({ html: 2, documents: 1 })
   expect(s.delivery).toEqual({

@@ -32,6 +32,7 @@ export function aggregate(range: Window, now: number, dbs: Database[], compare =
     day: iso(first + i * day),
     views: 0,
     clicks: 0,
+    redirects: 0,
     html: 0,
     documents: 0
   }))
@@ -41,6 +42,7 @@ export function aggregate(range: Window, now: number, dbs: Database[], compare =
           day: new Date(first + i * hour).toISOString(),
           views: 0,
           clicks: 0,
+          redirects: 0,
           html: 0,
           documents: 0
         }))
@@ -61,11 +63,18 @@ export function aggregate(range: Window, now: number, dbs: Database[], compare =
   let live = 0,
     views = 0,
     clicks = 0,
+    publisherSince = 0,
+    publisherRedirects = 0,
+    legacyRedirects = 0,
     since = 0
   for (const db of dbs) {
     since = Math.max(
       since,
       db.query<{ since: number }, []>('SELECT since FROM metric_start').get()!.since
+    )
+    publisherSince = Math.max(
+      publisherSince,
+      db.query<{ since: number }, []>('SELECT since FROM metric_publisher_start').get()!.since
     )
     detailsSince = Math.max(
       detailsSince,
@@ -94,7 +103,16 @@ export function aggregate(range: Window, now: number, dbs: Database[], compare =
         'SELECT bucket,n,metric,label FROM metric_hourly WHERE bucket>=? AND bucket<?'
       )
       .iterate(first / hour, end / hour)) {
-      const { bucket, n, metric, label } = row
+      const { bucket, n } = row
+      let { metric, label } = row
+      // Before the split, these labels came exclusively from GET redirects.
+      // Classify by label so mixed hours and older replicas stay unambiguous.
+      if (metric === 'clicks' && ['RSS detail', 'RSS telegram', 'RSS discord'].includes(label)) {
+        metric = 'publisher_redirects'
+        label = label === 'RSS detail' ? 'legacy' : label.slice(4)
+        legacyRedirects += n
+      }
+      if (metric === 'events' && label === 'rss_open') label = 'legacy_rss_actions'
       const index = Math.floor((bucket * hour - first) / day)
       if (metric === 'coverage' && (label === 'html' || label === 'documents')) {
         daily[index][label] += n
@@ -105,6 +123,12 @@ export function aggregate(range: Window, now: number, dbs: Database[], compare =
         daily[index].views += n
         if (hourly.length && hourly[bucket - first / hour]) hourly[bucket - first / hour].views += n
         views += n
+      }
+      if (metric === 'publisher_redirects') {
+        daily[index].redirects += n
+        const point = hourly[bucket - first / hour]
+        if (point) point.redirects += n
+        publisherRedirects += n
       }
       if (metric === 'clicks') {
         daily[index].clicks += n
@@ -156,6 +180,10 @@ export function aggregate(range: Window, now: number, dbs: Database[], compare =
           false
         )
       : null
+  const activity = (metric: string) => ({
+    credited: groups.get(metric)?.get('credited') ?? 0,
+    repeat: groups.get(metric)?.get('repeat') ?? 0
+  })
   const events = groups.get('events')
   const empty = events?.get('search_empty') ?? 0
   return {
@@ -179,10 +207,15 @@ export function aggregate(range: Window, now: number, dbs: Database[], compare =
     redirects,
     html: groups.get('coverage')?.get('html') ?? 0,
     documents: groups.get('coverage')?.get('documents') ?? 0,
-    measuredRssViews: groups.get('coverage')?.get('articleViews') ?? 0,
-    measuredRssClicks: groups.get('coverage')?.get('detailClicks') ?? 0,
+    publisherSince,
+    publisherRedirects,
+    legacyRedirects,
+    websiteOpens: activity('rss_activity'),
+    socialOpens: activity('social_activity'),
+    measuredRssViews: groups.get('coverage')?.get('publisherArticleViews') ?? 0,
+    measuredRssClicks: groups.get('clicks')?.get('RSS publisher') ?? 0,
     rssViews: groups.get('views')?.get('RSS articles') ?? 0,
-    rssClicks: groups.get('clicks')?.get('RSS detail') ?? 0,
+    rssClicks: groups.get('clicks')?.get('RSS publisher') ?? 0,
     previous: previous
       ? {
           views: previous.views,

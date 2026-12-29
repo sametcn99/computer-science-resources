@@ -169,6 +169,12 @@ try {
     if (Bun.env.ANALYTICS_SHOTS)
       await page.screenshot({ path: Bun.env.ANALYTICS_SHOTS + '/' + width + '.png' })
   }
+  await page.getByRole('heading', { name: 'Publisher traffic quality' }).waitFor()
+  const redirects = page.getByRole('button', { name: 'Publisher redirects', exact: true })
+  await redirects.click()
+  expect(await redirects.getAttribute('aria-pressed')).toBe('true')
+  await page.getByText('Unknown source', { exact: true }).waitFor()
+  await page.getByText('Repeat website opens', { exact: true }).waitFor()
   await page.getByRole('button', { name: 'Coverage', exact: true }).click()
   await page.getByRole('heading', { name: 'Event delivery' }).waitFor()
   await page.getByRole('heading', { name: 'RSS redirects' }).waitFor()

@@ -228,23 +228,49 @@ try {
     expect((await go(id, { headers })).status).toBe(302)
     expect(articleActivity(id)?.opens).toBe(1)
   }
-  const detail = () =>
-    GET(new Request(webOrigin + '/go/' + id + '?via=detail', { headers: navigationHeaders }), {
+  const detail = (query = '?via=detail') =>
+    GET(new Request(webOrigin + '/go/' + id + query, { headers: navigationHeaders }), {
       params: Promise.resolve({ id })
     })
+  const { aggregate, period } = await import('../web/app/metrics/summary')
+  const stats = () => aggregate(period(new URLSearchParams(), now)!, now, [counters()])
+  for (const query of ['', '?via=unexpected', '?via=detail&via=telegram']) {
+    const result = await detail(query)
+    expect(result.status).toBe(302)
+    expect(result.headers.get('location')).not.toContain('utm_content=article_detail')
+    expect(result.headers.has('set-cookie')).toBeFalse()
+  }
+  expect((await detail()).status).toBe(302)
+  expect(stats()).toMatchObject({
+    clicks: 1,
+    rssClicks: 0,
+    publisherRedirects: 4,
+    measuredRssClicks: 0
+  })
+  expect(stats().lists.publisher_redirects).toEqual([
+    { label: 'unknown', n: 3 },
+    { label: 'detail', n: 1 }
+  ])
+  expect(articleActivity(id)?.opens).toBe(1)
+  expect(submit('publisher', openId, { 'x-event-id': '' }).status).toBe(400)
+  expect(submit('publisher', openId, { dnt: '1' }).status).toBe(204)
+  expect(submit('publisher', openId, { 'user-agent': 'Googlebot' }).status).toBe(204)
+  expect(submit('publisher', openId, {}, 'https://other.test').status).toBe(403)
+  const delivery = { 'x-event-id': crypto.randomUUID() }
+  for (let n = 0; n < 2; n++) expect(submit('publisher', openId, delivery).status).toBe(204)
+  expect(stats()).toMatchObject({ clicks: 2, rssClicks: 1, publisherRedirects: 4 })
   for (let n = 0; n < 10; n++) {
     expect((await detail()).status).toBe(302)
     expect(submit('publisher').headers.get('x-article-opens')).toBe('1')
   }
-  const stats = counters()
-    .query(
-      "SELECT label,sum(n) FROM metric_hourly WHERE metric='coverage' GROUP BY label ORDER BY label"
-    )
-    .values()
-  expect(stats).toEqual([
-    ['articleViews', 1],
-    ['detailClicks', 10]
-  ])
+  expect(stats()).toMatchObject({
+    clicks: 12,
+    rssClicks: 11,
+    measuredRssViews: 1,
+    measuredRssClicks: 11,
+    publisherRedirects: 14,
+    websiteOpens: { credited: 1, repeat: 11 }
+  })
   for (const via of ['reader', 'view', 'most_read', 'homepage'])
     expect(submit(via).headers.get('x-article-opens')).toBe('1')
   const retry = crypto.randomUUID()
@@ -263,6 +289,9 @@ try {
   expect(repeated.status).toBe(302)
   expect(repeated.headers.has('set-cookie')).toBe(false)
   expect(articleActivity(id)?.opens).toBe(2)
+  expect(stats().socialOpens).toEqual({ credited: 1, repeat: 1 })
+  expect(stats().lists.publisher_redirects).toContainEqual({ label: 'telegram', n: 2 })
+  expect(stats().rssClicks).toBe(11)
   const privateGo = await go(id, { headers: { ...navigationHeaders, 'sec-gpc': '1' } })
   expect(privateGo.headers.has('set-cookie')).toBe(false)
   expect(privateGo.status).toBe(302)
@@ -324,6 +353,7 @@ try {
   process.env.CSBUDDY_OPEN_COOLDOWN = '0'
   try {
     expect((await detail()).status).toBe(302)
+    expect(articleActivity(id)?.opens).toBe(5)
     expect(submit('publisher').headers.get('x-article-opens')).toBe('6')
   } finally {
     delete process.env.CSBUDDY_OPEN_COOLDOWN

@@ -70,12 +70,13 @@ export default function Privacy() {
               anonymous feature use and outbound clicks. We compare counts of browser document
               requests with recorded page loads. We group document response codes, rejected events
               and bot signatures. An unexpected referral path can flag a request for the aggregate
-              automation estimate. We discard the path and leave the view eligible. We distinguish
-              user-activated RSS redirects from automated or unverified requests. Our counters do
-              not identify visitors or sessions. They exclude raw IP addresses, search text, private
-              links and notes. We retain grouped counts for up to 90 days and random delivery IDs
-              for up to 24 hours to prevent duplicate recording. The local browser tracker respects
-              Do Not Track and Global Privacy Control.
+              automation estimate. We discard the path and leave the view eligible. We count browser
+              actions on publisher links separately from RSS redirects. We use navigation headers to
+              classify redirects and report automated and unverified requests separately. Our
+              counters do not identify visitors or sessions. They exclude raw IP addresses, search
+              text, private links and notes. We retain grouped counts for up to 90 days and random
+              delivery IDs for up to 24 hours to prevent duplicate recording. The local browser
+              tracker respects Do Not Track and Global Privacy Control.
             </p>
             <p>
               Umami and Cloudflare Web Analytics separately measure visits and device information,

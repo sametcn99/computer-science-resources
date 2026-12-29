@@ -81,7 +81,7 @@ export function purge(now = Date.now()) {
 export function count(
   request: Request,
   post: Post,
-  via: 'discord' | 'telegram' | 'detail' | BrowserEvent,
+  via: 'discord' | 'telegram' | 'detail' | 'unknown' | BrowserEvent,
   id?: string,
   response = new Headers(),
   now = Date.now()
@@ -89,7 +89,8 @@ export function count(
   const article = post.articleId,
     expires = post.expiresAt
   if (!article || !expires || expires <= now || !enabled()) return 204
-  const redirect = via === 'detail' || via === 'telegram' || via === 'discord'
+  const social = via === 'telegram' || via === 'discord'
+  const redirect = social || via === 'detail' || via === 'unknown'
   if (redirect) {
     if (optedOut(request.headers)) return 204
     const kind = redirectKind(request)
@@ -102,14 +103,19 @@ export function count(
     return 204
   }
   const event = via === 'view' || via === 'share' || via === 'save' ? via : 'open'
-  // The verified detail redirect records the analytics click. Its companion
-  // browser POST only competes for public credit with the other site actions.
-  const points: Point[] = via === 'publisher' ? [] : [['events', 'rss_' + event]]
+  // One button action can produce both a POST and a GET, in either order.
+  // Only the browser delivery owns the click, independently of public open credit.
+  const points: Point[] = []
+  if (redirect) points.push(['publisher_redirects', via])
+  else if (event === 'open') {
+    if (!id) return 400
+    points.push(['clicks', 'RSS ' + via], ['events', 'rss_publisher_click'])
+  } else points.push(['events', 'rss_' + event])
   const h = request.headers
   if (event === 'view')
     points.push(
       ['views', 'RSS articles'],
-      ['coverage', 'articleViews'],
+      ['coverage', 'publisherArticleViews'],
       ...dimensions(
         h,
         h.get('x-view-source') ?? '',
@@ -117,14 +123,11 @@ export function count(
         h.get('x-view-mode') ?? ''
       )
     )
-  if (via === 'detail') points.push(['coverage', 'detailClicks'])
-  if (event === 'open' && via !== 'publisher') points.push(['clicks', 'RSS ' + via])
   try {
     const handle = counters()
     const guarded = process.env.CSBUDDY_OPEN_COOLDOWN !== '0'
     const opening = event === 'view' || event === 'open'
     const key = h.get('x-open-key')
-    const social = via === 'telegram' || via === 'discord'
     let mark = false
     const status = write(
       handle,
@@ -132,22 +135,24 @@ export function count(
       points,
       () => {
         if (opening) {
-          if (!guarded) {
-            if (via === 'publisher') return
-          } else if (social) {
-            if (/(?:^|;\s*)csb_open=1(?:;|$)/.test(h.get('cookie') ?? '')) return
+          if (redirect && !social) return
+          const activity = social ? 'social_activity' : 'rss_activity'
+          if (!guarded) points.push([activity, 'credited'])
+          else if (social) {
+            const repeat = /(?:^|;\s*)csb_open=1(?:;|$)/.test(h.get('cookie') ?? '')
+            points.push([activity, repeat ? 'repeat' : 'credited'])
+            if (repeat) return
             mark = true
           } else {
-            // Older clients still contribute analytics. Never treat missing keys
-            // or a detail GET as new independent readers.
-            if (redirect || !id || !key || !validId(key)) return
+            // Older clients without a key can still contribute click analytics.
+            if (!id || !key || !validId(key)) return
             const claimed = handle.run(
               `INSERT INTO recent_opens VALUES(?,?,?)
                ON CONFLICT(article,token) DO UPDATE SET expires=excluded.expires
                WHERE recent_opens.expires<=?`,
               [article, key, Math.min(now + openWindow, expires), now]
             ).changes
-            points.push(['rss_activity', claimed ? 'credited' : 'repeat'])
+            points.push([activity, claimed ? 'credited' : 'repeat'])
             if (!claimed) return
           }
         }

@@ -13,7 +13,8 @@ export function POST(request: Request) {
   const key = request.headers.get('x-open-key')
   if (key !== null && !validId(key)) return rejected(request.headers, 'invalidPayload')
   if (!via) return rejected(request.headers, 'invalidEvent')
-  if (id !== undefined && !validId(id)) return rejected(request.headers, 'invalidPayload')
+  if (id !== undefined ? !validId(id) : !['share', 'save', 'view'].includes(via))
+    return rejected(request.headers, 'invalidPayload')
   if (!enabled()) return new Response(null, { status: 204 })
   try {
     const post = article(params.get('id') ?? '')

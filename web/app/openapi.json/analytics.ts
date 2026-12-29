@@ -13,7 +13,8 @@ import { bad, empty, operation, parameter } from './operations'
 const date = { type: 'string', format: 'date' }
 const totals = { views: integer, clicks: integer }
 const coverage = { html: integer, documents: integer }
-const row = object({ day: text, ...totals, ...coverage })
+const row = object({ day: text, ...totals, ...coverage, redirects: integer })
+const opens = object({ credited: integer, repeat: integer })
 const rank = object({ label: text, n: integer, href: text }, ['label', 'n'])
 const previous = object({ ...totals, searches: integer, empty: integer, top: rank }, [
   'views',
@@ -40,6 +41,11 @@ const summary = object({
     failed: integer
   }),
   redirects: object({ counted: integer, automatic: integer, unverified: integer, error: integer }),
+  publisherSince: integer,
+  publisherRedirects: integer,
+  legacyRedirects: integer,
+  websiteOpens: opens,
+  socialOpens: opens,
   measuredRssViews: integer,
   measuredRssClicks: integer,
   live: integer,
@@ -65,7 +71,15 @@ export const deliveryHeaders = [
   parameter(
     'X-Event-Id',
     id,
-    'Single-delivery key. Omit only for legacy clients.',
+    'Single-delivery key. Required for publisher, reader, homepage and most_read clicks.',
+    undefined,
+    false,
+    'header'
+  ),
+  parameter(
+    'X-Open-Key',
+    { ...id, description: 'Random UUID v4 per browser, article and 30-minute window.' },
+    'Reuse for public website open credit within the window.',
     undefined,
     false,
     'header'
@@ -133,7 +147,7 @@ export const analyticsPaths = {
       ],
       {
         description:
-          'Native counts only. From qualitySince, html counts browser document requests at the origin, documents counts accepted full page loads, delivery counts POST outcomes and redirects separates user-activated RSS link requests from automated and unverified traffic. spa counts in-app views. Only periods from detailsSince include request classes, response status groups, filter and rejection reasons. Suspected requests are a subset of candidates and crawler rejections overlap rejection reasons. Earlier periods have no detailed breakdown. The measured RSS pair uses the stricter rules. Timestamps are milliseconds. Dates before since have no coverage. Hourly rows are available for a single day. Previous totals require two complete periods. Live counts span five minute buckets. Audience and feature groups below five are hidden.',
+          'Native counts only. From qualitySince, html counts browser document requests at the origin, documents counts accepted full page loads, delivery counts POST outcomes and redirects separates user-activated RSS link requests from automated and unverified traffic. spa counts in-app views. Only periods from detailsSince include request classes, response status groups, filter and rejection reasons. Suspected requests are a subset of candidates and crawler rejections overlap rejection reasons. Earlier periods have no detailed breakdown. Clicks count catalog and RSS browser actions. Article button clicks (rssClicks and measuredRssClicks), matched-period article views (measuredRssViews), and social open diagnostics start at publisherSince. publisherRedirects includes legacyRedirects, previously grouped with clicks. See lists.publisher_redirects for sources. Earlier detail and unknown sources share the legacy label. Website and social open totals separate credits and repeats. Timestamps are milliseconds. Dates before since have no coverage. Hourly rows are available for a single day. Previous totals require two complete periods. Live counts span five minute buckets. Audience and feature groups below five are hidden.',
         errors: { ...bad, 503: empty('Reporting disabled or storage unavailable.') }
       }
     )

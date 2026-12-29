@@ -110,7 +110,8 @@ try {
     views: end.views - start.views,
     documents: end.documents - start.documents,
     spa: end.spa - start.spa,
-    clicks: end.redirects.counted - start.redirects.counted,
+    clicks: end.measuredRssClicks - start.measuredRssClicks,
+    redirects: end.redirects.counted - start.redirects.counted,
     articles: end.measuredRssViews - start.measuredRssViews,
     success: end.details.successful - start.details.successful
   }
@@ -122,6 +123,7 @@ try {
     documents: 7,
     spa: 2,
     clicks: 1,
+    redirects: 1,
     articles: 2,
     success: 7
   }))

@@ -7,7 +7,7 @@ Batch imports check that all listings of a URL agree on the price, access check,
 | Task | Command | Setup |
 | --- | --- | --- |
 | Compare seven completed UTC days | `bun run compare:analytics` | Local desktop with project-specific provider access |
-| Check parallel tabs, publisher clicks, refresh and opt-out with [real article events](check-article-opens.ts) | `bun run check:analytics-ui` | Local production build and RSS fixture |
+| Check parallel tabs, one publisher click per button action, redirect diagnostics, refresh and opt-out with [real article events](check-article-opens.ts) | `bun run check:analytics-ui` | Local production build and RSS fixture |
 | Check analytics counters, request classification, response codes, expiry, opt-outs and alerts | `bun run check:analytics` | Isolated SQLite databases |
 | Verify a production release with a desktop and an emulated mobile browser | `bun run check:analytics-live --record-traffic` | Installed Chrome and a display. Adds nine real views and one outbound click to production. |
 | Check older browser fallbacks, delivery outcomes, RSS views and live coverage on mobile and desktop | `bun run check:analytics-ui` | Local production fixture with default tracker, Chromium and `SITE_URL` |

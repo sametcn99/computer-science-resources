@@ -221,7 +221,20 @@ const placement = spec.paths['/go/{id}'].get.parameters.find(
   (p: { name: string }) => p.name === 'via'
 )
 expect(placement.schema.enum).toEqual(['telegram', 'discord', 'detail'])
-expect(placement.schema.default).toBe('detail')
+expect(placement.schema.default).toBeUndefined()
+const eventParameters = spec.paths['/api/rss/events'].post.parameters
+expect(eventParameters.find((p: { name: string }) => p.name === 'via').schema.enum).toContain(
+  'publisher'
+)
+expect(eventParameters).toContainEqual(
+  expect.objectContaining({ name: 'X-Open-Key', in: 'header' })
+)
+expect(summary.daily.reduce((sum: number, r: { redirects: number }) => sum + r.redirects, 0)).toBe(
+  summary.publisherRedirects
+)
+expect(summary.daily.reduce((sum: number, r: { clicks: number }) => sum + r.clicks, 0)).toBe(
+  summary.clicks
+)
 const mostRead = '/rss/most-read.json'
 const rankedParams = spec.paths[mostRead].get.parameters
 for (const name of ['source', 'topic', 'since', 'version', 'stack', 'after', 'window', 'q'])

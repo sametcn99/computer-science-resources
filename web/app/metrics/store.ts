@@ -19,6 +19,7 @@ export function initialize(handle: Database) {
  CREATE TABLE IF NOT EXISTS metric_health(bucket INTEGER, state TEXT, n INTEGER, PRIMARY KEY(bucket,state)) WITHOUT ROWID;
  CREATE TABLE IF NOT EXISTS metric_details_start(since INTEGER PRIMARY KEY);
  CREATE TABLE IF NOT EXISTS metric_quality_start(since INTEGER PRIMARY KEY);
+ CREATE TABLE IF NOT EXISTS metric_publisher_start(since INTEGER PRIMARY KEY);
  CREATE TABLE IF NOT EXISTS metric_start(since INTEGER PRIMARY KEY);`)
   handle.run('INSERT INTO metric_start SELECT ? WHERE NOT EXISTS (SELECT 1 FROM metric_start)', [
     Date.now()
@@ -29,6 +30,10 @@ export function initialize(handle: Database) {
   )
   handle.run(
     'INSERT INTO metric_details_start SELECT ? WHERE NOT EXISTS (SELECT 1 FROM metric_details_start)',
+    [Date.now()]
+  )
+  handle.run(
+    'INSERT INTO metric_publisher_start SELECT ? WHERE NOT EXISTS (SELECT 1 FROM metric_publisher_start)',
     [Date.now()]
   )
   // Require a successful write and read before this database can supply a public summary.

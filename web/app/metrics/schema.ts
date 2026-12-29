@@ -52,6 +52,7 @@ export type SeriesRow = {
   day: string
   views: number
   clicks: number
+  redirects: number
   html: number
   documents: number
 }
@@ -93,6 +94,11 @@ export type Summary = {
   redirects: Record<Redirect, number>
   html: number
   documents: number
+  publisherSince: number
+  publisherRedirects: number
+  legacyRedirects: number
+  websiteOpens: { credited: number; repeat: number }
+  socialOpens: { credited: number; repeat: number }
   measuredRssViews: number
   measuredRssClicks: number
   from: string
