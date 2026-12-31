@@ -120,6 +120,8 @@ After adding an issue submission, [recheck RSS before replying](../.agents/skill
 
 Use the repository skill `$discover-resources` under `.agents/skills/discover-resources/` to search the web and review candidates before importing them. For example, ask “Find free SQL labs that teach transaction isolation without requiring an account.” The skill checks access, pricing and duplicates, then explains each numbered suggestion and its proposed topic. Reply with the numbers to add, select all or decline. Only approved entries go into the catalog.
 
+Once the maintainer approves specific additions, both skills [publish the approved resources](../.agents/skills/triage-csbuddy-issues/SKILL.md#publish-approved-additions) by default unless the maintainer limits the scope. They commit and push one batch, track CI and the production deployment, verify each live listing, then reply to and close each fully resolved submission issue. Reviews and previews stay read-only.
+
 ## Import several resources
 
 Set `addedBy` to `csbuddy` for editorial additions. For accepted issue submissions, follow the [credit fields](../CONTRIBUTING.md#required-fields). Every listing of a URL must carry identical credit.

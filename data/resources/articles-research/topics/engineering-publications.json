@@ -3751,6 +3751,24 @@
       "summary": "Cloudbrowser engineers explain what survives a browser restart and how concurrent tasks can interfere with one another. Compare the guide to resuming a paused browser with the article on parallel automation to see why separate browser profiles can still change the same account. The articles are free to read. Running hosted examples can require an account.",
       "exercise": "Sketch a form submission that pauses before the final click. Mark which values live in the profile, the tab and the website, then decide what to verify before resuming.",
       "price": "free"
+    },
+    {
+      "name": "Agent Parts Guides",
+      "url": "https://agentparts.dev/guides/",
+      "productRelated": true,
+      "productRelatedFeed": true,
+      "addedAt": "2026-12-31T23:30:59Z",
+      "addedBy": "yusen-dev",
+      "addedByName": "Yusen",
+      "issueNumber": 9,
+      "description": "Compare AI tools, measure gaps in tool rankings and troubleshoot MCP connections.",
+      "summary": "Agent Parts groups its guides by the task you want to complete. Use base R to see which tools disappear when you remove one ranking source, or trace how OpenCode reports an MCP server as it connects. Both guides include CSV files so you can check the results locally without signing up for a service.",
+      "exercise": "Group the OpenCode list readings by trial in the primary experiment. Compare the first and last readings for each project. How many working configurations would you miss if you stopped after the first read?",
+      "price": "free",
+      "accessCheck": {
+        "status": "reviewed",
+        "date": "2026-12-31"
+      }
     }
   ]
 }

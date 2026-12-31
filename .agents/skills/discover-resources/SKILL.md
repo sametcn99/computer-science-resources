@@ -88,4 +88,4 @@ Ask which numbers to add. For example, “Hangi kaynakları ekleyeyim? 1 ve 3, t
    ```
 
 4. `scripts/validate.ts` additionally checks moves, paused URLs and practice task references. Resolve failures caused by the import without altering unrelated entries or weakening checks. Check the parent topic, selected subtopic where applicable, search result, detail page and outbound link locally as described in `CONTRIBUTING.md`. Leave SQLite, generated reports and worker data alone.
-5. Report added and skipped items, changed files, checks and any remaining uncertainty. Approval to add covers local catalog edits. Commit, push or open a PR only when authorized. Follow `AGENTS.md` including `bun run format` before each commit and push.
+5. For one approved addition or a batch, automatically [publish approved additions](../triage-csbuddy-issues/SKILL.md#publish-approved-additions). Commit, push, deploy once, verify each live listing and follow up on each resolved submission issue before closing it. Respect narrower instructions. Report added and skipped items, changed files, checks and any remaining uncertainty.
