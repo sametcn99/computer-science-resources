@@ -1,5 +1,5 @@
 import * as Dialog from '@radix-ui/react-dialog'
-import { X } from 'lucide-react'
+import { Orbit, X } from 'lucide-react'
 import { useState, lazy, Suspense } from 'react'
 import { countAction } from '../discovery/device'
 import { notify } from '../notice'
@@ -111,6 +111,43 @@ export default function Customize({
               </>
             ) : panel === 'Layout' ? (
               <>
+                <fieldset className="min-w-0 border-0 p-0 mb-5">
+                  <legend className="font-semibold mb-2">Background</legend>
+                  <div className="grid grid-cols-3 gap-2">
+                    {(['Glow', 'Dusk', 'Plain'] as const).map((background) => (
+                      <label
+                        key={background}
+                        className="cursor-pointer overflow-hidden rounded-xl border border-solid border-(--slate-6) hover:border-(--mint-8) has-checked:border-(--mint-9) has-checked:bg-(--mint-3) has-checked:text-(--mint-11) focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-(--mint-9)"
+                      >
+                        {background === 'Glow' ? (
+                          <span
+                            aria-hidden="true"
+                            className="flex items-center justify-center h-12 bg-[radial-gradient(ellipse_at_bottom,#237264,#101919_85%)] text-(--mint-9)"
+                          >
+                            <Orbit className="size-7!" />
+                          </span>
+                        ) : background === 'Dusk' ? (
+                          <span
+                            aria-hidden="true"
+                            className="block h-12 bg-[url('/editorial/start-lake.webp')] bg-cover bg-center saturate-65 -hue-rotate-33"
+                          />
+                        ) : (
+                          <span aria-hidden="true" className="block h-12 bg-(--slate-1)" />
+                        )}
+                        <span className="flex items-center justify-center gap-1.5 py-2 text-[13px]">
+                          <input
+                            type="radio"
+                            name="start-background"
+                            className="accent-(--mint-9)"
+                            checked={draft.background === background}
+                            onChange={() => edit({ ...draft, background })}
+                          />
+                          {background}
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
                 <h3 className="font-semibold mb-2">Preview a preset</h3>
                 <div className="flex gap-2 flex-wrap">
                   {Object.keys(presets).map((name) => (
@@ -119,7 +156,7 @@ export default function Customize({
                       className={chip}
                       type="button"
                       aria-pressed={JSON.stringify(draft.visible) === JSON.stringify(presets[name])}
-                      onClick={() => edit(layout(name))}
+                      onClick={() => edit({ ...layout(name), background: draft.background })}
                     >
                       {name}
                     </button>
@@ -155,20 +192,6 @@ export default function Customize({
                     </label>
                   ))}
                 </div>
-                <label>
-                  Background
-                  <select
-                    className={field}
-                    value={draft.background}
-                    onChange={(e) =>
-                      edit({ ...draft, background: e.target.value as typeof draft.background })
-                    }
-                  >
-                    {['Glow', 'Plain', 'Dusk'].map((name) => (
-                      <option key={name}>{name}</option>
-                    ))}
-                  </select>
-                </label>
                 <h3 className="mt-6 font-semibold">Widgets</h3>
                 <p className={muted}>Drag the handles or use the arrows to move a section.</p>
                 <Sortable

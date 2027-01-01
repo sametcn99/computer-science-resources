@@ -10,15 +10,12 @@ import {
   SquareTerminal,
   Maximize2,
   Minimize2,
-  Image as Scene,
   Rss,
   Layers3,
   Heart
 } from 'lucide-react'
 import { lazy, Suspense, useState } from 'react'
-import { readStart, updateStart } from './preferences'
-import { countAction, setOption } from '../discovery/device'
-import { notify } from '../notice'
+import { setOption } from '../discovery/device'
 import { Wordmark } from '../wordmark'
 import { siteLogoPath } from '../shared'
 import { enabled } from '../discovery/features'
@@ -81,15 +78,6 @@ export function Header({
   toggleQuiet: () => void
 }) {
   const { settings, now, ready, privateView } = board
-  function changeScene() {
-    const { layout } = readStart().value
-    const background =
-      layout.background === 'Glow' ? 'Dusk' : layout.background === 'Dusk' ? 'Plain' : 'Glow'
-    if (updateStart({ layout: { ...layout, background } })) {
-      countAction('start_widget_customized')
-      notify(background + ' background', 'info', 'start-scene')
-    } else notify('Unable to change scene', 'error')
-  }
   return (
     <>
       <nav
@@ -134,18 +122,6 @@ export function Header({
           {quiet ? <Minimize2 /> : <Maximize2 />}
           <span>{quiet ? 'Exit focus' : 'Focus'}</span>
         </button>
-        {enabled('personalization') && (
-          <button
-            type="button"
-            className={small + ' start-switch'}
-            aria-label="Change scene"
-            title={'Change scene · ' + settings.layout.background}
-            disabled={!ready || !privateView}
-            onClick={changeScene}
-          >
-            <Scene />
-          </button>
-        )}
         {enabled('personalization') && (
           <button
             type="button"
