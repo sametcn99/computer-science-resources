@@ -1,5 +1,6 @@
 import { SquareTerminal } from 'lucide-react'
 import { tools } from '../../tools/registry'
+import { SuggestTool } from '../../tools/suggest'
 import type { Board } from '../use-dashboard'
 import { heading, small, chip } from '../ui'
 export function Toolbox({ board }: { board: Board }) {
@@ -18,9 +19,12 @@ export function Toolbox({ board }: { board: Board }) {
             </a>
           ))}
       </div>
-      <a className={small + ' mt-3'} href="/tools">
-        Browse all tools →
-      </a>
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3">
+        <a className={small} href="/tools">
+          Browse all tools →
+        </a>
+        <SuggestTool />
+      </div>
     </>
   )
 }

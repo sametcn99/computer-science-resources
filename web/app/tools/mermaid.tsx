@@ -45,6 +45,7 @@ function diagramSource(text: string) {
     .replace(/^```mermaid\s*\n([\s\S]*?)\n```$/i, '$1')
     .trim()
 }
+import { Toolbar, useEditor } from './editors/session'
 const themes = ['default', 'dark', 'forest', 'neutral']
 const control = field + ' mt-1 text-sm!'
 const caption = 'block text-sm text-(--soft) min-w-0'
@@ -112,6 +113,7 @@ export default function Mermaid({ id, ready }: { id: Tool; ready?: () => void })
     }
   }
   function edit(value: string) {
+    editor.epoch.current++
     openAfterRender.current = false
     if (value === text && value) {
       submit((n) => n + 1)
@@ -125,7 +127,22 @@ export default function Mermaid({ id, ready }: { id: Tool; ready?: () => void })
     write(value)
     wait(false)
   }
+  const sourceElement = useRef<HTMLTextAreaElement>(null)
+  const editor = useEditor(
+    id,
+    { text, mode: '', other: '', flags: 'g', files: [] },
+    (d) => {
+      edit(d.text)
+      if (themes.includes(d.options.theme)) setTheme(d.options.theme)
+    },
+    sourceElement,
+    busy,
+    0,
+    0,
+    { theme }
+  )
   function clear() {
+    editor.reset()
     edit('')
     present(false)
     include(true)
@@ -324,7 +341,33 @@ export default function Mermaid({ id, ready }: { id: Tool; ready?: () => void })
               ))}
             </select>
           </div>
+          <Toolbar e={editor} />
+          <div className="flex gap-1 flex-wrap" data-editor={id}>
+            {text
+              .split('\n')
+              .slice(0, 100)
+              .map((line, i) => ({ line, i }))
+              .filter((x) =>
+                /^(?:flowchart|sequenceDiagram|classDiagram|subgraph|participant|stateDiagram|section)/.test(
+                  x.line.trim()
+                )
+              )
+              .map(({ line, i }) => (
+                <button
+                  key={line + String(i)}
+                  type="button"
+                  className={chip}
+                  onClick={() => {
+                    const pos = text.split('\n').slice(0, i).join('\n').length + (i ? 1 : 0)
+                    editor.select(pos, pos + line.length)
+                  }}
+                >
+                  {line.trim().slice(0, 35)}
+                </button>
+              ))}
+          </div>
           <textarea
+            ref={sourceElement}
             aria-label={args.label}
             value={text}
             placeholder={args.example}

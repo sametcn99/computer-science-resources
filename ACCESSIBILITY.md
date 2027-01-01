@@ -38,6 +38,10 @@ On phones, the AI agent, RSS filters, saved views, connections and backup dialog
 | Read later RSS pages | **Back to filters** focuses **Filters**. In **Display**, press Space on **Infinite scroll** to enable automatic batches near the end of the list. **Load more** is also available for keyboard activation. |
 | Share with an agent | Focus **Agents** in the header and press Enter to open the guide. Choose **Copy prompt** under **Prompts and working plans**. If the clipboard is unavailable, copy the text from the fallback field. |
 
+## Developer tools
+
+Use the keyboard to expand tool controls, focus a JSON value in the source or reorder PDF files with the arrow buttons. The first input remains available for direct edits. Keyboard users can press `Ctrl+Enter` or `⌘+Enter` to run a tool. Test narrow widths, focus order, error messages, source selections and result announcements after changing a tool. Preserve the text output alongside charts and previews.
+
 ## Reading tools
 
 - In Profile → Queue, use Move up and Move down to reorder items. Opening an article keeps it in the queue. Done and Remove offer Undo.

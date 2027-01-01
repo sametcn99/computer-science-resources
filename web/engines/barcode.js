@@ -1,7 +1,7 @@
 import { readBarcodes, writeBarcode, prepareZXingModule } from 'zxing-wasm/full'
 import { zipSync } from 'fflate'
 import { asset, guard, json, picture } from './helpers'
-export async function run({ base, id, file, text, mode, other }) {
+export async function run({ base, id, file, text, mode, other, options }) {
   prepareZXingModule({ overrides: { locateFile: () => base + 'zxing_full.wasm' } })
   if (!['qr-read', 'barcode', 'data-matrix'].includes(id)) {
     const format =
@@ -40,10 +40,12 @@ export async function run({ base, id, file, text, mode, other }) {
     }
     const rows = id === 'qr-batch' ? text.split(/\r?\n/).filter(Boolean) : [payload]
     guard(rows.length && rows.length <= 40, 'Use 1–40 lines.')
+    const scale = Number(options?.scale ?? 4)
+    guard(Number.isInteger(scale) && scale >= 2 && scale <= 6, 'Use a scale of 2 to 6.')
     const parts = {}
     for (const [i, s] of rows.entries()) {
       guard(s.length && s.length <= 800, 'Use 1–800 characters per code.')
-      const { image, error } = await writeBarcode(s, { format, scale: 4 })
+      const { image, error } = await writeBarcode(s, { format, scale })
       guard(image, error || 'Check the payload for this format.')
       if (id !== 'qr-batch')
         return {
@@ -70,7 +72,7 @@ export async function run({ base, id, file, text, mode, other }) {
   }
   const rows = await readBarcodes(input, {
     formats: id === 'barcode' ? [] : [format],
-    tryHarder: true
+    tryHarder: options?.effort !== 'Fast'
   })
   guard(rows.length, 'No readable code. Try a sharp image with a clear margin.')
   return {

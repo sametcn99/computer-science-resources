@@ -9,11 +9,16 @@ function header(head: string[]) {
   )
 }
 const csv = (rows: string[][]) => Papa.unparse(rows, { newline: '\n' })
-export const run: Operation = ({ text, id, other, mode }) => {
+export const run: Operation = ({ text, id, other, mode, options }) => {
   const grid = table(text)
   const [h, ...r] = grid
-  if (id === 'csv-grid') return JSON.stringify(grid, null, 2)
-  if (id === 'csv-trim') return csv(grid.map((row) => row.map((s) => s.trim())))
+  if (id === 'csv-grid') return JSON.stringify(options?.header === 'Exclude' ? r : grid, null, 2)
+  if (id === 'csv-trim') {
+    const selection = options?.trimFields?.split('\n')
+    return csv(
+      grid.map((row) => row.map((s, i) => (!selection || selection.includes(h[i]) ? s.trim() : s)))
+    )
+  }
   if (id === 'csv-quotes' || id === 'csv-formula')
     return Papa.unparse(grid, {
       quotes: mode === 'Quote all',
@@ -36,8 +41,18 @@ export const run: Operation = ({ text, id, other, mode }) => {
       const indices = other.split(/\r?\n/).map((k) => column(h, k)),
         selected = new Set(indices)
       check(selected.size === indices.length, 'Choose each column once.')
-      if (id === 'csv-redact')
-        return csv([h, ...r.map((row) => row.map((v, i) => (selected.has(i) ? '[redacted]' : v)))])
+      if (id === 'csv-redact') {
+        const keep = Number(options?.keep) || 0
+        check(Number.isInteger(keep) && keep >= 0 && keep <= 8, 'Keep 0–8 characters.')
+        return csv([
+          h,
+          ...r.map((row) =>
+            row.map((v, i) =>
+              selected.has(i) ? '[redacted]' + (keep ? [...v].slice(-keep).join('') : '') : v
+            )
+          )
+        ])
+      }
       const keep = mode === 'Keep' ? indices : h.map((_, i) => i).filter((i) => !selected.has(i))
       check(keep.length, 'Keep at least one column.')
       return csv(grid.map((row) => keep.map((i) => row[i])))
@@ -80,15 +95,17 @@ export const run: Operation = ({ text, id, other, mode }) => {
       ])
     }
     case 'csv-number': {
-      const start = Number(other)
+      const start = Number(other),
+        step = Number(options?.step ?? 1)
+      check(Number.isInteger(step) && step >= 1 && step <= 20, 'Choose a step from 1 to 20.')
       check(
         other.trim() &&
           Number.isSafeInteger(start) &&
-          Number.isSafeInteger(start + n) &&
+          Number.isSafeInteger(start + n * step) &&
           !h.includes('row_id'),
         'Use a safe integer and reserve the row_id header.'
       )
-      return csv([['row_id', ...h], ...r.map((v, i) => [String(start + i), ...v])])
+      return csv([['row_id', ...h], ...r.map((v, i) => [String(start + i * step), ...v])])
     }
     case 'csv-slice': {
       const [a, b] = other.trim().split(/\s+/).map(Number)
@@ -156,7 +173,8 @@ export const run: Operation = ({ text, id, other, mode }) => {
         /^[A-Za-z_]\w{0,62}$/.test(other) && !text.includes('\0'),
         'Use a simple SQL identifier and no null characters.'
       )
-      const columns = h.map((k) => '"' + k.replaceAll('"', '""') + '"').join(', ')
+      const quote = options?.dialect === 'MySQL' ? String.fromCharCode(96) : '"'
+      const columns = h.map((k) => quote + k.replaceAll(quote, quote + quote) + quote).join(', ')
       check(
         (columns.length + other.length + 30) * n < 650000 && !h.some((k) => k.includes('\0')),
         'Use fewer records.'
@@ -164,12 +182,19 @@ export const run: Operation = ({ text, id, other, mode }) => {
       return r
         .map(
           (row) =>
-            'INSERT INTO "' +
+            'INSERT INTO ' +
+            quote +
             other +
-            '" (' +
+            quote +
+            ' (' +
             columns +
             ') VALUES (' +
-            row.map((v) => "'" + v.replaceAll("'", "''") + "'").join(', ') +
+            row
+              .map(
+                (v) =>
+                  "'" + (quote === '"' ? v : v.replaceAll('\\', '\\\\')).replaceAll("'", "''") + "'"
+              )
+              .join(', ') +
             ');'
         )
         .join('\n')
@@ -190,16 +215,26 @@ export const run: Operation = ({ text, id, other, mode }) => {
         .join('\n')
     }
     case 'csv-xml': {
+      const root = options?.root || 'rows',
+        node = options?.node || 'row'
+      check(
+        [root, node].every((s) => /^[A-Za-z_][\w.-]{0,48}$/.test(s)),
+        'Choose valid XML element names.'
+      )
       check(
         !/[\p{Cc}]/u.test(text.replace(/[\t\r\n]/g, '')) && n * h.length < 20000,
         'Use valid XML characters and fewer than 20,000 cells.'
       )
       return (
-        '<rows>\n' +
+        '<' +
+        root +
+        '>\n' +
         r
           .map(
             (row) =>
-              '  <row>' +
+              '  <' +
+              node +
+              '>' +
               row
                 .map(
                   (v, i) =>
@@ -210,10 +245,14 @@ export const run: Operation = ({ text, id, other, mode }) => {
                     '</field>'
                 )
                 .join('') +
-              '</row>'
+              '</' +
+              node +
+              '>'
           )
           .join('\n') +
-        '\n</rows>'
+        '\n</' +
+        root +
+        '>'
       )
     }
     case 'csv-html': {
@@ -221,7 +260,11 @@ export const run: Operation = ({ text, id, other, mode }) => {
       const tr = (v: string[], tag: string) =>
         '<tr>' + v.map((s) => '<' + tag + '>' + escapeText(s) + '</' + tag + '>').join('') + '</tr>'
       return (
-        '<table>\n<thead>' +
+        '<table>\n' +
+        (options?.caption
+          ? '<caption>' + escapeText(options.caption.slice(0, 240)) + '</caption>\n'
+          : '') +
+        '<thead>' +
         tr(h, 'th') +
         '</thead>\n<tbody>\n' +
         r.map((v) => tr(v, 'td')).join('\n') +

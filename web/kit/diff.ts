@@ -1,6 +1,16 @@
 import { type Operation, requireInput } from './operation'
-export const run: Operation = ({ text, other, mode }) => {
-  const split = (s: string) => (s ? s.split(/\r?\n/) : [])
+export const run: Operation = ({ text, other, mode, options }) => {
+  const split = (s: string) =>
+    !s
+      ? []
+      : options?.format === 'Characters'
+        ? Array.from(
+            new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(s),
+            (v) => v.segment
+          )
+        : options?.format === 'Words'
+          ? s.trim().split(/\s+/)
+          : s.split(/\r?\n/)
   const a = split(text),
     b = split(other)
   const stride = b.length + 1,

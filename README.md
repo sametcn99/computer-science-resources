@@ -32,7 +32,7 @@ Public catalog, RSS and project data are also available as JSON. The API referen
 | Search a topic | Press `Ctrl+K` or `⌘K`. Try `postgresql indexing type:benchmark`, `tech:k8s` or a URL. Choose **Library** for private notes and saved links. See [search operators and actions](docs/reader.md#search-across-everything). |
 | Resume reading | Open [Start](https://csbuddy.dev/start) for your queue and changes since the last visit. Press `Alt+J` for an unread suggestion. [Review queue controls](docs/reader.md#build-a-reading-queue). |
 | Set up a personal homepage | Choose a [Start layout](docs/reader.md#personalize-start), pin links, study a topic or check publisher coverage. Optional offline access and a new-tab package are available. |
-| Format or convert data | Open [Developer tools](https://csbuddy.dev/tools) or press `Ctrl+K` or `⌘K` and enter `>json`. Search 892 browser-local utilities or filter for 178 WebAssembly tools. [Query JSON with jq](https://csbuddy.dev/tools/jq), [merge PDFs](https://csbuddy.dev/tools/pdf-merge), [render SVG to PNG](https://csbuddy.dev/tools/svg-png) or [design and export favicons](https://csbuddy.dev/tools/favicon-pack) with selectable sizes and ready-to-use HTML or Next.js metadata. |
+| Format or convert data | Open [Developer tools](https://csbuddy.dev/tools) or press `Ctrl+K` or `⌘K` and enter `>json`. Search 892 browser-local utilities or filter for 178 WebAssembly tools. [Inspect inputs, reuse presets and save local projects](docs/reader.md#adjust-a-tool-and-reuse-its-settings). [Query JSON with jq](https://csbuddy.dev/tools/jq), [merge PDFs](https://csbuddy.dev/tools/pdf-merge), [render SVG to PNG](https://csbuddy.dev/tools/svg-png) or [design and export favicons](https://csbuddy.dev/tools/favicon-pack) with selectable sizes and ready-to-use HTML or Next.js metadata. |
 | Compare coverage | Open a publisher’s activity calendar or opt into [duplicate story grouping](docs/reader.md#compare-publishers-and-copies) under RSS **Display**. |
 | Explore a publisher | Open a card for the summary, source preview when available, similar resources and recent posts. Choose **View in RSS** to continue in the reader. |
 | See more CSBuddy in search | [Set your preferences in Google, Brave Search or Kagi](docs/reader.md#see-more-csbuddy-in-search). |
@@ -53,6 +53,8 @@ Numbered pages show up to 24 cards or stacks in editorial order, with at most 96
 - [Create a personal feed or webhook](docs/rss-connections.md) for your own reader or app. Hosted runs continuously and its delivery service can decrypt provider credentials. [Private](docs/private-connections.md) keeps credentials on your device and requires a running client.
 
 ## Contribute
+
+Missing a utility in the [Developer Toolbox](https://csbuddy.dev/tools)? [Suggest a tool](https://github.com/sametcn99/computer-science-resources/issues/new?template=tool.yml) with a small fictional input and the result you expect.
 
 All learning material must be available in English. We accept multi-video courses, educational playlists and channels devoted exclusively to English instruction. Single videos and news, entertainment or mixed channels are excluded. An English educational playlist from such a channel can qualify on its own. See the [video submission rules](CONTRIBUTING.md#video-courses-playlists-and-channels).
 

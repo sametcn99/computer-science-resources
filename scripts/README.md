@@ -7,6 +7,8 @@ Batch imports check that all listings of a URL agree on the price, access check,
 | Task | Command | Setup |
 | --- | --- | --- |
 | Test discovery filters, stories, calendar, visits and article selection | `bun run check:discovery` | [Discovery fixtures](discovery.test.ts) |
+| Check per-tool preference isolation, binary project files and editor examples | `bun test scripts/editors.test.ts` | [Editor tests](editors.test.ts) |
+| Verify downloadable tool examples at 360 px after disconnecting Chromium | `bun run check:toolbox-offline` | [Offline browser check](check-toolbox-offline.ts) with the same loopback fixture as `check:start-ui`. Caches each engine in an isolated browser profile. |
 | Verify Start layouts, privacy, learning, toolbox search, every tool example, transfer and offline setup | `bun run check:start-ui` | [Browser check](check-start.ts), Chromium and the [local RSS fixture](../worker/tests/README.md#start-an-offline-reader-fixture) |
 | Check the command palette, queue, start page and storage recovery | `bun run check:discovery-ui` | Chromium, `SITE_URL` and a local production build with the [RSS fixture](../worker/tests/README.md#start-an-offline-reader-fixture) |
 | Compare seven completed UTC days | `bun run compare:analytics` | Local desktop with project-specific provider access |

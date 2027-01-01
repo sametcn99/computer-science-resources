@@ -64,9 +64,13 @@ export default function Privacy() {
               automatically. It does not copy your library or settings.
             </p>
             <p>
-              <a href="/tools">Developer tools</a> process your input in this tab. CSBuddy does not
-              save or transmit it. Clear the tool or leave the page to discard its contents.
-              Anything you copy may remain in your device’s clipboard.
+              <a href="/tools">Developer tools</a> process your input in this tab without sending it
+              to CSBuddy. The browser remembers selected preferences locally. Named presets and
+              projects are stored on this device only when you save them. Projects can include text,
+              settings, file names and sizes. Source files are excluded unless you choose to include
+              them. Clear or leave a tool to discard unsaved work. Use Presets &amp; projects to
+              delete saved entries. Project exports are unencrypted. Anything you copy may remain in
+              your device’s clipboard.
             </p>
           </div>
         ],

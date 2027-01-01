@@ -8,7 +8,7 @@ const elements = (node: Node) => node.children.filter((v): v is Node => typeof v
 function extract(node: Node): string {
   return node.children.map((v) => (typeof v === 'string' ? v : extract(v))).join('')
 }
-function format(node: Node, indent = ''): string {
+function format(node: Node, indent = '', step = '  '): string {
   const tag =
     node.name +
     Object.entries(node.attributes)
@@ -17,11 +17,13 @@ function format(node: Node, indent = ''): string {
   if (!node.children.length) return '<' + tag + '/>'
   const inline = node.children.some((v) => typeof v === 'string' && v.trim())
   const content = inline
-    ? node.children.map((v) => (typeof v === 'string' ? encodeXML(v) : format(v, indent))).join('')
+    ? node.children
+        .map((v) => (typeof v === 'string' ? encodeXML(v) : format(v, indent, step)))
+        .join('')
     : elements(node).length
       ? '\n' +
         elements(node)
-          .map((v) => indent + '  ' + format(v, indent + '  '))
+          .map((v) => indent + step + format(v, indent + step, step))
           .join('\n') +
         '\n' +
         indent
@@ -45,7 +47,9 @@ function encode(v: ReturnType<typeof parse>, depth = 0): string {
     )
   return '<' + typeof v + '>' + encodeXML(String(v)) + '</' + typeof v + '>'
 }
-export const run: Operation = ({ id, text, other, mode }) => {
+export const run: Operation = ({ id, text, other, mode, options }) => {
+  if (id === 'xml-escape' && mode === 'Escape' && options?.context === 'Text')
+    return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
   if (id === 'xml-escape') return mode === 'Escape' ? encodeXML(text) : decodeXML(text)
   if (id === 'json-xml') {
     const result = encode(parse(text))
@@ -97,9 +101,19 @@ export const run: Operation = ({ id, text, other, mode }) => {
   check(root, 'Enter an XML document.')
   switch (id) {
     case 'xml':
-      return mode === 'Validate' ? 'Well-formed XML' : format(root)
+      return mode === 'Validate'
+        ? 'Well-formed XML'
+        : format(
+            root,
+            '',
+            options?.indent === 'Tabs' ? '\t' : options?.indent === '4 spaces' ? '    ' : '  '
+          )
     case 'xml-json':
-      return JSON.stringify(root, null, 2)
+      return JSON.stringify(
+        root,
+        (k, v) => (options?.attributes === 'Omit' && k === 'attributes' ? undefined : v),
+        2
+      )
     case 'xml-flat':
       return [...paths].map(([k, v]) => k + '   ' + v).join('\n')
     case 'xml-values':
@@ -117,18 +131,20 @@ export const run: Operation = ({ id, text, other, mode }) => {
         'Elements  ' + nodes.length + '\nAttributes  ' + attributes + '\nMaximum depth  ' + depth
       )
     case 'xml-csv': {
-      const records = elements(root).map((n) => {
-        const fields = elements(n)
-        check(
-          fields.every((v) => !elements(v).length) &&
-            new Set(fields.map((v) => v.name)).size === fields.length,
-          'Use distinct flat fields per row.'
-        )
-        return Object.fromEntries([
-          ...Object.entries(n.attributes).map(([k, v]) => ['@' + k, v]),
-          ...fields.map((v) => [v.name, extract(v)])
-        ])
-      })
+      const records = elements(root)
+        .filter((n) => !options?.row || n.name === options.row)
+        .map((n) => {
+          const fields = elements(n)
+          check(
+            fields.every((v) => !elements(v).length) &&
+              new Set(fields.map((v) => v.name)).size === fields.length,
+            'Use distinct flat fields per row.'
+          )
+          return Object.fromEntries([
+            ...Object.entries(n.attributes).map(([k, v]) => ['@' + k, v]),
+            ...fields.map((v) => [v.name, extract(v)])
+          ])
+        })
       const keys = [...new Set(records.flatMap((r) => Object.keys(r)))]
       check(
         keys.length && keys.length * records.length <= 100000,

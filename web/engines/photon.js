@@ -10,7 +10,7 @@ function rgb(s) {
       .map((v) => parseInt(v, 16))
   )
 }
-export async function run({ file, base, text, id, mode, other }) {
+export async function run({ file, base, text, id, mode, other, options }) {
   const ctx = await picture(file)
   const { width: w, height: h } = ctx.canvas
   guard(
@@ -142,7 +142,17 @@ export async function run({ file, base, text, id, mode, other }) {
         const size = number(other, 6, Math.min(300, h - 2))
         const pad = Math.min(12, Math.floor((h - size) / 2), Math.floor(w / 8))
         const draw = mode === 'Outlined' ? p.draw_text_with_border : p.draw_text
-        draw(img, text, pad, Math.max(0, h - size - pad), size)
+        draw(
+          img,
+          text,
+          pad,
+          options?.position === 'Top'
+            ? pad
+            : options?.position === 'Middle'
+              ? Math.floor((h - size) / 2)
+              : Math.max(0, h - size - pad),
+          size
+        )
         break
       }
       default:
@@ -151,11 +161,13 @@ export async function run({ file, base, text, id, mode, other }) {
   const width = out.get_width(),
     height = out.get_height(),
     result = canvas(width, height)
-  result.putImageData(
-    new ImageData(new Uint8ClampedArray(out.get_raw_pixels()), width, height),
-    0,
-    0
-  )
+  const pixels = new Uint8ClampedArray(out.get_raw_pixels())
+  if (Object.hasOwn(fixed, id) && options?.strength !== undefined) {
+    const amount = number(options.strength, 0, 100) / 100
+    const before = ctx.getImageData(0, 0, width, height).data
+    for (let i = 0; i < pixels.length; i++) pixels[i] = before[i] + (pixels[i] - before[i]) * amount
+  }
+  result.putImageData(new ImageData(pixels, width, height), 0, 0)
   if (out !== img) out.free()
   img.free()
   return {

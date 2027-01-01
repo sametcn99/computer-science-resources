@@ -1,0 +1,105 @@
+name: Suggest a tool
+description: Propose a new browser tool for the CSBuddy Developer Toolbox with a small example.
+title: '[Tool] '
+type: Feature
+labels: ['enhancement']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        What would you like to do in the [Developer Toolbox](https://csbuddy.dev/tools)? Search the toolbox and [existing proposals](https://github.com/sametcn99/computer-science-resources/issues?q=is%3Aissue+%22%5BTool%5D%22+in%3Atitle) first. Use one issue per tool and add its name after `[Tool]` in the title.
+
+        This issue will be public. Use fictional examples. Leave out credentials, tokens, personal data, private URLs, files and project exports. [Report a bug](https://github.com/sametcn99/computer-science-resources/issues/new?template=bug.yml) for incorrect behavior or [suggest a collection](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml) for a learning resource.
+  - type: input
+    id: tool-name
+    attributes:
+      label: Proposed tool name
+      placeholder: JSON to Avro schema
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Toolbox category
+      description: Choose the closest match. You can change a preselected category.
+      options:
+        - Data
+        - Text
+        - Encoding
+        - Web
+        - Code
+        - Design
+        - Create
+        - Time
+        - Numbers
+        - Images
+        - Files
+        - Units
+        - Other or unsure
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What task would this tool help with?
+      description: Who needs it, how do you handle the task today and what is missing?
+      placeholder: I write Avro schemas by hand when prototyping event consumers. I want to infer a first draft from a small JSON sample without uploading it.
+    validations:
+      required: true
+  - type: input
+    id: related
+    attributes:
+      label: Closest existing tool (optional)
+      description: Give a tool name or public link. If you opened this form from a tool, edit or clear the suggested link as needed.
+      placeholder: https://csbuddy.dev/tools/json-schema
+  - type: textarea
+    id: sample-input
+    attributes:
+      label: Example input
+      description: Give a tiny fictional example. For files, describe the format, size and relevant contents. For a generator, list the starting settings.
+      placeholder: |
+        {"name":"Ada","active":true}
+    validations:
+      required: true
+  - type: textarea
+    id: expected-output
+    attributes:
+      label: Expected result
+      description: Show the output for that example or describe what should appear. Explain how someone can check that it worked.
+      placeholder: |
+        Download User.avsc with a string field and a boolean field.
+        {
+          "type": "record",
+          "name": "User",
+          "fields": [
+            {"name": "name", "type": "string"},
+            {"name": "active", "type": "boolean"}
+          ]
+        }
+    validations:
+      required: true
+  - type: textarea
+    id: controls
+    attributes:
+      label: Controls and output options (optional)
+      description: Which settings, presets, previews or download formats would be useful? Mention the default you would choose.
+      placeholder: Default the record name to User, let me change the namespace and preview the schema before copying or downloading it.
+  - type: textarea
+    id: edge-cases
+    attributes:
+      label: Edge cases and errors (optional)
+      description: Describe an unusual input, a useful error message or a case where the tool should ask before changing data.
+      placeholder: If a field only contains null values, highlight its path and ask me to choose a type.
+  - type: textarea
+    id: implementation
+    attributes:
+      label: References and browser support (optional)
+      description: Link public specifications or examples. If you know a JavaScript or WebAssembly library, include its license if known. Mention offline use, file sizes or browser constraints that matter.
+      placeholder: A link to the Avro specification would help. I would like the tool to work offline after its first use.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public example check
+      options:
+        - label: I used fictional or public examples and removed secrets, private links and personal data.
+          required: true

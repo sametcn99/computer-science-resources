@@ -19,7 +19,7 @@ const read = async (f) => {
   guard(doc.getPageCount() <= 200, 'Use documents with up to 200 pages.')
   return doc
 }
-export async function run({ files = [], file, id, text, other, mode }) {
+export async function run({ files = [], file, id, text, other, mode, options }) {
   guard(text.length < 1000 && other.length < 1000, 'Use shorter options.')
   let doc = await PDFDocument.create()
   const copy = async (src, indices) => {
@@ -44,9 +44,10 @@ export async function run({ files = [], file, id, text, other, mode }) {
     doc.setTitle(text)
   } else if (id === 'pdf-merge') {
     guard(files.length !== 1, 'Select two or more PDF files together.')
-    for (const f of files.length ? files : [null, null]) {
+    const ranges = options?.pages?.split('\n') ?? []
+    for (const [index, f] of (files.length ? files : [null, null]).entries()) {
       const src = await read(f)
-      await copy(src, src.getPageIndices())
+      await copy(src, selection(ranges[index] || 'all', src.getPageCount()))
     }
     doc.setTitle(text)
   } else {

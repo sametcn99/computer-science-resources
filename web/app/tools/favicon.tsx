@@ -13,17 +13,19 @@ import {
 import { box, heading, muted, chip, action, small } from '../start/ui'
 import { OfflinePack, useEnginePack } from './laboratory'
 import { config } from './config'
+import { useEditor, Toolbar } from './editors/session'
 import { Designer, Outputs } from './favicon-editor'
 import {
   type Art,
   type Picture,
+  marks,
   artwork,
   initial,
   loadPicture,
   pixels,
   svgUrl
 } from './favicon-art'
-import { type Face, type Plan, defaults, manifest, plan } from './favicon-package'
+import { type Face, type Plan, defaults, manifest, plan, presets } from './favicon-package'
 
 type FileItem = { blob: Blob; name: string }
 const args = config['favicon-pack']
@@ -264,11 +266,89 @@ export default function Favicon({ ready }: { ready?: () => void }) {
     wait(false)
   }
   function invalidate() {
+    editor.epoch.current++
     stop()
     save(undefined)
     say('')
   }
+  const [original, remember] = useState<File>()
+  const unused = useRef<HTMLTextAreaElement>(null)
+  const editor = useEditor(
+    'favicon-pack',
+    {
+      text: name,
+      other: art.text,
+      mode: '',
+      flags: 'g',
+      files: art.source === 'Image' && original ? [original] : []
+    },
+    (d) => {
+      const o = d.options
+      const color = (x: string, fallback: string) => (/^#[0-9a-f]{6}$/i.test(x) ? x : fallback)
+      const selected = o.selected?.split(',').filter((f) => presets.All.includes(f))
+      invalidate()
+      design({
+        ...initial,
+        text: d.other,
+        source:
+          d.files.length || o.source === 'Image'
+            ? 'Image'
+            : o.source === 'Symbol'
+              ? 'Symbol'
+              : o.source === 'Text'
+                ? 'Text'
+                : art.source,
+        mark: Object.hasOwn(marks, o.mark) ? (o.mark as Art['mark']) : initial.mark,
+        fill: o.fill === 'Solid' || o.fill === 'Transparent' ? o.fill : initial.fill,
+        fit: o.fit === 'Cover' ? 'Cover' : 'Contain',
+        from: color(o.from, initial.from),
+        to: color(o.to, initial.to),
+        ink: color(o.ink, initial.ink),
+        font: o.font === 'serif' || o.font === 'monospace' ? o.font : initial.font,
+        radius: Math.min(50, Math.max(0, Number(o.radius ?? initial.radius) || 0)),
+        padding: Math.min(45, Math.max(0, Number(o.padding ?? initial.padding) || 0))
+      })
+      choose({
+        ...defaults,
+        selected: selected ?? defaults.selected,
+        theme: color(o.theme, defaults.theme),
+        custom: o.custom ?? '',
+        path: o.path ?? '/',
+        start: o.start ?? '/',
+        short: o.short ?? '',
+        display: ['standalone', 'fullscreen', 'minimal-ui', 'browser'].includes(o.display)
+          ? o.display
+          : defaults.display
+      })
+      rename(d.text)
+      if (d.files[0]) void load(d.files[0], true)
+      else if (o.source) {
+        remember(undefined)
+        show(undefined)
+      }
+    },
+    unused,
+    busy || reading,
+    8000000,
+    1,
+    {
+      source: art.source,
+      mark: art.mark,
+      fill: art.fill,
+      font: art.font,
+      from: art.from,
+      to: art.to,
+      ink: art.ink,
+      fit: art.fit,
+      padding: String(art.padding),
+      radius: String(art.radius),
+      ...options,
+      selected: options.selected.join(',')
+    }
+  )
   function reset(example: boolean) {
+    editor.reset()
+    remember(undefined)
     invalidate()
     sequence.current++
     read(false)
@@ -287,7 +367,9 @@ export default function Favicon({ ready }: { ready?: () => void }) {
     }
     design({ ...art, ...patch })
   }
-  async function load(file?: File) {
+  async function load(file?: File, restoring = false) {
+    if (file && !restoring && !editor.accept([file])) return
+    remember(undefined)
     invalidate()
     const ticket = ++sequence.current
     read(!!file)
@@ -296,7 +378,10 @@ export default function Favicon({ ready }: { ready?: () => void }) {
     if (!file) return
     try {
       const image = await loadPicture(file)
-      if (ticket === sequence.current) show(image)
+      if (ticket === sequence.current) {
+        show(image)
+        remember(file)
+      }
     } catch (e) {
       if (ticket === sequence.current)
         warn(
@@ -309,7 +394,7 @@ export default function Favicon({ ready }: { ready?: () => void }) {
     }
   }
   async function run() {
-    if (busy || problem || !pack) return
+    if (busy || problem || !pack || editor.missing.length) return
     invalidate()
     const w = new Worker('/start-kit/lab.js')
     worker.current = w
@@ -405,6 +490,31 @@ export default function Favicon({ ready }: { ready?: () => void }) {
       </div>
       <div className="grid grid-cols-1 gap-5 min-[940px]:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] items-start">
         <div className="grid gap-5 min-w-0">
+          <div data-editor="favicon-pack" className="grid gap-2">
+            <Toolbar e={editor} />
+            {art.source === 'Text' && (art.padding > 28 || art.ink === art.from) && (
+              <p className={muted}>
+                At 16 px this mark may be hard to read. Try less padding or a stronger foreground
+                color.
+              </p>
+            )}
+            {options.selected.includes(manifest) &&
+              !options.selected.some((f) => f.startsWith('android-chrome')) && (
+                <button
+                  type="button"
+                  className={chip}
+                  onClick={() => {
+                    invalidate()
+                    choose({
+                      ...options,
+                      selected: [...new Set([...options.selected, ...presets.PWA])]
+                    })
+                  }}
+                >
+                  Add missing app icons
+                </button>
+              )}
+          </div>
           <Designer
             art={art}
             edit={edit}

@@ -84,7 +84,11 @@ function counts(text: string) {
 export const run = dispatch({
   'json-repair': ({ text }) => {
     try {
-      return pretty(parse(jsonrepair(text)))
+      // Keep the actual edits visible. Re-serializing here would silently drop
+      // duplicate keys and round large numbers before the user could review them.
+      const result = jsonrepair(text)
+      JSON.parse(result)
+      return result
     } catch {
       throw new Invalid('Cannot safely repair this sample. Check its structure and numbers.')
     }
@@ -122,7 +126,7 @@ export const run = dispatch({
               .join('')
       })
     ),
-  'json-paths': ({ text }) => {
+  'json-paths': ({ text, options }) => {
     const result: string[] = []
     let chars = 0
     function visit(v: Value, p: string, d: number) {
@@ -130,6 +134,7 @@ export const run = dispatch({
       if (v && typeof v === 'object' && Object.keys(v).length)
         for (const [k, x] of Object.entries(v)) visit(x, path(p, k), d + 1)
       else {
+        if (options?.kind && options.kind !== 'All' && options.kind !== type(v)) return
         const s = JSON.stringify(p) + '   ' + type(v) + '   ' + JSON.stringify(v)
         chars += s.length
         result.push(s)
@@ -149,8 +154,18 @@ export const run = dispatch({
             (v !== '' && (typeof v !== 'object' || Object.keys(v).length > 0)))
       )
     ),
-  'json-invert': ({ text }) => {
+  'json-invert': ({ text, options }) => {
     const pairs = Object.entries(object(text))
+    if (options?.conflicts === 'Group') {
+      const grouped = new Map<string, string[]>()
+      for (const [key, v] of pairs) {
+        check(typeof v === 'string', 'Use string values.')
+        const list = grouped.get(v) ?? []
+        list.push(key)
+        grouped.set(v, list)
+      }
+      return pretty(Object.fromEntries(grouped))
+    }
     check(
       pairs.every(([, v]) => typeof v === 'string') &&
         new Set(pairs.map(([, v]) => v)).size === pairs.length,
@@ -160,37 +175,78 @@ export const run = dispatch({
   },
   'json-group': group,
   'json-index': group,
-  'json-filter': ({ text, other }) => {
-    const i = other.indexOf('=')
-    check(i > 0, 'Use field=value. Quote string values.')
-    const key = other.slice(0, i).trim(),
-      v = canonical(parse(other.slice(i + 1)))
-    return pretty(rows(text).filter((r) => Object.hasOwn(r, key) && canonical(r[key]) === v))
+  'json-filter': ({ text, other, options }) => {
+    const rules = other.split(/\r?\n/).filter((v) => v.trim())
+    check(rules.length > 0 && rules.length <= 20, 'Use up to 20 conditions, one per line.')
+    const pairs = rules.map((s) => {
+      const i = s.indexOf('=')
+      check(i > 0, 'Use field=value. Quote string values.')
+      return [s.slice(0, i).trim(), canonical(parse(s.slice(i + 1)))] as const
+    })
+    return pretty(
+      rows(text).filter((r) => {
+        const matches = ([k, v]: readonly [string, string]) =>
+          Object.hasOwn(r, k) && canonical(r[k]) === v
+        return options?.match === 'Any' ? pairs.some(matches) : pairs.every(matches)
+      })
+    )
   },
   'json-order': ({ text, other, mode }) => {
     const r = rows(text)
-    const t = typeof r[0][other]
-    check(
-      ['string', 'number'].includes(t) &&
-        r.every((v) => Object.hasOwn(v, other) && typeof v[other] === t),
-      'Use a field containing only numbers or only strings.'
-    )
-    return pretty(
-      r.sort(
-        (a, b) =>
-          (mode === 'Ascending' ? 1 : -1) *
-          (t === 'number'
-            ? Number(a[other]) - Number(b[other])
-            : String(a[other]).localeCompare(String(b[other]), 'en'))
+    const keys = other.split(/\r?\n/).filter(Boolean)
+    check(keys.length >= 1 && keys.length <= 12, 'Use one to twelve field names, one per line.')
+    for (const k of keys) {
+      const t = typeof r[0][k]
+      check(
+        ['string', 'number'].includes(t) &&
+          r.every((v) => Object.hasOwn(v, k) && typeof v[k] === t),
+        'Use a field containing only numbers or only strings.'
       )
+    }
+    return pretty(
+      r.sort((a, b) => {
+        for (const k of keys) {
+          const d =
+            typeof a[k] === 'number'
+              ? Number(a[k]) - Number(b[k])
+              : String(a[k]).localeCompare(String(b[k]), 'en')
+          if (d) return mode === 'Ascending' ? d : -d
+        }
+        return 0
+      })
     )
   },
-  'json-unique': ({ text }) => pretty(counts(text).map((r) => r.value)),
-  'json-enum': ({ text }) => pretty(counts(text)),
-  'json-transpose': ({ text, mode }) => {
+  'json-unique': ({ text, options }) => {
+    const field = options?.uniqueKey
+    if (!field) return pretty(counts(text).map((r) => r.value))
+    const unique = new Map<string, Value>()
+    for (const r of rows(text)) {
+      check(Object.hasOwn(r, field), 'Every row needs the selected field.')
+      const k = canonical(r[field])
+      if (!unique.has(k) || options?.retain === 'Last') unique.set(k, r)
+    }
+    return pretty([...unique.values()])
+  },
+  'json-enum': ({ text, options }) => {
+    const list = counts(text)
+    if (options?.frequency !== 'Percent') return pretty(list)
+    const sum = list.reduce((s, v) => s + v.count, 0)
+    return pretty(list.map((r) => ({ ...r, percent: Number(((100 * r.count) / sum).toFixed(4)) })))
+  },
+  'json-transpose': ({ text, mode, options }) => {
     if (mode === 'Rows to columns') {
       const r = rows(text),
-        keys = Object.keys(r[0])
+        keys =
+          options?.missing === 'Null'
+            ? [...new Set(r.flatMap((x) => Object.keys(x)))]
+            : Object.keys(r[0])
+      check(keys.length * r.length <= 120000, 'Use a smaller table.')
+      if (options?.missing === 'Null')
+        return pretty(
+          Object.fromEntries(
+            keys.map((k) => [k, r.map((row) => (Object.hasOwn(row, k) ? row[k] : null))])
+          )
+        )
       check(
         keys.length &&
           r.every(
@@ -210,7 +266,7 @@ export const run = dispatch({
       first.map((_, i) => Object.fromEntries(pairs.map(([k, v]) => [k, (v as Value[])[i]])))
     )
   },
-  'json-fields': ({ text }) => {
+  'json-fields': ({ text, options }) => {
     const r = rows(text),
       map = new Map<string, { present: number; types: Set<string> }>()
     for (const row of r)
@@ -224,7 +280,15 @@ export const run = dispatch({
       Object.fromEntries(
         [...map].map(([k, v]) => [
           k,
-          { present: v.present, missing: r.length - v.present, types: [...v.types] }
+          {
+            present: v.present,
+            missing: r.length - v.present,
+            percent:
+              options?.frequency === 'Percent'
+                ? Number(((100 * v.present) / r.length).toFixed(3))
+                : undefined,
+            types: [...v.types]
+          }
         ])
       )
     )
@@ -237,14 +301,16 @@ export const run = dispatch({
       Array.from({ length: Math.ceil(r.length / n) }, (_, i) => r.slice(i * n, (i + 1) * n))
     )
   },
-  'json-array-lines': ({ text, mode }) => {
-    if (mode === 'Lines to JSON') return pretty(text.split(/\r?\n/))
+  'json-array-lines': ({ text, mode, options }) => {
+    const blanks = (arr: string[]) =>
+      options?.blanks === 'Skip' ? arr.filter((s) => s.trim()) : arr
+    if (mode === 'Lines to JSON') return pretty(blanks(text.split(/\r?\n/)))
     const a = array(text)
     check(
       a.every((v) => typeof v === 'string' && !/[\r\n]/.test(v)),
       'Use strings without embedded line breaks.'
     )
-    return a.join('\n')
+    return blanks(a as string[]).join('\n')
   },
   'json-rename': ({ text, other }) => {
     const m = object(other)

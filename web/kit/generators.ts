@@ -48,14 +48,15 @@ export const run = dispatch({
       [0, 1, 2, 3].map((k) => pool[(i + k) % pool.length]).join(' ')
     ).join('\n\n')
   },
-  ulid: ({ text }) => {
+  ulid: ({ text, options }) => {
     let time = Date.now(),
       head = ''
     for (let i = 0; i < 10; i++) {
       head = alphabet[time % 32] + head
       time = Math.floor(time / 32)
     }
-    return Array.from({ length: count(text, 100) }, () => head + pick(16, alphabet)).join('\n')
+    const ids = Array.from({ length: count(text, 100) }, () => head + pick(16, alphabet))
+    return (options?.sort === 'Ascending' ? ids.sort() : ids).join('\n')
   },
   ids: ({ text, other, mode }) => {
     const chars =

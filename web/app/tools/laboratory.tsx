@@ -17,11 +17,17 @@ import {
 import { action, chip, box, heading, field, muted } from '../start/ui'
 import { config } from './config'
 import type { Tool } from './registry'
+import { Secret } from './editors/controls'
+import { Panel } from './editors/panel'
+import { Results } from './editors/results'
+import { type SqliteData, SqliteReport } from './editors/sqlite'
+import { useEditor } from './editors/session'
 export type Pack = { integrity?: string; url: string; files: string[]; bytes: number }
 type DownloadFile = { name: string; blob: Blob }
 type Result = {
   value: string
   summary?: string
+  sqlite?: SqliteData
   downloads?: DownloadFile[]
   nodes?: { label: string; start: number; end: number }[]
   steps?: string[]
@@ -244,6 +250,21 @@ export default function Laboratory({ id, ready }: { id: Tool; ready?: () => void
       : args.file === 'video' || args.file === 'media' || args.file === 'audio'
         ? 48
         : 16
+  const editor = useEditor(
+    id,
+    { text, other, mode, flags: 'g', files },
+    (d) => {
+      reset()
+      write(d.text)
+      setOther(d.other)
+      choose(d.mode)
+      setFiles(d.files)
+    },
+    source,
+    busy,
+    args.file ? limit * 1000000 : 0,
+    args.file ? (multiple ? 8 : 1) : 0
+  )
   const steps = result?.steps
   function stop() {
     clearTimeout(timer.current)
@@ -252,6 +273,7 @@ export default function Laboratory({ id, ready }: { id: Tool; ready?: () => void
     wait(false)
   }
   function reset() {
+    editor.epoch.current++
     show(undefined)
     say('')
     move(0)
@@ -259,6 +281,7 @@ export default function Laboratory({ id, ready }: { id: Tool; ready?: () => void
     play(false)
   }
   function populate(example: boolean) {
+    editor.reset()
     stop()
     reset()
     write(example ? args.example : '')
@@ -277,7 +300,9 @@ export default function Laboratory({ id, ready }: { id: Tool; ready?: () => void
       say('Choose ' + (multiple ? 'up to eight files' : 'one file') + ' within ' + limit + ' MB.')
       return
     }
+    if (!editor.accept(list)) return
     setFiles(list)
+    if (editor.missing.length) return
     if (engine === 'duck' && id !== 'column-profile' && (!text || text === args.example))
       write('SELECT * FROM t1')
     if (
@@ -303,6 +328,7 @@ export default function Laboratory({ id, ready }: { id: Tool; ready?: () => void
     if (id === 'unzstd') write(list[0].name.replace(/\.(zstd|zst)$/i, '') || 'restored.bin')
   }
   function run() {
+    if (editor.missing.length) return
     stop()
     reset()
     if (text.length + other.length > 250000) {
@@ -326,13 +352,17 @@ export default function Laboratory({ id, ready }: { id: Tool; ready?: () => void
     w.onmessage = ({ data }) => {
       if (worker.current !== w || data.ready) return
       if (data.error) {
-        fail(data.error)
+        fail(
+          !navigator.onLine && /fetch|network|load.*module|import|offline/i.test(data.error)
+            ? 'Engine unavailable offline. Reconnect, choose Save engine offline and run again. Your input is still here.'
+            : data.error
+        )
         return
       }
       show(data)
       stop()
     }
-    w.postMessage({ id, text, other, mode, engine, files })
+    w.postMessage({ id, text, other, mode, engine, options: editor.options, files })
   }
   const hide = useEffectEvent(() => populate(false))
   const shortcut = useEffectEvent((e: KeyboardEvent) => {
@@ -379,6 +409,7 @@ export default function Laboratory({ id, ready }: { id: Tool; ready?: () => void
       {pack && <OfflinePack pack={pack} engine={engine} />}
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] gap-5">
         <form
+          noValidate
           className={box + ' flex flex-col gap-4 min-w-0'}
           onSubmit={(e) => {
             e.preventDefault()
@@ -492,24 +523,38 @@ export default function Laboratory({ id, ready }: { id: Tool; ready?: () => void
               }}
             />
           </label>
-          {args.other && (
-            <label className="text-sm text-(--soft)">
-              {args.other}
-              <textarea
-                className={inputStyle}
-                rows={2}
-                spellCheck={false}
-                autoComplete="off"
-                readOnly={busy}
-                value={other}
-                placeholder={args.second}
-                onChange={(e) => {
-                  reset()
-                  setOther(e.target.value)
-                }}
-              />
-            </label>
+          {id === 'qr-wifi' ? (
+            <Secret
+              key={editor.revision}
+              label={args.other ?? 'Secret'}
+              busy={busy}
+              value={other}
+              change={(v) => {
+                reset()
+                setOther(v)
+              }}
+            />
+          ) : (
+            args.other && (
+              <label className="text-sm text-(--soft)">
+                {args.other}
+                <textarea
+                  className={inputStyle}
+                  rows={2}
+                  spellCheck={false}
+                  autoComplete="off"
+                  readOnly={busy}
+                  value={other}
+                  placeholder={args.second}
+                  onChange={(e) => {
+                    reset()
+                    setOther(e.target.value)
+                  }}
+                />
+              </label>
+            )
           )}
+
           {args.note && <p className={muted}>{args.note}</p>}
           {engine === 'postgres' && (
             <p className={muted}>
@@ -545,6 +590,7 @@ export default function Laboratory({ id, ready }: { id: Tool; ready?: () => void
               Clear
             </button>
           </div>
+          <Panel e={editor} />
         </form>
         <section className={box + ' min-w-0 min-h-64 flex flex-col gap-4'}>
           <div className="flex items-center justify-between gap-3">
@@ -568,6 +614,9 @@ export default function Laboratory({ id, ready }: { id: Tool; ready?: () => void
               </button>
             )}
           </div>
+          <span role="status" className="sr-only">
+            {busy ? 'Processing locally…' : result ? 'Output ready.' : ''}
+          </span>
           {message && (
             <p role={message === 'Copied.' ? 'status' : 'alert'} className="wrap-anywhere text-sm">
               {message}
@@ -585,6 +634,13 @@ export default function Laboratory({ id, ready }: { id: Tool; ready?: () => void
           )}
           {result && (
             <>
+              {result.sqlite && <SqliteReport e={editor} data={result.sqlite} />}
+              <Results
+                e={editor}
+                value={result.value}
+                downloads={result.downloads}
+                table={result.sqlite}
+              />
               {result.summary && <p className={muted}>{result.summary}</p>}
               {!!steps?.length && (
                 <div className="space-y-3">
@@ -666,8 +722,7 @@ export default function Laboratory({ id, ready }: { id: Tool; ready?: () => void
         </section>
       </div>
       <p className={muted}>
-        Files stay in this tab. Clear or leave the tool to discard them. Press Ctrl or ⌘ + Enter to
-        run.
+        Files stay in this tab unless you explicitly save them. Press Ctrl or ⌘ + Enter to run.
       </p>
     </div>
   )

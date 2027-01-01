@@ -48,7 +48,7 @@ export const tools = [
   [
     'cron',
     'Cron preview',
-    'Preview upcoming local or UTC runs',
+    'Preview scheduled runs in local, UTC or named time zones',
     'Time',
     'cron',
     'schedule crontab utc'
@@ -471,7 +471,7 @@ export const tools = [
   [
     'json-order',
     'Sort JSON records',
-    'Compare rows by one numeric or string field',
+    'Sort by one or more numeric or string fields',
     'Data',
     'documents'
   ],

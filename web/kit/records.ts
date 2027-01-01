@@ -73,17 +73,38 @@ function infer(x: Value, schema: boolean): unknown {
   return '{ ' + entries.map(([k, v]) => JSON.stringify(k) + ': ' + v).join('; ') + ' }'
 }
 export const run = dispatch({
-  'json-sort': ({ text, mode }) => sort(parse(text), mode === 'Descending' ? -1 : 1),
-  'json-flat': ({ text }) => {
+  'json-sort': ({ text, mode, options }) => {
+    const x = parse(text),
+      direction = mode === 'Descending' ? -1 : 1
+    if (options?.sort === 'Top level' && record(x))
+      return (
+        '{\n' +
+        Object.keys(x)
+          .sort((a, b) => direction * a.localeCompare(b, 'en', { numeric: true }))
+          .map((k) => '  ' + JSON.stringify(k) + ': ' + JSON.stringify(x[k]))
+          .join(',\n') +
+        '\n}'
+      )
+    return sort(x, direction)
+  },
+  'json-flat': ({ text, options }) => {
     const rows = new Map<string, Value>()
     let size = 0
     function visit(x: Value, path: string) {
       if (x && typeof x === 'object' && Object.keys(x).length) {
         for (const [k, v] of Object.entries(x))
-          visit(v, path + '/' + k.replaceAll('~', '~0').replaceAll('/', '~1'))
+          visit(
+            v,
+            options?.format === 'Dots'
+              ? (path ? path + '.' : '') + k
+              : options?.format === 'Brackets'
+                ? path + '[' + (Array.isArray(x) ? k : JSON.stringify(k)) + ']'
+                : path + '/' + k.replaceAll('~', '~0').replaceAll('/', '~1')
+          )
       } else {
         size += path.length
         check(size <= 500000, 'Too many paths. Try a smaller sample.')
+        check(!rows.has(path), 'Ambiguous path. Choose Pointer or Brackets.')
         rows.set(path, x)
       }
     }
@@ -110,8 +131,23 @@ export const run = dispatch({
     return pretty(x)
   },
   'json-merge': ({ text, other }) => pretty(patch(parse(text), parse(other))),
-  'json-types': ({ text }) => 'type Root = ' + infer(parse(text), false),
-  'json-schema': ({ text }) => pretty(infer(parse(text), true)),
+  'json-types': ({ text, options }) => {
+    const name = options?.root || 'Root'
+    check(/^[A-Za-z_$][\w$]{0,60}$/.test(name), 'Choose a valid root type name.')
+    return 'type ' + name + ' = ' + infer(parse(text), false)
+  },
+  'json-schema': ({ text, options }) => {
+    const schema = infer(parse(text), true) as {
+      required?: string[]
+      items?: { required?: string[] }
+    }
+    const target = schema.items ?? schema
+    if (target.required && options?.optional) {
+      const excluded = options.optional.split('\n')
+      target.required = target.required.filter((k) => !excluded.includes(k))
+    }
+    return pretty(schema)
+  },
   'json-lines': ({ text, mode }) => {
     if (mode.startsWith('NDJSON'))
       return pretty(
@@ -132,10 +168,20 @@ export const run = dispatch({
   },
   'json-pick': ({ text, other }) => {
     const rows = parse(text),
-      keys = new Set(other.split(',').map((s) => s.trim()))
+      mapping = other.split(',').map((s) => s.trim().split(/\s+as\s+/i))
     check(Array.isArray(rows) && rows.every(record), 'Use an array of objects.')
+    check(mapping.length <= 250 && mapping.length * rows.length <= 150000, 'Choose fewer fields.')
+    check(
+      mapping.every(([k, alias, extra]) => k && alias !== '' && !extra) &&
+        new Set(mapping.map(([k, alias]) => alias ?? k)).size === mapping.length,
+      'Use unique names or aliases, such as id, fullName as name.'
+    )
     return pretty(
-      rows.map((r) => Object.fromEntries(Object.entries(r).filter(([k]) => keys.has(k))))
+      rows.map((r) =>
+        Object.fromEntries(
+          mapping.filter(([k]) => Object.hasOwn(r, k)).map(([k, alias]) => [alias ?? k, r[k]])
+        )
+      )
     )
   },
   'json-summary': ({ text }) => {
@@ -151,17 +197,27 @@ export const run = dispatch({
     count(parse(text), 0)
     return pretty({ depth, keys, values: Object.fromEntries(counts) })
   },
-  'json-query': ({ text }) => {
+  'json-query': ({ text, options }) => {
     const obj = parse(text)
     check(record(obj), 'Use a flat object.')
     const params = new URLSearchParams()
     let size = 0
     for (const [key, value] of Object.entries(obj))
-      for (const v of Array.isArray(value) ? value : [value]) {
+      for (const [i, v] of (Array.isArray(value) ? value : [value]).entries()) {
         check(v === null || typeof v !== 'object', 'Use a flat object with scalar values or lists.')
         size += key.length + String(v).length
         check(size <= 500000, 'Query too large.')
-        params.append(key, String(v))
+        params.append(
+          key +
+            (!Array.isArray(value)
+              ? ''
+              : options?.format === 'Brackets'
+                ? '[]'
+                : options?.format === 'Index'
+                  ? '[' + i + ']'
+                  : ''),
+          String(v)
+        )
       }
     return params.toString()
   }

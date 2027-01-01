@@ -8,7 +8,7 @@ function b64(data: Uint8Array) {
     value += String.fromCharCode(...data.subarray(i, i + 16384))
   return btoa(value)
 }
-function signature(a: string) {
+export function signature(a: string) {
   const formats: Record<string, string> = {
     '89504e470d0a1a0a': 'PNG',
     ffd8ff: 'JPEG',

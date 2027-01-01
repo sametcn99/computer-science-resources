@@ -5,7 +5,8 @@ const form = repo + '/issues/new?template='
 export const reportLinks = {
   profile: form + 'profile.yml',
   backup: form + 'backup.yml',
-  search: form + 'search.yml'
+  search: form + 'search.yml',
+  tool: form + 'tool.yml'
 }
 
 // Only use catalog slugs. A self-hosted origin or imported reference may be private.

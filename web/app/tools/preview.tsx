@@ -1,6 +1,6 @@
 import type { Tool } from './registry'
 export function Preview({ id, output }: { id: Tool; output: string }) {
-  if (id === 'qr' && output.startsWith('data:image/gif;base64,'))
+  if (id === 'qr' && /^data:image\/(gif|svg\+xml);base64,/.test(output))
     return (
       <figure className="m-0 text-center">
         {/* biome-ignore lint/performance/noImgElement: A local worker creates this GIF without a network URL. */}

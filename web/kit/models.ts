@@ -41,7 +41,8 @@ function fields(obj: Value | undefined) {
     check(/^[a-zA-Z][a-zA-Z0-9_]{0,63}$/.test(k), 'Use simple identifiers beginning with a letter.')
   return entries
 }
-export const run: Operation = ({ id, text, other }) => {
+export const run: Operation = ({ id, text, other, options }) => {
+  const model = options?.model
   const lang = id?.slice(5) ?? '',
     root = other.trim()
   check(/^[A-Z][a-zA-Z0-9_]{0,48}$/.test(root), 'Start the model name with a capital letter.')
@@ -59,23 +60,33 @@ export const run: Operation = ({ id, text, other }) => {
       const record = value !== null && typeof value === 'object'
       return {
         name,
-        mode: array ? 'REPEATED' : 'NULLABLE',
+        mode: array ? 'REPEATED' : model === 'Required' && raw !== null ? 'REQUIRED' : 'NULLABLE',
         type: record ? 'RECORD' : types[scalar(value)],
         fields: record ? bigQuery(value, depth + 1) : undefined
       }
     })
   }
   if (lang === 'bigquery') return JSON.stringify(bigQuery(source), null, 2)
-  if (lang === 'ddl')
+  if (lang === 'ddl') {
+    const quote = model === 'MySQL' ? String.fromCharCode(96) : '"'
+    const columns =
+      model === 'SQLite'
+        ? ['TEXT', 'INTEGER', 'INTEGER', 'REAL', 'TEXT']
+        : model === 'MySQL'
+          ? ['TEXT', 'BOOLEAN', 'BIGINT', 'DOUBLE', 'JSON']
+          : types
     return (
-      'CREATE TABLE "' +
+      'CREATE TABLE ' +
+      quote +
       root +
-      '" (\n' +
+      quote +
+      ' (\n' +
       fields(source)
-        .map(([k, v]) => '  "' + k + '" ' + types[scalar(v)])
+        .map(([k, v]) => '  ' + quote + k + quote + ' ' + columns[scalar(v)])
         .join(',\n') +
       '\n);'
     )
+  }
   function infer(v: Value | undefined, name: string, depth: number): string {
     check(depth <= 16 && name.length <= 200 && ++count <= 1500, 'Simplify or shorten the sample.')
     if (Array.isArray(v)) {
@@ -123,7 +134,17 @@ export const run: Operation = ({ id, text, other }) => {
         'Rename conflicting properties.'
       )
       assigned.add(key)
-      const t = infer(item, name + cap(k), depth + 1)
+      const inferred = infer(item, name + cap(k), depth + 1)
+      const t =
+        model === 'Option' && lang === 'rust'
+          ? 'Option<' + inferred + '>'
+          : model === 'Option' && lang === 'scala'
+            ? 'Option[' + inferred + ']'
+            : model === 'Nullable' && ['kotlin', 'dart'].includes(lang) && !inferred.endsWith('?')
+              ? inferred + '?'
+              : model === 'Required' && lang === 'graphql' && item !== null
+                ? inferred + '!'
+                : inferred
       switch (lang) {
         case 'go':
           return (
@@ -134,25 +155,37 @@ export const run: Operation = ({ id, text, other }) => {
             String.fromCharCode(96) +
             'json:"' +
             k +
+            (model === 'Omit empty' ? ',omitempty' : '') +
             '"' +
             String.fromCharCode(96)
           )
         case 'rust':
           return '#[serde(rename = "' + k + '")]\n  pub r#' + key + ': ' + t + ','
         case 'csharp':
+          if (model === 'Class')
+            return '[JsonPropertyName("' + k + '")] public ' + t + ' ' + key + ' { get; set; }'
           return '[property: JsonPropertyName("' + k + '")] ' + t + ' ' + key
         case 'java':
-          return t + ' ' + k
+          return model === 'Class' ? 'public ' + t + ' ' + k + ';' : t + ' ' + k
         case 'kotlin':
-          return 'val ' + k + ': ' + t
+          return 'val ' + k + ': ' + t + (model === 'Nullable' ? ' = null' : '')
         case 'swift':
           return 'let ' + k + ': ' + t
         case 'zod':
           return JSON.stringify(k) + ': ' + t + ','
         case 'jsdoc':
-          return ' * @property {' + t + '} ' + k
+          return ' * @property {' + t + '} ' + (model === 'Optional' ? '[' + k + ']' : k)
         case 'proto':
-          return t + ' ' + key + ' = ' + (i + 1) + ' [json_name = "' + k + '"];'
+          return (
+            t +
+            ' ' +
+            key +
+            ' = ' +
+            (i + (model === '100' ? 100 : model === '10' ? 10 : 1)) +
+            ' [json_name = "' +
+            k +
+            '"];'
+          )
         case 'flow':
           return JSON.stringify(k) + ': ' + t + ','
         case 'dart':
@@ -172,31 +205,62 @@ export const run: Operation = ({ id, text, other }) => {
         group = '#[derive(Debug, Serialize, Deserialize)]\npub struct ' + name + ' {' + body + '}'
         break
       case 'python':
-        group = 'class ' + name + '(BaseModel):\n    ' + rows.join('\n    ')
+        group =
+          (model === 'Dataclass'
+            ? '@dataclass\nclass ' + name + ':'
+            : 'class ' + name + '(BaseModel):') +
+          '\n    ' +
+          rows.join('\n    ')
         break
       case 'java':
-        group = 'record ' + name + params + ' {}'
+        group =
+          model === 'Class'
+            ? 'class ' + name + ' {' + body + '}'
+            : 'record ' + name + params + ' {}'
         break
       case 'kotlin':
         group = 'data class ' + name + params
         break
       case 'csharp':
-        group = 'public record ' + name + params + ';'
+        group =
+          model === 'Class'
+            ? 'public class ' + name + ' {' + body + '}'
+            : 'public record ' + name + params + ';'
         break
       case 'swift':
-        group = 'struct ' + name + ': Codable {' + body + '}'
+        group =
+          'struct ' +
+          name +
+          ': Codable {' +
+          body +
+          (model === 'Explicit'
+            ? '  enum CodingKeys: String, CodingKey {\n    case ' +
+              [...assigned].join(', ') +
+              '\n  }\n'
+            : '') +
+          '}'
         break
       case 'graphql':
         group = 'type ' + name + ' {' + body + '}'
         break
       case 'zod':
-        group = 'export const ' + name + ' = z.object({' + body + '});'
+        group =
+          'export const ' +
+          name +
+          ' = z.object({' +
+          body +
+          '})' +
+          (model === 'Strict' ? '.strict()' : model === 'Passthrough' ? '.passthrough()' : '') +
+          ';'
         break
       case 'jsdoc':
         group = '/**\n * @typedef {Object} ' + name + '\n' + rows.join('\n') + '\n */'
         break
       case 'flow':
-        group = 'type ' + name + ' = {|' + body + '|};'
+        group =
+          model === 'Inexact'
+            ? 'type ' + name + ' = {' + body + '  ...\n};'
+            : 'type ' + name + ' = {|' + body + '|};'
         break
       case 'proto':
         group = 'message ' + name + ' {' + body + '}'
@@ -213,7 +277,9 @@ export const run: Operation = ({ id, text, other }) => {
           '  const ' +
           name +
           '({' +
-          [...assigned].map((k) => 'required this.' + k).join(', ') +
+          [...assigned]
+            .map((k) => (model === 'Nullable' ? 'this.' : 'required this.') + k)
+            .join(', ') +
           '});\n}'
     }
     groups.push(group)
@@ -224,7 +290,11 @@ export const run: Operation = ({ id, text, other }) => {
   const preamble: Record<string, string> = {
     go: 'package model',
     rust: 'use serde::{Serialize, Deserialize};',
-    python: 'from typing import Any\nfrom pydantic import BaseModel',
+    python:
+      'from typing import Any\n' +
+      (model === 'Dataclass'
+        ? 'from dataclasses import dataclass'
+        : 'from pydantic import BaseModel'),
     java: 'import java.util.List;',
     csharp: 'using System.Text.Json.Serialization;\nusing System.Collections.Generic;',
     proto: 'syntax = "proto3";',

@@ -102,10 +102,10 @@ export const run = dispatch({
     const i = column(head, other)
     return rows.map((r) => r[i]).join('\n')
   },
-  'csv-sort': ({ text, other, mode }) => {
+  'csv-sort': ({ text, other, mode, options }) => {
     const [head, ...rows] = table(text)
     const i = column(head, other),
-      cmp = new Intl.Collator('en', { numeric: true })
+      cmp = new Intl.Collator('en', { numeric: options?.sort !== 'Text' })
     return Papa.unparse([
       head,
       ...rows.sort((a, b) => cmp.compare(a[i], b[i]) * (mode === 'Ascending' ? 1 : -1))

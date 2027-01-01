@@ -31,7 +31,7 @@ function read(s: string) {
 type Row = Record<string, ReturnType<typeof parse>>
 const record = (v: ReturnType<typeof parse>): v is Row =>
   v !== null && !Array.isArray(v) && typeof v === 'object'
-export const run: Operation = ({ id, text, mode, other }) => {
+export const run: Operation = ({ id, text, mode, other, options }) => {
   if (id === 'fixed-csv') {
     const widths = other
       .trim()
@@ -235,7 +235,10 @@ export const run: Operation = ({ id, text, mode, other }) => {
       )
     }
     case 'csv-yaml':
-      return stringify(rows.map((r) => Object.fromEntries(h.map((key, i) => [key, r[i]]))))
+      return stringify(
+        rows.map((r) => Object.fromEntries(h.map((key, i) => [key, r[i]]))),
+        { indent: options?.indent === '4 spaces' ? 4 : 2 }
+      )
     case 'csv-fixed': {
       check(!grid.some((r) => r.some((v) => /[\r\n]/.test(v))), 'Use single-line fields.')
       const widths = h.map((_, i) => grid.reduce((m, r) => Math.max(m, r[i].length), 0))

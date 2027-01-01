@@ -4,6 +4,7 @@ import { expect } from 'bun:test'
 import { localTestOrigin } from './webmcp-browser'
 import { tools, workerIds } from '../web/app/tools/registry'
 import { config } from '../web/app/tools/config'
+import { reportLinks } from '../web/app/issue-links'
 import { defaults, startKey } from '../web/app/start/preferences'
 import { exportStart } from '../web/app/start/transfer'
 import { widgetIds } from '../web/app/start/widget-registry'
@@ -524,10 +525,16 @@ try {
   await page.goto('/tools')
   await page.getByRole('heading', { name: 'Developer toolbox', exact: true }).waitFor()
   const hero = page.locator('main header')
+  const suggest = hero.getByRole('link', { name: /^Suggest a tool/ })
+  expect(await suggest.getAttribute('href')).toBe(reportLinks.tool)
+  expect(await suggest.getAttribute('target')).toBe('_blank')
+  expect(await suggest.getAttribute('rel')).toContain('noreferrer')
   const categories = page.locator('main aside')
   const results = page.locator('main section')
   for (const width of [1360, 390]) {
     await page.setViewportSize({ width, height: 844 })
+    expect(await suggest.isVisible()).toBeTrue()
+    expect((await suggest.boundingBox())!.height).toBeGreaterThanOrEqual(44)
     const card = (await hero.boundingBox())!
     const sidebar = (await categories.boundingBox())!
     const grid = (await results.boundingBox())!
@@ -555,16 +562,22 @@ try {
   await filter.fill('qr')
   await page.locator('[data-tool=qr]').waitFor()
   await button('List view').click()
+  await page.getByRole('button', { name: /^Data\s*\d/ }).click()
   await filter.fill('no-such-result-at-all')
+  const emptySuggestion = results.getByRole('link', { name: /^Suggest a tool/ })
+  expect(await emptySuggestion.getAttribute('href')).toBe(reportLinks.tool + '&category=Data')
+  expect(await suggest.getAttribute('href')).toBe(reportLinks.tool + '&category=Data')
   await button('Show all tools').click()
   await button('Card view').click()
   await button('Pin Text diff').click()
   await button('Unpin Text diff').waitFor()
   await page.getByRole('button', { name: /^Pinned/ }).click()
   await page.locator('[data-tool=diff]').waitFor()
-  for (const [id, name] of tools) {
+  const checked = new Map<string, number>()
+  for (const [id, name, , category] of tools) {
     await page.goto('/tools/' + id)
     await page.getByRole('heading', { name, exact: true }).waitFor()
+    await page.locator('[data-editor="' + id + '"]').waitFor({ state: 'attached' })
     await button('Use example').click()
     const selector = id === 'favicon-pack' ? 'input[name=application]' : 'textarea'
     const example = page.locator(selector).first().filter({ visible: true })
@@ -701,6 +714,21 @@ try {
       await button('Remove offline engine').waitFor()
     }
     if (id === 'query-export') {
+      await example.fill('SELECT i::INTEGER AS n FROM range(101) t(i) ORDER BY i')
+      await page.locator('select').selectOption('JSON')
+      await button('Run').click()
+      const [fullResult] = await Promise.all([
+        page.waitForEvent('download'),
+        page.locator('a[download="result.json"]').click({ timeout: 30000 })
+      ])
+      const rows = await Bun.file(await fullResult.path()).json()
+      expect(rows.length).toBe(101)
+      expect(rows.at(-1).n).toBe(100)
+      const displayed = ((await page.locator('[data-output]').textContent()) ?? '')
+        .trim()
+        .split('\n')
+      expect(displayed.length).toBe(101)
+      expect(displayed.at(-1)).toBe('99')
       const files = page.locator('input[type=file]')
       await files.setInputFiles({
         name: 'input.csv',
@@ -765,7 +793,46 @@ try {
       await button('Stop').click()
       await page.getByText('Stopped.', { exact: true }).waitFor()
     }
+    if (id === 'json-repair') {
+      const original = await example.inputValue()
+      await page.getByRole('checkbox', { name: 'Include repair 2', exact: true }).uncheck()
+      await button('Apply selected repairs').click()
+      expect(await example.inputValue()).toBe(`{"name":'Ada',"tags":[1,2]}`)
+      await button('Undo edit').click()
+      expect(await example.inputValue()).toBe(original)
+    }
+    if (id === 'sqlite-foreign') {
+      const relations = page.getByRole('region', { name: 'Foreign key relationships' })
+      expect(await relations.textContent()).toContain('subjects')
+      expect(await relations.textContent()).toContain('topic')
+    }
     if (id === 'json') {
+      await example.fill('{"k":123,"k":9007199254740993}')
+      await button('k · 10').click()
+      expect(
+        await example.evaluate((e) =>
+          e instanceof HTMLTextAreaElement ? e.value.slice(e.selectionStart, e.selectionEnd) : ''
+        )
+      ).toBe('"k":9007199254740993')
+      await button('Run').click()
+      await page.getByText('Compare & download modes', { exact: true }).click()
+      await page.getByRole('checkbox', { name: 'Minify', exact: true }).check()
+      await button('Compare selected modes').click()
+      const [archive] = await Promise.all([
+        page.waitForEvent('download'),
+        button('Download ZIP (2)').click()
+      ])
+      const entries = unzipSync(new Uint8Array(await Bun.file(await archive.path()).arrayBuffer()))
+      expect(Object.keys(entries)).toHaveLength(2)
+      expect(new TextDecoder().decode(entries['json-minify.json'])).toBe(
+        '{"k":123,"k":9007199254740993}'
+      )
+      await example.fill('{"id":1,}')
+      await button('Remove trailing comma').focus()
+      await page.keyboard.press('Enter')
+      expect(await example.inputValue()).toBe('{"id":1}')
+      await button('Undo edit').click()
+      expect(await example.inputValue()).toBe('{"id":1,}')
       await page.locator('textarea').fill(JSON.stringify({ local: marker + 'privatePayload' }))
       await button('Run').click()
       await page
@@ -777,12 +844,20 @@ try {
       expect(
         await page.evaluate(() => JSON.stringify(localStorage) + JSON.stringify(sessionStorage))
       ).not.toContain('privatePayload')
+      expect(await page.getByRole('link', { name: /^Suggest a tool/ }).getAttribute('href')).toBe(
+        reportLinks.tool +
+          '&category=Data&related=' +
+          encodeURIComponent('https://csbuddy.dev/tools/json')
+      )
       await shot('tools')
     }
     await button('Clear').click()
     expect(await example.inputValue()).toBe('')
+    checked.set(category, (checked.get(category) ?? 0) + 1)
+    if (tools.findIndex((t) => t[0] === id) % 50 === 0) console.log('Checked toolbox through ' + id)
     expect(await page.locator('[data-output]').count()).toBe(0)
   }
+  console.log('Verified examples by category', Object.fromEntries(checked))
   expect(
     requests.some((t) => t.includes('privatePayload') || t.includes('start_tool_opened'))
   ).toBe(false)

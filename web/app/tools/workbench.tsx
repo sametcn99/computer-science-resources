@@ -21,6 +21,11 @@ import Laboratory from './laboratory'
 import Mermaid from './mermaid'
 import { type Tool, workerFor } from './registry'
 
+import { Secret } from './editors/controls'
+import { Panel } from './editors/panel'
+import { extension } from './editors/export'
+import { Results } from './editors/results'
+import { useEditor } from './editors/session'
 const Favicon = lazy(() => import('./favicon'))
 
 export default function Workbench({ id, ready }: { id: Tool; ready?: () => void }) {
@@ -33,7 +38,7 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
   if (id === 'mermaid' || id === 'mermaid-iframe' || id === 'mermaid-presentation')
     return <Mermaid key={id} id={id} ready={ready} />
   if (workerFor(id) === 'lab') return <Laboratory key={id} id={id} ready={ready} />
-  return <StandardWorkbench id={id} ready={ready} />
+  return <StandardWorkbench key={id} id={id} ready={ready} />
 }
 function StandardWorkbench({ id, ready }: { id: Tool; ready?: () => void }) {
   const args = config[id]
@@ -58,6 +63,22 @@ function StandardWorkbench({ id, ready }: { id: Tool; ready?: () => void }) {
   const input = useRef<HTMLTextAreaElement | null>(null)
   const file = useRef<HTMLInputElement>(null)
   const sequence = useRef(0)
+  const editor = useEditor(
+    id,
+    { text, other, mode, flags, files: upload ? [upload] : [] },
+    (d) => {
+      reset()
+      setText(d.text)
+      setOther(d.other)
+      choose(d.mode)
+      setFlags(d.flags)
+      setUpload(d.files[0])
+    },
+    input,
+    busy,
+    binary ? 8000000 : 0,
+    binary ? 1 : 0
+  )
   function stop() {
     clearTimeout(timer.current)
     timer.current = undefined
@@ -66,6 +87,7 @@ function StandardWorkbench({ id, ready }: { id: Tool; ready?: () => void }) {
     loaded.current = false
   }
   function clear() {
+    editor.reset()
     sequence.current++
     stop()
     setUpload(undefined)
@@ -86,11 +108,13 @@ function StandardWorkbench({ id, ready }: { id: Tool; ready?: () => void }) {
         setBusy(false)
         say(
           ready
-            ? 'Stopped after two seconds. Try a smaller input or simpler expression.'
+            ? pictures
+              ? 'Image processing stopped after 30 seconds. Try a smaller image.'
+              : 'Stopped after two seconds. Try a smaller input or simpler expression.'
             : 'Tool download timed out. Check your connection and try again.'
         )
       },
-      ready ? 2000 : 15000
+      ready ? (pictures ? 30000 : 2000) : 15000
     )
   }
   function connect() {
@@ -160,12 +184,14 @@ function StandardWorkbench({ id, ready }: { id: Tool; ready?: () => void }) {
       panel.current.scrollIntoView({ block: 'center' })
   }, [output, message])
   function reset() {
+    editor.epoch.current++
     sequence.current++
     say('')
     show(undefined)
     copied(false)
   }
   function run() {
+    if (editor.missing.length) return
     reset()
     if (text.length + other.length > 250000) {
       say('Use at most 250,000 input characters in total.')
@@ -175,7 +201,7 @@ function StandardWorkbench({ id, ready }: { id: Tool; ready?: () => void }) {
     if (!w) return
     setBusy(true)
     schedule(loaded.current)
-    w.postMessage({ id, text, other, flags, mode, file: upload })
+    w.postMessage({ id, text, other, flags, mode, options: editor.options, file: upload })
   }
   function download() {
     if (output === undefined) return
@@ -187,8 +213,8 @@ function StandardWorkbench({ id, ready }: { id: Tool; ready?: () => void }) {
         : id === 'file-recover'
           ? 'bin'
           : encoded
-            ? output.slice(11, output.indexOf(';'))
-            : 'txt'
+            ? output.slice(11, output.indexOf(';')).replace('svg+xml', 'svg')
+            : extension(id, mode, output)
     a.download =
       'csbuddy-' + id + '.' + (id === 'calendar-ics' ? 'ics' : id === 'vcard' ? 'vcf' : ext)
     const payload = encoded
@@ -212,6 +238,7 @@ function StandardWorkbench({ id, ready }: { id: Tool; ready?: () => void }) {
         say('Use a file no larger than 8 MB.')
         return
       }
+      if (!editor.accept([file])) return
       setUpload(file)
       if (!other.trim() && args.second) setOther(args.second)
       setText(file.name)
@@ -259,6 +286,7 @@ function StandardWorkbench({ id, ready }: { id: Tool; ready?: () => void }) {
   return (
     <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,370px),1fr))] gap-5">
       <form
+        noValidate
         className={box + ' flex flex-col gap-4'}
         autoComplete="off"
         onSubmit={(e) => {
@@ -301,6 +329,7 @@ function StandardWorkbench({ id, ready }: { id: Tool; ready?: () => void }) {
             onClick={() => {
               reset()
               setUpload(undefined)
+              editor.reset()
               setText(args.example)
               setOther(args.second ?? '')
               setFlags('g')
@@ -330,8 +359,10 @@ function StandardWorkbench({ id, ready }: { id: Tool; ready?: () => void }) {
               disabled={busy}
               className={field + ' max-w-72 text-sm'}
               onChange={(e) => {
-                reset()
-                choose(e.target.value)
+                const options = { ...editor.options }
+                if (id === 'mix') delete options.share
+                if (id === 'gradient') delete options.angle
+                editor.edit({ mode: e.target.value, options })
               }}
             >
               {args.modes.map((m) => (
@@ -379,24 +410,40 @@ function StandardWorkbench({ id, ready }: { id: Tool; ready?: () => void }) {
             }}
           />
         </label>
-        {args.other && (
-          <label className="block text-sm text-(--soft)">
-            {args.other}
-            <textarea
-              {...props}
-              className={
-                field + ' font-mono text-[16px] mt-2 p-4 resize-y placeholder:text-(--soft)'
-              }
-              rows={['diff', 'regex', 'sets', 'json-merge', 'matrix', 'zone'].includes(id) ? 4 : 2}
-              placeholder={args.second}
-              value={other}
-              onChange={(e) => {
-                reset()
-                setOther(e.target.value)
-              }}
-            />
-          </label>
+        {id === 'hmac' ? (
+          <Secret
+            key={editor.revision}
+            label={args.other ?? 'Secret'}
+            busy={busy}
+            value={other}
+            change={(v) => {
+              reset()
+              setOther(v)
+            }}
+          />
+        ) : (
+          args.other && (
+            <label className="block text-sm text-(--soft)">
+              {args.other}
+              <textarea
+                {...props}
+                className={
+                  field + ' font-mono text-[16px] mt-2 p-4 resize-y placeholder:text-(--soft)'
+                }
+                rows={
+                  ['diff', 'regex', 'sets', 'json-merge', 'matrix', 'zone'].includes(id) ? 4 : 2
+                }
+                placeholder={args.second}
+                value={other}
+                onChange={(e) => {
+                  reset()
+                  setOther(e.target.value)
+                }}
+              />
+            </label>
+          )
         )}
+
         {args.note && <p className={muted}>{args.note}</p>}
         {id === 'timestamp' && (
           <button
@@ -448,6 +495,7 @@ function StandardWorkbench({ id, ready }: { id: Tool; ready?: () => void }) {
               : (text.length + other.length).toLocaleString('en-US') + ' chars'}
           </span>
         </div>
+        <Panel e={editor} />
       </form>
       <section ref={panel} className={box + ' flex flex-col min-h-72 gap-4'}>
         <div className="flex gap-2 items-center flex-wrap">
@@ -547,10 +595,24 @@ function StandardWorkbench({ id, ready }: { id: Tool; ready?: () => void }) {
             disabled={disabled}
             onClick={download}
             title="Download result"
-            aria-label={id === 'qr' ? 'Save GIF' : binaryOutput ? 'Save file' : 'Download result'}
+            aria-label={
+              id === 'qr'
+                ? editor.options.format === 'SVG'
+                  ? 'Save SVG'
+                  : 'Save GIF'
+                : binaryOutput
+                  ? 'Save file'
+                  : 'Download result'
+            }
           >
             <Download />
-            {id === 'qr' ? 'Save GIF' : binaryOutput ? 'Save file' : null}
+            {id === 'qr'
+              ? editor.options.format === 'SVG'
+                ? 'Save SVG'
+                : 'Save GIF'
+              : binaryOutput
+                ? 'Save file'
+                : null}
           </button>
           <button
             type="button"
@@ -591,6 +653,7 @@ function StandardWorkbench({ id, ready }: { id: Tool; ready?: () => void }) {
           )}
           {output !== undefined && (
             <>
+              {!binaryOutput && id !== 'qr' && <Results e={editor} value={output} />}
               <Preview id={id} output={output} />
               {binaryOutput && (
                 <p data-output="" className={muted + ' mt-3'}>

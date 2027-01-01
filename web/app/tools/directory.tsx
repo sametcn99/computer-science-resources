@@ -26,6 +26,7 @@ import { siteLogoPath } from '../shared'
 import { tools, type Tool, type Category } from './registry'
 import { ToolIcon, groups } from './catalog'
 import Workbench from './workbench'
+import { SuggestTool } from './suggest'
 
 import { config } from './config'
 
@@ -311,10 +312,16 @@ export default function Directory({ id }: { id?: Tool }) {
               }}
             />
             <div className="flex flex-wrap gap-x-5 gap-y-2 items-center justify-between text-[13px] text-(--soft) my-5">
-              <p>Inputs stay in this tab. Clear or leave the page to discard them.</p>
+              <p>
+                Runs locally. Settings are remembered. Inputs stay in this tab unless you save a
+                project.
+              </p>
               <span className="max-700:hidden">Ctrl / ⌘ + Enter to run</span>
             </div>
-            <h2 className="text-lg font-semibold mt-10 mb-4">Related tools</h2>
+            <div className="mt-10 mb-4 flex flex-wrap gap-2 items-center justify-between">
+              <h2 className="text-lg font-semibold">Related tools</h2>
+              <SuggestTool related={id} />
+            </div>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,228px),1fr))] gap-3">
               {related.map(([k, name, , category]) => (
                 <a
@@ -347,7 +354,7 @@ export default function Directory({ id }: { id?: Tool }) {
               </h1>
               <p className="text-[#b2c5bf] text-base max-620:text-sm mt-2 mb-6 flex gap-2 items-center">
                 <ShieldCheck className="text-(--mint-9)" />
-                {tools.length} tools. Your inputs stay in this tab.
+                {tools.length} tools. Inputs are processed locally.
               </p>
               <div className="flex items-center w-[55%] @max-[620px]:w-full max-w-[680px] h-14 gap-3 px-4 rounded-2xl border border-solid border-(--slate-6) bg-(--slate-2) focus-within:border-(--mint-9) focus-within:ring-2 focus-within:ring-(--mint-6)">
                 <Search className="text-(--mint-9) size-5!" />
@@ -388,6 +395,9 @@ export default function Directory({ id }: { id?: Tool }) {
                     /
                   </kbd>
                 )}
+              </div>
+              <div className="mt-3 -ml-2">
+                <SuggestTool category={current} />
               </div>
             </header>
             <aside className="col-start-1 row-start-1 row-span-2 min-w-0 [border-right:1px_solid_var(--line)] max-950:row-auto max-950:[border-right:none]">
@@ -460,17 +470,20 @@ export default function Directory({ id }: { id?: Tool }) {
                       ? 'Pin a tool to see it here.'
                       : 'No matching tools. Try a shorter search or another category.'}
                   </p>
-                  <button
-                    type="button"
-                    className={chip}
-                    onClick={() => {
-                      select('All tools')
-                      setQuery('')
-                      input.current?.focus()
-                    }}
-                  >
-                    Show all tools
-                  </button>
+                  <div className="flex flex-wrap gap-3 items-center justify-center">
+                    <button
+                      type="button"
+                      className={chip}
+                      onClick={() => {
+                        select('All tools')
+                        setQuery('')
+                        input.current?.focus()
+                      }}
+                    >
+                      Show all tools
+                    </button>
+                    {q && <SuggestTool category={current} />}
+                  </div>
                 </div>
               )}
               <div

@@ -18,41 +18,40 @@ function length(s: string) {
   check(Number.isInteger(n) && n > 0 && n <= 250000, 'Enter a whole number from 1 to 250,000.')
   return n
 }
-function title(s: string) {
-  return s.replace(/^./u, (v) => v.toUpperCase())
-}
 function cap(n: number) {
   check(n <= 1000000, 'The result would exceed one million characters.')
 }
 export const run = dispatch({
-  case: ({ text, mode }) => {
+  case: ({ text, mode, options }) => {
+    const locale = options?.locale === 'Turkish' ? 'tr' : 'en'
+    const capitalize = (s: string) => s.replace(/^./u, (v) => v.toLocaleUpperCase(locale))
     const tokens = words(
       text
         .replace(/(\p{Ll}|\d)(\p{Lu})/gu, '$1 $2')
         .replace(/(\p{Lu})(\p{Lu}\p{Ll})/gu, '$1 $2')
-        .toLowerCase()
+        .toLocaleLowerCase(locale)
     )
     switch (mode) {
       case 'camelCase':
-        return tokens.map((v, i) => (i ? title(v) : v)).join('')
+        return tokens.map((v, i) => (i ? capitalize(v) : v)).join('')
       case 'PascalCase':
-        return tokens.map(title).join('')
+        return tokens.map(capitalize).join('')
       case 'snake_case':
         return tokens.join('_')
       case 'kebab-case':
         return tokens.join('-')
       case 'CONSTANT_CASE':
-        return tokens.join('_').toUpperCase()
+        return tokens.join('_').toLocaleUpperCase(locale)
       case 'Title Case':
-        return tokens.map(title).join(' ')
+        return tokens.map(capitalize).join(' ')
       case 'dot.case':
         return tokens.join('.')
       case 'Sentence case':
-        return title(text.toLowerCase())
+        return capitalize(text.toLocaleLowerCase(locale))
       case 'UPPERCASE':
-        return text.toUpperCase()
+        return text.toLocaleUpperCase(locale)
       default:
-        return text.toLowerCase()
+        return text.toLocaleLowerCase(locale)
     }
   },
   slug: ({ text, mode }) =>

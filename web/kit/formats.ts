@@ -30,11 +30,21 @@ export const run = dispatch({
   toml: ({ text, mode }) => (mode.startsWith('TOML') ? json(read(text)) : toml(parse(text))),
   'yaml-toml': ({ text, mode }) =>
     mode.startsWith('YAML') ? toml(yaml(text)) : stringify(parse(json(read(text)))),
-  'yaml-format': ({ text, mode }) => {
+  'yaml-format': ({ text, mode, options }) => {
     const value = yaml(text)
     return mode === 'Validate'
       ? 'Valid YAML'
-      : stringify(value, { indent: mode === '4 spaces' ? 4 : 2 })
+      : stringify(value, {
+          indent: mode === '4 spaces' ? 4 : 2,
+          lineWidth:
+            options?.lineWidth === 'Unlimited'
+              ? 0
+              : options?.lineWidth === '100'
+                ? 100
+                : options?.lineWidth === '120'
+                  ? 120
+                  : 80
+        })
   },
   'toml-format': ({ text, mode }) => {
     const value = read(text)

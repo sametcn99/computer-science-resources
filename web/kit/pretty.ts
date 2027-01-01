@@ -16,13 +16,17 @@ const parsers: Record<string, string> = {
   'markdown-format': 'markdown',
   flow: 'babel-flow'
 }
-export async function run({ id, text, mode }: Input) {
+export async function run({ id, text, mode, options }: Input) {
   check(
     id && text.trim() && text.length <= 100000,
     'Enter up to 100,000 characters of source code.'
   )
   try {
     return await format(text, {
+      printWidth: Math.max(40, Math.min(160, Number(options?.width) || 80)),
+      singleQuote: options?.quotes === 'Single',
+      semi: options?.semi !== 'As needed',
+      endOfLine: options?.lineEnd === 'CRLF' ? 'crlf' : 'lf',
       parser: parsers[id] ?? id,
       plugins: [babel, estree, html, postcss, graphql, markdown, glimmer],
       tabWidth: mode === '4 spaces' ? 4 : 2,

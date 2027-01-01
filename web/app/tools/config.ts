@@ -101,7 +101,18 @@ export const config: Record<Tool, Config> = {
     label: 'Cron expression',
     button: 'Preview',
     example: '15 9 * * MON-FRI',
-    modes: ['Local', 'UTC'],
+    modes: [
+      'Local',
+      'UTC',
+      'Europe/Istanbul',
+      'Europe/London',
+      'Europe/Berlin',
+      'America/New_York',
+      'America/Los_Angeles',
+      'Asia/Kolkata',
+      'Asia/Tokyo',
+      'Australia/Sydney'
+    ],
     note: 'Minute, hour, day, month, weekday. Restricted day and weekday fields use OR. Repeated local times run twice and skipped times do not run. Up to five runs in eight years.'
   },
   color: {

@@ -7,7 +7,7 @@ export async function run({ file, base, text, id, mode }) {
   try {
     if (!file)
       db.run(
-        "CREATE TABLE courses (topic TEXT, title TEXT); INSERT INTO courses VALUES ('Data','SQL'),('CS','Algorithms'),('Data','Analytics'); CREATE INDEX course_topics ON courses(topic)"
+        "CREATE TABLE subjects (code TEXT PRIMARY KEY); INSERT INTO subjects VALUES ('CS'),('Data'); CREATE TABLE courses (topic TEXT REFERENCES subjects(code), title TEXT); INSERT INTO courses VALUES ('Data','SQL'),('CS','Algorithms'),('Data','Analytics'); CREATE INDEX course_topics ON courses(topic)"
       )
     db.run('PRAGMA trusted_schema=OFF; PRAGMA query_only=ON')
     let query = 'SELECT name, type FROM sqlite_schema ORDER BY name'
@@ -16,12 +16,12 @@ export async function run({ file, base, text, id, mode }) {
     const literal = "'" + t.replaceAll("'", "''") + "'"
     if (id === 'sqlite-columns') query = 'SELECT * FROM pragma_table_info(' + literal + ')'
     else if (id === 'sqlite-foreign')
-      query = 'SELECT * FROM pragma_foreign_key_list(' + literal + ')'
+      query = 'SELECT * FROM pragma_foreign_key_list(' + literal + ') ORDER BY id, seq'
     else if (id === 'sqlite-indexes')
       query =
         'SELECT l.name, l."unique", i.seqno, i.name AS column_name FROM pragma_index_list(' +
         literal +
-        ') l JOIN pragma_index_info(l.name) i'
+        ') l JOIN pragma_index_info(l.name) i ORDER BY l.name, i.seqno'
     else if (id === 'sqlite-stats')
       query =
         'SELECT page_count, page_size, freelist_count, page_count * page_size AS bytes FROM pragma_page_count, pragma_page_size, pragma_freelist_count'
@@ -84,8 +84,24 @@ export async function run({ file, base, text, id, mode }) {
         ]
       }
     }
-    if (id === 'sqlite-stats') return { value: t + '\n' + tabular(rows) }
-    return { value: tabular(rows), summary: 'Read-only copy · first 200 rows' }
+    const value = (id === 'sqlite-stats' ? t + '\n' : '') + tabular(rows)
+    const sqlite = { columns: keys, rows }
+    if (['sqlite', 'sqlite-columns', 'sqlite-foreign', 'sqlite-indexes'].includes(id)) {
+      const list = db.exec(
+        "SELECT name FROM sqlite_schema WHERE type IN ('table','view') AND length(name)<=256 ORDER BY name LIMIT 200"
+      )
+      sqlite.tables = list[0]?.values.map((r) => r[0]) ?? []
+    }
+    if (id === 'sqlite-stats') {
+      // dbstat is optional in SQLite builds. Keep the file-level report when unavailable.
+      try {
+        const sizes = db.exec(
+          'SELECT substr(name,1,200), SUM(pgsize) AS bytes FROM dbstat GROUP BY name ORDER BY bytes DESC LIMIT 200'
+        )
+        sqlite.sizes = sizes[0]?.values
+      } catch {}
+    }
+    return { value, sqlite, summary: 'Read-only copy · up to 200 rows' }
   } finally {
     db.close()
   }

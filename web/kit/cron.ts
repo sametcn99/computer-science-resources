@@ -27,7 +27,18 @@ function range(field: string, lo: number, hi: number, names = '') {
   }
   return included
 }
-export function preview(text: string, utc: boolean, now = Date.now()) {
+export function preview(text: string, utc: boolean, now = Date.now(), zone?: string) {
+  requireInput(Number.isFinite(now) && Math.abs(now) < 8.63e15, 'Choose a valid starting instant.')
+  const formatter = zone
+    ? new Intl.DateTimeFormat('en-US', { timeZone: zone, timeZoneName: 'longOffset' })
+    : undefined
+  const offset = (ms: number) => {
+    const name = formatter!.formatToParts(ms).find((p) => p.type === 'timeZoneName')?.value
+    if (name === 'GMT' || name === 'UTC') return 0
+    const match = name?.match(/^GMT([+-])(\d\d):(\d\d)$/)
+    requireInput(match, 'Time zone unavailable in this browser.')
+    return (match[1] === '-' ? -1 : 1) * (Number(match[2]) * 60 + Number(match[3]))
+  }
   const parts = text.trim().split(/\s+/)
   requireInput(
     parts.length === 5 && text.length <= 240,
@@ -43,6 +54,46 @@ export function preview(text: string, utc: boolean, now = Date.now()) {
   const both = !day.startsWith('*') && !weekday.startsWith('*')
   const list = []
   const limit = now + 8 * 366 * 86400000
+  if (zone) {
+    // Test each real clock hour in chronological order. Detect offset
+    // transitions before skipping any local minutes, including half-hour shifts.
+    let ms = Math.floor(now / 60000) * 60000 + 60000
+    let shift = offset(ms)
+    while (ms < limit && list.length < 5) {
+      const wall = new Date(ms + shift * 60000)
+      const dayMatches = days.has(wall.getUTCDate()),
+        weekMatches = weeks.has(wall.getUTCDay())
+      const ok =
+        months.has(1 + wall.getUTCMonth()) &&
+        (both ? dayMatches || weekMatches : dayMatches && weekMatches) &&
+        hours.has(wall.getUTCHours())
+      const through = ms + 60000 * (60 - wall.getUTCMinutes())
+      const later = offset(through)
+      if (ok || shift !== later) {
+        for (; ms < Math.min(limit, through) && list.length < 5; ms += 60000) {
+          const delta = later === shift ? shift : offset(ms)
+          const t = new Date(ms + delta * 60000)
+          const day = days.has(t.getUTCDate()),
+            week = weeks.has(t.getUTCDay())
+          if (
+            months.has(t.getUTCMonth() + 1) &&
+            (both ? day || week : day && week) &&
+            hours.has(t.getUTCHours()) &&
+            minutes.has(t.getUTCMinutes())
+          )
+            list.push(
+              t.toISOString().slice(0, 16).replace('T', ' ') +
+                ' ' +
+                zone +
+                ' · ' +
+                new Date(ms).toISOString()
+            )
+        }
+      } else ms = through
+      shift = later
+    }
+    return list.length ? list.join('\n') : 'No occurrences in the next eight years.'
+  }
   const time = new Date(Math.floor(now / 60000) * 60000 + 60000)
   while (+time < limit && list.length < 5) {
     const dayMatches = days.has(utc ? time.getUTCDate() : time.getDate())
@@ -64,4 +115,10 @@ export function preview(text: string, utc: boolean, now = Date.now()) {
   }
   return list.length ? list.join('\n') : 'No occurrences in the next eight years.'
 }
-export const run: Operation = ({ text, mode }) => preview(text, mode === 'UTC')
+export const run: Operation = ({ text, mode, options }) =>
+  preview(
+    text,
+    mode === 'UTC',
+    options?.after ? Date.parse(options.after + 'Z') : Date.now(),
+    mode && !['UTC', 'Local'].includes(mode) ? mode : undefined
+  )

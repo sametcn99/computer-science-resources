@@ -209,21 +209,30 @@ const scales: Record<string, Record<string, number>> = {
   power: { W: 1, mW: 0.001, kW: 1000, MW: 1000000, hp: 745.6998716 },
   temperature: { '°C': 1, '°F': 1, K: 1 }
 }
-export const run: Operation = ({ text, mode, id }) => {
+export function measurements(id: string | undefined, text: string, mode: string) {
   check(id && Object.hasOwn(scales, id) && Object.hasOwn(scales[id], mode), 'Select an input unit.')
   const x = Number(text)
   check(text.trim() && Number.isFinite(x), 'Enter a finite number.')
   const c = mode === '°F' ? (x - 32) / 1.8 : mode === 'K' ? x - 273.15 : x
   const temp: Record<string, number> = { '°C': c, '°F': c * 1.8 + 32, K: c + 273.15 }
   if (id === 'temperature') check(c >= -273.15, 'Temperature cannot be below absolute zero.')
-  return Object.entries(scales[id])
-    .map(([unit, n]) => {
-      const y = id === 'temperature' ? temp[unit] : x * (scales[id][mode] / n)
-      check(Number.isFinite(y), 'Use a smaller magnitude.')
-      return (
-        unit.padEnd(Math.max(10, ...Object.keys(scales[id]).map((k) => k.length + 2))) +
-        Number(y.toPrecision(12))
-      )
-    })
+  return Object.entries(scales[id]).map(([unit, n]) => {
+    const y = id === 'temperature' ? temp[unit] : x * (scales[id][mode] / n)
+    check(Number.isFinite(y), 'Use a smaller magnitude.')
+    return { unit, value: y }
+  })
+}
+export const run: Operation = ({ id, mode, text, options }) => {
+  const values = measurements(id, text, mode),
+    width = Math.max(10, ...values.map((x) => x.unit.length + 2))
+  const digits = Math.min(15, Math.max(1, Math.floor(Number(options?.precision) || 12)))
+  return values
+    .map(
+      ({ unit, value }) =>
+        unit.padEnd(width) +
+        (options?.notation === 'Scientific'
+          ? value.toExponential(digits - 1)
+          : Number(value.toPrecision(digits)))
+    )
     .join('\n')
 }

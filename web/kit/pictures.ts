@@ -85,7 +85,7 @@ export function checkSize(bytes: ArrayBuffer) {
 const rgb = (s: string) => [1, 3, 5].map((i) => Number.parseInt(color(s).slice(i, i + 2), 16))
 const light = (a: Uint8ClampedArray, i: number) =>
   0.2126 * a[i] + 0.7152 * a[i + 1] + 0.0722 * a[i + 2]
-export async function run({ id, other, mode, text, file }: Input) {
+export async function run({ id, other, mode, text, file, options }: Input) {
   check(typeof OffscreenCanvas !== 'undefined', 'Use a browser with worker canvas support.')
   check(file || text === demo, 'Select a picture or use the demo.')
   if (file) {
@@ -95,14 +95,29 @@ export async function run({ id, other, mode, text, file }: Input) {
   const image = file ? await createImageBitmap(file) : sample()
   const w = image.width,
     h = image.height
-  if (id === 'image-data')
-    return [
+  if (id === 'image-data') {
+    if ('close' in image) image.close()
+    const entries = [
       'Width  ' + w + ' px',
       'Height  ' + h + ' px',
       'Ratio  ' + (w / h).toFixed(4),
       'Megapixels  ' + ((w * h) / 1e6).toFixed(3),
       file ? file.type + '  ' + file.size + ' bytes' : 'Generated sample'
-    ].join('\n')
+    ]
+    return options?.format === 'JSON'
+      ? JSON.stringify(
+          {
+            width: w,
+            height: h,
+            aspect: w / h,
+            megapixels: (w * h) / 1e6,
+            bytes: file?.size ?? null
+          },
+          null,
+          2
+        )
+      : entries.join('\n')
+  }
   let x = w,
     y = h,
     angle = 0,
@@ -146,7 +161,10 @@ export async function run({ id, other, mode, text, file }: Input) {
   const c = canvas(x, y)
   const format = ['image-convert', 'image-compress'].includes(id ?? '') ? mode.toLowerCase() : 'png'
   if (format === 'jpeg' || id === 'image-border' || id === 'image-background') {
-    c.fillStyle = format === 'jpeg' ? '#ffffff' : color(other.trim().split(/\s+/).at(-1) ?? '')
+    c.fillStyle =
+      format === 'jpeg'
+        ? color(options?.background || '#ffffff')
+        : color(other.trim().split(/\s+/).at(-1) ?? '')
     c.fillRect(0, 0, x, y)
   }
   if (id === 'image-avatar') {
@@ -167,7 +185,14 @@ export async function run({ id, other, mode, text, file }: Input) {
     c.translate(x / 2, y / 2)
     c.rotate(angle)
     c.scale(mode === 'Horizontal' ? -fit : fit, mode === 'Vertical' ? -fit : fit)
-    c.drawImage(image, -w / 2, -h / 2)
+    if (id === 'image-crop' || id === 'image-avatar') {
+      const anchor = (n?: string) => (n && /^\d{1,3}$/.test(n) ? Math.min(+n, 100) / 100 : 0.5)
+      c.drawImage(
+        image,
+        -x / 2 - (w - x) * anchor(options?.focusX),
+        -y / 2 - (h - y) * anchor(options?.focusY)
+      )
+    } else c.drawImage(image, -w / 2, -h / 2)
   }
   if ('close' in image) image.close()
   if (id === 'image-colors' || id === 'image-ascii' || id === 'image-histogram') {
@@ -188,14 +213,17 @@ export async function run({ id, other, mode, text, file }: Input) {
           '#' +
           [0, 1, 2].map((j) => ((pixels[i + j] & 240) + 8).toString(16).padStart(2, '0')).join('')
         colors.set(key, (colors.get(key) ?? 0) + 1)
-      } else bins[Math.floor(l / 16)]++
+      } else {
+        const channel = ['Red', 'Green', 'Blue'].indexOf(options?.channel ?? '')
+        bins[Math.floor((channel === -1 ? l : pixels[i + channel]) / 16)]++
+      }
     }
     if (id === 'image-ascii') return ascii
     if (id === 'image-colors')
       return (
         [...colors]
           .sort((a, b) => b[1] - a[1])
-          .slice(0, 8)
+          .slice(0, Math.max(1, Math.min(32, Number(options?.swatches) || 8)))
           .map(([s]) => s)
           .join('\n') || 'No visible colors'
       )
@@ -218,11 +246,15 @@ export async function run({ id, other, mode, text, file }: Input) {
   ) {
     const data = c.getImageData(0, 0, x, y),
       p = data.data
+    const amount = integer(options?.strength ?? '100', 0, 100) / 100
     const limit = id === 'image-threshold' ? integer(other, 0, 255) : 0
     const [dark, bright] = id === 'image-tint' ? other.trim().split(/\s+/).map(rgb) : []
     if (id === 'image-tint') check(bright, 'Enter two HEX colors.')
     for (let i = 0; i < p.length; i += 4) {
       const l = light(p, i)
+      const before0 = p[i],
+        before1 = p[i + 1],
+        before2 = p[i + 2]
       if (id === 'image-sepia') {
         const r = p[i],
           g = p[i + 1],
@@ -242,13 +274,36 @@ export async function run({ id, other, mode, text, file }: Input) {
                 : id === 'image-tint'
                   ? dark[j] + ((bright[j] - dark[j]) * l) / 255
                   : l
+      if (amount < 1) {
+        p[i] = before0 + (p[i] - before0) * amount
+        p[i + 1] = before1 + (p[i + 1] - before1) * amount
+        p[i + 2] = before2 + (p[i + 2] - before2) * amount
+      }
     }
     c.putImageData(data, 0, 0)
   }
-  const blob = await c.canvas.convertToBlob({
-    type: 'image/' + format,
-    quality: id === 'image-compress' ? integer(other, 1, 100) / 100 : 0.92
-  })
+  const encode = (quality: number) => c.canvas.convertToBlob({ type: 'image/' + format, quality })
+  let blob: Blob
+  if (id === 'image-compress' && options?.goal) {
+    const target = integer(options.goal, 1, 8000) * 1000
+    blob = await encode(0.01)
+    check(
+      blob.size <= target,
+      'Cannot meet that size at this resolution. Minimum quality produced ' +
+        Math.ceil(blob.size / 1000) +
+        ' kB. Try resizing.'
+    )
+    let low = 2,
+      high = 100
+    while (low <= high) {
+      const mid = Math.floor((low + high) / 2),
+        trial = await encode(mid / 100)
+      if (trial.size <= target) {
+        blob = trial
+        low = mid + 1
+      } else high = mid - 1
+    }
+  } else blob = await encode(id === 'image-compress' ? integer(other, 1, 100) / 100 : 0.92)
   check(blob.type === 'image/' + format, 'This browser cannot export that format. Choose PNG.')
   check(blob.size <= 8000000, 'Output exceeds 8 MB. Resize the image first.')
   const data = new Uint8Array(await blob.arrayBuffer())

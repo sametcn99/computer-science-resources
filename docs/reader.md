@@ -68,12 +68,28 @@ Challenges rotate through algorithms, SQL, data structures, system design, debug
 
 ### Use developer tools
 
+Missing a tool? Choose [Suggest a tool](https://github.com/sametcn99/computer-science-resources/issues/new?template=tool.yml) below the search box, in empty search results, beside **Related tools** or in the Start toolbox widget. The GitHub form opens in a new tab. It can prefill a public category and the current tool’s public link. Your search, files and editor contents stay in the browser. Give a small fictional example and the result you expect. GitHub issues are public.
+
 Open [Developer Toolbox](/tools) under **Project** in the footer. Choose a category in the left sidebar or press `/` to search. Choose **WebAssembly** to see tools that use a Wasm engine, then narrow the results by name or task. On narrow screens, swipe through the categories below the search box. Choose **Featured** or **A–Z**, switch between cards and a list, and press Enter in the search field to open the first match. Clear the query with Escape. Pin frequently used tools and enable **Developer toolbox** under **Customize → Layout** on Start. The global command palette also accepts `>epoch`, `>json`, `>qr` and other tool names.
 
 1. Choose **Use example**, type your own input or open a local UTF-8 text file with the folder button. Text files can be up to 1 MB. Inputs together can contain up to 250,000 UTF-16 units.
-2. Choose a mode where available. Run the tool with its action button, `Ctrl+Enter` or `⌘+Enter`. Standard tools stop after two seconds. Advanced tools allow up to two minutes including the initial engine download. The jq and JSON query, schema and binary conversion engines have a ten-second limit. Try a smaller sample if it times out.
-3. Copy or download the output. The left arrow moves text output back into the first input and reverses the mode on supported converters. Text downloads generally use `.txt`. [Calendar events](/tools/calendar-ics) use `.ics` and [contacts](/tools/vcard) use `.vcf`. The [QR generator](/tools/qr) saves a GIF or copies its data URL.
+2. Choose a mode where available. Run the tool with its action button, `Ctrl+Enter` or `⌘+Enter`. Standard tools stop after two seconds, with up to 30 seconds for image processing. Advanced tools allow up to two minutes including the initial engine download. The jq and JSON query, schema and binary conversion engines have a ten-second limit. Try a smaller sample if it times out.
+3. Copy or download the output. The left arrow moves text output back into the first input and reverses the mode on supported converters. Text downloads use the matching file extension when the format is known. [Calendar events](/tools/calendar-ics) use `.ics` and [contacts](/tools/vcard) use `.vcf`. The [QR generator](/tools/qr) saves a GIF or an SVG and can copy a data URL. Choose the module size and quiet zone. SVG also supports ink and paper colors.
 4. Choose **Clear** or leave the page to discard the input and output. Downloads and clipboard copies remain on your device. The offline Start page has a searchable list of the same tools after you install the kit.
+
+### Adjust a tool and reuse its settings
+
+Use the panel under the input to inspect or adjust the current tool. Try the source tree in [JSON](/tools/json) to select repeated keys, the table in [CSV](/tools/csv) to review inferred types or the unit results in [Temperature](/tools/temperature) to choose a new input unit. **Live preview** runs small inputs locally on supported tools. Compare another mode without changing your input. Choose **Undo edit** to reverse a panel change where available.
+
+After running a tool, use **Find & export** to search the result or save a report. Supported tools also offer **Compare & download modes**. Select up to six modes and choose which results to keep. A ZIP can include up to 200 files and 32 MB. The table preview shows at most 500 rows. Use the full download when you need the complete result.
+
+For [Cron preview](/tools/cron), select a time zone and an optional UTC start. The calendar distinguishes repeated local times by their UTC offsets and skips nonexistent times. The [JSON model generators](/tools/json-python) have language-specific controls. The [JSON record sorter](/tools/json-order) accepts one field per line in priority order.
+
+For [Merge PDFs](/tools/pdf-merge), select multiple documents, arrange them with the up and down controls and enter a separate page order such as `3,1-2` for each. The optional thumbnail preview uses the PDF rendering engine. For [Image compression](/tools/image-compress), enter a maximum size in decimal kB or leave it empty for manual quality. Try **Compare selected formats** to see measured sizes. Transparent images lose transparency when saved as JPEG.
+
+The browser remembers selected settings per tool. Choose **Presets & projects** to reuse settings by name, or choose **Project** to keep a named copy of the current inputs. A project can contain editor text, file names, sizes and options. Source files are excluded by default. Select **Include source files** to embed them. When reopening a project without its files, supply the original files before running. File matching checks names and sizes, so verify their content yourself.
+
+**Export project** saves an unencrypted `.csbuddy` file. Import it in the same tool. **Delete** removes one saved item and **Reset preferences** forgets the last settings. Clearing the editor leaves saved items intact. Some sensitive tools offer only presets. Keep passwords, tokens and private keys out of projects, inputs, names and shared downloads.
 
 **Diagrams**. [Render Mermaid](/tools/mermaid) from a pasted diagram, fenced Mermaid block or local `.mmd` file. Choose a theme and export SVG, PNG or source. Turn off **Live preview** for manual rendering. Use up to 32,000 characters and 350 edges. Omit configuration blocks, links and external resources. All three Mermaid tools share one optional offline engine.
 
@@ -108,7 +124,7 @@ Try [JPEG XL](/tools/jxl), [SVG rasterization](/tools/svg-png), [metadata inspec
 
 Try [JavaScript formatting](/tools/javascript), [JSON repair](/tools/json-repair), [CSV joins](/tools/csv-join), [XML inspection](/tools/xml-stats), [binary search](/tools/binary-search), [meeting planning](/tools/world-clock), [CSV ↔ JSON](/tools/csv), [YAML ↔ TOML](/tools/yaml-toml), [SQL formatting](/tools/sql), [Unicode normalization](/tools/normalize), [time zones](/tools/zone), [palette generation](/tools/palette) and [data sizes](/tools/bytes). Structured conversions can normalize whitespace, comments, dates and numeric representation. Preserve the original file. Use the JSON formatter to preserve duplicate keys and exact numeric literals.
 
-Inputs stay in this tab and its local workers. Avoid entering live credentials. A JWT preview does not verify a signature. Treat generated markup and spreadsheet cells as untrusted text. Check them before opening in another application.
+Unsaved inputs stay in this tab and its local workers. Avoid entering live credentials. A JWT preview does not verify a signature. Treat generated markup and spreadsheet cells as untrusted text. Check them before opening in another application.
 
 ### Transfer settings and work offline
 

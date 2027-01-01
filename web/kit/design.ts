@@ -68,15 +68,25 @@ export const run = dispatch({
     )
       .map((h) => rotate(parse(text), h))
       .join('\n'),
-  mix: ({ text, other, mode }) => shade(parse(text), parse(other), parseInt(mode, 10) / 100),
+  mix: ({ text, other, mode, options }) => {
+    const share = Number(options?.share ?? parseInt(mode, 10))
+    check(share >= 0 && share <= 100, 'Choose a share from 0 to 100.')
+    return shade(parse(text), parse(other), share / 100)
+  },
   shades: ({ text }) =>
     Array.from({ length: 11 }, (_, i) =>
       shade(parse(text), Array(3).fill(i < 5 ? 255 : 0), Math.abs(i - 5) / 6)
     ).join('\n'),
-  gradient: ({ text, mode }) =>
+  gradient: ({ text, mode, options }) =>
     (mode === 'Radial'
       ? 'radial-gradient(circle, '
-      : 'linear-gradient(' + (mode === 'Diagonal' ? '135deg' : mode.toLowerCase()) + ', ') +
+      : 'linear-gradient(' +
+        (options?.angle && /^\d{1,3}$/.test(options.angle)
+          ? options.angle + 'deg'
+          : mode === 'Diagonal'
+            ? '135deg'
+            : mode.toLowerCase()) +
+        ', ') +
     colors(text).join(', ') +
     ')',
   variables: ({ text, other }) => {

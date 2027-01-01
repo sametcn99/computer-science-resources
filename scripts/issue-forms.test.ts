@@ -5,6 +5,8 @@ import { groups } from '../shared/resource-facets'
 import { reportLink, reportLinks, reportPost } from '../web/app/issue-links'
 import { version } from '../web/app/profile/backup'
 import { repo, submissionPolicy } from '../web/app/shared'
+import { tools } from '../web/app/tools/registry'
+import { toolSuggestion } from '../web/app/tools/suggest'
 
 type Field = {
   type: string
@@ -163,6 +165,49 @@ test('public report links prefill matching fields and omit sensitive address com
     expect([...new URL(reportPost(input, input)).searchParams]).toEqual([
       ['template', 'rss-content.yml']
     ])
+  }
+})
+
+test('tool proposals describe a reproducible task and cover every Toolbox category', () => {
+  const form = forms.get('tool.yml')!
+  expect(form.name).toBe('Suggest a tool')
+  expect(form.type).toBe('Feature')
+  expect(form.body[0].attributes.value).toMatch(/fictional examples/i)
+  expect(form.labels).toContain('enhancement')
+  const categories = new Set(tools.map((row) => row[3]))
+  expect(field('tool.yml', 'category').attributes.options?.toSorted()).toEqual(
+    [...categories, 'Other or unsure'].sort()
+  )
+  for (const id of ['tool-name', 'category', 'problem', 'sample-input', 'expected-output']) {
+    expect(field('tool.yml', id).validations?.required).toBeTrue()
+  }
+  expect(
+    field('tool.yml', 'privacy').attributes.options?.some(
+      (o) => typeof o === 'object' && o.required
+    )
+  ).toBeTrue()
+  for (const id of ['related', 'controls', 'edge-cases', 'implementation'])
+    expect(field('tool.yml', id).validations?.required).not.toBeTrue()
+})
+
+test('Suggest a tool sends only registry categories and canonical public tool URLs', () => {
+  const url = repo + '/issues/new?template=tool.yml'
+  expect(toolSuggestion()).toBe(url)
+  for (const name of ['WebAssembly', 'All tools', 'Pinned', 'secret?key=abc', 'constructor']) {
+    expect(toolSuggestion(name, 'json?file=private')).toBe(url)
+  }
+  expect(field('tool.yml', 'related').type).toBe('input')
+  expect(field('tool.yml', 'category').type).toBe('dropdown')
+  for (const category of new Set(tools.map((t) => t[3]))) {
+    expect(toolSuggestion(category)).toBe(url + '&category=' + category)
+  }
+  for (const [id, , , category] of tools) {
+    const link = new URL(toolSuggestion(undefined, id))
+    expect(Object.fromEntries(link.searchParams)).toEqual({
+      template: 'tool.yml',
+      category,
+      related: 'https://csbuddy.dev/tools/' + id
+    })
   }
 })
 

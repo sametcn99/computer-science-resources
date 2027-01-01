@@ -5,6 +5,7 @@ export type Input = {
   flags: string
   id?: string
   file?: File
+  options?: Record<string, string>
 }
 export type Operation = (input: Input) => string
 export class Invalid extends Error {}

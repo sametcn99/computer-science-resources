@@ -1,6 +1,6 @@
 # Contributing to CSBuddy
 
-You can suggest a learning collection, ask to correct or remove a listing, or edit the catalog directly on GitHub. Please follow the [code of conduct](CODE_OF_CONDUCT.md).
+You can propose a Developer Toolbox tool, suggest a learning collection, ask to correct or remove a listing, or edit the catalog directly on GitHub. Please follow the [code of conduct](CODE_OF_CONDUCT.md).
 
 For worked examples, follow the [editorial workflow for resources and feeds](docs/editorial-workflow.md). It covers eligibility, catalog changes, feed selection, review, deployment and recovery.
 
@@ -8,6 +8,7 @@ For worked examples, follow the [editorial workflow for resources and feeds](doc
 
 | What you want to do | Where to start |
 | --- | --- |
+| Propose a new browser tool for the Developer Toolbox | [Suggest a tool](https://github.com/sametcn99/computer-science-resources/issues/new?template=tool.yml) |
 | Recommend a collection or course | [Suggest a learning collection](https://github.com/sametcn99/computer-science-resources/issues/new?template=resource.yml) |
 | Favorites, collections, notes, Following, settings or offline reading | [Report a profile problem](https://github.com/sametcn99/computer-science-resources/issues/new?template=profile.yml) |
 | Import, export, local versions or unreadable library data | [Report a backup or recovery problem](https://github.com/sametcn99/computer-science-resources/issues/new?template=backup.yml) |
