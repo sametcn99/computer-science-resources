@@ -100,3 +100,9 @@ bun --bun --preload ../scripts/performance/server-metrics.ts ../node_modules/nex
 ```
 
 Use `bun scripts/performance/mixed-report.ts .performance/mixed.json .performance/server.jsonl` for Markdown tables of route latencies, publication changes, errors, CPU, memory and timer drift. Omit the JSONL argument for client measurements only.
+
+## Measure Start
+
+Build both revisions with the same browser, environment, worker count and [fixed RSS publication](../worker/tests/README.md#start-an-offline-reader-fixture). At widths of 360, 768 and 1440 pixels, collect five fresh contexts and one warm reload in each. Capture request counts, same-origin script bytes compressed with gzip, layout shifts without recent input and time from navigation until the finder can accept its keyboard shortcut. Open the dialog after each measurement and verify focus. Keep the raw observations alongside the commit and screenshots. Repeat with an existing library, hidden items and unavailable RSS.
+
+Target median search readiness within 10% of the previous build, layout shift at most 0.10 and at most 30 KiB additional compressed initial JavaScript. Record the measurement window and variation. Check for any utility worker or per-card network request before activation. Exercise slow connections separately. Use `START_SHOTS=/path/to/existing/directory bun run check:start-ui` for local fixture screenshots.

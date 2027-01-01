@@ -34,12 +34,51 @@ Type `>` or choose **Actions**, then use the arrow keys and Enter. Focus an arti
 
 ## Start a reading session
 
-Open [Start](/start) and choose **Copy start URL** under **Use this page as your homepage**. Set that URL in the browser’s homepage or startup settings. The page leaves the normal CSBuddy home and your browser’s new-tab behavior unchanged. It needs a connection on first load.
+Open [Start](/start) and choose **Copy start URL** under **Use this page as your homepage**. Set that URL in the browser’s homepage or startup settings. Your browser keeps its normal new-tab behavior unless you install the [optional extension](#open-start-in-a-new-tab). Start needs a connection on first load.
 
 - **Reading today** starts with up to three queued items, then unread articles from followed sources. With no follows, it offers recent posts. **Worth discovering** rotates daily using your device’s date. It includes blogs, practice resources and unread papers when a scholarly source links directly to one. Otherwise it suggests a research collection.
 - Open an activity counter to inspect its list. A `+` means only part of the feed or catalog has been checked. Load more batches in that list. Saved items include favorites and bookmarked posts. The unread count applies to retained articles after content controls.
 - **Published since** compares the previous visible reading activity with the start of this visit. A new visit starts after 30 minutes of inactivity. Reloading or opening another tab keeps that interval. The previous instant is excluded and the start is included. Articles use publication time and resources use their addition time. A late feed entry with an older date can fall outside the interval. Resource announcements only count as resources. Opening a list leaves all read marks alone.
 - **Hide personal items** replaces the rails with public suggestions and hides personal counters on this device. It is a display preference. Anyone using the same browser can still open Profile. In **Settings**, reset or disable visit times. Restricted browser storage may limit changes to the current page.
+
+## Personalize Start
+
+On [Start](/start), choose **Customize** or the sliders icon. Try a layout before applying it. **Balanced** combines reading, discovery and learning. **Minimal** keeps quick links. **Developer** includes tools. **Student** adds a challenge and quiz. **Researcher** emphasizes papers and publishers. **Reader** includes a weekly summary.
+
+1. In **Layout**, select widgets, drag handles or use the adjacent move buttons. You can adjust spacing, background, clock, date and greeting. Apply the layout or press Escape to discard the layout draft. Use **Undo** after applying. Resetting the layout preserves shortcuts, interests, history settings and the library.
+2. Use **Choose interests** or open **Interests**. Pick subjects, clear your selection or skip. Matching articles and suggestions get priority after your queue. Follows and bookmarks stay as you set them.
+3. Use the plus button beside your shortcuts to add a name and a complete HTTP or HTTPS address, including a local development host. The editor accepts up to 50 distinct destinations. Edit, reorder, remove or undo there. Preview a shortcut pack before adding the missing links. **Pin to Start** also appears on resource pages.
+4. In **Reading today**, switch between recommendations, **Continue**, **Queue** and **Saved**. Open a publisher to filter its unread items. Follow or unfollow from the same list. **Recently added** uses catalog dates. Filter the loaded resources by topic and use the arrows to page through them.
+5. **Activity** has independent switches for recently opened links and topics, submitted searches and reading insights. Each starts off. Continue keeps up to 30 entries in total. Forget one with its remove button or clear a category in Activity. Pausing hides that history and stops new entries. Your browser’s own history is separate.
+6. Enable **Your week** in Layout to see seven local calendar days of reading, saves, explicit queue completions, explored topics and frequently opened publishers. Set a weekly reading goal in Activity. The browser keeps up to 28 days of deduplicated activity. On Start, opening an article records a visit only when history is on. Use the checkmarks in Reading today to mark it read. In the RSS reader, opening can still mark it read. Only finishing it in your queue counts as completion.
+
+**Hide personal items** also hides personal search results, custom destinations, interests, progress, pins and activity on Start. It pauses Start history and insights. Use **Show personal items** to customize again. This switch does not lock your profile or erase saved data.
+
+### Study and discover
+
+Open **Topic of the day** for an introduction, worked examples where available, a deeper resource and practice. Try the interactive database index, consistent hashing ring and virtual memory examples. Save a topic, pick another or browse all topics. A manual choice lasts for the open page. The daily rotation follows the device’s local date. The research spotlight links to original publications and lets you save a paper for later.
+
+Challenges rotate through algorithms, SQL, data structures, system design, debugging, Linux and networking, then fundamentals from Monday to Sunday. Reveal a hint, skip or mark one solved. Revisit past attempts and undo your choice. Quizzes explain the answer after submission. Retrying keeps the first answer for that question and date. Progress stays on the device.
+
+**Trending in tech** counts distinct sites in retained CSBuddy feed headlines over 24 hours or seven days. Open a topic for one example per site. Stories and canonical links are deduplicated. At least three sites must qualify. Changes compare with the preceding window when the retained data reaches far enough back and at least three sites qualified then. Missing arrows mean there is insufficient evidence. Counts reflect this feed sample. They cannot establish readership or general popularity.
+
+### Use developer tools
+
+Visit [Tools](/tools), pin your favorites and enable **Developer toolbox** in Layout. In search, type `>epoch`, `>json` or `>regex` to open a tool. The directory also includes UUID, Base64, URL encoding, JWT viewing, text diff, integer bases, cron and CSS colors. Start with **Use example**. Copy the result, clear the input or leave the page. The tool processes the input in a separate browser worker and sends no input to CSBuddy. A JWT preview does not verify a signature. Avoid using live credentials.
+
+### Transfer settings and work offline
+
+Choose **Customize → Transfer**. The Start JSON file defaults to layout only. Select shortcuts, interests, pinned tools or learning progress if needed. Protect exported URLs and private hostnames. Imports show a preview. Merge keeps existing duplicates, and replace changes only selected sections. An included layout replaces the layout in either mode. This file excludes raw activity, searches, privacy choices, tool contents and your [library backup](#back-up-saved-items).
+
+On a connected device, select **Enable offline Start**. Wait for the ready message before disconnecting. Reopen `/start` for original lessons, local tools and saved link references. Destination sites, publisher pages, live RSS and trends require connectivity. **Reconnect to Start** loads the full page. **Remove offline files** removes the Start cache and registration while preserving settings and the separate offline library. Private windows, quota limits or disabled website storage can prevent installation or persistence. Reconnect and retry after checking site permissions.
+
+### Open Start in a new tab
+
+Under **Use this page as your homepage**, download the optional ZIP and extract it. The built-in landing page offers **Open Start**. If you choose automatic opening, new tabs navigate to `https://csbuddy.dev/start` when online. This uses the existing site profile. The extension stores only your automatic-opening preference and loads no remote scripts into its own page.
+
+- In Chromium, open `chrome://extensions`, turn on Developer mode and select **Load unpacked**. Choose the extracted folder. See [Chrome’s unpacked extension instructions](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world).
+- In Firefox, open `about:debugging`, choose **This Firefox**, select **Load Temporary Add-on** and open `manifest.json`. The temporary installation ends on restart. See [Firefox’s temporary installation guide](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/).
+- Use extension options to change automatic opening. Disable or remove CSBuddy Start in the browser’s extensions manager to restore the previous new-tab behavior. A managed browser may restrict local extensions. The ordinary homepage URL works independently.
 
 ## Build a reading queue
 

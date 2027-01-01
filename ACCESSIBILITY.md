@@ -45,6 +45,10 @@ On phones, the AI agent, RSS filters, saved views, connections and backup dialog
 - **Publisher activity** includes a list of the same 30 dates as the calendar. Date buttons announce the UTC date, retained count and partial day. Counts are visible without color. **Back to calendar** returns focus to the selected date.
 - Start renders the clock after hydration and updates it once per visible minute. Counters open the corresponding lists. A plus sign marks partial counts. The page leaves the keyboard closed on load.
 
+### Personal start page
+
+Use `Ctrl+K` or `⌘K` for search and commands. Open **Customize Start** with the sliders button. Move widgets and shortcuts with the labeled up and down buttons or drag them. Each move announces the position. Escape closes the drawer. Smaller screens have labeled collapse controls. Quizzes use radio groups and an announced explanation. Topic diagrams include text alternatives and native controls. The weekly chart prints each value. Check keyboard order, focus restoration, increased zoom, reduced motion, empty data and the mobile keyboard with the [Start verification procedure](docs/maintenance.md#verify-and-roll-back-start).
+
 ## Check an interface change
 
 1. Use only the keyboard to reach search, open a topic, filter results, open a detail page and return. Check that focus stays visible and follows the task.

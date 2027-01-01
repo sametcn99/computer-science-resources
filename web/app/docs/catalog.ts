@@ -4,10 +4,7 @@ import { resolve } from 'node:path'
 export const description =
   'Find learning resources, follow publishers and set up deliveries. Explore the API or learn how to maintain CSBuddy.'
 const summaries = new Map([
-  [
-    'reader',
-    'Find a blog, save a filtered view and move bookmarks and saved posts to another browser.'
-  ],
+  ['reader', 'Set up Start, use local developer tools, find a blog and back up reading lists.'],
   [
     'discord',
     'Add CSBuddy to Discord and choose articles, resources and Most Read reports for each channel.'

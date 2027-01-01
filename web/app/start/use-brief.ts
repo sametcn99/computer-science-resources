@@ -13,7 +13,7 @@ export function useBrief(active: boolean) {
     if (!active) return
     const controller = new AbortController()
     const { signal } = controller
-    async function read({ part, version, cursor }: Request) {
+    async function read({ part, version, cursor }: Request, replacing = false): Promise<void> {
       const params =
         part && version && cursor
           ? '?' + new URLSearchParams({ part, version, cursor: String(cursor) })
@@ -24,12 +24,15 @@ export function useBrief(active: boolean) {
       })
       if (signal.aborted) return
       if (response.status === 409 && part) {
-        restart(true)
-        return read({})
+        // An invalidated publication can include a publisher removal. Clear
+        // both sections even if the request for its replacement goes offline.
+        show(undefined)
+        return read({}, true)
       }
       if (!response.ok) throw Error()
       const page: Brief = await response.json()
       if (signal.aborted) return
+      if (replacing) restart(true)
       show((old) => {
         if (!old || !part || page.version !== old.version) return page
         return part === 'posts'
@@ -42,6 +45,7 @@ export function useBrief(active: boolean) {
       })
     }
     error(false)
+    restart(false)
     busy(true)
     void read(request)
       .catch(() => {
@@ -56,7 +60,14 @@ export function useBrief(active: boolean) {
     const cursor = part === 'posts' ? data?.nextPosts : data?.nextResources
     if (!loading && cursor) load({ part, version: data?.version, cursor })
   }
-  return { data, loading, failed, restarted, more, retry: () => load(failed ? { ...request } : {}) }
+  return {
+    data,
+    loading,
+    failed,
+    restarted,
+    more,
+    retry: () => load(failed && data ? { ...request } : {})
+  }
 }
 export function useClock() {
   const [now, setNow] = useState<number>()

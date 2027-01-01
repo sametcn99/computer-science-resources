@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "CSBuddy Start",
+  "version": "1.0.0",
+  "description": "Open CSBuddy Start from a new tab. You choose whether to open the site automatically.",
+  "chrome_url_overrides": { "newtab": "newtab.html" },
+  "options_ui": { "page": "newtab.html#settings", "open_in_tab": true },
+  "icons": { "48": "icon.png", "128": "icon.png" }
+}

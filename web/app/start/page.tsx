@@ -1,3 +1,5 @@
+import Classic from './classic'
+import { enabled } from '../discovery/features'
 import Dashboard from './dashboard'
 export const metadata = {
   title: 'Start | CSBuddy',
@@ -6,5 +8,5 @@ export const metadata = {
   robots: { index: false, follow: false }
 }
 export default function Page() {
-  return <Dashboard />
+  return enabled('workspace') && enabled('start') ? <Dashboard /> : <Classic />
 }

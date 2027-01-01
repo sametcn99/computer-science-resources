@@ -36,10 +36,39 @@ export default function Privacy() {
             links. Start compares the previous activity time with the start of your current visit
             after 30 minutes away. You can reset or disable this in Profile settings and hide
             personal items on Start. Visit times and suggestions stay out of backups. If you enable
-            discovery action counts, CSBuddy receives totals for Start use, public result opens,
-            random article opens and queue completions without queries, item identifiers or your
-            visit times.
+            discovery action counts, CSBuddy counts Start visits, search, shortcut, tool, topic,
+            trend and queue opens, saves on Start, layout changes and homepage URL copies. It also
+            counts public result opens, random article opens and queue completions. These optional
+            events exclude inputs, queries, item identifiers and visit times.
           </p>
+        ],
+        [
+          'start',
+          'Your start page and tools',
+          <div key="start">
+            <p>
+              <a href="/start">Start</a> stores your layout, shortcuts, interests, pinned tools,
+              saved lessons, papers and practice progress on this device. You can opt into recent
+              links and topics, submitted searches and reading insights independently. Recent items
+              share a limit of 30. Insights can include item addresses, topic identifiers and
+              publisher names for up to 28 days of activity. Manage or clear these lists in
+              Customize → Activity. Hiding personal items pauses this activity and hides personal
+              results on Start. Anyone with access to the browser can show them again.
+            </p>
+            <p>
+              Start exports are separate from library backups. Shortcuts can reveal private URLs.
+              Activity, searches and tracking choices stay out of these files. Offline Start saves
+              local code and original lessons on request. It reads saved links from your browser and
+              leaves live feeds, publisher pages and trends online. Remove its files under Customize
+              → Transfer. The optional new-tab extension remembers whether to open csbuddy.dev
+              automatically. It does not copy your library or settings.
+            </p>
+            <p>
+              <a href="/tools">Developer tools</a> process your input in this tab. CSBuddy does not
+              save or transmit it. Clear the tool or leave the page to discard its contents.
+              Anything you copy may remain in your device’s clipboard.
+            </p>
+          </div>
         ],
         [
           'url-check',

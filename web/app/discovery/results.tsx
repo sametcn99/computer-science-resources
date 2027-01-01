@@ -8,7 +8,8 @@ import { usePreferences } from '../store'
 import { useProfile } from '../profile/state'
 import { QueueButton, openReadingItem } from '../profile/queue'
 import { report } from '../rss/events'
-import { countAction } from './device'
+import { initial } from '../profile/local'
+import { countAction, publicStart, autoReadOnOpen } from './device'
 import type { PublicPage } from './search'
 import {
   type Hit,
@@ -105,6 +106,7 @@ function usePublic<T extends Post | Entry>(
 
 function Result({ hit, close, online }: { hit: Hit; close: () => void; online: boolean }) {
   const { post, queued } = hit
+  const masked = publicStart()
   const Icon =
     post || queued
       ? Rss
@@ -120,7 +122,7 @@ function Result({ hit, close, online }: { hit: Hit; close: () => void; online: b
     if (online) countAction('discovery_result_open')
     if (queued) openReadingItem(queued)
     if (post) {
-      useReader.getState().mark([post.url], true)
+      if (autoReadOnOpen()) useReader.getState().mark([post.url], true)
       report(post, 'reader')
     }
     if (!external) close()
@@ -150,7 +152,7 @@ function Result({ hit, close, online }: { hit: Hit; close: () => void; online: b
         {external && <ArrowUpRight className="size-4! text-(--soft)" aria-hidden="true" />}
       </a>
       {queued && <QueueButton post={{ ...queued, source: { name: queued.publisher } }} />}
-      {post && !post.kind && (
+      {!masked && post && !post.kind && (
         <>
           <button
             type="button"
@@ -244,10 +246,12 @@ function Group({
 }
 
 export function SearchResults({
+  masked,
   plan,
   scope,
   close
 }: {
+  masked: boolean
   plan: DiscoveryQuery
   scope: Scope
   close: () => void
@@ -259,11 +263,11 @@ export function SearchResults({
   const savedPosts = useMemo(() => new Set(posts.map((p) => postKey(p.url))), [posts])
   const favorites = useMemo(() => new Set(saved.map(resourceKey)), [saved])
   const local = scope === 'Library' || plan.saved
-  const wantLibrary = local || scope === 'All'
+  const wantLibrary = !masked && (local || scope === 'All')
   const wantResources = !local && (scope === 'All' || scope === 'Resources') && !articlesOnly(plan)
   const wantArticles = !local && (scope === 'All' || scope === 'Articles')
   const personal = plan.following || plan.unread
-  const filter = useMemo(() => visibility(prefs), [prefs])
+  const filter = useMemo(() => visibility(masked ? initial : prefs), [masked, prefs])
   const filters = useMemo(
     () => (p: Post) =>
       filter.visible(p) &&
@@ -284,11 +288,11 @@ export function SearchResults({
     return true
   }
   const catalogs = (resources.page?.rows ?? [])
-    .map((row) => resourceHit(row, favorites.has(resourceKey(row.url))))
+    .map((row) => resourceHit(row, !masked && favorites.has(resourceKey(row.url))))
     .filter(unique)
   const feed = (articles.page?.rows ?? [])
     .filter(filters)
-    .map((p) => articleHit(p, savedPosts.has(postKey(p.url))))
+    .map((p) => articleHit(p, !masked && savedPosts.has(postKey(p.url))))
     .filter(unique)
   const privateHits = library.filter(
     (hit) =>

@@ -1,5 +1,5 @@
 'use client'
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useLayoutEffect, useState } from 'react'
 import { Command } from 'lucide-react'
 import { readOption } from './device'
 import { enabled } from './features'
@@ -32,72 +32,97 @@ export function FinderButton() {
   ) : null
 }
 
+// Start may still be hydrating its local library when the first shortcut
+// arrives. Accept that request immediately and load the panel in parallel.
+let mount: ((launch: Launch) => void) | undefined
+let pending: Launch | undefined
+function listen() {
+  function setLaunch(next: Launch) {
+    if (mount) mount(next)
+    else {
+      pending = next
+      prepareFinder()
+    }
+  }
+  function show(opts: Partial<Launch>) {
+    const search = document.querySelector<HTMLInputElement>(
+      '.header-search .search input[type=search]'
+    )
+    const scope =
+      location.pathname === '/rss'
+        ? new URLSearchParams(location.search).get('view') === 'saved'
+          ? 'Library'
+          : 'Articles'
+        : location.pathname === '/profile' ||
+            location.pathname === '/saved' ||
+            new URLSearchParams(location.search).has('saved')
+          ? 'Library'
+          : location.pathname.startsWith('/resources')
+            ? 'Resources'
+            : 'All'
+    const target =
+      document.activeElement instanceof HTMLElement ? document.activeElement : undefined
+    setLaunch({ scope, query: search?.value ?? '', target, ...opts })
+  }
+  function open(event: Event) {
+    show((event as CustomEvent).detail)
+  }
+  function key(e: KeyboardEvent) {
+    if (
+      e.defaultPrevented ||
+      e.isComposing ||
+      e.repeat ||
+      e.shiftKey ||
+      document.querySelector(
+        '[role=dialog],[role=alertdialog],[role=listbox]:not(#quick-results),details.post-controls[open]'
+      )
+    )
+      return
+    if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === 'k') {
+      e.preventDefault()
+      if (enabled('search')) show({})
+      else document.querySelector<HTMLInputElement>('.header-search .search input')?.focus()
+      return
+    }
+    if (
+      !enabled('random') ||
+      e.metaKey ||
+      e.ctrlKey ||
+      !e.altKey ||
+      (e.target instanceof Element && e.target.closest('input,textarea,select,[contenteditable]'))
+    )
+      return
+    const pick = randomKey()
+    if (
+      pick &&
+      pick !== 'off' &&
+      (e.code === 'Key' + pick.toUpperCase() || e.key.toLowerCase() === pick)
+    ) {
+      e.preventDefault()
+      show({ random: true, query: '' })
+    }
+  }
+  window.addEventListener('csbuddy:find', open)
+  document.addEventListener('keydown', key)
+  return () => {
+    window.removeEventListener('csbuddy:find', open)
+    document.removeEventListener('keydown', key)
+  }
+}
+let unbind = typeof window !== 'undefined' && location.pathname === '/start' ? listen() : undefined
 export function Launcher() {
   const [launch, setLaunch] = useState<Launch>()
-  useEffect(() => {
-    function show(opts: Partial<Launch>) {
-      const search = document.querySelector<HTMLInputElement>(
-        '.header-search .search input[type=search]'
-      )
-      const scope =
-        location.pathname === '/rss'
-          ? new URLSearchParams(location.search).get('view') === 'saved'
-            ? 'Library'
-            : 'Articles'
-          : location.pathname === '/profile' ||
-              location.pathname === '/saved' ||
-              new URLSearchParams(location.search).has('saved')
-            ? 'Library'
-            : location.pathname.startsWith('/resources')
-              ? 'Resources'
-              : 'All'
-      const target =
-        document.activeElement instanceof HTMLElement ? document.activeElement : undefined
-      setLaunch({ scope, query: search?.value ?? '', target, ...opts })
+  useLayoutEffect(() => {
+    mount = setLaunch
+    unbind ??= listen()
+    if (pending) {
+      setLaunch(pending)
+      pending = undefined
     }
-    function open(event: Event) {
-      show((event as CustomEvent).detail)
-    }
-    function key(e: KeyboardEvent) {
-      if (
-        e.defaultPrevented ||
-        e.isComposing ||
-        e.repeat ||
-        e.shiftKey ||
-        document.querySelector(
-          '[role=dialog],[role=alertdialog],[role=listbox]:not(#quick-results),details.post-controls[open]'
-        )
-      )
-        return
-      if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === 'k') {
-        e.preventDefault()
-        if (enabled('search')) show({})
-        else document.querySelector<HTMLInputElement>('.header-search .search input')?.focus()
-        return
-      }
-      if (
-        !enabled('random') ||
-        e.metaKey ||
-        e.ctrlKey ||
-        !e.altKey ||
-        (e.target instanceof Element && e.target.closest('input,textarea,select,[contenteditable]'))
-      )
-        return
-      const pick = randomKey()
-      if (
-        pick &&
-        pick !== 'off' &&
-        (e.code === 'Key' + pick.toUpperCase() || e.key.toLowerCase() === pick)
-      ) {
-        e.preventDefault()
-        show({ random: true, query: '' })
-      }
-    }
-    window.addEventListener('csbuddy:find', open)
-    document.addEventListener('keydown', key)
     return () => {
-      window.removeEventListener('csbuddy:find', open)
-      document.removeEventListener('keydown', key)
+      unbind?.()
+      unbind = undefined
+      mount = undefined
     }
   }, [])
   return launch ? (

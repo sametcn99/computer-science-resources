@@ -22,7 +22,11 @@ const compact = object(
   },
   ['title', 'url', 'published', 'source']
 )
-const card = object({ name: text, href: text, url, topic: text, addedAt: text })
+const card = object(
+  { name: text, href: text, url, topic: text, addedAt: text, entry: ref('Entry') },
+  ['name', 'href', 'url', 'topic', 'addedAt']
+)
+const windowSize = choice('24h', '7d')
 const unavailable = { 503: empty('RSS discovery data is unavailable.') }
 export const discoveryPaths = {
   '/discovery/search.json': {
@@ -92,8 +96,64 @@ export const discoveryPaths = {
       ],
       {
         description:
-          'Returns up to 48 rows per list. Use nextPosts or nextResources to load another batch. No reader state or visit times are accepted.',
+          'Returns up to 48 rows per list. Catalog cards can include the full entry for device-local saving. Use nextPosts or nextResources to load another batch. No reader state or visit times are accepted.',
         errors: { ...bad, ...stale, ...unchanged }
+      }
+    )
+  },
+  '/discovery/trends.json': {
+    get: operation(
+      'Archive views',
+      'getDiscoveryTrends',
+      'Compare topic coverage in retained RSS headlines',
+      object(
+        {
+          version: text,
+          updated: text,
+          window: windowSize,
+          asOf: { ...integer, description: 'Snapshot time in Unix milliseconds.' },
+          validUntil: { ...integer, description: 'Revalidate by this time in Unix milliseconds.' },
+          topics: {
+            ...array(
+              object({ name: text, count: { ...integer, minimum: 3 }, change: nullableInt })
+            ),
+            maxItems: 5
+          },
+          selected: text,
+          rows: { ...array(compact), maxItems: 12 },
+          next: nullableInt
+        },
+        ['version', 'updated', 'window', 'asOf', 'validUntil', 'topics', 'rows', 'next']
+      ),
+      [
+        parameter(
+          'window',
+          { ...windowSize, default: '24h' },
+          'Compare the most recent window to the preceding equal period.'
+        ),
+        parameter(
+          'topic',
+          { ...text, maxLength: 70 },
+          'Choose an exact topic name from this window and supply its version.'
+        ),
+        parameter(
+          'cursor',
+          { ...integer, minimum: 0, multipleOf: 12 },
+          'Use next with the same topic, window and version.'
+        ),
+        version,
+        ifNoneMatch
+      ],
+      {
+        description:
+          'One example per registered publisher domain after canonical URL and story deduplication. A null change indicates limited history or too few previous sources. This measures feed coverage. It does not measure reader behavior. On a stale response, reload the topic list before requesting evidence.',
+        errors: {
+          ...bad,
+          ...stale,
+          ...unchanged,
+          ...unavailable,
+          404: empty('Trends are disabled.')
+        }
       }
     )
   },

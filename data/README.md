@@ -27,3 +27,9 @@ Use [study guides](catalog-settings/study-guides.json) for a first-page practice
 For new categories, see the [category schema](schemas/category.json). Check [paused.json](paused.json) for the original topic and removal reason before restoring an entry.
 
 [Publisher settings](rss/rights.json) control excerpts and redistribution. See [RSS rights](rss/README.md#publisher-rights) for the modes.
+
+## Start learning collection
+
+The catalog editor maintains [topics](start/topics.json), [quizzes](start/quizzes.json), [challenges](start/challenges.json), [papers](start/papers.json), [catalog references](start/resources.json) and [headline aliases](start/trends.json). Keep IDs stable, use original prompts and notes, and set the responsible editorial role and review date on each record. Check the cited publisher, author and year for papers. Keep at least 30 three-step paths, one four-choice quiz per path, four challenges per weekday and 14 paper notes. Reference an eligible catalog URL, its current slug and listing name. The [validator](start/check.ts) runs in `bun run validate`. Run `bun run check:discovery` for rotations, references and publisher diversity.
+
+Check reported links weekly and review the balance of subjects monthly. Replace a removed reference or withdraw its affected path and quiz together, then restore the minimum pool before shipping. New trend aliases need positive and confusing negative headline examples. Retain feed permission, removal and expiry tests. Keep live publisher content out of the offline bundle.

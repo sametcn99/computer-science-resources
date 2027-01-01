@@ -107,6 +107,7 @@ jobs:
           bun run check:analytics-ui
           bun run check:profile-ui
           bun run check:discovery-ui
+          bun run check:start-ui
           bun run check:preview-ui
           bun run check:site
           bun run check:pagination

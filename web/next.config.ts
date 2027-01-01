@@ -150,7 +150,14 @@ export default {
         source,
         headers: [{ key: 'X-Robots-Tag', value: 'noindex' }]
       })),
-      ...['/offline-library.html', '/offline-library.js', '/library-worker.js'].map((source) => ({
+      ...[
+        '/offline-library.html',
+        '/offline-library.js',
+        '/library-worker.js',
+        '/start-worker.js',
+        '/csbuddy-start.zip',
+        '/start-kit/:path*'
+      ].map((source) => ({
         source,
         headers: [
           { key: 'Cache-Control', value: 'no-cache' },

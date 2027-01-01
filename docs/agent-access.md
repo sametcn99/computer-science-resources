@@ -93,6 +93,8 @@ A fresh fixture can return an empty ranking until an article receives a tracked 
 | `/.well-known/search?q=free%20sql` | Up to 20 ranked results in Markdown |
 | [Scalar API reference](https://csbuddy.dev/api-reference) | Explore and try catalog, RSS, Connections, project, export and agent operations. |
 | `/.well-known/api-catalog` and `/openapi.json` | Public API discovery and OpenAPI 3.1 specification |
+| `/discovery/brief.json` | Public Start candidates and independent cursors for resources and posts. Do not send library state. |
+| `/discovery/trends.json?window=24h` | Publisher coverage for 24 hours or seven days (`7d`). Pass a returned topic name as `topic` with the same `window` and `version` for evidence. Use `next` as the next `cursor`. Refresh the list on 409. |
 | `/.well-known/mcp/server-card.json` | MCP connection details |
 | `/.well-known/agent-card.json` | A2A Agent Card with service details and search skill |
 | `/.well-known/agent-skills/index.json` | Generated search skill URL and SHA-256 digest |

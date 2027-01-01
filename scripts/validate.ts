@@ -1,3 +1,4 @@
+import { checkStart } from '../data/start/check'
 import facts from '../data/catalog-settings/resource-facts.json'
 import independent from '../data/catalog-settings/independent.json'
 import sharedHosts from '../data/catalog-settings/shared-hosts.json'
@@ -22,6 +23,7 @@ import {
 const categories = await readCatalog(validateFile)
 const topics = categories.flatMap((c) => c.subcategories)
 const entries = topics.flatMap((t) => t.resources)
+checkStart(entries)
 const summaries = validateSummaries(entries)
 const personalBlogs = new Set(
   topics

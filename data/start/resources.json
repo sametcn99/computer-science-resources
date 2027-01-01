@@ -1,0 +1,227 @@
+{
+  "db": {
+    "slug": "cs186berkeley.net",
+    "name": "UC Berkeley CS186 Introduction to Database Systems",
+    "url": "https://cs186berkeley.net/"
+  },
+  "mitdb": {
+    "slug": "ocw.mit.edu-courses-6-830-database-systems-fall-2010-56b93debc4",
+    "name": "MIT 6.830 Database Systems",
+    "url": "https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/"
+  },
+  "sql": {
+    "slug": "sqlbolt.com",
+    "name": "SQLBolt",
+    "url": "https://sqlbolt.com/"
+  },
+  "pg": {
+    "slug": "pgexercises.com",
+    "name": "PostgreSQL Exercises",
+    "url": "https://pgexercises.com/"
+  },
+  "sqlz": {
+    "slug": "sqlzoo.net",
+    "name": "SQLZoo",
+    "url": "https://sqlzoo.net/"
+  },
+  "sys": {
+    "slug": "github.com-donnemartin-system-design-primer-789bde9df7",
+    "name": "System Design Primer",
+    "url": "https://github.com/donnemartin/system-design-primer"
+  },
+  "dist": {
+    "slug": "cs.brown.edu-courses-csci1380-bae6b2abf5",
+    "name": "Brown CSCI 1380 Distributed Computer Systems",
+    "url": "https://cs.brown.edu/courses/csci1380/"
+  },
+  "mit": {
+    "slug": "ocw.mit.edu-courses-6-033-computer-system-engineering-spring-2018-240401b69e",
+    "name": "MIT 6.033 Computer System Engineering",
+    "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/"
+  },
+  "os": {
+    "slug": "pages.cs.wisc.edu-remzi-ostep-51c05881e5",
+    "name": "Operating Systems Three Easy Pieces",
+    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+  },
+  "pintos": {
+    "slug": "cs162.org",
+    "name": "UC Berkeley CS162 Operating Systems and Systems Programming",
+    "url": "https://cs162.org/"
+  },
+  "net": {
+    "slug": "www.computer-networking.info",
+    "name": "Interactive Network Textbook",
+    "url": "https://www.computer-networking.info/"
+  },
+  "tcp": {
+    "slug": "cs144.github.io",
+    "name": "Stanford CS144 Introduction to Computer Networking",
+    "url": "https://cs144.github.io/"
+  },
+  "socket": {
+    "slug": "app.codecrafters.io-concepts-go-tcp-server-e6145e160b",
+    "name": "TCP Servers in Go",
+    "url": "https://app.codecrafters.io/concepts/go-tcp-server"
+  },
+  "algo": {
+    "slug": "cp-algorithms.com",
+    "name": "CP-Algorithms",
+    "url": "https://cp-algorithms.com/"
+  },
+  "vis": {
+    "slug": "visualgo.net",
+    "name": "VisualAlgo",
+    "url": "https://visualgo.net/"
+  },
+  "cses": {
+    "slug": "cses.fi-problemset-fe3b784c9c",
+    "name": "CSES Problem Set",
+    "url": "https://cses.fi/problemset/"
+  },
+  "paths": {
+    "slug": "cses.fi-problemset-task-1667-744c46c6e1",
+    "name": "CSES Problem Set – Message Route",
+    "url": "https://cses.fi/problemset/task/1667"
+  },
+  "dijk": {
+    "slug": "cses.fi-problemset-task-1671-b62d5f215b",
+    "name": "CSES Problem Set – Shortest Routes I",
+    "url": "https://cses.fi/problemset/task/1671"
+  },
+  "coins": {
+    "slug": "cses.fi-problemset-task-1634-d8c666a480",
+    "name": "CSES Problem Set – Minimizing Coins",
+    "url": "https://cses.fi/problemset/task/1634"
+  },
+  "rooms": {
+    "slug": "cses.fi-problemset-task-1192-ad5acb055c",
+    "name": "CSES Problem Set – Counting Rooms",
+    "url": "https://cses.fi/problemset/task/1192"
+  },
+  "range": {
+    "slug": "cses.fi-problemset-task-1646-e8ba6f042d",
+    "name": "CSES Problem Set – Static Range Sum Queries",
+    "url": "https://cses.fi/problemset/task/1646"
+  },
+  "js": {
+    "slug": "eloquentjavascript.net",
+    "name": "Eloquent JavaScript",
+    "url": "https://eloquentjavascript.net/"
+  },
+  "odin": {
+    "slug": "www.theodinproject.com",
+    "name": "The Odin Project",
+    "url": "https://www.theodinproject.com/"
+  },
+  "jslab": {
+    "slug": "exercism.org-tracks-javascript-c67031d8ca",
+    "name": "Exercism – JavaScript Track",
+    "url": "https://exercism.org/tracks/javascript"
+  },
+  "git": {
+    "slug": "learngitbranching.js.org",
+    "name": "Learn Git Branching",
+    "url": "https://learngitbranching.js.org/"
+  },
+  "gitlab": {
+    "slug": "gitexercises.fracz.com",
+    "name": "Git Exercises",
+    "url": "https://gitexercises.fracz.com/"
+  },
+  "shell": {
+    "slug": "linuxcommand.org",
+    "name": "LinuxCommand.org",
+    "url": "https://linuxcommand.org/"
+  },
+  "cmd": {
+    "slug": "cmdchallenge.com",
+    "name": "Command Line Challenge",
+    "url": "https://cmdchallenge.com/"
+  },
+  "comp": {
+    "slug": "web.stanford.edu-class-cs143-122a4c1afb",
+    "name": "Stanford CS143 Compilers",
+    "url": "https://web.stanford.edu/class/cs143/"
+  },
+  "lang": {
+    "slug": "cs.brown.edu-courses-csci1730-2026-6010085993",
+    "name": "Brown CSCI 1730 Design and Implementation of Programming Languages",
+    "url": "https://cs.brown.edu/courses/csci1730/2026/"
+  },
+  "rust": {
+    "slug": "rust-book.cs.brown.edu",
+    "name": "Brown University – The Rust Programming Language Interactive Edition",
+    "url": "https://rust-book.cs.brown.edu/"
+  },
+  "rustlab": {
+    "slug": "rustlings.rust-lang.org",
+    "name": "Rustlings",
+    "url": "https://rustlings.rust-lang.org/"
+  },
+  "go": {
+    "slug": "go.dev-tour-welcome-1-602fcb57c7",
+    "name": "A Tour of Go",
+    "url": "https://go.dev/tour/welcome/1"
+  },
+  "ml": {
+    "slug": "eecs189.org",
+    "name": "UC Berkeley CS189 Introduction to Machine Learning",
+    "url": "https://eecs189.org/"
+  },
+  "solver": {
+    "slug": "www.stepbystepml.com",
+    "name": "Step-by-Step Machine Learning Algorithm Solvers",
+    "url": "https://www.stepbystepml.com/"
+  },
+  "cnn": {
+    "slug": "cs231n.stanford.edu",
+    "name": "Stanford CS231N Deep Learning for Computer Vision",
+    "url": "https://cs231n.stanford.edu/"
+  },
+  "docker": {
+    "slug": "docs.docker.com-get-started-baee36a857",
+    "name": "Docker Get Started",
+    "url": "https://docs.docker.com/get-started/"
+  },
+  "dlab": {
+    "slug": "dockerlabs.collabnix.com",
+    "name": "DockerLabs",
+    "url": "https://dockerlabs.collabnix.com/"
+  },
+  "kube": {
+    "slug": "kubernetes.io-docs-tutorials-a6153a6af1",
+    "name": "Kubernetes Docs - Tutorials",
+    "url": "https://kubernetes.io/docs/tutorials/"
+  },
+  "katas": {
+    "slug": "github.com-eficode-academy-kubernetes-katas-43044c2625",
+    "name": "Kubernetes Katas",
+    "url": "https://github.com/eficode-academy/kubernetes-katas"
+  },
+  "android": {
+    "slug": "developer.android.com-courses-android-basics-compose-course-5da9b8d08b",
+    "name": "Android Basics with Compose",
+    "url": "https://developer.android.com/courses/android-basics-compose/course"
+  },
+  "kotlin": {
+    "slug": "play.kotlinlang.org-koans-overview-25460ad0e1",
+    "name": "Kotlin Koans",
+    "url": "https://play.kotlinlang.org/koans/overview"
+  },
+  "react": {
+    "slug": "react-tutorial.app",
+    "name": "React Tutorial",
+    "url": "https://react-tutorial.app/"
+  },
+  "web": {
+    "slug": "www.freecodecamp.org",
+    "name": "FreeCodeCamp",
+    "url": "https://www.freecodecamp.org/"
+  },
+  "py": {
+    "slug": "exercism.org-tracks-python-4530373830",
+    "name": "Exercism – Python Track",
+    "url": "https://exercism.org/tracks/python"
+  }
+}

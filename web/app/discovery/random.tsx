@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Shuffle } from 'lucide-react'
 import type { Post } from '../../../shared/rss/posts'
+import { initial } from '../profile/local'
 import { useReader } from '../rss/state'
 import { defaults, filterParams, readFilters } from '../rss/filters'
 import { useProfile } from '../profile/state'
@@ -19,7 +20,7 @@ function recent() {
     return []
   }
 }
-export function RandomPicker() {
+export function RandomPicker({ masked }: { masked: boolean }) {
   const [broad, widen] = useState(location.pathname !== '/rss')
   const [options, setOptions] = useState(() => ({ attempt: 0, ignoreRecent: false }))
   const [state, setState] = useState<{ post?: Post; error?: boolean }>()
@@ -37,9 +38,9 @@ export function RandomPicker() {
     const { saved, read } = useReader.getState()
     const { prefs } = useProfile.getState()
     const eligible = eligibleArticle(
-      prefs,
-      read,
-      options.ignoreRecent ? history.current : [...recent(), ...history.current]
+      masked ? initial : prefs,
+      masked ? [] : read,
+      masked || options.ignoreRecent ? history.current : [...recent(), ...history.current]
     )
     async function pick() {
       if (filters.tab === 'Saved')
@@ -71,7 +72,8 @@ export function RandomPicker() {
         if (post) {
           history.current.push(post.url)
           try {
-            localStorage.setItem(recentKey, JSON.stringify([...recent(), post.url].slice(-50)))
+            if (!masked)
+              localStorage.setItem(recentKey, JSON.stringify([...recent(), post.url].slice(-50)))
           } catch {
             /* Use the session list. */
           }
@@ -82,18 +84,25 @@ export function RandomPicker() {
         if (!c.signal.aborted) setState({ error: true })
       })
     return () => c.abort()
-  }, [broad, options, ready])
+  }, [broad, options, ready, masked])
   const post = state?.post
   const again = () => setOptions({ attempt: attempt + 1, ignoreRecent })
   return (
     <div className="grid gap-4">
       <p className="text-sm text-(--soft)">
-        {broad ? 'Current RSS feed' : 'Current RSS view'} · One unread pick from the first available
-        batch, balanced by publisher. Skips queued, hidden, muted and recently suggested articles.
+        {masked ? (
+          'One public pick, balanced by publisher.'
+        ) : (
+          <>
+            {broad ? 'Current RSS feed' : 'Current RSS view'} · One unread pick from the first
+            available batch, balanced by publisher. Skips queued, hidden, muted and recently
+            suggested articles.
+          </>
+        )}
       </p>
       {!state ? (
         <p role="status" className="py-5">
-          Looking for an unread article…
+          {masked ? 'Looking for an article…' : 'Looking for an unread article…'}
         </p>
       ) : state.error ? (
         <p role="alert">
@@ -119,7 +128,7 @@ export function RandomPicker() {
             >
               Open article <ArrowUpRight />
             </ReadingLink>
-            <QueueButton post={post} label />
+            {!masked && <QueueButton post={post} label />}
             <button
               type="button"
               className="ml-auto min-h-10 gap-2 text-(--mint-11)"
@@ -131,13 +140,15 @@ export function RandomPicker() {
         </div>
       ) : (
         <div className="grid gap-3 text-sm py-4">
-          <p>No more eligible unread articles here.</p>
+          <p>
+            {masked ? 'No more eligible articles here.' : 'No more eligible unread articles here.'}
+          </p>
           {!broad && (
             <button type="button" className="text-(--mint-11)" onClick={() => widen(true)}>
               Try all publishers
             </button>
           )}
-          {!ignoreRecent && (
+          {!masked && !ignoreRecent && (
             <button
               type="button"
               className="text-(--mint-11)"

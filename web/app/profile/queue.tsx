@@ -16,9 +16,10 @@ import {
 import { useRef, useState, type ReactNode } from 'react'
 import type { Post } from '../../../shared/rss/posts'
 import { articleIdentity } from '../../../shared/rss/links'
-import { countAction } from '../discovery/device'
+import { countAction, autoReadOnOpen } from '../discovery/device'
 import { enabled } from '../discovery/features'
 import { notify } from '../notice'
+import { track, opened } from '../start/activity'
 import { reportArticle } from '../rss/events'
 import { useReader } from '../rss/state'
 import type { Queued } from './local'
@@ -95,6 +96,7 @@ function remove(url: string, done: boolean) {
     if (!ok || !item) return
     const previous = item
     if (done) countAction('queue_done')
+    const undoDone = done ? track('done', [url]) : undefined
     notify(
       done ? 'Finished reading' : 'Removed from queue',
       () => {
@@ -102,7 +104,9 @@ function remove(url: string, done: boolean) {
           rows.some((row) => articleIdentity(row.url) === articleIdentity(previous.url))
             ? undefined
             : place(rows, previous, at)
-        )
+        ).then((restored) => {
+          if (restored) undoDone?.()
+        })
       },
       'queue:' + url
     )
@@ -199,8 +203,15 @@ export function QueueButton({ post, label = false }: { post: ArticleRef; label?:
   )
 }
 
-export function openReadingItem(item: Pick<Queued, 'url' | 'articleId' | 'expiresAt'>) {
-  useReader.getState().mark([item.url], true)
+type Readable = Pick<Queued, 'url' | 'articleId' | 'expiresAt' | 'publisherUrl'> & {
+  title?: string
+  publisher?: string
+  source?: { name: string }
+}
+export function openReadingItem(item: Readable) {
+  if (item.title)
+    opened(item.title, item.publisherUrl ?? item.url, item.source?.name ?? item.publisher ?? '')
+  if (autoReadOnOpen()) useReader.getState().mark([item.url], true)
   if (item.articleId && (item.expiresAt ?? 0) > Date.now())
     void reportArticle(item.articleId, 'reader')
 }
@@ -212,7 +223,7 @@ export function ReadingLink({
   random = false
 }: {
   random?: boolean
-  item: Pick<Queued, 'url' | 'articleId' | 'expiresAt' | 'publisherUrl'>
+  item: Readable
   children: ReactNode
   className?: string
 }) {

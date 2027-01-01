@@ -143,7 +143,7 @@ export default function Footer() {
                     href={'https://t.me/' + telegram}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Follow CSBuddy on Telegram"
+                    aria-label="Telegram channel for CSBuddy"
                     className="text-(--mint-11) font-[570]"
                   >
                     <Send aria-hidden="true" /> Telegram channel <ArrowUpRight aria-hidden="true" />

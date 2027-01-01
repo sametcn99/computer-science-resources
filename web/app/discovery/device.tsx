@@ -19,7 +19,11 @@ export function readOption(name: DeviceOption, fallback = '') {
   }
 }
 export function countAction(
-  name: 'discovery_result_open' | 'queue_done' | 'random_open' | 'start_used'
+  name:
+    | 'discovery_result_open'
+    | 'queue_done'
+    | 'random_open'
+    | Extract<import('../metrics/schema').Action, `start_${string}`>
 ) {
   if (readOption('discovery-counts') === '1') feature(name)
 }
@@ -53,6 +57,17 @@ export function useDeviceOption(name: DeviceOption, fallback = '', initial = fal
     () => initial
   )
 }
+export function publicStart(hidden = readOption('hide-personal')) {
+  return (
+    typeof location !== 'undefined' &&
+    location.pathname === '/start' &&
+    (hidden === '1' || (enabled('workspace') && !enabled('personalization')))
+  )
+}
+// Start keeps last opened, marked read and queue completion independent.
+export function autoReadOnOpen() {
+  return location.pathname !== '/start' || (!enabled('workspace') && !publicStart())
+}
 function readVisit() {
   if (!enabled('visits')) return 'off'
   if (memory.has(visitKey)) return memory.get(visitKey)!
@@ -72,7 +87,14 @@ function parsed(value: string) {
 }
 export function useVisit() {
   const raw = useSyncExternalStore(subscribe, readVisit, () => '')
-  return { off: raw === 'off', visit: parsed(raw), temporary: memory.has(visitKey) }
+  // The layout tracker can enter in-memory mode before this section hydrates.
+  // Its initial markup must still agree with the server's empty snapshot.
+  const temporary = useSyncExternalStore(
+    subscribe,
+    () => memory.has(visitKey),
+    () => false
+  )
+  return { off: raw === 'off', visit: parsed(raw), temporary }
 }
 function locked(run: () => void) {
   try {

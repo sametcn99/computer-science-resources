@@ -1,3 +1,4 @@
+import { opened } from '../start/activity'
 import { send, optedOut } from '../metrics/client'
 import { openKey } from './open-keys'
 import { openWindow } from './open-window'
@@ -46,6 +47,8 @@ export async function reportArticle(
 }
 
 export function report(post: Post, via: BrowserEvent) {
+  if (via === 'publisher' || via === 'reader' || via === 'most_read' || via === 'homepage')
+    opened(post.title, post.publisherUrl ?? post.url, post.source.name)
   if (!post.articleId || post.kind || (post.expiresAt ?? 0) <= Date.now()) return
   void reportArticle(post.articleId, via)
 }

@@ -226,9 +226,30 @@ Resource bookmarks, RSS unread filtering and bulk read actions can request publi
 
 [The worker](../worker/rss/discovery.ts) indexes eligible text for new and reused rows. Schema 13 rebuilds both cursor generations. Normal publication cleanup removes associated dates, facets, text index entries and [story memberships](../shared/rss/stories.ts). Grouping is optional and runs after reader filters. Expanding a group retains individual links and actions. Public delivery tools still get individual posts.
 
-[Start](../web/app/start/dashboard.tsx) merges bounded public windows with ordered queue entries and visible unread posts. Its visit interval is fixed from the previous active instant (exclusive) to the returning session start (inclusive). Times, suggested links, screen privacy and opt-in action counting are per device. The service worker still covers only `/profile`. The [publisher calendar](../web/app/discovery/calendar-data.ts) counts retained posts in a single publication transaction. Neither endpoint extends retention.
+[Start](../web/app/start/dashboard.tsx) merges bounded public windows with ordered queue entries and visible unread posts. Its visit interval is fixed from the previous active instant (exclusive) to the returning session start (inclusive). Times, suggested links, screen privacy and opt-in action counting are per device. The offline library and opt-in Start workers have separate scopes and cache names. The [publisher calendar](../web/app/discovery/calendar-data.ts) counts retained posts in a single publication transaction. Neither endpoint extends retention.
 
-For a build-time rollback, set `NEXT_PUBLIC_CSBUDDY_DISABLED` to a comma-separated subset of `search,queue,random,visits,start,stories,calendar` before building. Keep v5 backup readers available when disabling queue controls. Follow the [worker migration instructions](maintenance.md#rss-search-visibility) before changing the deployed schema.
+[Start settings](../web/app/start/preferences.ts) use a separate validated `csbuddy-start-v1` record. The [activity log](../web/app/start/activity.ts) is optional, device-local and excluded from configuration transfer. The v5 library remains the owner of saved resources, article marks, queue order and follows. The [widget registry](../web/app/start/widget-registry.ts) selects a layout. Cards share one [brief](../web/app/start/use-brief.ts) with independent, version-bound 48-item cursors. A stale cursor restarts both lists. Interest ranking, exclusions and progress stay local. [Daily content](../data/start/) uses stable IDs and local calendar dates.
+
+The [trends endpoint](../web/app/discovery/trends.json/route.ts) reads retained headlines from one active publication. The [ranker](../web/app/discovery/trend-data.ts) matches reviewed aliases, collapses canonical URLs and syndicated stories, and counts distinct registered publisher domains in equal windows. It returns up to five topics and pages of twelve examples. The in-process cache expires on a publication change, a window boundary, item expiry or at most five minutes. A stale version returns 409. Filtered examples can be fewer than public counts. No extra database or publisher fetch is needed.
+
+[Build Start](../web/scripts/build-start.ts) compiles independent tool workers and a small offline entry point. [The opt-in worker](../web/kit/worker.js) handles navigation to `/start` network first. It preloads only the kit manifest, including local tool code and first-party lesson content. It never stores the live page, discovery responses, RSS, trend evidence, publisher previews or tool input. [The new-tab package](../web/new-tab/) opens the canonical site in the top-level tab and has no host permissions.
+
+```mermaid
+flowchart LR
+    Catalog[Catalog] --> Brief
+    Feed[Published RSS] --> Brief
+    Feed --> Trends[Public feed trends]
+    Brief --> Start
+    Trends --> Start
+    Device[Browser settings and library] --> Start
+    Lessons[Reviewed lessons] --> Start
+    Lessons --> Kit[Optional offline kit]
+    Tools[Local utility workers] --> Kit
+    Tools --> Start
+    Extension[Optional new tab] --> Start
+```
+
+For a build-time rollback, set `NEXT_PUBLIC_CSBUDDY_DISABLED` to a comma-separated subset of `search,queue,random,visits,start,stories,calendar,workspace,personalization,learning,trends,tools,offline-start,new-tab` before building. Keep v5 backup readers available when disabling queue controls. Follow the [worker migration instructions](maintenance.md#rss-search-visibility) before changing the deployed schema.
 
 ## RSS and enrichment worker
 

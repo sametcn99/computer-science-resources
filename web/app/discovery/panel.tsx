@@ -3,6 +3,9 @@ import * as Dialog from '@radix-ui/react-dialog'
 import { ArrowRight, ArrowUpRight, Command, Compass, Search, X } from 'lucide-react'
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { parseQuery, technologies, languages } from '../../../shared/discovery'
+import { remember } from '../start/activity'
+import { countAction, useDeviceOption, publicStart } from './device'
+import { tools, aliases } from '../tools/registry'
 import { Pins } from '../pins'
 import { enabled } from './features'
 import { useLibraryHydration } from './hydrate'
@@ -27,10 +30,22 @@ const control =
 const row =
   'w-full justify-between gap-3 text-left px-3 py-2.5 rounded-xl text-sm hover:bg-(--slate-4) focus:bg-(--slate-4)'
 const scopes: Scope[] = ['All', 'Resources', 'Articles', 'Library']
-type Action = { name: string; href?: string; run?: () => void; hint?: string }
+type Action = { name: string; href?: string; run?: () => void; hint?: string; aliases?: string }
 
 export default function Panel({ launch, close }: { launch: Launch; close: () => void }) {
   useLibraryHydration()
+  const masked = publicStart(useDeviceOption('hide-personal', '0', '1'))
+  const initialMask = useRef(masked)
+  useLayoutEffect(() => {
+    if (initialMask.current !== masked) close()
+  }, [masked, close])
+  const counted = useRef(false)
+  useLayoutEffect(() => {
+    if (!counted.current && location.pathname === '/start' && !launch.random) {
+      countAction('start_search_opened')
+      counted.current = true
+    }
+  }, [launch.random])
   // A mobile keyboard can shrink and pan the visual viewport without changing dvh.
   const [bounds, setBounds] = useState<{ top: number; maxHeight: number }>()
   useLayoutEffect(() => {
@@ -83,6 +98,9 @@ export default function Panel({ launch, close }: { launch: Launch; close: () => 
     if (!draft.trim()) return
     try {
       const result = parseQuery(draft)
+      if (masked && (scope === 'Library' || result.saved || result.following || result.unread))
+        throw new Error('Show personal items to search your library or use personal filters.')
+      remember({ kind: 'search', name: draft.trim(), scope })
       setPlan(result)
       setError('')
     } catch (err) {
@@ -92,7 +110,7 @@ export default function Panel({ launch, close }: { launch: Launch; close: () => 
   }
   const choices: Action[] = [
     { name: 'Search across everything', run: () => choose('All') },
-    { name: 'Search my library privately', run: () => choose('Library') },
+    ...(!masked ? [{ name: 'Search my library privately', run: () => choose('Library') }] : []),
     { name: 'Browse resources', href: '/resources' },
     { name: 'Open RSS reader', href: '/rss' },
     { name: 'Open my library', href: '/profile' },
@@ -107,6 +125,11 @@ export default function Panel({ launch, close }: { launch: Launch; close: () => 
       run: () => showRandom(true),
       hint: randomKey() === 'off' ? undefined : 'Alt + ' + randomKey().toUpperCase()
     })
+  if (enabled('tools')) {
+    choices.push({ name: 'Browse developer tools', href: '/tools' })
+    for (const [key, name] of tools)
+      choices.push({ name: 'Tool · ' + name, href: '/tools/' + key, aliases: aliases[key] })
+  }
   const card = launch.target?.closest('.card,[data-command-target]')
   for (const [name, selector] of [
     ['Organize focused result', '.organize'],
@@ -130,7 +153,9 @@ export default function Panel({ launch, close }: { launch: Launch; close: () => 
         }
       })
   }
-  const filtered = choices.filter((action) => actionMatch(action.name, draft.slice(1)))
+  const filtered = choices.filter((action) =>
+    actionMatch(action.name + ' ' + (action.aliases ?? ''), draft.slice(1))
+  )
   function keyboard(e: KeyboardEvent<HTMLElement>) {
     if (
       (e.target instanceof Element && e.target.closest('[role=dialog]') !== e.currentTarget) ||
@@ -214,7 +239,7 @@ export default function Panel({ launch, close }: { launch: Launch; close: () => 
           </Dialog.Description>
           {random ? (
             <div className="overflow-auto px-5 pb-5">
-              <RandomPicker />
+              <RandomPicker masked={masked} />
             </div>
           ) : (
             <>
@@ -270,17 +295,19 @@ export default function Panel({ launch, close }: { launch: Launch; close: () => 
                 ref={scrollArea}
               >
                 <div className="flex flex-wrap px-4 max-440:px-2 gap-1 max-440:gap-0 mt-3 max-440:justify-between">
-                  {scopes.map((s) => (
-                    <button
-                      key={s}
-                      type="button"
-                      className={control}
-                      aria-pressed={!actions && scope === s}
-                      onClick={() => choose(s)}
-                    >
-                      {s}
-                    </button>
-                  ))}
+                  {scopes
+                    .filter((s) => !masked || s !== 'Library')
+                    .map((s) => (
+                      <button
+                        key={s}
+                        type="button"
+                        className={control}
+                        aria-pressed={!actions && scope === s}
+                        onClick={() => choose(s)}
+                      >
+                        {s}
+                      </button>
+                    ))}
                   <button
                     type="button"
                     className={control}
@@ -342,10 +369,10 @@ export default function Panel({ launch, close }: { launch: Launch; close: () => 
                       {error}
                     </p>
                   ) : plan ? (
-                    <SearchResults plan={plan} scope={scope} close={close} />
+                    <SearchResults masked={masked} plan={plan} scope={scope} close={close} />
                   ) : (
                     <>
-                      {!draft && scope !== 'Library' && <Pins close={close} inline />}
+                      {!masked && !draft && scope !== 'Library' && <Pins close={close} inline />}
                       <div className="flex items-center justify-between px-3 pb-2">
                         <b className="text-xs text-(--soft)">Try a search</b>
                         {enabled('random') && (

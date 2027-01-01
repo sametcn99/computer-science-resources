@@ -65,6 +65,10 @@ When the canonical origin is `https://csbuddy.dev`, the [footer](app/footer.tsx)
 
 [Start](app/start/page.tsx) uses a bounded [public response](app/discovery/brief.json/route.ts) and browser state. The [activity calendar](app/discovery/calendar.tsx) reads ungrouped counts by credited publisher. Both require worker schema 13 for live article data. Run `bun run check:discovery` and `bun run check:discovery-ui` with the [local fixture](../worker/tests/README.md#start-an-offline-reader-fixture).
 
+### Start and local developer tools
+
+[Dashboard](app/start/dashboard.tsx) renders the [registry](app/start/widget-registry.ts) and loads optional modules as they approach the viewport. Keep personal sorting in the browser and public aggregation in [trend data](app/discovery/trend-data.ts). Edit [tool definitions](app/tools/registry.ts), [input configuration](app/tools/config.ts) and [independent workers](kit/) together. `bun run build:site` creates the offline kit, worker and new-tab ZIP from source. Restart development after changing these generated assets. The optional Start worker and the profile worker retain separate caches. See [verification and rollback](../docs/maintenance.md#verify-and-roll-back-start). Run `bun run check:start-ui` with the same local fixture as discovery.
+
 ## Browser profile
 
 The profile banner shares the [wave background](app/spotlight-wave.tsx) with Popular picks and the RSS sponsor card. The [desk illustration](app/profile/studio.tsx) uses CSS animations from [tailwind.css](tailwind.css) when motion is allowed. Its pause control affects only the current page and stores no preference.

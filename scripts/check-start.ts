@@ -1,0 +1,581 @@
+import { chromium, type Page } from 'playwright'
+import { expect } from 'bun:test'
+import { localTestOrigin } from './webmcp-browser'
+import { tools } from '../web/app/tools/registry'
+import { config } from '../web/app/tools/config'
+import { defaults, startKey } from '../web/app/start/preferences'
+import { exportStart } from '../web/app/start/transfer'
+import { widgetIds } from '../web/app/start/widget-registry'
+
+const baseURL = localTestOrigin(3000)
+const browser = await chromium.launch()
+const ctx = await browser.newContext({
+  baseURL,
+  viewport: { width: 1360, height: 960 },
+  reducedMotion: 'reduce'
+})
+ctx.setDefaultTimeout(8000)
+const errors: string[] = []
+const requests: string[] = []
+const marker = 'StartOnlyLocalItem77'
+ctx.on('request', (r) => requests.push(r.url() + ' ' + (r.postData() ?? '')))
+ctx.on('page', (p) => {
+  p.on('pageerror', (error) => errors.push(error.message))
+  p.on('console', (msg) => {
+    if (msg.type() === 'error' && /hydrat|React error/i.test(msg.text())) errors.push(msg.text())
+  })
+})
+const page = await ctx.newPage()
+const button = (name: string, p: Page = page) => p.getByRole('button', { name, exact: true })
+const widget = (id: string) => page.locator('[data-widget="' + id + '"]')
+const dialog = page.getByRole('dialog', { name: 'Customize Start' })
+const shot = async (label: string) => {
+  await page.evaluate(() => document.fonts.ready)
+  if (Bun.env.START_SHOTS)
+    await page.screenshot({ path: Bun.env.START_SHOTS + '/' + label + '.png', fullPage: true })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+}
+const start = async () => {
+  await page.goto('/start')
+  await button('Hide personal items').waitFor()
+  await page.getByText('Offline test article 0', { exact: true }).first().waitFor()
+}
+const settings = () =>
+  page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}'), startKey)
+const customize = async () => {
+  await button('Customize Start').click()
+  await dialog.waitFor()
+}
+async function close() {
+  await page.keyboard.press('Escape')
+  await dialog.waitFor({ state: 'hidden' })
+}
+// An obsolete publication must disappear even when its replacement fails.
+// This also exercises a fresh profile independently of the main test context.
+async function checkRecovery() {
+  const isolated = await browser.newContext({
+    baseURL,
+    reducedMotion: 'reduce',
+    viewport: { width: 360, height: 800 }
+  })
+  isolated.setDefaultTimeout(9000)
+  try {
+    const tab = await isolated.newPage()
+    tab.on('pageerror', (e) => errors.push(e.message))
+    const click = (name: string) => button(name, tab).click()
+    let drop = true
+    let versions = 0
+    await tab.route('**/discovery/brief.json*', async (route) => {
+      const params = new URL(route.request().url()).searchParams
+      if (params.get('part') === 'resources') {
+        versions++
+        return route.fulfill({ status: 409 })
+      }
+      if (versions && drop) {
+        drop = false
+        return route.fulfill({ status: 503 })
+      }
+      const result = await route.fetch()
+      const json = await result.json()
+      json.posts[0].title = 'Publication ' + versions
+      await route.fulfill({ json })
+    })
+    await tab.goto('/start')
+    const story = (n: number) => tab.getByText('Publication ' + n, { exact: true }).first()
+    await story(0).waitFor()
+    await tab.locator('[data-widget=recent]').scrollIntoViewIfNeeded()
+    await click('Load more resources')
+    await tab.getByText(/Couldn’t refresh public items/).waitFor()
+    expect(await story(0).count()).toBe(0)
+    expect(await tab.getByText(/Refreshed both lists/).count()).toBe(0)
+    await click('Retry')
+    await story(1).waitFor()
+    await click('Load more resources')
+    await tab.getByText(/Refreshed both lists/).waitFor()
+    await story(2).waitFor()
+    expect(await story(1).count()).toBe(0)
+    await tab.evaluate((key) => localStorage.setItem(key, '{'), startKey)
+    await tab.reload()
+    await tab.getByText(/Start settings are damaged/).waitFor()
+    await click('Customize Start')
+    await click('Reset damaged settings')
+    expect(await tab.evaluate((key) => localStorage.getItem(key), startKey)).toBe('{')
+    await click('Confirm reset')
+    await tab.getByRole('dialog').waitFor({ state: 'hidden' })
+    expect(
+      await tab.evaluate((key) => JSON.parse(localStorage.getItem(key)!).version, startKey)
+    ).toBe(1)
+    await tab.addInitScript(() =>
+      Object.defineProperty(window, 'localStorage', {
+        get() {
+          throw new DOMException('Denied', 'SecurityError')
+        }
+      })
+    )
+    await tab.reload()
+    await tab
+      .getByText(/Storage is restricted/)
+      .first()
+      .waitFor()
+    await tab.keyboard.press('Control+k')
+    await tab.getByRole('searchbox', { name: 'Search or enter a command' }).waitFor()
+    console.log('Verified publication replacement, recovery, storage denial and keyboard search.')
+  } finally {
+    await isolated.close()
+  }
+}
+// Only explicit, fixed-name counts can leave the browser. The trend stub forces
+// an expired evidence cursor, then supplies one example per credited site.
+async function checkConsent() {
+  const tab = await ctx.newPage()
+  const events: string[] = []
+  tab.on('request', (request) => {
+    if (
+      new URL(request.url()).pathname === '/api/metrics' &&
+      request.postData()?.includes('start_')
+    )
+      events.push(request.postData()!)
+  })
+  const open = (name: string) => button(name, tab).click()
+  await tab.goto('/start')
+  await button('Hide personal items', tab).waitFor()
+  await tab.evaluate(() => {
+    localStorage.setItem('csbuddy-discovery-counts', '1')
+    localStorage.removeItem('csbuddy-start-v1')
+  })
+  let fresh = false
+  await tab.route('**/discovery/trends.json*', async (route) => {
+    const params = new URL(route.request().url()).searchParams
+    if (params.get('topic') && !fresh) {
+      fresh = true
+      return route.fulfill({ status: 409 })
+    }
+    const sources = ['one.test', 'two.test', 'three.test']
+    const selected = params.get('topic')
+    const now = Date.now()
+    return route.fulfill({
+      json: {
+        version: fresh ? 'new' : 'old',
+        window: params.get('window'),
+        selected,
+        asOf: now,
+        validUntil: now + 120000,
+        updated: new Date(now).toISOString(),
+        topics: [{ name: 'PostgreSQL', count: 3, change: 0 }],
+        rows: selected
+          ? sources.map((name, i) => ({
+              title: 'PostgreSQL sample ' + i,
+              url: 'https://' + name + '/article',
+              source: { name, url: 'https://' + name, topic: 'Databases' }
+            }))
+          : [],
+        next: null
+      }
+    })
+  })
+  await tab.reload()
+  await button('Hide personal items', tab).waitFor()
+  await tab.keyboard.press('Control+k')
+  const panel = tab.getByRole('dialog', { name: 'Search & commands' })
+  await panel.waitFor()
+  await tab.keyboard.press('Escape')
+  await panel.waitFor({ state: 'hidden' })
+  await open('Queue')
+  await open('For you')
+  await tab
+    .locator('[data-widget=discovery]')
+    .getByRole('button', { name: /^Save / })
+    .first()
+    .click()
+  await tab.locator('[data-widget=topic]').scrollIntoViewIfNeeded()
+  await open('Explore topic')
+  await tab.locator('[data-widget=trends]').scrollIntoViewIfNeeded()
+  const trend = tab.getByRole('button', { name: /PostgreSQL.*3 sites/ })
+  await trend.click()
+  await tab.getByText(/Coverage changed/).waitFor()
+  await trend.click()
+  await tab.getByText('PostgreSQL sample 2').waitFor()
+  expect(await tab.locator('[data-widget=trends] [data-command-target]').count()).toBe(3)
+  await open('7d')
+  await tab
+    .locator('[data-widget=trends] [data-command-target]')
+    .first()
+    .waitFor({ state: 'detached' })
+  await open('Customize Start')
+  await open('Reader')
+  await open('Apply layout')
+  await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: baseURL })
+  await tab.getByText('Use this page as your homepage').click()
+  await open('Copy start URL')
+  await tab.getByText('Copied', { exact: true }).waitFor()
+  await tab
+    .locator('nav[aria-label="Quick links"] a')
+    .first()
+    .evaluate((a) => {
+      a.addEventListener('click', (e) => e.preventDefault(), { once: true })
+    })
+  await tab.locator('nav[aria-label="Quick links"] a').first().click()
+  const done = tab.waitForRequest((r) => !!r.postData()?.includes('start_tool_opened'))
+  await tab.goto('/tools/json')
+  await done
+  const names = events.map((raw) => {
+    const event = JSON.parse(raw)
+    expect(Object.keys(event).sort()).toEqual(['event', 'eventId', 'v'])
+    return event.event
+  })
+  expect(names.sort()).toEqual(
+    [
+      'start_used',
+      'start_search_opened',
+      'start_quick_link_opened',
+      'start_queue_opened',
+      'start_topic_opened',
+      'start_trending_opened',
+      'start_resource_saved',
+      'start_widget_customized',
+      'start_tool_opened',
+      'start_homepage_url_copied'
+    ].sort()
+  )
+  await tab.close()
+  console.log(
+    'Verified single opt-in deliveries, field allowlists, trend rollover and example counts.'
+  )
+}
+try {
+  const trends = await ctx.request.get('/discovery/trends.json')
+  expect(trends.status()).toBe(200)
+  expect((await trends.json()).topics).toHaveLength(0)
+  expect((await ctx.request.get('/discovery/trends.json?window=bad')).status()).toBe(400)
+  expect((await ctx.request.get('/discovery/trends.json?cursor=1')).status()).toBe(400)
+  await start()
+  await shot('balanced')
+  await button('Edit quick links').click()
+  await dialog.getByLabel('Name', { exact: true }).fill(marker)
+  await dialog.getByLabel('URL', { exact: true }).fill('https://' + marker + '.test/')
+  await button('Add shortcut').click()
+  await dialog.getByText('Quick links updated.').waitFor()
+  await button('Move ' + marker + ' up').click()
+  expect((await settings()).links[4].name).toBe(marker)
+  await close()
+  await page.getByRole('link', { name: marker, exact: true }).waitFor()
+  const peer = await ctx.newPage()
+  await peer.goto('/start')
+  await peer.getByRole('link', { name: marker, exact: true }).waitFor()
+  await button('Hide personal items').click()
+  await button('Show personal items', peer).waitFor()
+  expect(await peer.getByText(marker).count()).toBe(0)
+  expect(await page.getByText(marker).count()).toBe(0)
+  expect(await widget('activity').count()).toBe(0)
+  await page.keyboard.press('Control+k')
+  const hiddenPanel = page.getByRole('dialog', { name: 'Search & commands' })
+  await hiddenPanel.waitFor()
+  expect(await hiddenPanel.getByRole('button', { name: 'Library', exact: true }).count()).toBe(0)
+  await hiddenPanel.getByRole('searchbox').fill('is:saved')
+  await hiddenPanel.getByRole('searchbox').press('Enter')
+  await hiddenPanel.getByText(/Show personal items to search/).waitFor()
+  await page.keyboard.press('Escape')
+  await button('Show personal items', peer).click()
+  await button('Hide personal items').waitFor()
+  await peer.close()
+  expect(requests.some((r) => r.toLowerCase().includes(marker.toLowerCase()))).toBe(false)
+  await button('Choose interests').click()
+  await page
+    .getByRole('region', { name: 'Choose interests' })
+    .getByRole('button', { name: 'Databases', exact: true })
+    .click()
+  await button('Apply interests').click()
+  expect((await settings()).interests).toEqual(['Databases'])
+  await customize()
+  await button('Minimal').click()
+  await button('Apply layout').click()
+  expect(await page.locator('[data-widget]').count()).toBe(1)
+  await page.reload()
+  await button('Hide personal items').waitFor()
+  expect(await page.locator('[data-widget]').count()).toBe(1)
+  await customize()
+  await button('Balanced').click()
+  await button('Move Reading today up').press('Enter')
+  await dialog.getByText('Reading today moved to position 2').waitFor()
+  for (const checkbox of await dialog.locator('li input[type=checkbox]').all())
+    await checkbox.check()
+  await button('Activity').click()
+  await dialog.getByLabel('Collect local reading insights').check()
+  await dialog.getByLabel('Remember recent links and topics').check()
+  await dialog.getByLabel('Remember submitted searches').check()
+  await button('Layout').click()
+  await button('Apply layout').click()
+  await widget('recent').scrollIntoViewIfNeeded()
+  await widget('recent')
+    .getByRole('button', { name: /^Save / })
+    .first()
+    .click()
+  await widget('recent')
+    .getByRole('button', { name: /^Unsave / })
+    .first()
+    .waitFor()
+  await page.reload()
+  await button('Hide personal items').waitFor()
+  await widget('recent').scrollIntoViewIfNeeded()
+  await widget('recent')
+    .getByRole('button', { name: /^Unsave / })
+    .first()
+    .waitFor()
+  expect(await page.locator('[data-widget]').count()).toBe(widgetIds.length)
+  await widget('topic').scrollIntoViewIfNeeded()
+  await button('Explore topic').click()
+  await button('Save topic').click()
+  await button('Unsave topic').waitFor()
+  await button('Explore all topics').click()
+  await page.getByLabel('Filter topics').fill('Virtual memory')
+  await button('Virtual memory').click()
+  await widget('topic').getByRole('heading', { name: 'Virtual memory' }).waitFor()
+  await button('Process B').click()
+  await widget('topic').getByText(/86028/).waitFor()
+  await button('Explore all topics').click()
+  await button('Consistent hashing').click()
+  await button('Add node 25').click()
+  await widget('topic')
+    .getByText(/Key 19 → node 25/)
+    .waitFor()
+  await button('Explore all topics').click()
+  await button('Database indexing').click()
+  await page.getByRole('slider', { name: 'Order number' }).press('End')
+  await widget('topic')
+    .getByText(/directs 99 to leaf 3/)
+    .waitFor()
+  await widget('challenge').scrollIntoViewIfNeeded()
+  await button('Skip challenge').click()
+  await widget('challenge').getByText('Skipped', { exact: true }).waitFor()
+  await button('Mark as solved').click()
+  expect((await settings()).progress.challenges[0].result).toBe('solved')
+  await widget('challenge').getByRole('button', { name: 'Undo', exact: true }).click()
+  expect((await settings()).progress.challenges).toEqual([])
+  const choices = widget('quiz').getByRole('radio')
+  await choices.first().check()
+  await button('Submit answer').click()
+  await button('Retry quiz').click()
+  await choices.last().check()
+  await button('Submit answer').click()
+  expect((await settings()).progress.quizzes[0].answer).toBe(0)
+  await widget('research').scrollIntoViewIfNeeded()
+  await button('Save paper').click()
+  await button('Unsave paper').waitFor()
+  await widget('insights').scrollIntoViewIfNeeded()
+  await widget('insights')
+    .getByText(/1 saved/)
+    .waitFor()
+  await shot('all')
+  await button('Continue').click()
+  await widget('reading').getByText('virtual memory', { exact: true }).waitFor()
+  await button('For you').click()
+  const firstLink = widget('reading').locator('[data-command-target] a').first()
+  await firstLink.evaluate((a) =>
+    a.addEventListener('click', (e) => e.preventDefault(), { once: true })
+  )
+  const title = await firstLink.locator('span > span').first().innerText()
+  const marked = () =>
+    page.evaluate(
+      () => (JSON.parse(localStorage.getItem('cs-resources-rss') ?? '{}').state?.read ?? []).length
+    )
+  const before = await marked()
+  await firstLink.click()
+  await button('Continue').click()
+  await widget('reading').getByText(title, { exact: true }).first().waitFor()
+  expect(await marked()).toBe(before)
+  await button('For you').click()
+  await widget('reading')
+    .getByRole('button', { name: /^Mark as read/ })
+    .first()
+    .click()
+  expect(await marked()).toBe(before + 1)
+  await widget('publishers').scrollIntoViewIfNeeded()
+  await widget('publishers')
+    .getByRole('button', { name: /^Follow / })
+    .first()
+    .click()
+  await widget('publishers')
+    .getByRole('button', { name: /^Unfollow / })
+    .first()
+    .waitFor()
+  await widget('publishers')
+    .getByRole('button', { name: /^Unfollow / })
+    .first()
+    .click()
+  await widget('publishers')
+    .getByRole('button', { name: /^Follow / })
+    .first()
+    .waitFor()
+  await page.keyboard.press('Control+k')
+  await page.getByRole('searchbox', { name: 'Search or enter a command' }).fill('>json')
+  await page.getByRole('link', { name: /Tool · JSON/ }).waitFor()
+  await close()
+  console.log(
+    'Verified preferences, privacy, cross-tab updates, sorting, saving, learning and local activity.'
+  )
+  for (const width of [320, 360, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 850 })
+    await shot('width-' + width)
+  }
+  await page.setViewportSize({ width: 390, height: 844 })
+  await customize()
+  await shot('customize')
+  await button('Transfer').click()
+  const file = dialog.getByLabel('Choose Start file')
+  await file.setInputFiles({
+    name: 'invalid.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from('{}')
+  })
+  await dialog.getByText(/file is invalid/).waitFor()
+  const prior = await settings()
+  await file.setInputFiles({
+    name: 'start.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(exportStart(defaults, ['layout']))
+  })
+  await page.evaluate((key) => {
+    const set = Storage.prototype.setItem
+    Storage.prototype.setItem = function (name, value) {
+      if (name === key) {
+        Storage.prototype.setItem = set
+        throw new DOMException('No storage', 'QuotaExceededError')
+      }
+      set.call(this, name, value)
+    }
+  }, startKey)
+  await button('Apply import').click()
+  await dialog.getByText(/Could not save the import/).waitFor()
+  expect(await settings()).toEqual(prior)
+  await file.setInputFiles({
+    name: 'start-retry.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(exportStart(defaults, ['layout']))
+  })
+  await button('Apply import').click()
+  await dialog.getByText('Start settings imported.').waitFor()
+  expect((await settings()).links).toEqual(prior.links)
+  expect((await settings()).layout).toEqual(defaults.layout)
+  await close()
+  await page.goto('/tools')
+  await page.getByRole('heading', { name: 'Tools that run in your browser' }).waitFor()
+  await button('Pin Text diff').click()
+  await button('Unpin Text diff').waitFor()
+  for (const [id, name] of tools) {
+    await page.goto('/tools/' + id)
+    await page.getByRole('heading', { name, exact: true }).waitFor()
+    await button('Use example').click()
+    await page.locator('textarea').first().filter({ visible: true }).waitFor()
+    await page.waitForFunction(() => document.querySelector('textarea')!.value.length > 0)
+    await button(config[id].button).click()
+    await page.locator('[data-output]').waitFor()
+    expect((await page.locator('[data-output]').textContent())?.length).toBeGreaterThan(0)
+    if (id === 'jwt')
+      expect(await page.locator('[data-output]').textContent()).toContain('Signature unverified')
+    if (id === 'color')
+      expect(await page.locator('[data-output]').textContent()).toContain('#64e0b9')
+    if (id === 'regex') {
+      await page.locator('textarea').first().fill('[')
+      await button('Test pattern').click()
+      await page.getByRole('alert').waitFor()
+      await page.locator('textarea').first().fill('(a+)+$')
+      await page
+        .locator('textarea')
+        .last()
+        .fill('a'.repeat(200) + '!')
+      await button('Test pattern').click()
+      await button('Stop').click()
+      await page.getByText('Stopped.', { exact: true }).waitFor()
+    }
+    if (id === 'json') {
+      await page.locator('textarea').fill(JSON.stringify({ local: marker + 'privatePayload' }))
+      await button('Run').click()
+      await page
+        .locator('[data-output]')
+        .getByText(/privatePayload/)
+        .or(page.locator('[data-output]').filter({ hasText: 'privatePayload' }))
+        .first()
+        .waitFor()
+      expect(
+        await page.evaluate(() => JSON.stringify(localStorage) + JSON.stringify(sessionStorage))
+      ).not.toContain('privatePayload')
+      await shot('tools')
+    }
+    await button('Clear').click()
+    expect(await page.locator('textarea').first().inputValue()).toBe('')
+    expect(await page.locator('[data-output]').count()).toBe(0)
+  }
+  expect(
+    requests.some((t) => t.includes('privatePayload') || t.includes('start_tool_opened'))
+  ).toBe(false)
+  console.log(
+    'Verified 11 utility workers, input isolation, cancellation, pinning, configuration import and viewport widths.'
+  )
+  await start()
+  await customize()
+  await button('Transfer').click()
+  await button('Enable offline Start').click()
+  await dialog.getByText('Ready for offline use.').waitFor({ timeout: 45000 })
+  const cached = await page.evaluate(async () => {
+    const names = (await caches.keys()).filter((k) => k.startsWith('csbuddy-start-kit-'))
+    const cache = await caches.open(names[0])
+    return (await cache.keys()).map((r) => new URL(r.url).pathname)
+  })
+  expect(cached.length).toBe(14)
+  expect(cached.every((s) => s.startsWith('/start-kit/'))).toBe(true)
+  await ctx.setOffline(true)
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await page.getByRole('heading', { name: 'CSBuddy · Offline Start' }).waitFor()
+  await button('JSON formatter').click()
+  await button('Use example').click()
+  await button('Run').click()
+  await page.locator('[data-output]').waitFor()
+  await shot('offline')
+  await ctx.setOffline(false)
+  await page.getByRole('link', { name: 'Reconnect to Start' }).click()
+  await button('Hide personal items').waitFor()
+  await customize()
+  await button('Transfer').click()
+  await button('Remove offline files').waitFor()
+  // Exercise both a missing file and full cache eviction while the worker
+  // is still controlling this tab. Both repairs must restore the whole kit.
+  for (const partial of [true, false]) {
+    await page.evaluate(async (partial) => {
+      for (const key of await caches.keys()) {
+        if (!key.startsWith('csbuddy-start-kit-')) continue
+        if (partial) await (await caches.open(key)).delete('/start-kit/json.js')
+        else await caches.delete(key)
+      }
+    }, partial)
+    await close()
+    await customize()
+    await button('Transfer').click()
+    await button('Enable offline Start').click()
+    await dialog
+      .getByText(/Ready for offline use|Could not update offline files/)
+      .waitFor({ timeout: 45000 })
+    expect(await dialog.getByText('Ready for offline use.').count()).toBe(1)
+    expect(await page.evaluate(async () => (await caches.match('/start-kit/json.js'))?.ok)).toBe(
+      true
+    )
+  }
+  await button('Remove offline files').click()
+  await dialog.getByText(/Offline Start removed/).waitFor()
+  expect(
+    await page.evaluate(async () =>
+      (await caches.keys()).some((k) => k.startsWith('csbuddy-start-kit-'))
+    )
+  ).toBe(false)
+  expect((await settings()).links).toEqual(prior.links)
+  console.log(
+    'Verified offline install, publisher exclusions, cold navigation fallback, tools, reconnect and removal.'
+  )
+  expect(requests.some((t) => t.includes('/api/metrics') && t.includes('start_'))).toBe(false)
+  await checkRecovery()
+  await checkConsent()
+  expect(errors).toEqual([])
+} finally {
+  if (Bun.env.START_SHOTS)
+    await page.screenshot({ path: Bun.env.START_SHOTS + '/last.png' }).catch(() => {})
+  await browser.close()
+}

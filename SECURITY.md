@@ -29,6 +29,12 @@ Treat [library exports and recovery files](docs/reader.md#export-a-local-library
 
 Before saving a personal link, remove session tokens and check the title and path for private information. Check the destination before opening shared article links, which are supplied by the sender.
 
+### Start settings and tools
+
+Treat a Start configuration file as private. It can contain internal URLs, labels, interests and learning progress. Review its preview before applying. Start imports validate the format, section limits, known IDs and HTTP or HTTPS links without credentials. Tool inputs stay in page memory and short-lived dedicated browser workers. Workers have input limits and a cancellation timer. Decoding a JWT is only an inspection aid. Never rely on it for authentication. Clipboard copies remain under operating system control.
+
+The [offline kit](web/kit/) deliberately excludes live feed and publisher pages. Remove it in Start under **Customize → Transfer**. The [optional new-tab extension](web/new-tab/) requests no host permissions and uses no remote executable code in its own pages. It opens the public site in a regular tab. Inspect the unpacked package before installation and disable or remove it through the browser.
+
 ## Browser agent permissions
 
 WebMCP page tools require confirmation to share public context. Profile writes require a manual save. Treat publisher previews and feed text as untrusted. Enable private tools in Ask AI for one reader visit. Connections WebMCP tools run on the RSS page and use authorized browser sessions. Check the action and target in each confirmation. Keep secrets out of names and prompts. Report unexpected disclosure of private fields, unconfirmed writes or exposure of browser-only tools through public agent endpoints privately.

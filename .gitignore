@@ -151,3 +151,8 @@ next-env.d.ts
 
 # Local performance measurements and analysis
 /.performance/
+
+# Generated offline shell and browser-local tool workers
+/web/public/start-kit/
+/web/public/start-worker.js
+/web/public/csbuddy-start.zip

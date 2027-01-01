@@ -3,6 +3,23 @@ import { Database } from 'bun:sqlite'
 import { clean, initialize, write, day, hour, excluded } from '../web/app/metrics/store'
 import { aggregate, period, iso } from '../web/app/metrics/summary'
 import { parse, byPath } from '../web/app/metrics/input'
+import { actions } from '../web/app/metrics/schema'
+
+test('Start action receipts allow fixed events only, without subject or input fields', () => {
+  const headers = new Headers()
+  const events = actions.filter((name) => name.startsWith('start_'))
+  expect(events).toHaveLength(10)
+  for (const event of events) {
+    const payload = { v: '1', eventId: crypto.randomUUID(), event }
+    expect(parse(payload, headers)?.points).toEqual([['events', event]])
+    for (const field of ['topic', 'query', 'publisher', 'url', 'text', 'path', 'device', 'history'])
+      expect(parse({ ...payload, [field]: 'local' }, headers)).toBeUndefined()
+  }
+  expect(
+    parse({ v: '1', eventId: crypto.randomUUID(), event: 'start_unknown' }, headers)
+  ).toBeUndefined()
+})
+
 const now = Date.now()
 const dates = period(new URLSearchParams(), now)!
 test('one receipt per delivery, rollback on failure, isolated RSS detail counts', () => {

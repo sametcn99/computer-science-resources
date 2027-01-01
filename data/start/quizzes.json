@@ -1,0 +1,342 @@
+[
+  {
+    "id": "quiz-database-indexing",
+    "topic": "database-indexing",
+    "prompt": "Which lookup best matches an ordered index on (shop, date)?",
+    "choices": [
+      "Orders by product",
+      "Rows with a given price",
+      "One shop in May",
+      "All customer names"
+    ],
+    "answer": 2,
+    "explanation": "A fixed shop narrows the leading key. The dates for that shop then occupy a contiguous interval.",
+    "owner": "CSBuddy catalog editor",
+    "reviewed": "2027-01-01"
+  },
+  {
+    "id": "quiz-consistent-hashing",
+    "topic": "consistent-hashing",
+    "prompt": "With clockwise assignment, which old node loses keys when 25 joins between 10 and 40?",
+    "choices": ["40", "10", "80", "All three"],
+    "answer": 0,
+    "explanation": "Positions after 10 through 25 previously belonged to 40. The other intervals keep their owners.",
+    "owner": "CSBuddy catalog editor",
+    "reviewed": "2027-01-01"
+  },
+  {
+    "id": "quiz-virtual-memory",
+    "topic": "virtual-memory",
+    "prompt": "What is the offset of virtual byte 8199 in a 4096-byte page?",
+    "choices": ["2", "4095", "8192", "7"],
+    "answer": 3,
+    "explanation": "Two full pages account for 8192 bytes. The offset is the remainder.",
+    "owner": "CSBuddy catalog editor",
+    "reviewed": "2027-01-01"
+  },
+  {
+    "id": "quiz-breadth-first-search",
+    "topic": "breadth-first-search",
+    "prompt": "Which data structure directly preserves the discovery order used by BFS?",
+    "choices": ["LIFO stack", "FIFO queue", "Unordered set", "Binary search tree"],
+    "answer": 1,
+    "explanation": "A queue finishes processing the current distance layer before reaching the next.",
+    "owner": "CSBuddy catalog editor",
+    "reviewed": "2027-01-01"
+  },
+  {
+    "id": "quiz-tcp-streams",
+    "topic": "tcp-streams",
+    "prompt": "Which property must an application supply for a sequence of messages over TCP?",
+    "choices": [
+      "Ordered bytes",
+      "Retransmission of lost segments",
+      "Duplicate segment handling",
+      "Message boundaries"
+    ],
+    "answer": 3,
+    "explanation": "A successful read can return any available prefix. A framing rule separates messages.",
+    "owner": "CSBuddy catalog editor",
+    "reviewed": "2027-01-01"
+  },
+  {
+    "id": "quiz-relational-joins",
+    "topic": "relational-joins",
+    "prompt": "What does COUNT(orders.id) return for a customer with no matching order in a left join?",
+    "choices": ["1", "NULL", "0", "A syntax error"],
+    "answer": 2,
+    "explanation": "The placeholder row has a null order ID. COUNT of a column ignores nulls.",
+    "owner": "CSBuddy catalog editor",
+    "reviewed": "2027-01-01"
+  },
+  {
+    "id": "quiz-async-javascript",
+    "topic": "async-javascript",
+    "prompt": "A script schedules a timer T, queues a resolved promise reaction P and logs S synchronously. What is the order?",
+    "choices": ["S P T", "T P S", "P S T", "S T P"],
+    "answer": 0,
+    "explanation": "The synchronous log completes first. The microtask checkpoint runs the reaction before the timer task.",
+    "owner": "CSBuddy catalog editor",
+    "reviewed": "2027-01-01"
+  },
+  {
+    "id": "quiz-load-balancing",
+    "topic": "load-balancing",
+    "prompt": "Which quantity does unweighted round robin directly distribute across a fixed healthy pool?",
+    "choices": ["CPU seconds", "Request count", "Bytes written", "Completion times"],
+    "answer": 1,
+    "explanation": "Alternating destinations balances the number of assignments. Job cost can still vary.",
+    "owner": "CSBuddy catalog editor",
+    "reviewed": "2027-01-01"
+  },
+  {
+    "id": "quiz-model-evaluation",
+    "topic": "model-evaluation",
+    "prompt": "A model misses all five positive cases. What is its recall for positives?",
+    "choices": ["5%", "50%", "0%", "100%"],
+    "answer": 2,
+    "explanation": "Recall divides true positives by actual positives. There are zero true positives out of five.",
+    "owner": "CSBuddy catalog editor",
+    "reviewed": "2027-01-01"
+  },
+  {
+    "id": "quiz-git-branching",
+    "topic": "git-branching",
+    "prompt": "A new commit is made on a checked-out topic branch. Which branch advances automatically?",
+    "choices": [
+      "Every branch",
+      "Only the default branch",
+      "The upstream remote branch",
+      "The topic branch"
+    ],
+    "answer": 3,
+    "explanation": "A local commit updates the current branch. Publishing it to a remote is a separate operation.",
+    "owner": "CSBuddy catalog editor",
+    "reviewed": "2027-01-01"
+  },
+  {
+    "id": "quiz-dijkstra",
+    "topic": "dijkstra",
+    "prompt": "What is the shortest distance from A to B given A→B=8, A→C=2 and C→B=3?",
+    "choices": ["5", "8", "2", "13"],
+    "answer": 0,
+    "explanation": "The two-edge path through C costs 2 + 3, which improves on the direct route.",
+    "owner": "CSBuddy catalog editor",
+    "reviewed": "2027-01-01"
+  },
+  {
+    "id": "quiz-container-layers",
+    "topic": "container-layers",
+    "prompt": "When dependencies are unchanged, which input should usually be copied before a package install step?",
+    "choices": [
+      "The entire working tree",
+      "Build logs",
+      "Dependency manifests and lockfile",
+      "Generated screenshots"
+    ],
+    "answer": 2,
+    "explanation": "Separating dependency inputs allows the install step to remain cached when unrelated files change.",
+    "owner": "CSBuddy catalog editor",
+    "reviewed": "2027-01-01"
+  },
+  {
+    "id": "quiz-transaction-isolation",
+    "topic": "transaction-isolation",
+    "prompt": "The same row returns different committed values on two reads in one transaction. What is this called?",
+    "choices": ["Dirty read", "Nonrepeatable read", "Deadlock", "Index scan"],
+    "answer": 1,
+    "explanation": "The row changed between reads. A dirty read would require seeing an uncommitted value.",
+    "owner": "CSBuddy catalog editor",
+    "reviewed": "2027-01-01"
+  },
+  {
+    "id": "quiz-mutexes",
+    "topic": "mutexes",
+    "prompt": "Two workers both read 7 and each stores its computed 8. Which outcome occurred?",
+    "choices": ["A lost update", "A deadlock", "A page fault", "A network timeout"],
+    "answer": 0,
+    "explanation": "Both writes used the same starting value. One worker’s increase disappeared.",
+    "owner": "CSBuddy catalog editor",
+    "reviewed": "2027-01-01"
+  },
+  {
+    "id": "quiz-state-hoisting",
+    "topic": "state-hoisting",
+    "prompt": "Two sibling views need the same selection. Where can you keep one authoritative value?",
+    "choices": [
+      "In two unrelated local variables",
+      "Only in the view that renders last",
+      "In a fresh random value each render",
+      "Their common state owner"
+    ],
+    "answer": 3,
+    "explanation": "A common owner lets both views render the same selection and request changes through one path.",
+    "owner": "CSBuddy catalog editor",
+    "reviewed": "2027-01-01"
+  },
+  {
+    "id": "quiz-dynamic-programming",
+    "topic": "dynamic-programming",
+    "prompt": "How many coins are needed to make 6 using unlimited 1, 3 and 4 coins with the fewest pieces?",
+    "choices": ["3", "2", "4", "6"],
+    "answer": 1,
+    "explanation": "Two coins of value 3 suffice. Picking 4 first would require two more coins.",
+    "owner": "CSBuddy catalog editor",
+    "reviewed": "2027-01-01"
+  },
+  {
+    "id": "quiz-caching",
+    "topic": "caching",
+    "prompt": "A capacity-two LRU cache receives put A, put B, get A, put C. Which key leaves?",
+    "choices": ["B", "A", "C", "Both A and B"],
+    "answer": 0,
+    "explanation": "Reading A makes it recent. B becomes the oldest remaining entry.",
+    "owner": "CSBuddy catalog editor",
+    "reviewed": "2027-01-01"
+  },
+  {
+    "id": "quiz-prefix-sums",
+    "topic": "prefix-sums",
+    "prompt": "With P[i] the sum of the first i entries, what gives the sum of the half-open range [l, r)?",
+    "choices": ["P[r] + P[l]", "P[r] − P[l]", "P[l] − P[r]", "P[r] alone"],
+    "answer": 1,
+    "explanation": "Subtracting the first l values from the first r keeps exactly the requested range.",
+    "owner": "CSBuddy catalog editor",
+    "reviewed": "2027-01-01"
+  },
+  {
+    "id": "quiz-pipelines",
+    "topic": "pipelines",
+    "prompt": "Which stream does a normal shell pipe carry from its left command?",
+    "choices": ["Standard input", "Standard error only", "All open files", "Standard output"],
+    "answer": 3,
+    "explanation": "The shell wires the first process’s stdout to the next process’s stdin.",
+    "owner": "CSBuddy catalog editor",
+    "reviewed": "2027-01-01"
+  },
+  {
+    "id": "quiz-tokenization",
+    "topic": "tokenization",
+    "prompt": "Which stage typically turns a character stream into identifiers and operators?",
+    "choices": ["Linker", "Garbage collector", "Lexer", "Register allocator"],
+    "answer": 2,
+    "explanation": "The lexer groups characters into tokens before syntax analysis.",
+    "owner": "CSBuddy catalog editor",
+    "reviewed": "2027-01-01"
+  },
+  {
+    "id": "quiz-convolution",
+    "topic": "convolution",
+    "prompt": "A 3 by 3 kernel uses stride one and no padding on a 5 by 5 image. What is the spatial output size?",
+    "choices": ["5 by 5", "3 by 3", "2 by 2", "7 by 7"],
+    "answer": 1,
+    "explanation": "The first coordinate of the window can occupy three positions along each axis.",
+    "owner": "CSBuddy catalog editor",
+    "reviewed": "2027-01-01"
+  },
+  {
+    "id": "quiz-kubernetes",
+    "topic": "kubernetes",
+    "prompt": "A ReplicaSet wants three pods and observes two matching active pods. What is its intended response?",
+    "choices": [
+      "Request another pod",
+      "Delete both pods",
+      "Change its target to two",
+      "Rebuild the image"
+    ],
+    "answer": 0,
+    "explanation": "The controller attempts to reconcile the actual count with the requested count.",
+    "owner": "CSBuddy catalog editor",
+    "reviewed": "2027-01-01"
+  },
+  {
+    "id": "quiz-ownership",
+    "topic": "ownership",
+    "prompt": "Which parameter lets a Rust function inspect a string slice through a shared borrow?",
+    "choices": ["String by value", "Box<String> by value", "A moved Vec<u8>", "&str"],
+    "answer": 3,
+    "explanation": "A shared string slice borrows the text. The caller can keep using its owned string.",
+    "owner": "CSBuddy catalog editor",
+    "reviewed": "2027-01-01"
+  },
+  {
+    "id": "quiz-event-tracing",
+    "topic": "event-tracing",
+    "prompt": "Two branches start together and take 30 ms and 70 ms. Ignoring overhead, when are both done?",
+    "choices": ["100 ms", "30 ms", "70 ms", "40 ms"],
+    "answer": 2,
+    "explanation": "The slower branch sets the completion time when both run concurrently.",
+    "owner": "CSBuddy catalog editor",
+    "reviewed": "2027-01-01"
+  },
+  {
+    "id": "quiz-attention",
+    "topic": "attention",
+    "prompt": "What is the weighted sum of 4 and 8 with weights 0.25 and 0.75?",
+    "choices": ["7", "5", "6", "12"],
+    "answer": 0,
+    "explanation": "One quarter of 4 is 1 and three quarters of 8 is 6.",
+    "owner": "CSBuddy catalog editor",
+    "reviewed": "2027-01-01"
+  },
+  {
+    "id": "quiz-normalization",
+    "topic": "normalization",
+    "prompt": "Which anomaly can occur if only one copy of a repeated department number changes?",
+    "choices": [
+      "Stack overflow",
+      "Update anomaly",
+      "Deadlock by definition",
+      "Cache miss by definition"
+    ],
+    "answer": 1,
+    "explanation": "Two rows can now disagree about a single fact.",
+    "owner": "CSBuddy catalog editor",
+    "reviewed": "2027-01-01"
+  },
+  {
+    "id": "quiz-dns",
+    "topic": "dns",
+    "prompt": "A resolver caches a 60-second TTL answer at 10:00:15. When does that original TTL expire?",
+    "choices": ["10:00:30", "10:01:00", "11:00:15", "10:01:15"],
+    "answer": 3,
+    "explanation": "The lifetime starts when the resolver caches the answer. Sixty seconds adds one minute.",
+    "owner": "CSBuddy catalog editor",
+    "reviewed": "2027-01-01"
+  },
+  {
+    "id": "quiz-graph-components",
+    "topic": "graph-components",
+    "prompt": "Three open cells lie only on the main diagonal of a blocked 3 by 3 grid. How many four-way components exist?",
+    "choices": ["3", "1", "2", "0"],
+    "answer": 0,
+    "explanation": "A diagonal step is forbidden under four-way movement. None of the open cells shares a side.",
+    "owner": "CSBuddy catalog editor",
+    "reviewed": "2027-01-01"
+  },
+  {
+    "id": "quiz-react-identity",
+    "topic": "react-identity",
+    "prompt": "Which key usually preserves item identity when a list is reordered?",
+    "choices": [
+      "Its current index",
+      "A fresh timestamp per render",
+      "A stable unique item ID",
+      "The shared list title"
+    ],
+    "answer": 2,
+    "explanation": "A stable ID stays with the item even when its position changes.",
+    "owner": "CSBuddy catalog editor",
+    "reviewed": "2027-01-01"
+  },
+  {
+    "id": "quiz-retrieval",
+    "topic": "retrieval",
+    "prompt": "The answer requires one passage that never reached the generator. Which stage should you inspect first?",
+    "choices": ["Font rendering", "Retrieval", "Output formatting", "Network compression"],
+    "answer": 1,
+    "explanation": "The necessary evidence was already missing when generation began.",
+    "owner": "CSBuddy catalog editor",
+    "reviewed": "2027-01-01"
+  }
+]

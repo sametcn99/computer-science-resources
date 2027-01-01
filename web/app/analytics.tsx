@@ -54,7 +54,7 @@ export function Analytics({ url, siteId }: { url?: string; siteId?: string }) {
   const path = usePathname()
   const previous = useRef('')
   useEffect(() => {
-    if (!path || optedOut()) return
+    if (!path || path === '/tools' || path.startsWith('/tools/') || optedOut()) return
     const current = safePath(path)
     const old = previous.current
     const article = current.startsWith('/rss/post/')

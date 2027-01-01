@@ -1,4 +1,5 @@
 import { setOption, readOption } from './discovery/device'
+import { track } from './start/activity'
 import { feature } from './metrics/client'
 import { storage } from './profile/storage'
 import { resourcePatch } from './profile/store-schema'
@@ -57,10 +58,12 @@ export const usePreferences = create<Preferences>()(
         if (at === -1) {
           set({ saved: [...saved, url] })
           get().refresh([row])
+          track('saved', [url])
           feature('resource_save')
           notify('Saved ' + row.name, 'success', 'resource:' + url)
           return
         }
+        const undoSave = track('saved', [url], false)
         const next = { ...snapshots }
         delete next[url]
         set({ saved: saved.filter((item) => item !== url), snapshots: next })
@@ -72,6 +75,7 @@ export const usePreferences = create<Preferences>()(
             current.splice(at, 0, url)
             set({ saved: current })
             get().refresh([row])
+            undoSave?.()
           },
           'resource:' + url
         )

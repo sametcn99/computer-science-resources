@@ -3,7 +3,7 @@ import { current } from '../../../../shared/rss/publication'
 import type { Entry } from '../../../../shared/resources'
 import type { Post } from '../../../../shared/rss/posts'
 import { all, catalogOrderId } from '../../catalog'
-import { resources as recommendations, similarResources } from '../../recommendations'
+import independent from '../../../../data/catalog-settings/independent.json'
 import { resourcePath } from '../../shared'
 import { invalid, json } from '../../search-db/common'
 import type { Brief, Card, PickGroup, StoryPost } from '../brief'
@@ -14,24 +14,33 @@ function card(row: Entry): Card {
     href: resourcePath(row),
     url: row.url,
     topic: row.subtopic ?? row.topic,
-    addedAt: row.addedAt
+    addedAt: row.addedAt,
+    entry: row
   }
 }
 const catalog = [...new Map(all.map((row) => [row.url, row])).values()]
 const recent = catalog.slice().sort((a, b) => b.addedAt.localeCompare(a.addedAt))
+let rotation = -1
 let picks: PickGroup[] | undefined
 function suggestions() {
-  if (picks) return picks
+  const week = Math.floor(Date.now() / 604800000)
+  if (picks && week === rotation) return picks
+  rotation = week
   function group(title: string, accept: (r: Entry) => boolean) {
     const candidates = catalog.filter((r) => r.accessCheck?.status !== 'unconfirmed' && accept(r))
-    const seed = candidates[0] && recommendations.get(candidates[0].slug)
-    const related = seed
-      ? similarResources(seed, 6).filter(
-          (r) => r.accessCheck?.status !== 'unconfirmed' && accept(r)
-        )
-      : []
-    const pool = new Map([...related, ...candidates].map((r) => [r.url, r]))
-    return { title, options: [...pool.values()].slice(0, 12).map(card) }
+    const choices = candidates.sort((a, b) => a.addedAt.localeCompare(b.addedAt))
+    // Rotate through the whole catalog. Keep a mix of older resources and fresh entries.
+    const selection = Array.from(
+      { length: Math.min(18, choices.length) },
+      (_, i) => choices[(Math.floor((i * choices.length) / 18) + week) % choices.length]
+    )
+    const weekly = choices.length < 18 ? choices : selection
+    if (title === 'Personal blog') {
+      const reviewed = choices.filter((r) => independent.includes(r.url))
+      const selected = reviewed.map((_, i) => reviewed[(week + i) % reviewed.length]).slice(0, 6)
+      return { title, options: [...new Set([...selected, ...weekly])].slice(0, 18).map(card) }
+    }
+    return { title, options: weekly.map(card) }
   }
   picks = [
     group('Personal blog', (r) => r.topic === 'Personal Blogs'),

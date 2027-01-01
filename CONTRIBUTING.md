@@ -170,6 +170,10 @@ The SQL file maps to `/resources/interactive/sql-practice`. The systems blog fil
 
 A topic with subtopics uses a directory named after the topic ID. Put the parent name, description and optional metadata in [index.json](data/resources/articles-research/topics/personal-blogs/index.json) following the [group schema](data/schemas/topic-group.json). Put each subtopic in a sibling file following the ordinary topic schema. Reserve `index`, `page`, `free`, `freemium` and `paid`. Keep each URL in exactly one sibling file. The parent includes every subtopic automatically.
 
+## Update Start content
+
+Follow the [Start collection guide](data/README.md#start-learning-collection). Preserve stable IDs and review answers, source attribution and link eligibility. Add deterministic tests for new rotation, headline or utility behavior. Run `bun run validate`, `bun run check:discovery` and the [local browser checks](docs/maintenance.md#verify-and-roll-back-start). Include only synthetic settings in screenshots or fixtures.
+
 ## Prepare a pull request
 
 Use the [pull request template](.github/PULL_REQUEST_TEMPLATE.md) to explain the change, link related issues and record your verification. Keep the sections that apply. Include deployment and rollback details when the change affects persistent data, public URLs or API consumers.

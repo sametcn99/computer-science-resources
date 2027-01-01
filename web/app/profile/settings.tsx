@@ -47,8 +47,10 @@ export function Preferences() {
           />
         </label>
         <p className="hint">
-          Optional totals for Start visits, public result opens, random article opens and completed
-          queue items. Queries and item details stay private.
+          Count Start visits and actions such as opening tools, lessons, search, shortcuts, trends
+          or the queue, changing the layout, saving resources and copying the homepage URL. Also
+          count public result opens, random article opens and queue completions. These events
+          exclude inputs, queries and item details.
         </p>
         {enabled('start') && (
           <label>

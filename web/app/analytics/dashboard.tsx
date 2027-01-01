@@ -68,7 +68,9 @@ function Ranking({ title, items = [] }: { title: string; items?: Rank[] }) {
                 </a>
               ) : (
                 <span className="relative truncate" title={label}>
-                  {label}
+                  {title === 'Feature and content actions' && label.startsWith('start ')
+                    ? 'Start · ' + label.slice(6)
+                    : label}
                 </span>
               )}
               <strong className="ml-auto relative">{fmt(n)}</strong>

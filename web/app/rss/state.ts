@@ -1,6 +1,7 @@
 import { migrateReader } from '../profile/moves'
 import { storage } from '../profile/storage'
 import { readerPatch } from '../profile/store-schema'
+import { track } from '../start/activity'
 import { report } from './events'
 import { notify } from '../notice'
 import { create } from 'zustand'
@@ -45,10 +46,14 @@ export const useReader = create<ReaderState>()(
         const at = saved.findIndex((p) => p.url === post.url)
         if (at < 0) {
           set({ saved: [redistribute(post), ...saved] })
-          if (recordActivity) report(post, 'save')
+          if (recordActivity) {
+            track('saved', [post.url])
+            report(post, 'save')
+          }
           notify('Article saved', 'success', 'article:' + post.url)
           return
         }
+        const undoSave = recordActivity ? track('saved', [post.url], false) : undefined
         set({ saved: saved.filter((p) => p.url !== post.url) })
         notify(
           'Removed saved article',
@@ -57,6 +62,7 @@ export const useReader = create<ReaderState>()(
             if (next.some((p) => p.url === post.url)) return
             next.splice(at, 0, post)
             set({ saved: next })
+            undoSave?.()
           },
           'article:' + post.url
         )
@@ -76,6 +82,7 @@ export const useReader = create<ReaderState>()(
           if (read) readAt[url] = now
           else delete readAt[url]
         set({ read: [...next], readAt })
+        const undoActivity = track('read', changed, read)
         if (urls.length > 1 || explicit || !read) {
           const delta = new Set(changed)
           undoable = delta
@@ -94,6 +101,7 @@ export const useReader = create<ReaderState>()(
                 if (previous[url] !== undefined) readAt[url] = previous[url]
                 else delete readAt[url]
               set({ read: [...current], readAt })
+              undoActivity?.(delta)
             }
           )
         }
