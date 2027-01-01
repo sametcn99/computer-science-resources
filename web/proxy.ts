@@ -21,6 +21,8 @@ function prefersMarkdown(accept: string) {
 }
 export function proxy(request: NextRequest) {
   const url = request.nextUrl.clone()
+  if (url.pathname === '/health/live' || url.pathname === '/health/ready')
+    return NextResponse.next()
   if (!prefersMarkdown(request.headers.get('accept') ?? '') || request.headers.has('rsc'))
     observe(request, url.pathname)
   if (url.pathname.startsWith('/api/') || url.pathname === '/mcp') return NextResponse.next()

@@ -428,8 +428,10 @@ flowchart TD
     Push --> Coolify["Coolify webhook"]
     CI --> Quality["Quality checks"]
     CI --> Smoke["Production Compose smoke test"]
-    Coolify --> Images["Build Compose images"]
-    Images --> App["app · HTTPS proxy target"]
+    Coolify --> Images["Backend Compose images"]
+    Coolify --> Web["Dockerfile · rolling replacement"]
+    Web --> App["app · HTTPS proxy target"]
+    CI --> Probe["Public deployment probes"]
     Images --> Worker["worker"]
     Images --> Bots["discord and telegram"]
     Images --> Init["connections-init"]
@@ -447,7 +449,7 @@ flowchart TD
     App -->|sync · 4322| Relay["vault-sync"]
 ```
 
-Coolify builds the repository's [Compose definition](../compose.yaml) on the VPS and shares `storage` across the services. Only the worker writes to it. Only the offline initializer mounts legacy `connections`. The app listens on port 3000 inside the deployment. The build defaults to `https://csbuddy.dev` as the canonical origin. Build arguments cover the public origin, public Discord application ID, Telegram channel, Umami and build concurrency. Only the individual publishers receive their bot tokens at runtime. Runtime settings cover the shared storage path and worker concurrency. The production webhook can deploy in parallel with GitHub Actions. CI verifies the revision independently of Coolify.
+Production separates the [rolling web image](../Dockerfile) from the [backend stack](../compose.backend.yaml). They share the dedicated `csbuddy-web` network and the existing storage on one VPS. [Local Compose](../compose.yaml) runs the whole stack together. Only the worker writes to it. Only the offline initializer mounts legacy `connections`. The app listens on port 3000 inside the deployment. The build defaults to `https://csbuddy.dev` as the canonical origin. Build arguments cover the public origin, public Discord application ID, Telegram channel, Umami and build concurrency. Only the individual publishers receive their bot tokens at runtime. Runtime settings cover the shared storage path and worker concurrency. The production webhook can deploy in parallel with GitHub Actions. CI verifies the revision independently of Coolify.
 
 The app health check runs a real resource FTS query, so an empty RSS store can coexist with a healthy catalog. The worker health check expects a published feed and fresh RSS and metadata heartbeats. The RSS and metadata loops clear their previous heartbeats at startup. `/worker.json` returns 503 while readiness is incomplete. `/stats` exposes aggregate counters and job activity from the same database. The worker retains up to 1,440 recorded active batches per loop. Catalog rank publications retain recent active and historical versions for browsers already browsing results. Healthy loops can still have individual failed publishers or an older publication when the feed is unchanged.
 

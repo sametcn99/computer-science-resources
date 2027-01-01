@@ -16,11 +16,19 @@ const compose = [
   'scripts/smoke/compose.yaml'
 ]
 try {
+  await $`bun scripts/backend-compose.ts --check`
+  await $`docker compose -f compose.backend.yaml config --quiet`
   await $`${compose} build`
   await $`${compose} up -d --no-build --wait --wait-timeout 90 app webhooks connections-auth connections-delivery vault-sync telegram discord`
   const address = (await $`${compose} port app 3000`.text()).trim()
   const get = (path: string) =>
     fetch('http://' + address + path, { signal: AbortSignal.timeout(5000) })
+  for (const key of ['live', 'ready']) {
+    const response = await get('/health/' + key)
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toContain('no-store')
+    expect((await response.json())[key]).toBe(true)
+  }
   // Validate that the standalone layout contains the app assets and the OG font files.
   const analytics = await get('/api/analytics/summary')
   expect(analytics.status).toBe(200)
@@ -177,6 +185,14 @@ try {
   await $`${compose} up -d --no-build --wait --wait-timeout 120 worker`
   await ready(Math.max(initial.rss.heartbeat!, initial.metadata.heartbeat!))
   expect(await read()).toBe(version)
+  const services = ['webhooks', 'connections-auth', 'connections-delivery', 'vault-sync']
+  const started = Date.now()
+  await $`${compose} stop -t 10 ${services}`
+  for (const service of services) {
+    const id = (await $`${compose} ps -aq ${service}`.text()).trim()
+    expect((await $`docker inspect --format "{{.State.ExitCode}}" ${id}`.text()).trim()).toBe('0')
+  }
+  console.log('Service shutdown (ms)', Date.now() - started)
   console.log('Verified cold boot, first publication, offline reads and worker restart.')
 } catch (error) {
   await $`${compose} logs --tail 40`.nothrow()

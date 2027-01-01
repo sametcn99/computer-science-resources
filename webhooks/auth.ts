@@ -1,3 +1,4 @@
+import { drainOnSignal } from './shutdown'
 import { Database } from 'bun:sqlite'
 import { existsSync, mkdirSync } from 'node:fs'
 import { randomBytes } from 'node:crypto'
@@ -421,7 +422,7 @@ async function route(request: Request) {
   }
   return Response.json(data)
 }
-Bun.serve({
+const server = Bun.serve({
   hostname: Bun.env.WEBHOOK_BIND ?? '127.0.0.1',
   port: 4321,
   maxRequestBodySize: 131072,
@@ -433,3 +434,4 @@ Bun.serve({
     }
   }
 })
+drainOnSignal(server, db)

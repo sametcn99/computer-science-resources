@@ -1,3 +1,4 @@
+import { drainOnSignal } from '../webhooks/shutdown'
 import { Database } from 'bun:sqlite'
 import {
   hex,
@@ -113,12 +114,13 @@ export function vaultService(file: string) {
   return { db, handle }
 }
 if (import.meta.main) {
-  const { handle } = vaultService(Bun.env.VAULT_DB ?? '/vaults/vaults.sqlite')
-  Bun.serve({
+  const { handle, db } = vaultService(Bun.env.VAULT_DB ?? '/vaults/vaults.sqlite')
+  const server = Bun.serve({
     hostname: Bun.env.WEBHOOK_BIND ?? '127.0.0.1',
     port: 4322,
     maxRequestBodySize: 2100000,
     fetch: handle,
     error: () => new Response(null, { status: 400 })
   })
+  drainOnSignal(server, db)
 }

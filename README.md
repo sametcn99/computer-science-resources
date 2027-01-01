@@ -124,7 +124,7 @@ docker compose run --build --rm -p 127.0.0.1:3000:3000 app
 
 Open [the local reader](http://127.0.0.1:3000/rss). After stopping the preview, run `docker compose down` to stop the background services and preserve all volumes. Unset `NEXT_PUBLIC_SITE_URL` before building for a different origin.
 
-See the [Coolify deployment steps](docs/maintenance.md#deployment) to publish on `csbuddy.dev`.
+See the [rolling deployment steps](docs/maintenance.md#production-rolling-deployments) to publish on `csbuddy.dev`.
 
 ## Project guides
 

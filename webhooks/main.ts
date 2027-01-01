@@ -1,3 +1,4 @@
+import { drainOnSignal } from './shutdown'
 import { authorized } from '../security/service'
 import { metrics } from './metrics'
 import { deliveryError } from '../shared/delivery-status'
@@ -480,22 +481,8 @@ export async function handle(request: Request) {
 }
 let heartbeat = 0
 if (import.meta.main && !Bun.env.PRIVATE_RUNTIME) {
-  if (remote)
-    setInterval(async () => {
-      const rows = db
-        .query<{ owner: string; ref: string }, []>('SELECT * FROM retired LIMIT 50')
-        .all()
-      for (const row of rows) {
-        try {
-          await invoke('/revoke', row)
-          db.run('DELETE FROM retired WHERE ref=?', [row.ref])
-        } catch {
-          // Retry this reference during the next cleanup pass.
-        }
-      }
-    }, 3000)
   cleanup()
-  Bun.serve({
+  const server = Bun.serve({
     hostname: Bun.env.WEBHOOK_BIND ?? '127.0.0.1',
     port: 4318,
     maxRequestBodySize: 300000,
@@ -529,10 +516,27 @@ if (import.meta.main && !Bun.env.PRIVATE_RUNTIME) {
       }
     }
   })
-  setInterval(() => cleanup(), 60000)
-  while (true) {
+  const lifecycle = drainOnSignal(server, db)
+  if (remote)
+    lifecycle.every(async () => {
+      const rows = db
+        .query<{ owner: string; ref: string }, []>('SELECT * FROM retired LIMIT 50')
+        .all()
+      for (const row of rows) {
+        try {
+          await invoke('/revoke', row)
+          db.run('DELETE FROM retired WHERE ref=?', [row.ref])
+        } catch {
+          // Retry this reference during the next cleanup pass.
+        }
+      }
+    }, 3000)
+  lifecycle.every(async () => {
+    cleanup()
+  }, 60000)
+  while (!lifecycle.draining) {
     try {
-      const busy = await tick()
+      const busy = await lifecycle.track(tick)
       heartbeat = Date.now()
       if (busy) {
         await Bun.sleep(10)

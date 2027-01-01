@@ -1,3 +1,4 @@
+import { drainOnSignal } from './shutdown'
 import { credentialStore } from './credential-store'
 import { readFileSync } from 'node:fs'
 import { readKey } from '../security/box'
@@ -18,7 +19,7 @@ const pair = await suite.kem.deriveKeyPair(
 )
 const key = Buffer.from(await suite.kem.serializePublicKey(pair.publicKey)).toString('base64')
 setInterval(() => db.run('DELETE FROM targets WHERE expires<?', [Date.now()]), 60000)
-Bun.serve({
+const server = Bun.serve({
   hostname: Bun.env.WEBHOOK_BIND ?? '127.0.0.1',
   port: 4320,
   maxRequestBodySize: 1048576,
@@ -100,3 +101,4 @@ Bun.serve({
     return new Response(null, { status: 404 })
   }
 })
+drainOnSignal(server, db)
