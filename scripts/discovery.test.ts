@@ -26,6 +26,38 @@ import { defaults } from '../web/app/rss/filters'
 import { storyGroups, visibleKeys, type FeedKey } from '../web/app/rss/story-view'
 import { storyMembership } from '../shared/rss/stories'
 import { calendarData, calendarDay } from '../web/app/discovery/calendar-data'
+import { matchingTools } from '../web/app/discovery/tool-search'
+import { tools } from '../web/app/tools/registry'
+
+test('the palette finds every tool by ID and name and respects discovery filters', () => {
+  for (const tool of tools) {
+    expect(matchingTools(tool[0])[0]).toBe(tool)
+    expect(matchingTools(tool[1])).toContain(tool)
+  }
+  for (const [query, id] of [
+    ['epoch', 'timestamp'],
+    ['base64', 'base64'],
+    ['JSON repair', 'json-repair'],
+    ['merge pdf', 'pdf-merge'],
+    ['qr code', 'qr'],
+    ['prettify', 'json']
+  ] as const) {
+    expect(matchingTools(query)[0]?.[0]).toBe(id)
+  }
+  expect(matchingTools('"JSON formatter"').map((t) => t[0])).toEqual(['json'])
+  expect(matchingTools('validate JSON').some((t) => t[0] === 'json')).toBeTrue()
+  for (const filter of [
+    'is:saved',
+    'is:following',
+    'is:unread',
+    'type:benchmark',
+    'site:example.com',
+    'after:2026-02-01',
+    'unknown:value'
+  ]) {
+    expect(matchingTools('json ' + filter)).toEqual([])
+  }
+})
 
 const now = Date.parse('2026-12-29T00:10:00Z')
 const day = 86400000

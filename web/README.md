@@ -61,7 +61,7 @@ When the canonical origin is `https://csbuddy.dev`, the [footer](app/footer.tsx)
 
 ## Search and reading
 
-[Launcher](app/discovery/launcher.tsx) owns Ctrl/⌘ K and the configurable random article shortcut. It loads [the palette](app/discovery/panel.tsx) on demand. The public [search adapter](app/discovery/search.ts) reads the build catalog and the current RSS publication. [The local adapter](app/discovery/library.ts) keeps notes, follows, queue state and read history in the browser. See [the reader guide](../docs/reader.md) for operators.
+[Launcher](app/discovery/launcher.tsx) owns Ctrl/⌘ K and the configurable random article shortcut. It loads [the palette](app/discovery/panel.tsx) on demand. The [local tool index](app/discovery/tool-search.ts) supplies [live suggestions](app/discovery/tool-results.tsx) in All and paged matches in Tools. Tool lookup never calls the public search endpoint. The public [search adapter](app/discovery/search.ts) reads the build catalog and the current RSS publication. [The local adapter](app/discovery/library.ts) keeps notes, follows, queue state and read history in the browser. See [the reader guide](../docs/reader.md) for operators.
 
 [Start](app/start/page.tsx) uses a bounded [public response](app/discovery/brief.json/route.ts) and browser state. The [activity calendar](app/discovery/calendar.tsx) reads ungrouped counts by credited publisher. Both require worker schema 13 for live article data. Run `bun run check:discovery` and `bun run check:discovery-ui` with the [local fixture](../worker/tests/README.md#start-an-offline-reader-fixture).
 

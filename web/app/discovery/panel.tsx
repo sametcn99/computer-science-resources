@@ -13,6 +13,7 @@ import { actionMatch } from './library'
 import { type Launch, randomKey } from './launcher'
 import { type Scope, SearchResults } from './results'
 import { RandomPicker } from './random'
+import { ToolResults } from './tool-results'
 
 const examples = [
   'postgresql indexing type:benchmark',
@@ -26,10 +27,11 @@ const examples = [
   'is:saved "connection pool"'
 ]
 const control =
-  'rounded-lg px-3 max-440:px-1.5 max-440:text-[12px] min-h-10 shrink-0 text-sm font-medium text-(--soft) hover:bg-(--slate-4) aria-pressed:bg-(--mint-4) aria-pressed:text-(--mint-11)'
+  'rounded-lg px-3 max-440:px-1 max-440:text-[12px] min-h-10 shrink-0 text-sm font-medium text-(--soft) hover:bg-(--slate-4) aria-pressed:bg-(--mint-4) aria-pressed:text-(--mint-11)'
 const row =
   'w-full justify-between gap-3 text-left px-3 py-2.5 rounded-xl text-sm hover:bg-(--slate-4) focus:bg-(--slate-4)'
-const scopes: Scope[] = ['All', 'Resources', 'Articles', 'Library']
+type PanelScope = Scope | 'Tools'
+const scopes: PanelScope[] = ['All', 'Resources', 'Articles', 'Tools', 'Library']
 type Action = { name: string; href?: string; run?: () => void; hint?: string; aliases?: string }
 
 export default function Panel({ launch, close }: { launch: Launch; close: () => void }) {
@@ -69,7 +71,7 @@ export default function Panel({ launch, close }: { launch: Launch; close: () => 
       window.removeEventListener('resize', update)
     }
   }, [])
-  const [scope, setScope] = useState(launch.scope)
+  const [scope, setScope] = useState<PanelScope>(launch.scope)
   const [draft, setDraft] = useState(launch.query)
   const [random, showRandom] = useState(launch.random)
   const compact = !!bounds && !random
@@ -86,18 +88,23 @@ export default function Panel({ launch, close }: { launch: Launch; close: () => 
     setError('')
     setPlan(undefined)
   }
-  function choose(next: Scope) {
+  function choose(next: PanelScope) {
     if (actions || (scope === 'Library' && next !== 'Library')) edit('')
-    else setPlan(undefined)
+    else {
+      setPlan(undefined)
+      setError('')
+    }
     scrollArea.current?.scrollTo(0, 0)
     setScope(next)
     showRandom(false)
     focus()
   }
   function submit() {
-    if (!draft.trim()) return
+    if (!draft.trim() || scope === 'Tools') return
     try {
-      const result = parseQuery(draft)
+      const result = parseQuery(
+        scope === 'All' && enabled('tools') ? draft.replaceAll('↔', ' ') : draft
+      )
       if (masked && (scope === 'Library' || result.saved || result.following || result.unread))
         throw new Error('Show personal items to search your library or use personal filters.')
       remember({ kind: 'search', name: draft.trim(), scope })
@@ -125,7 +132,7 @@ export default function Panel({ launch, close }: { launch: Launch; close: () => 
       run: () => showRandom(true),
       hint: randomKey() === 'off' ? undefined : 'Alt + ' + randomKey().toUpperCase()
     })
-  if (enabled('tools')) {
+  if (actions && enabled('tools')) {
     choices.push({ name: 'Browse developer tools', href: '/tools' })
     for (const [key, name] of tools)
       choices.push({ name: 'Tool · ' + name, href: '/tools/' + key, aliases: aliases[key] })
@@ -153,9 +160,11 @@ export default function Panel({ launch, close }: { launch: Launch; close: () => 
         }
       })
   }
-  const filtered = choices.filter((action) =>
-    actionMatch(action.name + ' ' + (action.aliases ?? ''), draft.slice(1))
-  )
+  const filtered = !actions
+    ? []
+    : choices.filter((action) =>
+        actionMatch(action.name + ' ' + (action.aliases ?? ''), draft.slice(1))
+      )
   function keyboard(e: KeyboardEvent<HTMLElement>) {
     if (
       (e.target instanceof Element && e.target.closest('[role=dialog]') !== e.currentTarget) ||
@@ -169,7 +178,7 @@ export default function Panel({ launch, close }: { launch: Launch; close: () => 
       return
     const options = [...e.currentTarget.querySelectorAll<HTMLElement>('[data-choice]')]
     if (!options.length) return
-    if (e.key === 'Enter' && e.target === input.current && (actions || plan)) {
+    if (e.key === 'Enter' && e.target === input.current && (actions || plan || scope === 'Tools')) {
       e.preventDefault()
       if (!e.repeat) options[0].click()
     } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -236,6 +245,7 @@ export default function Panel({ launch, close }: { launch: Launch; close: () => 
             {random
               ? 'Pick an unread article.'
               : 'Search resources, RSS, private notes and saved posts. Type > to run a command.'}
+            {!random && enabled('tools') && ' Search tools by name or keyword.'}
           </Dialog.Description>
           {random ? (
             <div className="overflow-auto px-5 pb-5">
@@ -250,7 +260,9 @@ export default function Panel({ launch, close }: { launch: Launch; close: () => 
                 }
                 onSubmit={(e) => {
                   e.preventDefault()
-                  if (!actions) submit()
+                  if (!actions && scope === 'Tools')
+                    scrollArea.current?.querySelector<HTMLAnchorElement>('a[data-choice]')?.click()
+                  else if (!actions) submit()
                 }}
               >
                 <Search className="text-(--soft)" />
@@ -261,7 +273,11 @@ export default function Panel({ launch, close }: { launch: Launch; close: () => 
                   spellCheck={false}
                   aria-label="Search or enter a command"
                   placeholder={
-                    scope === 'Library' ? 'Search on this device…' : 'Search or type > for actions…'
+                    scope === 'Tools' && !actions
+                      ? 'Search tools by name or keyword…'
+                      : scope === 'Library'
+                        ? 'Search on this device…'
+                        : 'Search or type > for actions…'
                   }
                   value={draft}
                   onChange={(e) => edit(e.target.value)}
@@ -280,7 +296,7 @@ export default function Panel({ launch, close }: { launch: Launch; close: () => 
                     <X />
                   </button>
                 )}
-                {!actions && (
+                {!actions && scope !== 'Tools' && (
                   <button
                     type="submit"
                     className="size-8 rounded-lg bg-(--mint-4) text-(--mint-11)"
@@ -296,7 +312,9 @@ export default function Panel({ launch, close }: { launch: Launch; close: () => 
               >
                 <div className="flex flex-wrap px-4 max-440:px-2 gap-1 max-440:gap-0 mt-3 max-440:justify-between">
                   {scopes
-                    .filter((s) => !masked || s !== 'Library')
+                    .filter(
+                      (s) => (!masked || s !== 'Library') && (s !== 'Tools' || enabled('tools'))
+                    )
                     .map((s) => (
                       <button
                         key={s}
@@ -323,14 +341,19 @@ export default function Panel({ launch, close }: { launch: Launch; close: () => 
                 <div className="px-5 pt-2 pb-3 text-xs text-(--soft) [border-bottom:1px_solid_var(--line)]">
                   {actions
                     ? 'Use ↑ ↓ to choose, Enter to run and Esc to close.'
-                    : privateOnly
-                      ? 'Private · Only data stored in this browser.'
-                      : 'Online · Enter submits public terms. Notes, read history and follows stay here.'}
+                    : scope === 'Tools'
+                      ? 'Local · Use ↑ ↓ to choose a tool and Enter to open it.'
+                      : privateOnly
+                        ? 'Private · Only data stored in this browser.'
+                        : 'Online · Enter submits public terms. Notes, read history and follows stay here.'}
                 </div>
                 <div
                   className={compact ? 'p-3' : 'min-h-0 overflow-y-auto overscroll-contain p-3'}
                   key={scope + draft}
                 >
+                  {!actions && scope === 'All' && enabled('tools') && draft.trim() && !error && (
+                    <ToolResults draft={draft} close={close} showAll={() => choose('Tools')} />
+                  )}
                   {actions ? (
                     <div>
                       {filtered.map((a) =>
@@ -364,6 +387,8 @@ export default function Panel({ launch, close }: { launch: Launch; close: () => 
                         </p>
                       )}
                     </div>
+                  ) : scope === 'Tools' ? (
+                    <ToolResults draft={draft} close={close} />
                   ) : error ? (
                     <p role="alert" className="text-(--amber-11) px-2 py-3 wrap-anywhere">
                       {error}

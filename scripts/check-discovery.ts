@@ -230,6 +230,22 @@ try {
   expect(publicQueries().length).toBe(before)
   await scope('All').click()
   expect(await input.inputValue()).toBe('')
+  const suggestions = panel.getByRole('region', { name: 'Tools' })
+  await input.fill('json')
+  await suggestions.getByText('JSON formatter', { exact: true }).waitFor()
+  expect(await suggestions.getByRole('link').count()).toBe(3)
+  await suggestions.getByRole('button', { name: /Show all/ }).click()
+  expect(await scope('Tools').getAttribute('aria-pressed')).toBe('true')
+  expect(await input.inputValue()).toBe('json')
+  await scope('More tools').click()
+  expect(await suggestions.getByRole('link').count()).toBe(16)
+  await input.fill('epoch')
+  await input.press('ArrowDown')
+  expect(await suggestions.locator('a:focus').getAttribute('href')).toBe('/tools/timestamp')
+  await input.fill('no-matching-tool-at-all')
+  await panel.getByText(/No matching tools/).waitFor()
+  expect(publicQueries().length).toBe(before)
+  await scope('All').click()
   await run('after:2026-02-31')
   await panel.getByRole('alert').waitFor()
   expect(publicQueries().length).toBe(before)
@@ -253,9 +269,10 @@ try {
   await button('More articles').waitFor()
   await capture('search-results')
   await button('More resources').click()
-  await page.waitForFunction(
-    () => document.querySelectorAll('[role=dialog] section:first-of-type li').length === 10
-  )
+  const resources = panel
+    .locator('section')
+    .filter({ has: page.getByRole('heading', { name: /^Resources ·/ }) })
+  await resources.locator('li').nth(9).waitFor()
   const mock = (url: URL) =>
     url.pathname === '/discovery/search.json' &&
     url.searchParams.get('scope') === 'articles' &&
@@ -263,11 +280,14 @@ try {
   await page.route(mock, (r) => r.fulfill({ status: 409 }), { times: 1 })
   await button('More articles').click()
   await panel.getByText(/index changed/).waitFor()
-  expect(await panel.locator('section').first().locator('li').count()).toBe(10)
+  expect(await resources.locator('li').count()).toBe(10)
   await button('More articles').click()
-  await page.waitForFunction(
-    () => document.querySelectorAll('[role=dialog] section:nth-of-type(2) li').length === 10
-  )
+  await panel
+    .locator('section')
+    .filter({ has: page.getByRole('heading', { name: /^Articles ·/ }) })
+    .locator('li')
+    .nth(9)
+    .waitFor()
   const fail = (url: URL) =>
     url.pathname === '/discovery/search.json' && url.searchParams.get('scope') === 'articles'
   await page.route(fail, (r) => r.fulfill({ status: 503 }), { times: 1 })
