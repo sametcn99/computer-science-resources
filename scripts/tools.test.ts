@@ -1,3 +1,5 @@
+import { inflateSync } from 'node:zlib'
+import { defaults, embed, viewerURL, snapshot } from '../web/app/tools/mermaid-embed'
 import { run as generators } from '../web/kit/generators'
 import { tools, workerIds, toolIds } from '../web/app/tools/registry'
 import { run as records } from '../web/kit/records'
@@ -254,4 +256,41 @@ test('algorithm traces, signed boundaries, color and unit conversions', () => {
     }
   }
   expect(units(task('voltage', '1', 'V'))).toMatch(/mV\s+1000\b/)
+})
+test('Mermaid Viewer preserves UTF-8 and emits only changed options', () => {
+  const source = 'flowchart LR\nİstanbul --> 東京'
+  const url = new URL(viewerURL(source, defaults))
+  expect(url.origin + url.pathname).toBe('https://mermaid.sametcc.me/iframe')
+  expect([...url.searchParams.keys()]).toEqual(['diagram'])
+  const payload = url.searchParams.get('diagram')!
+  expect(payload).toMatch(/^[a-zA-Z0-9_-]+$/)
+  expect(inflateSync(Buffer.from(payload, 'base64url')).toString()).toBe(source)
+  const options = {
+    ...defaults,
+    background: '#123456',
+    initialZoom: 1.5,
+    minZoom: 0.25,
+    enableZoom: false,
+    enablePan: false,
+    enablePinch: false
+  }
+  const params = new URL(viewerURL(source, options)).searchParams
+  for (const key of [
+    'background',
+    'initialZoom',
+    'minZoom',
+    'enableZoom',
+    'enablePan',
+    'enablePinch'
+  ] as const)
+    expect(params.get(key)).toBe(String(options[key]))
+})
+test('Portable iframe escapes both HTML layers and has no hosted dependency', () => {
+  const opts = { ...defaults, title: 'A & "B" <label>', responsive: false, width: 420 }
+  const markup = embed(opts, snapshot(opts, 'data:image/svg+xml;base64,QQ=='), false)
+  expect(markup).toContain('sandbox="" srcdoc=')
+  expect(markup).toContain('width="420"')
+  expect(markup).toContain('&amp;quot;B&amp;quot;')
+  expect(markup).not.toContain('<label>')
+  expect(markup).not.toContain('mermaid.sametcc.me')
 })

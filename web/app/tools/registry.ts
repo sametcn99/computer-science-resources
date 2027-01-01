@@ -2091,6 +2091,30 @@ export const tools = [
     'Files',
     'lab',
     'video'
+  ],
+  [
+    'mermaid',
+    'Mermaid renderer',
+    'Preview diagrams and export SVG or PNG',
+    'Code',
+    'lab',
+    'mermaid flowchart sequence diagram graph mmd uml'
+  ],
+  [
+    'mermaid-presentation',
+    'Mermaid presentation',
+    'Present a full-window diagram with zoom, pan and touch controls',
+    'Code',
+    'lab',
+    'mermaid viewer present presentation fullscreen mmd slides'
+  ],
+  [
+    'mermaid-iframe',
+    'Mermaid iframe',
+    'Turn Mermaid code into a portable or interactive embed',
+    'Code',
+    'lab',
+    'mermaid viewer iframe embed diagram html mmd'
   ]
 ] as const
 export type Tool = (typeof tools)[number][0]

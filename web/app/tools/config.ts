@@ -11,6 +11,27 @@ type Config = {
   note?: string
 }
 export const config: Record<Tool, Config> = {
+  mermaid: {
+    engine: 'mermaid',
+    label: 'Mermaid source',
+    button: 'Render diagram',
+    example:
+      'flowchart LR\n  A[Request] --> B{Cached?}\n  B -->|Yes| C[Response]\n  B -->|No| D[Database]\n  D --> C'
+  },
+  'mermaid-presentation': {
+    engine: 'mermaid',
+    label: 'Mermaid source',
+    button: 'Preview diagram',
+    example:
+      'flowchart LR\n  A[Commit] --> B[Build]\n  B --> C{Tests pass?}\n  C -->|Yes| D[Deploy]\n  C -->|No| E[Fix]\n  E --> A\n  style D fill:#174a40,stroke:#86e6d2,color:#b8ffeb'
+  },
+  'mermaid-iframe': {
+    engine: 'mermaid',
+    label: 'Mermaid source',
+    button: 'Build iframe',
+    example:
+      'sequenceDiagram\n  participant Client\n  participant API\n  Client->>API: GET /tools\n  API-->>Client: 200 OK'
+  },
   json: {
     label: 'JSON document',
     button: 'Run',

@@ -9,6 +9,7 @@ self.onmessage = async ({ data }) => {
       self.postMessage({ info: engine })
       return
     }
+    if (data.engine === 'mermaid') throw Error('Open the diagram editor to render Mermaid.')
     const { run } = await import(base + 'run.js')
     const answer = await run({ ...data, base, file: data.files?.[0] })
     if (!answer?.value || answer.value.length > 1000000)

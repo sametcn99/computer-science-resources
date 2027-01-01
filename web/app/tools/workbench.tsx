@@ -18,9 +18,12 @@ import { box, heading, field, muted, small, chip, action } from '../start/ui'
 import { config } from './config'
 import { Preview } from './preview'
 import Laboratory from './laboratory'
+import Mermaid from './mermaid'
 import { type Tool, workerFor } from './registry'
 
 export default function Workbench({ id, ready }: { id: Tool; ready?: () => void }) {
+  if (id === 'mermaid' || id === 'mermaid-iframe' || id === 'mermaid-presentation')
+    return <Mermaid key={id} id={id} ready={ready} />
   if (workerFor(id) === 'lab') return <Laboratory key={id} id={id} ready={ready} />
   return <StandardWorkbench id={id} ready={ready} />
 }

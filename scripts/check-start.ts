@@ -564,6 +564,49 @@ try {
     await button(config[id].button).click()
     await page.locator('[data-output]').waitFor({ timeout: config[id].engine ? 30000 : 8000 })
     expect((await page.locator('[data-output]').textContent())?.length).toBeGreaterThan(0)
+    if (id === 'mermaid') {
+      const diagram = page.getByAltText('Rendered Mermaid diagram')
+      await diagram.evaluate((img) => (img as HTMLImageElement).decode())
+      expect(await page.getByLabel('SVG source', { exact: true }).inputValue()).toContain('Cached')
+      await button('Save engine offline').click()
+      await button('Remove offline engine').waitFor()
+    }
+    if (id === 'mermaid-iframe' || id === 'mermaid-presentation') {
+      const original = await page.locator('textarea').first().inputValue()
+      await button(
+        id === 'mermaid-iframe' ? 'Open in presentation mode' : 'Start presentation'
+      ).click()
+      const stage = page.getByRole('dialog', { name: 'Mermaid presentation' })
+      await stage.waitFor()
+      await stage.getByRole('button', { name: 'Zoom in' }).click()
+      expect(await stage.getByRole('button', { name: 'Fit diagram' }).textContent()).toContain(
+        '125%'
+      )
+      await page.keyboard.press('Escape')
+      await stage.waitFor({ state: 'hidden' })
+      expect(await page.locator('textarea').first().inputValue()).toBe(original)
+    }
+    if (id === 'mermaid-iframe') {
+      const frame = page.locator('iframe[title="Local Mermaid preview"]')
+      expect(await frame.getAttribute('sandbox')).toBe('')
+      await frame
+        .contentFrame()
+        .locator('img')
+        .evaluate((img) => (img as HTMLImageElement).decode())
+      const snippet = page.getByLabel('Embed HTML', { exact: true })
+      expect(await snippet.inputValue()).toContain('srcdoc=')
+      expect(await snippet.inputValue()).toContain('popovertarget=')
+      const toggle = page.getByLabel('Include presentation button in exported HTML')
+      await toggle.uncheck()
+      expect(await snippet.inputValue()).toStartWith('<iframe ')
+      await toggle.check()
+      await button('Mermaid Viewer').click()
+      expect(await snippet.inputValue()).toContain('https://mermaid.sametcc.me/iframe?diagram=')
+      expect(await snippet.inputValue()).toContain(
+        'https://mermaid.sametcc.me/presentation?diagram='
+      )
+      expect(requests.some((s) => s.includes('mermaid.sametcc.me'))).toBe(false)
+    }
     if (id === 'favicon-pack') {
       const [zip] = await Promise.all([
         page.waitForEvent('download'),
@@ -699,6 +742,17 @@ try {
   await button('Run').click()
   await page.locator('[data-output]').waitFor()
   expect(JSON.parse((await page.locator('[data-output]').textContent())!)[0].name).toBe('Go')
+  await page.getByRole('searchbox', { name: 'Filter local tools' }).fill('mermaid')
+  await button('Mermaid presentation').click()
+  await button('Use example').click()
+  await button('Start presentation').click()
+  await button('Exit presentation').click()
+  await button('Mermaid iframe').click()
+  await button('Use example').click()
+  await button('Build iframe').click()
+  await page.locator('[data-output]').waitFor({ timeout: 20000 })
+  await button('Remove offline engine').click()
+  await button('Save engine offline').waitFor()
   await page.getByRole('searchbox', { name: 'Filter local tools' }).fill('syntax tree')
   await button('Syntax tree explorer').click()
   await button('Use example').click()

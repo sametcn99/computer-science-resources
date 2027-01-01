@@ -75,6 +75,14 @@ Open [Developer Toolbox](/tools) under **Project** in the footer. Choose a categ
 3. Copy or download the output. The left arrow moves text output back into the first input and reverses the mode on supported converters. Text downloads use a `.txt` extension. The [QR generator](/tools/qr) saves a GIF or copies its data URL.
 4. Choose **Clear** or leave the page to discard the input and output. Downloads and clipboard copies remain on your device. The offline Start page has a searchable list of the same tools after you install the kit.
 
+**Diagrams**. [Render Mermaid](/tools/mermaid) from a pasted diagram, fenced Mermaid block or local `.mmd` file. Choose a theme and export SVG, PNG or source. Turn off **Live preview** for manual rendering. Use up to 32,000 characters and 350 edges. Omit configuration blocks, links and external resources. All three Mermaid tools share one optional offline engine.
+
+[Build a Mermaid iframe](/tools/mermaid-iframe) with an accessible title, dimensions and background. The default portable snapshot includes the diagram in a script-free HTML frame. **Mermaid Viewer** generates an interactive embed with pan, zoom and pinch controls. The preview always stays local. Loading the exported Viewer URL or iframe sends the compressed, recoverable source to `mermaid.sametcc.me`. Use that option only for public diagrams.
+
+[Present a Mermaid diagram](/tools/mermaid-presentation) from a file, pasted source or an example. Choose **Start presentation** for a full-window view. Drag to pan and pinch or scroll to zoom. Use the arrow keys to move, **+** and **−** to zoom, **0** to fit and **F** for browser fullscreen when available. **Esc** or the back arrow returns to the editor. In browser fullscreen, the first **Esc** may leave fullscreen.
+
+Choose **Open in presentation mode** above the iframe preview to present the same diagram locally. Exported HTML includes a presentation control by default. A portable snapshot expands in the current page using a browser popover. A hosted embed opens Mermaid Viewer’s presentation route in a new tab. Uncheck **Include presentation button in exported HTML** for a bare iframe.
+
 **Advanced tools**. [Generate a favicon package](/tools/favicon-pack) from a PNG, JPEG or WebP or type an app name for initials. Choose a background and fit, then download the ZIP. Copy its images and manifest to the website root and paste the tags from `head.html` into the document head.
 
 [Query CSV or Parquet](/tools/file-sql) with tables named `t1`, `t2` and so on in selection order. [Export results](/tools/query-export) as CSV, JSON or Parquet. [Explore a syntax tree](/tools/syntax-tree) by selecting a node to highlight its source. [Play a graph traversal](/tools/traversal) or [try PostgreSQL](/tools/postgres) on temporary examples. Each run starts fresh. Use **Stop** to cancel a job.

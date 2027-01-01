@@ -3,6 +3,7 @@ import { basename } from 'node:path'
 
 const pdf = ['@hyzyla/pdfium/dist/pdfium.wasm']
 const assets: Record<string, string[]> = {
+  mermaid: [],
   favicon: [],
   graph: [],
   wat: [],
@@ -58,14 +59,17 @@ export async function engines() {
   const root = 'web/public/start-engines'
   rmSync(root, { recursive: true, force: true })
   mkdirSync(root, { recursive: true })
-  const result: Record<string, { url: string; files: string[]; bytes: number }> = {}
+  const result: Record<
+    string,
+    { url: string; files: string[]; bytes: number; integrity?: string }
+  > = {}
   for (const [name, files] of Object.entries(assets)) {
     const entry = 'web/engines/' + name + '.js'
     // Typst's dummy file access callbacks otherwise use dynamic JS evaluation.
     // Only implement the fixed callbacks. All other helper calls fail closed.
     const build = await Bun.build({
       entrypoints: [entry],
-      format: 'esm',
+      format: name === 'mermaid' ? 'iife' : 'esm',
       target: 'browser',
       minify: true,
       plugins:
@@ -88,7 +92,15 @@ export async function engines() {
       define: { 'process.env.NODE_ENV': '"production"' }
     })
     if (!build.success || build.outputs.length !== 1) throw Error('Cannot bundle ' + entry)
-    const bundle = build.outputs[0]
+    // The diagram engine runs as a pinned script in a sandboxed srcdoc, never in the app.
+    const bundle =
+      name === 'mermaid'
+        ? new Blob([
+            (await build.outputs[0].text())
+              .replace(/<\/script/gi, '<\\/script')
+              .replace(/\r\n?/g, '\n')
+          ])
+        : build.outputs[0]
     const hash = new Bun.CryptoHasher('sha256')
     hash.update(await bundle.arrayBuffer())
     for (const f of files) hash.update(await Bun.file('node_modules/' + f).arrayBuffer())
@@ -103,6 +115,10 @@ export async function engines() {
       bytes += Bun.file(src).size
     }
     result[name] = { url: '/start-engines/' + folder + '/', files: readdirSync(dir), bytes }
+    if (name === 'mermaid')
+      result[name].integrity =
+        'sha256-' +
+        new Bun.CryptoHasher('sha256').update(await bundle.arrayBuffer()).digest('base64')
   }
   const notices: string[] = []
   const packages = await Bun.file('package.json').json()

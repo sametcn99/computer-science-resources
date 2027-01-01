@@ -17,7 +17,7 @@ import {
 import { action, chip, box, heading, field, muted } from '../start/ui'
 import { config } from './config'
 import type { Tool } from './registry'
-type Pack = { url: string; files: string[]; bytes: number }
+export type Pack = { integrity?: string; url: string; files: string[]; bytes: number }
 type DownloadFile = { name: string; blob: Blob }
 type Result = {
   value: string
@@ -61,6 +61,7 @@ const names: Record<string, string> = {
   ocr: 'Tesseract',
   typst: 'Typst',
   video: 'FFmpeg',
+  mermaid: 'Mermaid',
   favicon: 'Icon generator'
 }
 function Artifact({ item, step }: { item: DownloadFile; step?: string }) {
@@ -117,7 +118,7 @@ function Artifact({ item, step }: { item: DownloadFile; step?: string }) {
     </div>
   )
 }
-function OfflinePack({ pack, engine }: { pack: Pack; engine: string }) {
+export function OfflinePack({ pack, engine }: { pack: Pack; engine: string }) {
   const [saved, setSaved] = useState(false),
     [pending, setPending] = useState(false),
     [status, report] = useState('')
@@ -180,6 +181,24 @@ function OfflinePack({ pack, engine }: { pack: Pack; engine: string }) {
     </div>
   )
 }
+export function useEnginePack(engine: string, ready?: () => void) {
+  const [pack, describe] = useState<Pack>()
+  const notify = useEffectEvent(() => ready?.())
+  useEffect(() => {
+    const info = new Worker('/start-kit/lab.js')
+    info.onmessage = ({ data }) => {
+      if (data.info) {
+        describe(data.info)
+        info.terminate()
+        notify()
+      }
+    }
+    info.postMessage({ info: true, engine })
+    return () => info.terminate()
+  }, [engine])
+  return pack
+}
+
 export default function Laboratory({ id, ready }: { id: Tool; ready?: () => void }) {
   const args = config[id],
     engine = args.engine!
@@ -189,7 +208,7 @@ export default function Laboratory({ id, ready }: { id: Tool; ready?: () => void
   const [files, setFiles] = useState<File[]>([]),
     [result, show] = useState<Result>(),
     [message, say] = useState(''),
-    [pack, describe] = useState<Pack>()
+    pack = useEnginePack(engine, ready)
   const [busy, wait] = useState(false),
     [step, move] = useState(0),
     [playing, play] = useState(false),
@@ -292,18 +311,6 @@ export default function Laboratory({ id, ready }: { id: Tool; ready?: () => void
     }
     w.postMessage({ id, text, other, mode, engine, files })
   }
-  const init = useEffectEvent(() => {
-    const info = new Worker('/start-kit/lab.js')
-    info.onmessage = ({ data }) => {
-      if (data.info) {
-        describe(data.info)
-        info.terminate()
-        ready?.()
-      }
-    }
-    info.postMessage({ info: true, engine })
-    return info
-  })
   const hide = useEffectEvent(() => populate(false))
   const shortcut = useEffectEvent((e: KeyboardEvent) => {
     if (
@@ -319,13 +326,11 @@ export default function Laboratory({ id, ready }: { id: Tool; ready?: () => void
     }
   })
   useEffect(() => {
-    const w = init()
     const key = (ev: KeyboardEvent) => shortcut(ev)
     const clear = () => hide()
     document.addEventListener('keydown', key)
     window.addEventListener('pagehide', clear)
     return () => {
-      w?.terminate()
       document.removeEventListener('keydown', key)
       window.removeEventListener('pagehide', clear)
       clearTimeout(timer.current)

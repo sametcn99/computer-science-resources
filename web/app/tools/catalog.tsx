@@ -1,5 +1,6 @@
 import {
   Code2,
+  Presentation,
   Images,
   FolderOpen,
   CaseSensitive,
@@ -50,6 +51,9 @@ export const groups: Record<Category, { icon: LucideIcon; color: string }> = {
   Units: { icon: Ruler, color: '#80e5ce' }
 }
 const icons: Partial<Record<Tool, LucideIcon>> = {
+  mermaid: Network,
+  'mermaid-presentation': Presentation,
+  'mermaid-iframe': FileCode,
   json: Braces,
   timestamp: Timer,
   uuid: Fingerprint,
