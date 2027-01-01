@@ -1,3 +1,4 @@
+import { workerURL } from './worker-url'
 import { useState, useRef, useEffect, useEffectEvent, useMemo } from 'react'
 import {
   ArrowDownToLine,
@@ -396,7 +397,7 @@ export default function Favicon({ ready }: { ready?: () => void }) {
   async function run() {
     if (busy || problem || !pack || editor.missing.length) return
     invalidate()
-    const w = new Worker('/start-kit/lab.js')
+    const w = new Worker(workerURL('lab'))
     worker.current = w
     wait(true)
     const fail = (text: string) => {

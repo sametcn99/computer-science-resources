@@ -1,4 +1,6 @@
 'use client'
+import { refreshInstalledKit } from '../start/kit'
+import { workerURL } from './worker-url'
 import { useEffect, useState, useRef, useEffectEvent } from 'react'
 import {
   FolderOpen,
@@ -22,7 +24,13 @@ import { Panel } from './editors/panel'
 import { Results } from './editors/results'
 import { type SqliteData, SqliteReport } from './editors/sqlite'
 import { useEditor } from './editors/session'
-export type Pack = { integrity?: string; url: string; files: string[]; bytes: number }
+export type Pack = {
+  hashes: Record<string, string>
+  integrity?: string
+  url: string
+  files: string[]
+  bytes: number
+}
 type DownloadFile = { name: string; blob: Blob }
 type Result = {
   value: string
@@ -149,7 +157,10 @@ export function OfflinePack({ pack, engine }: { pack: Pack; engine: string }) {
     [pending, setPending] = useState(false),
     [status, report] = useState('')
   useEffect(() => {
-    if (!('caches' in window)) return
+    if (!('caches' in window)) {
+      report('Offline storage is unavailable in this browser.')
+      return
+    }
     let active = true
     Promise.all(pack.files.map((name) => caches.match(pack.url + name, { cacheName })))
       .then((entries) => {
@@ -165,12 +176,35 @@ export function OfflinePack({ pack, engine }: { pack: Pack; engine: string }) {
     report('')
     try {
       const cache = await caches.open(cacheName)
-      if (!saved)
-        await cache.addAll(
-          pack.files.map(
-            (n) => new Request(pack.url + n, { credentials: 'omit', redirect: 'error' })
+      if (!saved) {
+        // Keep the previous package until all files pass integrity checks.
+        const download = (cacheMode: RequestCache) =>
+          cache.addAll(
+            pack.files.map(
+              (n) =>
+                new Request(pack.url + n, {
+                  credentials: 'omit',
+                  redirect: 'error',
+                  cache: cacheMode,
+                  integrity: pack.hashes[n]
+                })
+            )
           )
-        )
+        try {
+          await download('default')
+        } catch (error) {
+          if (!navigator.onLine || !(error instanceof TypeError)) throw error
+          report('Download interrupted. Retrying with fresh files…')
+          await download('reload')
+        }
+      }
+      // An older offline shell still needs its old engine if the kit update fails.
+      const ready = !saved && (await refreshInstalledKit().catch(() => null))
+      if (ready === null) {
+        setSaved(true)
+        report('Engine saved. Reconnect and update offline Start under Customize → Transfer.')
+        return
+      }
       for (const item of await cache.keys()) {
         const path = new URL(item.url).pathname
         if (
@@ -183,10 +217,22 @@ export function OfflinePack({ pack, engine }: { pack: Pack; engine: string }) {
       report(
         saved
           ? 'Engine removed.'
-          : 'Saved. Enable offline Start under Customize → Transfer to use it offline.'
+          : ready
+            ? 'Saved. Open Start to use this engine offline.'
+            : 'Saved. Enable offline Start under Customize → Transfer to use it offline.'
       )
-    } catch {
-      report('Could not update the offline files. Check storage and connectivity.')
+    } catch (error) {
+      report(
+        !('caches' in window) || (error instanceof DOMException && error.name === 'SecurityError')
+          ? 'Browser storage is blocked. Allow site storage to save engines.'
+          : error instanceof DOMException && error.name === 'QuotaExceededError'
+            ? 'Not enough storage. Free up space for ' + size(pack.bytes) + ' and try again.'
+            : !navigator.onLine
+              ? 'You are offline. Reconnect and try again.'
+              : saved
+                ? 'Could not remove the engine. Check browser storage.'
+                : 'Could not save the complete engine. Reload this page while online and try again.'
+      )
     } finally {
       setPending(false)
     }
@@ -211,7 +257,7 @@ export function useEnginePack(engine: string, ready?: () => void) {
   const [pack, describe] = useState<Pack>()
   const notify = useEffectEvent(() => ready?.())
   useEffect(() => {
-    const info = new Worker('/start-kit/lab.js')
+    const info = new Worker(workerURL('lab'))
     info.onmessage = ({ data }) => {
       if (data.info) {
         describe(data.info)
@@ -335,7 +381,7 @@ export default function Laboratory({ id, ready }: { id: Tool; ready?: () => void
       say('Use at most 250,000 characters.')
       return
     }
-    const w = new Worker('/start-kit/lab.js')
+    const w = new Worker(workerURL('lab'))
     worker.current = w
     wait(true)
     const fail = (msg: string) => {
@@ -355,7 +401,9 @@ export default function Laboratory({ id, ready }: { id: Tool; ready?: () => void
         fail(
           !navigator.onLine && /fetch|network|load.*module|import|offline/i.test(data.error)
             ? 'Engine unavailable offline. Reconnect, choose Save engine offline and run again. Your input is still here.'
-            : data.error
+            : /fetch.*import|import.*module|load.*module/i.test(data.error)
+              ? 'The engine could not load. Reload the page while online to get the latest version.'
+              : data.error
         )
         return
       }

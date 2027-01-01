@@ -1,4 +1,5 @@
 'use client'
+import { workerURL } from './worker-url'
 import { lazy, Suspense, useState, useRef, useEffect, useEffectEvent } from 'react'
 import {
   ArrowLeftToLine,
@@ -119,7 +120,7 @@ function StandardWorkbench({ id, ready }: { id: Tool; ready?: () => void }) {
   }
   function connect() {
     try {
-      const w = new Worker('/start-kit/' + workerFor(id) + '.js')
+      const w = new Worker(workerURL(workerFor(id)))
       w.onmessage = (e) => {
         if (worker.current !== w) return
         if (e.data.ready) {

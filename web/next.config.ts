@@ -1,5 +1,5 @@
 import moves from '../data/resource-moves.json'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { NextConfig } from 'next'
 
@@ -9,6 +9,7 @@ function svgPath(name: string) {
 }
 const logo = svgPath('logo')
 const brands = svgPath('brands')
+const kit = resolve(__dirname, '.tailwind/start-version')
 
 const workerSetting = Bun.env.CSBUDDY_BUILD_WORKERS
 const buildWorkers = workerSetting === undefined ? undefined : Number(workerSetting)
@@ -19,6 +20,7 @@ if (buildWorkers !== undefined && (!Number.isSafeInteger(buildWorkers) || buildW
 export default {
   devIndicators: Bun.env.CSBUDDY_DEMO === '1' ? false : undefined,
   env: {
+    CSBUDDY_KIT_VERSION: existsSync(kit) ? readFileSync(kit, 'utf8') : '',
     CSBUDDY_TRACKER_ORIGIN:
       URL.parse(Bun.env.UMAMI_SCRIPT_URL ?? 'https://umami.sametcc.me/script.js')?.origin ?? '',
     CSBUDDY_LOGO_PATH: logo,
@@ -174,10 +176,15 @@ export default {
       ].map((source) => ({
         source,
         headers: [
-          { key: 'Cache-Control', value: 'no-cache' },
+          { key: 'Cache-Control', value: source.startsWith('/start-') ? 'no-store' : 'no-cache' },
           { key: 'X-Robots-Tag', value: 'noindex' }
         ]
       })),
+      // The engine folder fingerprints both the JS bundle and every binary.
+      {
+        source: '/start-engines/:engine/:file',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }]
+      },
       ...[logo, brands].map((source) => ({
         source,
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }]

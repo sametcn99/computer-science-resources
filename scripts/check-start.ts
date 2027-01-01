@@ -937,7 +937,8 @@ try {
     await page.evaluate(async (partial) => {
       for (const key of await caches.keys()) {
         if (!key.startsWith('csbuddy-start-kit-')) continue
-        if (partial) await (await caches.open(key)).delete('/start-kit/json.js')
+        if (partial)
+          await (await caches.open(key)).delete('/start-kit/json.js', { ignoreSearch: true })
         else await caches.delete(key)
       }
     }, partial)
@@ -949,9 +950,11 @@ try {
       .getByText(/Ready for offline use|Could not update offline files/)
       .waitFor({ timeout: 45000 })
     expect(await dialog.getByText('Ready for offline use.').count()).toBe(1)
-    expect(await page.evaluate(async () => (await caches.match('/start-kit/json.js'))?.ok)).toBe(
-      true
-    )
+    expect(
+      await page.evaluate(
+        async () => (await caches.match('/start-kit/json.js', { ignoreSearch: true }))?.ok
+      )
+    ).toBe(true)
   }
   await button('Remove offline files').click()
   await dialog.getByText(/Offline Start removed/).waitFor()

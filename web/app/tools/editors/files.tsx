@@ -1,3 +1,4 @@
+import { workerURL } from '../worker-url'
 import { useEffect, useState, useRef } from 'react'
 import { field, muted } from '../../start/ui'
 import { config } from '../config'
@@ -12,7 +13,7 @@ function PreviewPages({ file, onPick }: { file?: File; onPick: (page: string) =>
   const ref = useRef<Worker | null>(null)
   useEffect(() => {
     const urls: string[] = []
-    const w = new Worker('/start-kit/lab.js')
+    const w = new Worker(workerURL('lab'))
     ref.current = w
     report('Loading pages locally…')
     const timeout = setTimeout(() => {

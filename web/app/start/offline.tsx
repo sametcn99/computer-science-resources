@@ -1,64 +1,7 @@
 import { useEffect, useState } from 'react'
 import { chip, muted } from './ui'
-import { workerIds } from '../tools/registry'
+import { registration, installed, install, prefix } from './kit'
 import { enabled } from '../discovery/features'
-const scope = '/start'
-const prefix = 'csbuddy-start-kit-'
-async function registration() {
-  const found = await navigator.serviceWorker.getRegistration(scope)
-  return found?.scope === new URL(scope, location.origin).href ? found : undefined
-}
-async function install() {
-  const previous = await registration()
-  // Eviction leaves the worker in control. Unregistering and then registering
-  // the same URL can revive it without running install. Alternate two stable
-  // script URLs so the browser performs an atomic install, even on a second
-  // eviction or an immediate reinstall after removal in this tab.
-  const active = previous?.active ?? navigator.serviceWorker.controller
-  const repair = active && !(await installed()) && !new URL(active.scriptURL).search
-  const reg = await navigator.serviceWorker.register(
-    repair ? '/start-worker.js?repair' : '/start-worker.js',
-    {
-      scope,
-      updateViaCache: 'none'
-    }
-  )
-  const worker = reg.installing ?? reg.waiting ?? reg.active
-  if (!worker) throw Error()
-  if (worker.state !== 'activated')
-    await new Promise<void>((resolve, reject) => {
-      const id = window.setTimeout(() => done(false), 45000)
-      function done(ok: boolean) {
-        clearTimeout(id)
-        worker?.removeEventListener('statechange', check)
-        if (ok) resolve()
-        else reject(Error())
-      }
-      function check() {
-        if (worker?.state === 'activated') done(true)
-        else if (worker?.state === 'redundant') done(false)
-      }
-      worker.addEventListener('statechange', check)
-      check()
-    })
-  if (!(await installed())) throw Error()
-}
-async function installed() {
-  if (!(await registration())?.active) return false
-  for (const name of await caches.keys()) {
-    if (!name.startsWith(prefix)) continue
-    const files = await (await caches.open(name)).keys()
-    const found = new Set(files.map((r) => new URL(r.url).pathname))
-    const needed = [
-      'offline.html',
-      'offline.js',
-      'offline.css',
-      ...(enabled('tools') ? workerIds.map((id) => id + '.js') : [])
-    ]
-    if (needed.every((f) => found.has('/start-kit/' + f))) return true
-  }
-  return false
-}
 export default function Offline() {
   const [status, set] = useState('Checking offline support…')
   const [busy, wait] = useState(true)

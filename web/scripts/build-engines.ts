@@ -91,7 +91,13 @@ export async function engines() {
   mkdirSync(root, { recursive: true })
   const result: Record<
     string,
-    { url: string; files: string[]; bytes: number; integrity?: string }
+    {
+      url: string
+      files: string[]
+      bytes: number
+      hashes: Record<string, string>
+      integrity?: string
+    }
   > = {}
   for (const [name, files] of Object.entries(assets)) {
     const entry = 'web/engines/' + name + '.js'
@@ -144,11 +150,14 @@ export async function engines() {
       copyFileSync(src, dir + '/' + basename(path))
       bytes += Bun.file(src).size
     }
-    result[name] = { url: '/start-engines/' + folder + '/', files: readdirSync(dir), bytes }
-    if (name === 'mermaid')
-      result[name].integrity =
-        'sha256-' +
-        new Bun.CryptoHasher('sha256').update(await bundle.arrayBuffer()).digest('base64')
+    const entries = readdirSync(dir).sort()
+    const hashes: Record<string, string> = {}
+    for (const file of entries) {
+      const content = await Bun.file(dir + '/' + file).arrayBuffer()
+      hashes[file] = 'sha256-' + new Bun.CryptoHasher('sha256').update(content).digest('base64')
+    }
+    result[name] = { url: '/start-engines/' + folder + '/', files: entries, bytes, hashes }
+    if (name === 'mermaid') result[name].integrity = hashes['run.js']
   }
   return result
 }

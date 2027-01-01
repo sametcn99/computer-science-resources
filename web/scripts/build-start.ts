@@ -15,6 +15,10 @@ async function build(input: string, file: string, definitions: Record<string, st
     minify: true,
     define: {
       'process.env.NODE_ENV': '"production"',
+      'process.env.CSBUDDY_KIT_VERSION': '""',
+      'process.env.NEXT_PUBLIC_CSBUDDY_DISABLED': JSON.stringify(
+        Bun.env.NEXT_PUBLIC_CSBUDDY_DISABLED ?? ''
+      ),
       ...definitions,
       TOOLS: String(enabledTools),
       LEARNING: String(enabled('learning')),
@@ -46,18 +50,27 @@ try {
       await build(entry, id + '.js')
       files.push(id + '.js')
     }
-  const assets =
-    enabled('offline-start') && enabled('workspace') && enabled('start')
-      ? files.map((f) => '/start-kit/' + f)
-      : []
+  const active = enabled('offline-start') && enabled('workspace') && enabled('start')
+  const assets = files.map((f) => '/start-kit/' + f)
   const source = await Bun.file('web/kit/worker.js').text()
   const hash = new Bun.CryptoHasher('sha256')
   hash.update(source)
-  for (const path of assets) hash.update(await Bun.file('web/public' + path).arrayBuffer())
+  const integrity: Record<string, string> = {}
+  for (const path of assets) {
+    const bytes = await Bun.file('web/public' + path).arrayBuffer()
+    integrity[path] = 'sha256-' + new Bun.CryptoHasher('sha256').update(bytes).digest('base64')
+  }
+  hash.update(JSON.stringify([active, integrity]))
   const version = hash.digest('hex').slice(0, 20)
+  await Bun.write('web/.tailwind/start-version', version)
   await Bun.write(
     'web/public/start-worker.js',
-    'const version="' + version + '",assets=' + JSON.stringify(assets) + ';\n' + source
+    'const version="' +
+      version +
+      '",integrity=' +
+      JSON.stringify(active ? integrity : {}) +
+      ';\n' +
+      source
   )
 } finally {
   rmSync(temp, { recursive: true, force: true })

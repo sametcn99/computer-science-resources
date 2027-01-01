@@ -1,3 +1,4 @@
+import { workerURL } from '../worker-url'
 import { useEffect, useState } from 'react'
 import { workerFor } from '../registry'
 import { config } from '../config'
@@ -18,7 +19,7 @@ function Example({ e, mode }: { e: Editor; mode: string }) {
         w?.terminate()
       }
       try {
-        w = new Worker('/start-kit/' + workerFor(id) + '.js')
+        w = new Worker(workerURL(workerFor(id)))
         w.onmessage = ({ data }) => {
           if (!data.ready) finish(data)
         }

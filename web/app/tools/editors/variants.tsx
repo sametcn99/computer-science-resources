@@ -1,3 +1,4 @@
+import { workerURL } from '../worker-url'
 import { useState, useEffect } from 'react'
 import { workerFor } from '../registry'
 import { config } from '../config'
@@ -116,7 +117,7 @@ function Batch({
         return
       }
       try {
-        const w = new Worker('/start-kit/' + workerFor(id) + '.js')
+        const w = new Worker(workerURL(workerFor(id)))
         worker = w
         w.onmessage = ({ data }) => {
           if (!data.ready && worker === w) finish(data)

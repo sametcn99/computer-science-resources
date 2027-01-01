@@ -1,4 +1,6 @@
 // The build prefixes this script with the asset list and its content version.
+const assets = Object.keys(integrity)
+const query = '?v=' + version
 const prefix = 'csbuddy-start-kit-'
 const name = prefix + version
 self.addEventListener('install', (event) => {
@@ -10,12 +12,17 @@ self.addEventListener('install', (event) => {
           await cache.addAll(
             assets.map(
               (path) =>
-                new Request(path, { cache: 'reload', credentials: 'omit', redirect: 'error' })
+                new Request(path + query, {
+                  cache: 'reload',
+                  credentials: 'omit',
+                  redirect: 'error',
+                  integrity: integrity[path]
+                })
             )
           )
         } catch (error) {
           // Keep the last working version available when the new install fails.
-          if (!(await cache.match('/start-kit/offline.html'))) await caches.delete(name)
+          if (!(await cache.match('/start-kit/offline.html' + query))) await caches.delete(name)
           throw error
         }
       }
@@ -41,16 +48,17 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request).catch(
         async () =>
-          (await caches.match('/start-kit/offline.html', { cacheName: name })) ?? Response.error()
+          (await caches.match('/start-kit/offline.html' + query, { cacheName: name })) ??
+          Response.error()
       )
     )
   } else if (url.pathname.startsWith('/start-engines/') && !url.search) {
     event.respondWith(
       caches.match(request, { cacheName: 'csbuddy-tool-engines' }).then((r) => r ?? fetch(request))
     )
-  } else if (assets.includes(url.pathname) && !url.search) {
+  } else if (assets.includes(url.pathname) && (!url.search || url.search === query)) {
     event.respondWith(
-      caches.match(request, { cacheName: name }).then((res) => res ?? fetch(request))
+      caches.match(url.pathname + query, { cacheName: name }).then((res) => res ?? fetch(request))
     )
   }
 })

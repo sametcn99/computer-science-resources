@@ -1,3 +1,4 @@
+import { workerURL } from '../worker-url'
 import { ZipButton } from './variants'
 import { useEffect, useRef, useState } from 'react'
 import { config } from '../config'
@@ -122,7 +123,7 @@ function Versions({ e }: { e: Editor }) {
         stop()
         return
       }
-      const w = new Worker('/start-kit/pictures.js')
+      const w = new Worker(workerURL('pictures'))
       ref.current = w
       timer.current = window.setTimeout(() => {
         stop()
