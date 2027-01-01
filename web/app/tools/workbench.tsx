@@ -220,7 +220,7 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
       >
         <div className="flex gap-2 items-center flex-wrap">
           <h2 className={heading + ' mr-auto'}>
-            <SquareTerminal aria-hidden="true" className="text-[#88ebce]" />
+            <SquareTerminal aria-hidden="true" className="text-(--mint-9)" />
             Input
           </h2>
           <input
@@ -311,7 +311,7 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
             {...props}
             className={
               field +
-              ' font-mono text-[16px] grow resize-y p-4 leading-relaxed placeholder:text-[#8193a9]'
+              ' font-mono text-[16px] grow resize-y p-4 leading-relaxed placeholder:text-(--soft)'
             }
             ref={input}
             placeholder={args.example}
@@ -329,7 +329,7 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
             <textarea
               {...props}
               className={
-                field + ' font-mono text-[16px] mt-2 p-4 resize-y placeholder:text-[#8193a9]'
+                field + ' font-mono text-[16px] mt-2 p-4 resize-y placeholder:text-(--soft)'
               }
               rows={['diff', 'regex', 'sets', 'json-merge', 'matrix', 'zone'].includes(id) ? 4 : 2}
               placeholder={args.second}
@@ -394,7 +394,7 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
       <section ref={panel} className={box + ' flex flex-col min-h-72 gap-4'}>
         <div className="flex gap-2 items-center flex-wrap">
           <h2 className={heading + ' mr-auto'}>
-            <FileOutput aria-hidden="true" className="text-[#b3a3fc]" />
+            <FileOutput aria-hidden="true" className="text-(--violet-11)" />
             Output
           </h2>
           {id !== 'qr' && (
@@ -486,7 +486,7 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
           )}
           {disabled && !message && (
             <div className="flex flex-col items-center gap-4 text-(--soft) px-4">
-              <span className="text-[#9b98d1] bg-[#252842] rounded-2xl size-14 grid place-items-center">
+              <span className="text-(--violet-11) bg-(--violet-3) rounded-2xl size-14 grid place-items-center">
                 <Braces className="size-7!" />
               </span>
               <p>{busy ? 'Running…' : 'Results appear here'}</p>
@@ -498,7 +498,7 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
               <Preview id={id} output={output} />
               {id !== 'qr' && (
                 <pre
-                  className="whitespace-pre-wrap wrap-anywhere text-sm leading-relaxed font-mono max-h-[58dvh] overflow-auto m-0 text-[#baf0df] not-first:mt-4"
+                  className="whitespace-pre-wrap wrap-anywhere text-sm leading-relaxed font-mono max-h-[58dvh] overflow-auto m-0 text-(--slate-12) not-first:mt-4"
                   data-output=""
                 >
                   {output}

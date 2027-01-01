@@ -67,6 +67,8 @@ When the canonical origin is `https://csbuddy.dev`, the [footer](app/footer.tsx)
 
 ### Start and local developer tools
 
+Home, Start and Tools share the [banner styles](app/feature-style.ts). Keep the [sky](app/start/sky.tsx) mounted and its bounds independent of Focus. The Start browser checks cover its position, pause control and reduced motion.
+
 [Dashboard](app/start/dashboard.tsx) renders the [registry](app/start/widget-registry.ts) and loads optional modules as they approach the viewport. Keep personal sorting in the browser and public aggregation in [trend data](app/discovery/trend-data.ts). Edit [tool definitions](app/tools/registry.ts), [input configuration](app/tools/config.ts) and [browser worker entries](kit/) together. A registry row sets the route ID, title, description, category, worker and optional aliases. A shared worker uses the exact route ID to select an operation. The build deduplicates worker names for the offline manifest. Keep examples and heavy formatters out of the command palette. Check both the direct URL and an offline example when changing a worker. `bun run build:site` creates the offline kit, worker and new-tab ZIP from source. Restart development after changing these generated assets. The optional Start worker and the profile worker retain separate caches. See [verification and rollback](../docs/maintenance.md#verify-and-roll-back-start). Run `bun run check:start-ui` with the same local fixture as discovery.
 
 ## Browser profile

@@ -45,6 +45,8 @@ Open [Start](/start) and choose **Copy start URL** under **Use this page as your
 
 Choose **Focus** to temporarily hide the dashboard cards and keep search and your shortcuts in view. Select **Exit focus** or press Escape to bring them back. Escape closes an open search or settings panel first. The picture button cycles through **Glow**, **Dusk** and **Plain**. The background is saved with the layout on this device. Focus mode ends when you reload.
 
+The sky stays in place as you enter or leave Focus. Use **Pause sky animation** in the corner of Glow or Dusk to stop the motion for this visit. **Play sky animation** resumes it. Plain is always still. Start follows your device’s reduced motion setting for both the sky and the clock transition.
+
 On [Start](/start), choose **Customize** or the sliders icon. Try a layout before applying it. **Balanced** combines reading, discovery and learning. **Minimal** keeps quick links. **Developer** includes tools. **Student** adds a challenge and quiz. **Researcher** emphasizes papers and publishers. **Reader** includes a weekly summary.
 
 1. In **Layout**, select widgets, drag handles or use the adjacent move buttons. You can adjust spacing, background, clock, date and greeting. Apply the layout or press Escape to discard the layout draft. Use **Undo** after applying. Resetting the layout preserves shortcuts, interests, history settings and the library.

@@ -260,3 +260,44 @@
   inherits: true;
   initial-value: #76aaff;
 }
+
+/* The scenery stays fixed. Only the light, stars and orbit animate. */
+@keyframes sky-light {
+  from {
+    transform: translateX(-9%);
+    opacity: 0.28;
+  }
+  to {
+    transform: translateX(18%);
+    opacity: 0.9;
+  }
+}
+@keyframes sky-spark {
+  0% {
+    opacity: 0.23;
+    scale: 0.67;
+  }
+  100% {
+    opacity: 1;
+    scale: 1.08;
+  }
+}
+@keyframes sky-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes sky-trail {
+  0% {
+    opacity: 0;
+    transform: translate(60px, -24px) rotate(-24deg);
+  }
+  4% {
+    opacity: 0.9;
+  }
+  12%,
+  100% {
+    opacity: 0;
+    transform: translate(-123px, 57px) rotate(-24deg);
+  }
+}

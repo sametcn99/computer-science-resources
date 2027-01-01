@@ -196,7 +196,6 @@ export default function Dashboard() {
       data-compact={board.settings.layout.compact}
       data-focus={quiet}
     >
-      <div className="start-horizon" aria-hidden="true" />
       <div className="start-shell max-w-[1640px] p-[0_var(--gap)] m-auto">
         <Header board={board} edit={edit} quiet={quiet} toggleQuiet={() => setQuiet(!quiet)} />
         {board.active && (

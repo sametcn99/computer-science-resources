@@ -35,15 +35,15 @@ import type { Category, Tool } from './registry'
 
 export const groups: Record<Category, { icon: LucideIcon; color: string }> = {
   Data: { icon: Database, color: '#80ecd1' },
-  Text: { icon: CaseSensitive, color: '#8fbeff' },
-  Encoding: { icon: Binary, color: '#c5a3ff' },
-  Web: { icon: Globe, color: '#77dcf1' },
-  Code: { icon: Code2, color: '#ffa695' },
-  Design: { icon: Palette, color: '#f5a9d1' },
-  Create: { icon: Dices, color: '#e6b0ff' },
-  Time: { icon: Clock, color: '#ffc785' },
-  Numbers: { icon: Sigma, color: '#acd898' },
-  Units: { icon: Ruler, color: '#94cadf' }
+  Text: { icon: CaseSensitive, color: '#c1a5ff' },
+  Encoding: { icon: Binary, color: '#ffb378' },
+  Web: { icon: Globe, color: '#80e5ce' },
+  Code: { icon: Code2, color: '#c1a5ff' },
+  Design: { icon: Palette, color: '#ffb378' },
+  Create: { icon: Dices, color: '#80e5ce' },
+  Time: { icon: Clock, color: '#ffb378' },
+  Numbers: { icon: Sigma, color: '#c1a5ff' },
+  Units: { icon: Ruler, color: '#80e5ce' }
 }
 const icons: Partial<Record<Tool, LucideIcon>> = {
   json: Braces,

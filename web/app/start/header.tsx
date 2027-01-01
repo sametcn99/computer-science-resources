@@ -1,3 +1,5 @@
+import { Sky } from './sky'
+import { featurePanel } from '../feature-style'
 import {
   Eye,
   EyeOff,
@@ -160,36 +162,39 @@ export function Header({
       </nav>
       <h1 className="sr-only">CSBuddy Start</h1>
 
-      <Time now={now} settings={settings} />
-      <div className="start-search relative mx-auto max-w-[740px]">
-        {enabled('search') ? (
-          <>
-            <button
-              type="button"
-              className="w-full min-h-14 gap-3 text-left justify-start rounded-2xl px-5 border border-solid border-(--slate-7) bg-(--slate-2) hover:border-(--mint-8) text-base text-(--soft) shadow-xl shadow-black/10"
-              aria-label="Search resources, articles and your library"
-              aria-keyshortcuts="Control+k Meta+k"
-              onFocus={prepareFinder}
-              onPointerEnter={prepareFinder}
-              onClick={() => openFinder({ scope: 'All', query: '' })}
-            >
-              <Search className="text-(--mint-10) size-5!" />
-              <span className="max-620:hidden">Search resources, articles and your library</span>
-              <span className="hidden max-620:block">Search resources</span>
-            </button>
-            <kbd
-              aria-hidden
-              className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 max-620:hidden text-(--soft) text-xs px-2 py-1 rounded-lg bg-(--slate-4)"
-            >
-              Ctrl / ⌘ K
-            </kbd>
-          </>
-        ) : (
-          <a href="/resources" className={small}>
-            <Search />
-            Search computer science resources
-          </a>
-        )}
+      <div className={featurePanel + ' start-stage'}>
+        <Sky />
+        <Time now={now} settings={settings} />
+        <div className="start-search relative mx-auto max-w-[740px]">
+          {enabled('search') ? (
+            <>
+              <button
+                type="button"
+                className="w-full min-h-14 gap-3 text-left justify-start rounded-2xl px-5 border border-solid border-(--slate-7) bg-(--slate-2) hover:border-(--mint-8) text-base text-(--soft) shadow-xl shadow-black/10"
+                aria-label="Search resources, articles and your library"
+                aria-keyshortcuts="Control+k Meta+k"
+                onFocus={prepareFinder}
+                onPointerEnter={prepareFinder}
+                onClick={() => openFinder({ scope: 'All', query: '' })}
+              >
+                <Search className="text-(--mint-10) size-5!" />
+                <span className="max-620:hidden">Search resources, articles and your library</span>
+                <span className="hidden max-620:block">Search resources</span>
+              </button>
+              <kbd
+                aria-hidden
+                className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 max-620:hidden text-(--soft) text-xs px-2 py-1 rounded-lg bg-(--slate-4)"
+              >
+                Ctrl / ⌘ K
+              </kbd>
+            </>
+          ) : (
+            <a href="/resources" className={small}>
+              <Search />
+              Search computer science resources
+            </a>
+          )}
+        </div>
       </div>
     </>
   )

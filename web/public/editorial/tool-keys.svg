@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 240" fill="none">
 <title>Three illuminated programming keys on a circuit board</title>
 <defs>
-<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#8bc5ee" opacity=".28"/></pattern>
-<radialGradient id="fog"><stop stop-color="#4bf7de" stop-opacity=".19"/><stop offset="1" stop-color="#3362bf" stop-opacity="0"/></radialGradient>
-<linearGradient id="cap" x2="0" y2="1"><stop stop-color="#234362"/><stop offset="1" stop-color="#162439"/></linearGradient>
-<linearGradient id="edge" x2="1" y2="0"><stop stop-color="#253d5b"/><stop offset=".5" stop-color="#101931"/><stop offset="1" stop-color="#101329"/></linearGradient>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#76d6b9" opacity=".28"/></pattern>
+<radialGradient id="fog"><stop stop-color="#4bf7de" stop-opacity=".19"/><stop offset="1" stop-color="#266557" stop-opacity="0"/></radialGradient>
+<linearGradient id="cap" x2="0" y2="1"><stop stop-color="#20544b"/><stop offset="1" stop-color="#112723"/></linearGradient>
+<linearGradient id="edge" x2="1" y2="0"><stop stop-color="#204b41"/><stop offset=".5" stop-color="#0d201f"/><stop offset="1" stop-color="#0e1716"/></linearGradient>
 <g id="key" stroke="currentColor" stroke-linejoin="round">
 <path d="M-68 0v30q0 6 7 10l53 28q8 4 16 0l53-28q7-4 7-10V0" fill="url(#edge)" stroke-opacity=".65"/>
 <path d="M-68 17q0 5 7 9l53 28q8 4 16 0l53-28q7-4 7-9" stroke-width="3"/>
@@ -16,15 +16,15 @@
 </defs>
 <ellipse cx="265" cy="132" rx="265" ry="148" fill="url(#fog)"/>
 <path fill="url(#dots)" d="M32 13h471v220H32z"/>
-<g stroke="#6092ba" stroke-width="1.25" opacity=".55">
+<g stroke="#58aa94" stroke-width="1.25" opacity=".55">
 <path d="M16 139h88l49-28h57m-157 69h58l50-29h66m-82 50 60-35m-80 50 58-34m-62-144h52l88 50m111 40 64-37h64m-98 40 40-23h78m-401-8L71 73H24m290 106 56 32h66m-47-70 43 25h74m-108-16 51 30h30M322 61l42-25h70"/>
 <path stroke="#80f3dd" d="M62 156h55l62-36M372 176l42 24h78M343 82l56-33h66"/>
 </g>
 <g fill="#88f9dd"><circle cx="62" cy="156" r="3"/><circle cx="492" cy="200" r="3"/><circle cx="465" cy="49" r="3"/></g>
 <g fill="#b4a8ff"><circle cx="121" cy="38" r="3"/><circle cx="500" cy="91" r="3"/><circle cx="111" cy="180" r="3"/></g>
-<g color="#a498ff" transform="translate(182 83)"><use href="#key"/><path stroke="currentColor" stroke-width="4.5" stroke-linecap="round" d="M-7-13h-7l-6 9-10 3 10 4 6 9h7m14-25h7l6 9 10 3-10 4-6 9H7"/></g>
-<g color="#7dc3ff" transform="translate(354 83)"><use href="#key"/><path stroke="currentColor" stroke-width="4.5" stroke-linecap="round" d="m-5-13-17 25M15-13-2 12m-19-18h43M-29 5h43"/></g>
-<g color="#70fad3" transform="translate(268 132) scale(1.17)"><use href="#key"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" d="m-17-9-16 9 16 8M17-9l16 9-16 8M9-14-9 14"/></g>
+<g color="#c1a5ff" transform="translate(182 83)"><use href="#key"/><path stroke="currentColor" stroke-width="4.5" stroke-linecap="round" d="M-7-13h-7l-6 9-10 3 10 4 6 9h7m14-25h7l6 9 10 3-10 4-6 9H7"/></g>
+<g color="#ffb378" transform="translate(354 83)"><use href="#key"/><path stroke="currentColor" stroke-width="4.5" stroke-linecap="round" d="m-5-13-17 25M15-13-2 12m-19-18h43M-29 5h43"/></g>
+<g color="#85ebd4" transform="translate(268 132) scale(1.17)"><use href="#key"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" d="m-17-9-16 9 16 8M17-9l16 9-16 8M9-14-9 14"/></g>
 <g color="#ffce87"><use href="#star" x="91" y="99"/><use href="#star" x="449" y="140"/></g>
 <g color="#8ffadc"><use href="#star" x="270" y="40"/><use href="#star" x="179" y="183"/></g>
 </svg>

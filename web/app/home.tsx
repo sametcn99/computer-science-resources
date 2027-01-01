@@ -1,3 +1,4 @@
+import { featurePanel, featureDots } from './feature-style'
 import { discordInvite } from '../../shared/discord-bot'
 import { DiscordIcon } from './discord-preview'
 import { publicChannel } from '../../shared/telegram-channel'
@@ -134,11 +135,8 @@ export function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replaceAll('<', '\\u003c') }}
       />
       <div className="@container">
-        <section className="relative isolate overflow-hidden rounded-[22px] border border-solid border-[#283e3a] bg-[#101919] [background-image:radial-gradient(ellipse_at_78%_56%,#18463f_0%,#102321_34%,#101616_72%)]">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 -z-1 opacity-40 [background-image:radial-gradient(#6fc6af66_1px,transparent_1px)] [background-size:17px_17px] [mask-image:linear-gradient(100deg,transparent_23%,black_80%)]"
-          />
+        <section className={featurePanel}>
+          <div aria-hidden="true" className={featureDots} />
           <div className="relative z-1 px-[clamp(23px,4.4cqw,62px)] py-[clamp(32px,5.5cqw,74px)] @min-[700px]:w-[62%] @max-[700px]:pb-0">
             <h1 className="mt-0! text-[clamp(29px,8.1cqw,54px)]! @min-[700px]:text-[5.35cqw]! leading-[1.055]! tracking-[-.057em]! font-[660]!">
               Computer science,

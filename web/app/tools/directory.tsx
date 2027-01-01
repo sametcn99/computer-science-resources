@@ -19,6 +19,7 @@ import { countAction, useDeviceOption } from '../discovery/device'
 import { enabled } from '../discovery/features'
 import { readStart, useStart, toggleChoice, updateStart } from '../start/preferences'
 import { small, muted, chip } from '../start/ui'
+import { featurePanel, featureDots } from '../feature-style'
 import { Wordmark } from '../wordmark'
 import { siteLogoPath } from '../shared'
 import { tools, type Tool, type Category } from './registry'
@@ -28,7 +29,7 @@ import Workbench from './workbench'
 type Filter = Category | 'All tools' | 'Pinned'
 const categoryNames = Object.keys(groups) as Category[]
 const layoutButton =
-  'size-10 rounded-lg text-[#91a3b9] hover:text-white aria-pressed:bg-[#25364a] aria-pressed:text-[#85f3d6]'
+  'size-10 rounded-lg text-(--soft) hover:text-white aria-pressed:bg-(--mint-3) aria-pressed:text-(--mint-9)'
 const shortcuts: Tool[] = [
   'json',
   'timestamp',
@@ -129,7 +130,7 @@ export default function Directory({ id }: { id?: Tool }) {
         <button
           type="button"
           disabled={invalid}
-          className="size-10 shrink-0 rounded-xl text-[#8495ab] hover:text-white hover:bg-[#23364b] aria-pressed:text-[#86ebd0]"
+          className="size-10 shrink-0 rounded-xl text-(--soft) hover:text-white hover:bg-(--slate-3) aria-pressed:text-(--mint-9)"
           aria-pressed={active}
           aria-label={(active ? 'Unpin ' : 'Pin ') + label}
           title={active ? 'Unpin ' + label : 'Pin ' + label}
@@ -154,7 +155,7 @@ export default function Directory({ id }: { id?: Tool }) {
       <button
         type="button"
         key={name}
-        className="px-3.5 min-h-11 gap-3 rounded-xl text-[15px] max-950:text-sm whitespace-nowrap justify-start! text-[#cad4df] aria-pressed:text-[#8cebd3] aria-pressed:bg-[#193631] hover:bg-[#1c2836]"
+        className="px-3.5 min-h-11 gap-3 rounded-xl text-[15px] max-950:text-sm whitespace-nowrap justify-start! text-(--slate-12) aria-pressed:text-(--mint-9) aria-pressed:bg-(--mint-3) hover:bg-(--slate-3)"
         aria-pressed={current === name}
         onClick={() => {
           select(name)
@@ -177,7 +178,7 @@ export default function Directory({ id }: { id?: Tool }) {
     ? ordered.filter((row) => row[0] !== id && row[3] === tool[3]).slice(0, 4)
     : []
   return (
-    <main className="min-h-dvh bg-[#0a101a] text-[#edf4fb] [--soft:#afbed0] [--slate-1:#0b1320] [--slate-2:#111c2a] [--slate-6:#29394b] [--slate-7:#394d65]">
+    <main className="min-h-dvh">
       <div className="max-w-[1640px] p-[0_var(--gap)] mx-auto pb-16">
         <nav
           aria-label="Toolbox"
@@ -219,7 +220,7 @@ export default function Directory({ id }: { id?: Tool }) {
               </a>
               <ChevronRight className="size-4!" />
               {tool[3]}
-              <span className="ml-auto flex gap-2 text-xs items-center text-[#91d9c7]">
+              <span className="ml-auto flex gap-2 text-xs items-center text-(--mint-9)">
                 <ShieldCheck />
                 Runs locally
               </span>
@@ -251,7 +252,7 @@ export default function Directory({ id }: { id?: Tool }) {
               {related.map(([k, name, , category]) => (
                 <a
                   key={k}
-                  className="p-4 gap-3 min-w-0 wrap-anywhere text-[15px] font-medium bg-[#111c2a] rounded-2xl border border-solid border-[#26374b] hover:border-[#549e90]"
+                  className="p-4 gap-3 min-w-0 wrap-anywhere text-[15px] font-medium bg-(--slate-2) rounded-2xl border border-solid border-(--line) hover:border-(--mint-8)"
                   href={'/tools/' + k}
                 >
                   <ToolIcon id={k} category={category} />
@@ -263,25 +264,26 @@ export default function Directory({ id }: { id?: Tool }) {
           </>
         ) : (
           <>
-            <header className="relative isolate overflow-hidden rounded-3xl px-[clamp(20px,3vw,52px)] py-9 max-620:py-6 mb-8 border border-solid border-[#2a4058] bg-[linear-gradient(115deg,#142838,#111c30_55%,#15213a)]">
+            <header className={featurePanel + ' px-[clamp(20px,3vw,52px)] py-9 max-620:py-6 mb-8'}>
+              <div className={featureDots} aria-hidden="true" />
               <div
                 aria-hidden="true"
                 className="absolute -z-10 inset-y-0 right-[2%] w-[43%] bg-[url('/editorial/tool-keys.svg')] bg-center bg-contain bg-no-repeat max-800:hidden"
               />
               <h1 className="text-[clamp(30px,4vw,52px)]! tracking-[-.043em]! font-semibold!">
-                Developer <span className="text-[#87ecd1]">toolbox</span>
+                Developer <span className="text-[#85ebd4]">toolbox</span>
               </h1>
-              <p className="text-[#c0d2e5] text-base max-620:text-sm mt-2 mb-6 flex gap-2 items-center">
-                <ShieldCheck className="text-[#89e7cf]" />
+              <p className="text-[#b2c5bf] text-base max-620:text-sm mt-2 mb-6 flex gap-2 items-center">
+                <ShieldCheck className="text-(--mint-9)" />
                 {tools.length} tools. Your inputs stay in this tab.
               </p>
-              <div className="flex items-center w-[55%] max-800:w-full max-w-[680px] h-14 gap-3 px-4 rounded-2xl border border-solid border-[#3c5671] bg-[#0b1525] focus-within:border-[#7dddbc] focus-within:ring-2 focus-within:ring-[#265e57]">
-                <Search className="text-[#93ebd4] size-5!" />
+              <div className="flex items-center w-[55%] max-800:w-full max-w-[680px] h-14 gap-3 px-4 rounded-2xl border border-solid border-(--slate-6) bg-(--slate-2) focus-within:border-(--mint-9) focus-within:ring-2 focus-within:ring-(--mint-6)">
+                <Search className="text-(--mint-9) size-5!" />
                 <input
                   type="search"
                   aria-label="Search tools"
                   ref={input}
-                  className="min-w-0 grow h-full text-[16px] outline-none! placeholder:text-[#95a7bd] [&::-webkit-search-cancel-button]:hidden"
+                  className="min-w-0 grow h-full text-[16px] outline-none! placeholder:text-(--soft) [&::-webkit-search-cancel-button]:hidden"
                   value={query}
                   placeholder="Search tools, e.g. JSON, QR…"
                   autoComplete="off"
@@ -310,7 +312,7 @@ export default function Directory({ id }: { id?: Tool }) {
                     <X />
                   </button>
                 ) : (
-                  <kbd className="max-620:hidden font-mono text-xs text-[#afbed2] py-1 px-2 border border-solid border-[#374960] rounded-md">
+                  <kbd className="max-620:hidden font-mono text-xs text-(--soft) py-1 px-2 border border-solid border-(--slate-6) rounded-md">
                     /
                   </kbd>
                 )}
@@ -318,7 +320,7 @@ export default function Directory({ id }: { id?: Tool }) {
             </header>
             <div className="grid grid-cols-[218px_minmax(0,1fr)] gap-8 max-950:grid-cols-1 max-950:gap-4">
               <aside className="min-w-0 self-start sticky top-4 max-h-[calc(100dvh-32px)] overflow-y-auto max-950:static">
-                <h2 className="uppercase font-semibold tracking-[.14em] text-xs leading-10 text-[#90a3bc] pl-3 max-950:hidden">
+                <h2 className="uppercase font-semibold tracking-[.14em] text-xs leading-10 text-(--soft) pl-3 max-950:hidden">
                   Categories
                 </h2>
                 <fieldset
@@ -327,7 +329,7 @@ export default function Directory({ id }: { id?: Tool }) {
                 >
                   {option('All tools')}
                   {visible && option('Pinned')}
-                  <div className="bg-[#263549] h-px my-2 max-950:hidden" />
+                  <div className="bg-(--line) h-px my-2 max-950:hidden" />
                   {categoryNames.map(option)}
                 </fieldset>
                 {visible && (
@@ -343,13 +345,13 @@ export default function Directory({ id }: { id?: Tool }) {
                     className="flex gap-2 items-center text-lg font-semibold tracking-tight mr-auto"
                   >
                     {q ? 'Results' : current}
-                    <span className="text-sm text-[#9aafc5] font-normal tabular-nums">
+                    <span className="text-sm text-(--soft) font-normal tabular-nums">
                       {results.length}
                     </span>
                   </h2>
                   <select
                     aria-label="Sort tools"
-                    className="bg-[#111c2a] border border-solid border-[#2a3a4f] text-[#cad8e8] px-3 h-10 rounded-xl text-sm max-480:px-1"
+                    className="bg-(--slate-2) border border-solid border-(--slate-6) text-(--slate-12) px-3 h-10 rounded-xl text-sm max-480:px-1"
                     value={alpha ? 'az' : 'default'}
                     onChange={(e) => alphabetical(e.target.value === 'az')}
                   >
@@ -378,7 +380,7 @@ export default function Directory({ id }: { id?: Tool }) {
                   </button>
                 </div>
                 {!results.length && (
-                  <div className="text-center py-14 rounded-2xl border border-solid border-[#29394b]">
+                  <div className="text-center py-14 rounded-2xl border border-solid border-(--line)">
                     <p className="mb-4">
                       {current === 'Pinned' && !pins.length
                         ? 'Pin a tool to see it here.'
@@ -409,7 +411,7 @@ export default function Directory({ id }: { id?: Tool }) {
                       data-tool={key}
                       key={key}
                       className={
-                        'relative group rounded-2xl bg-[#111c2a] border border-solid border-[#26364b] hover:border-[#49756f] focus-within:border-[#81ceb8] hover:bg-[#142333] transition-colors ' +
+                        'relative group rounded-2xl bg-(--slate-2) border border-solid border-(--line) hover:border-(--mint-8) focus-within:border-(--mint-9) hover:bg-(--slate-3) transition-colors ' +
                         (list ? '' : 'min-h-40 max-620:min-h-0')
                       }
                     >
@@ -428,12 +430,12 @@ export default function Directory({ id }: { id?: Tool }) {
                             'min-w-0 ' + (list ? 'flex flex-wrap items-center gap-x-5 gap-y-1' : '')
                           }
                         >
-                          <span className="block text-[16px] font-semibold tracking-tight group-hover:text-[#9df3dc]">
+                          <span className="block text-[16px] font-semibold tracking-tight group-hover:text-(--mint-10)">
                             {name}
                           </span>
                           <span
                             className={
-                              'block leading-relaxed text-[#abbbce] ' +
+                              'block leading-relaxed text-(--soft) ' +
                               (list ? 'text-sm' : 'mt-1.5 text-[14px]')
                             }
                           >
