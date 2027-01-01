@@ -28,6 +28,15 @@ import {
   tuple
 } from './operations'
 
+const readiness = (ready: boolean) =>
+  object({
+    ready: { type: 'boolean', const: ready },
+    revision: {
+      ...nullableText,
+      pattern: '^[a-f0-9]{40}$',
+      description: 'Deployed Git revision when available.'
+    }
+  })
 const query = parameter('q', { ...text, maxLength: maxQuery }, queryHint)
 const readerFilters = [
   query,
@@ -574,6 +583,33 @@ export const dataPaths = {
       {
         description:
           'Current source access and aggregate request counts for the current UTC day and six preceding days. Totals are null when there is no recorded activity.'
+      }
+    )
+  },
+  '/health/live': {
+    get: operation(
+      'Project',
+      'getWebLiveness',
+      'Check whether the web process responds',
+      object({ live: { type: 'boolean', const: true } })
+    )
+  },
+  '/health/ready': {
+    get: operation(
+      'Project',
+      'getWebReadiness',
+      'Check whether the web instance can serve traffic',
+      readiness(true),
+      [],
+      {
+        description:
+          'Checks catalog search and, when required, the latest stored RSS publication. A worker restart can leave this snapshot available. See /worker.json for worker health.',
+        errors: {
+          503: content(
+            'Catalog search or the required RSS publication is unavailable.',
+            readiness(false)
+          )
+        }
       }
     )
   },

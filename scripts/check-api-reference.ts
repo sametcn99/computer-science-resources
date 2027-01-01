@@ -7,6 +7,19 @@ const baseURL = Bun.env.SITE_URL ?? 'http://127.0.0.1:3000'
 const response = await fetch(new URL('/openapi.json', baseURL))
 expect(response.status).toBe(200)
 const spec = await response.json()
+for (const [path, status, field, value] of [
+  ['/health/live', 200, 'live', true],
+  ['/health/ready', 200, 'ready', true],
+  ['/health/ready', 503, 'ready', false]
+] as const) {
+  const schema = spec.paths[path].get.responses[status].content['application/json'].schema
+  expect(schema.properties[field].const).toBe(value)
+  expect(schema.required).toContain(field)
+  if (field === 'ready') {
+    expect(schema.required).toContain('revision')
+    expect(schema.properties.revision.type).toEqual(['string', 'null'])
+  }
+}
 const expected = new Set<string>()
 const scanner = new Bun.Transpiler({ loader: 'ts' })
 const connections = '/api/v1/rss/connections'
