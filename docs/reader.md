@@ -68,7 +68,7 @@ Challenges rotate through algorithms, SQL, data structures, system design, debug
 
 ### Use developer tools
 
-Open [Developer Toolbox](/tools) under **Project** in the footer. Browse by category or press `/` to search. Choose **Featured** or **A–Z**, switch between cards and a list, and press Enter in the search field to open the first match. Clear the query with Escape. Pin frequently used tools and enable **Developer toolbox** under **Customize → Layout** on Start. The global command palette also accepts `>epoch`, `>json`, `>qr` and other tool names.
+Open [Developer Toolbox](/tools) under **Project** in the footer. Choose a category in the left sidebar or press `/` to search. On narrow screens, swipe through the categories below the search box. Choose **Featured** or **A–Z**, switch between cards and a list, and press Enter in the search field to open the first match. Clear the query with Escape. Pin frequently used tools and enable **Developer toolbox** under **Customize → Layout** on Start. The global command palette also accepts `>epoch`, `>json`, `>qr` and other tool names.
 
 1. Choose **Use example**, type your own input or open a local UTF-8 text file with the folder button. Text files can be up to 1 MB. Inputs together can contain up to 250,000 UTF-16 units.
 2. Choose a mode where available. Run the tool with its action button, `Ctrl+Enter` or `⌘+Enter`. Standard tools stop after two seconds. Advanced tools allow up to two minutes including the initial engine download. Try a smaller sample if it times out.

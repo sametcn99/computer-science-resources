@@ -278,21 +278,26 @@ export default function Directory({ id }: { id?: Tool }) {
             </div>
           </>
         ) : (
-          <>
-            <header className={featurePanel + ' px-[clamp(20px,3vw,52px)] py-9 max-620:py-6 mb-8'}>
+          <div className="grid -ml-(--gap) grid-cols-[var(--side)_minmax(0,1fr)] grid-rows-[auto_1fr] gap-x-(--gap) gap-y-8 max-950:ml-0 max-950:grid-cols-1 max-950:grid-rows-none max-950:gap-y-4">
+            <header
+              className={
+                featurePanel +
+                ' @container mt-[34px] px-[clamp(20px,3vw,52px)] py-9 max-950:mt-0 max-620:py-6'
+              }
+            >
               <div className={featureDots} aria-hidden="true" />
               <div
                 aria-hidden="true"
-                className="absolute -z-10 inset-y-0 right-[2%] w-[43%] bg-[url('/editorial/tool-keys.svg')] bg-center bg-contain bg-no-repeat max-800:hidden"
+                className="absolute -z-10 inset-y-0 right-[2%] w-[43%] bg-[url('/editorial/tool-keys.svg')] bg-center bg-contain bg-no-repeat @max-[620px]:hidden"
               />
-              <h1 className="text-[clamp(30px,4vw,52px)]! tracking-[-.043em]! font-semibold!">
+              <h1 className="text-[clamp(30px,5.5cqw,52px)]! tracking-[-.043em]! font-semibold!">
                 Developer <span className="text-[#85ebd4]">toolbox</span>
               </h1>
               <p className="text-[#b2c5bf] text-base max-620:text-sm mt-2 mb-6 flex gap-2 items-center">
                 <ShieldCheck className="text-(--mint-9)" />
                 {tools.length} tools. Your inputs stay in this tab.
               </p>
-              <div className="flex items-center w-[55%] max-800:w-full max-w-[680px] h-14 gap-3 px-4 rounded-2xl border border-solid border-(--slate-6) bg-(--slate-2) focus-within:border-(--mint-9) focus-within:ring-2 focus-within:ring-(--mint-6)">
+              <div className="flex items-center w-[55%] @max-[620px]:w-full max-w-[680px] h-14 gap-3 px-4 rounded-2xl border border-solid border-(--slate-6) bg-(--slate-2) focus-within:border-(--mint-9) focus-within:ring-2 focus-within:ring-(--mint-6)">
                 <Search className="text-(--mint-9) size-5!" />
                 <input
                   type="search"
@@ -327,15 +332,15 @@ export default function Directory({ id }: { id?: Tool }) {
                     <X />
                   </button>
                 ) : (
-                  <kbd className="max-620:hidden font-mono text-xs text-(--soft) py-1 px-2 border border-solid border-(--slate-6) rounded-md">
+                  <kbd className="@max-[620px]:hidden font-mono text-xs text-(--soft) py-1 px-2 border border-solid border-(--slate-6) rounded-md">
                     /
                   </kbd>
                 )}
               </div>
             </header>
-            <div className="grid grid-cols-[218px_minmax(0,1fr)] gap-8 max-950:grid-cols-1 max-950:gap-4">
-              <aside className="min-w-0 self-start sticky top-4 max-h-[calc(100dvh-32px)] overflow-y-auto max-950:static">
-                <h2 className="uppercase font-semibold tracking-[.14em] text-xs leading-10 text-(--soft) pl-3 max-950:hidden">
+            <aside className="col-start-1 row-start-1 row-span-2 min-w-0 [border-right:1px_solid_var(--line)] max-950:row-auto max-950:[border-right:none]">
+              <div className="sticky top-0 max-h-dvh overflow-y-auto px-[13px] py-[34px] max-1200:px-[6px] max-950:static max-950:max-h-none max-950:overflow-visible max-950:p-0">
+                <h2 className="uppercase font-semibold tracking-[1.3px] text-[11px] text-(--soft) pl-[17px] mb-2 max-950:hidden">
                   Categories
                 </h2>
                 <fieldset
@@ -352,128 +357,128 @@ export default function Directory({ id }: { id?: Tool }) {
                     Pin tools here to use them on Start with the Developer layout.
                   </p>
                 )}
-              </aside>
-              <section className="min-w-0">
-                <div className="flex items-center gap-2 mb-4 flex-wrap">
-                  <h2
-                    aria-live="polite"
-                    className="flex gap-2 items-center text-lg font-semibold tracking-tight mr-auto"
-                  >
-                    {q ? 'Results' : current}
-                    <span className="text-sm text-(--soft) font-normal tabular-nums">
-                      {results.length}
-                    </span>
-                  </h2>
-                  <select
-                    aria-label="Sort tools"
-                    className="bg-(--slate-2) border border-solid border-(--slate-6) text-(--slate-12) px-3 h-10 rounded-xl text-sm max-480:px-1"
-                    value={alpha ? 'az' : 'default'}
-                    onChange={(e) => alphabetical(e.target.value === 'az')}
-                  >
-                    <option value="default">{q ? 'Best match' : 'Featured'}</option>
-                    <option value="az">A–Z</option>
-                  </select>
+              </div>
+            </aside>
+            <section className="min-w-0">
+              <div className="flex items-center gap-2 mb-4 flex-wrap">
+                <h2
+                  aria-live="polite"
+                  className="flex gap-2 items-center text-lg font-semibold tracking-tight mr-auto"
+                >
+                  {q ? 'Results' : current}
+                  <span className="text-sm text-(--soft) font-normal tabular-nums">
+                    {results.length}
+                  </span>
+                </h2>
+                <select
+                  aria-label="Sort tools"
+                  className="bg-(--slate-2) border border-solid border-(--slate-6) text-(--slate-12) px-3 h-10 rounded-xl text-sm max-480:px-1"
+                  value={alpha ? 'az' : 'default'}
+                  onChange={(e) => alphabetical(e.target.value === 'az')}
+                >
+                  <option value="default">{q ? 'Best match' : 'Featured'}</option>
+                  <option value="az">A–Z</option>
+                </select>
+                <button
+                  type="button"
+                  className={layoutButton}
+                  title="Card view"
+                  aria-label="Card view"
+                  aria-pressed={!list}
+                  onClick={() => compact(false)}
+                >
+                  <LayoutGrid />
+                </button>
+                <button
+                  type="button"
+                  className={layoutButton}
+                  title="List view"
+                  aria-label="List view"
+                  aria-pressed={list}
+                  onClick={() => compact(true)}
+                >
+                  <List />
+                </button>
+              </div>
+              {!results.length && (
+                <div className="text-center py-14 rounded-2xl border border-solid border-(--line)">
+                  <p className="mb-4">
+                    {current === 'Pinned' && !pins.length
+                      ? 'Pin a tool to see it here.'
+                      : 'No matching tools. Try a shorter search or another category.'}
+                  </p>
                   <button
                     type="button"
-                    className={layoutButton}
-                    title="Card view"
-                    aria-label="Card view"
-                    aria-pressed={!list}
-                    onClick={() => compact(false)}
+                    className={chip}
+                    onClick={() => {
+                      select('All tools')
+                      setQuery('')
+                      input.current?.focus()
+                    }}
                   >
-                    <LayoutGrid />
-                  </button>
-                  <button
-                    type="button"
-                    className={layoutButton}
-                    title="List view"
-                    aria-label="List view"
-                    aria-pressed={list}
-                    onClick={() => compact(true)}
-                  >
-                    <List />
+                    Show all tools
                   </button>
                 </div>
-                {!results.length && (
-                  <div className="text-center py-14 rounded-2xl border border-solid border-(--line)">
-                    <p className="mb-4">
-                      {current === 'Pinned' && !pins.length
-                        ? 'Pin a tool to see it here.'
-                        : 'No matching tools. Try a shorter search or another category.'}
-                    </p>
-                    <button
-                      type="button"
-                      className={chip}
-                      onClick={() => {
-                        select('All tools')
-                        setQuery('')
-                        input.current?.focus()
-                      }}
-                    >
-                      Show all tools
-                    </button>
-                  </div>
-                )}
-                <div
-                  className={
-                    list
-                      ? 'grid gap-2'
-                      : 'grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-4 max-620:gap-3'
-                  }
-                >
-                  {results.map(([key, name, detail, category]) => (
-                    <div
-                      data-tool={key}
-                      key={key}
+              )}
+              <div
+                className={
+                  list
+                    ? 'grid gap-2'
+                    : 'grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-4 max-620:gap-3'
+                }
+              >
+                {results.map(([key, name, detail, category]) => (
+                  <div
+                    data-tool={key}
+                    key={key}
+                    className={
+                      'relative group rounded-2xl bg-(--slate-2) border border-solid border-(--line) hover:border-(--mint-8) focus-within:border-(--mint-9) hover:bg-(--slate-3) transition-colors ' +
+                      (list ? '' : 'min-h-40 max-620:min-h-0')
+                    }
+                  >
+                    <a
+                      href={'/tools/' + key}
                       className={
-                        'relative group rounded-2xl bg-(--slate-2) border border-solid border-(--line) hover:border-(--mint-8) focus-within:border-(--mint-9) hover:bg-(--slate-3) transition-colors ' +
-                        (list ? '' : 'min-h-40 max-620:min-h-0')
+                        'h-full rounded-2xl gap-4 ' +
+                        (list
+                          ? 'pl-4 pr-14 py-3'
+                          : 'p-5 flex-col items-start! max-620:flex-row max-620:pr-14! max-620:p-4')
                       }
                     >
-                      <a
-                        href={'/tools/' + key}
+                      <ToolIcon id={key} category={category} />
+                      <span
                         className={
-                          'h-full rounded-2xl gap-4 ' +
-                          (list
-                            ? 'pl-4 pr-14 py-3'
-                            : 'p-5 flex-col items-start! max-620:flex-row max-620:pr-14! max-620:p-4')
+                          'min-w-0 ' + (list ? 'flex flex-wrap items-center gap-x-5 gap-y-1' : '')
                         }
                       >
-                        <ToolIcon id={key} category={category} />
+                        <span className="block text-[16px] font-semibold tracking-tight group-hover:text-(--mint-10)">
+                          {name}
+                        </span>
                         <span
                           className={
-                            'min-w-0 ' + (list ? 'flex flex-wrap items-center gap-x-5 gap-y-1' : '')
+                            'block leading-relaxed text-(--soft) ' +
+                            (list ? 'text-sm' : 'mt-1.5 text-[14px]')
                           }
                         >
-                          <span className="block text-[16px] font-semibold tracking-tight group-hover:text-(--mint-10)">
-                            {name}
-                          </span>
-                          <span
-                            className={
-                              'block leading-relaxed text-(--soft) ' +
-                              (list ? 'text-sm' : 'mt-1.5 text-[14px]')
-                            }
-                          >
-                            {detail}
-                          </span>
+                          {detail}
                         </span>
-                      </a>
-                      <div
-                        className={
-                          'absolute ' +
-                          (list
-                            ? 'top-1/2 -translate-y-1/2 right-2'
-                            : 'top-4 right-3 max-620:top-3 max-620:right-2')
-                        }
-                      >
-                        {pin(key, name)}
-                      </div>
+                      </span>
+                    </a>
+                    <div
+                      className={
+                        'absolute ' +
+                        (list
+                          ? 'top-1/2 -translate-y-1/2 right-2'
+                          : 'top-4 right-3 max-620:top-3 max-620:right-2')
+                      }
+                    >
+                      {pin(key, name)}
                     </div>
-                  ))}
-                </div>
-              </section>
-            </div>
-          </>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </div>
         )}
       </div>
     </main>

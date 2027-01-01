@@ -523,6 +523,24 @@ try {
   await close()
   await page.goto('/tools')
   await page.getByRole('heading', { name: 'Developer toolbox', exact: true }).waitFor()
+  const hero = page.locator('main header')
+  const categories = page.locator('main aside')
+  const results = page.locator('main section')
+  for (const width of [1360, 390]) {
+    await page.setViewportSize({ width, height: 844 })
+    const card = (await hero.boundingBox())!
+    const sidebar = (await categories.boundingBox())!
+    const grid = (await results.boundingBox())!
+    expect(card.x).toBe(grid.x)
+    expect(card.width).toBe(grid.width)
+    if (width === 1360) {
+      expect(sidebar.x + sidebar.width).toBeLessThan(card.x)
+      expect((await categories.locator('h2').boundingBox())!.y).toBe(card.y)
+    } else {
+      expect(sidebar.y).toBeGreaterThan(card.y + card.height)
+      expect(grid.y).toBeGreaterThan(sidebar.y + sidebar.height)
+    }
+  }
   const filter = page.getByRole('searchbox', { name: 'Search tools' })
   expect(await page.locator('[data-tool]').count()).toBe(tools.length)
   await page.keyboard.press('/')
