@@ -444,11 +444,9 @@ export default function Laboratory({ id, ready }: { id: Tool; ready?: () => void
               </button>
               {!files.length && (
                 <p className={muted}>
-                  {engine === 'favicon'
-                    ? 'Choose a picture or generate initials from your app name.'
-                    : args.file === 'any' || args.file === 'wasm'
-                      ? 'Type below or choose a file.'
-                      : 'Without a file, this tool uses a built-in example.'}
+                  {args.file === 'any' || args.file === 'wasm'
+                    ? 'Type below or choose a file.'
+                    : 'Without a file, this tool uses a built-in example.'}
                 </p>
               )}
             </>

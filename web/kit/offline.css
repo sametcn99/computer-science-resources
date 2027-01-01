@@ -5,6 +5,8 @@
 @import '@radix-ui/colors/violet-dark.css';
 @source './offline.tsx';
 @source '../app/tools/workbench.tsx';
+@source '../app/tools/favicon.tsx';
+@source '../app/tools/favicon-editor.tsx';
 @source '../app/tools/mermaid.tsx';
 @source '../app/tools/mermaid-presentation.tsx';
 @source '../app/tools/laboratory.tsx';

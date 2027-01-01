@@ -1,5 +1,5 @@
 'use client'
-import { useState, useRef, useEffect, useEffectEvent } from 'react'
+import { lazy, Suspense, useState, useRef, useEffect, useEffectEvent } from 'react'
 import {
   ArrowLeftToLine,
   Braces,
@@ -21,7 +21,15 @@ import Laboratory from './laboratory'
 import Mermaid from './mermaid'
 import { type Tool, workerFor } from './registry'
 
+const Favicon = lazy(() => import('./favicon'))
+
 export default function Workbench({ id, ready }: { id: Tool; ready?: () => void }) {
+  if (id === 'favicon-pack')
+    return (
+      <Suspense fallback={<p className={muted}>Loading the favicon editor…</p>}>
+        <Favicon ready={ready} />
+      </Suspense>
+    )
   if (id === 'mermaid' || id === 'mermaid-iframe' || id === 'mermaid-presentation')
     return <Mermaid key={id} id={id} ready={ready} />
   if (workerFor(id) === 'lab') return <Laboratory key={id} id={id} ready={ready} />

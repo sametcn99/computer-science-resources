@@ -1738,11 +1738,11 @@ export const tools = [
   ],
   [
     'favicon-pack',
-    'Favicon package',
-    'Build a multi-size ICO, Apple and Android icons, manifest and HTML in a ZIP',
+    'Favicon generator',
+    'Design an icon, preview it at tab size and choose the files for your site or app',
     'Images',
     'lab',
-    'favicon'
+    'favicon package ico png svg apple touch android pwa maskable manifest metadata html zip icon generator emoji'
   ],
   [
     'file-sql',

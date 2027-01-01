@@ -566,8 +566,13 @@ try {
     await page.goto('/tools/' + id)
     await page.getByRole('heading', { name, exact: true }).waitFor()
     await button('Use example').click()
-    await page.locator('textarea').first().filter({ visible: true }).waitFor()
-    await page.waitForFunction(() => document.querySelector('textarea')!.value.length > 0)
+    const selector = id === 'favicon-pack' ? 'input[name=application]' : 'textarea'
+    const example = page.locator(selector).first().filter({ visible: true })
+    await example.waitFor()
+    await page.waitForFunction(
+      (s) => document.querySelector<HTMLInputElement | HTMLTextAreaElement>(s)!.value.length > 0,
+      selector
+    )
     await button(config[id].button).click()
     await page.locator('[data-output]').waitFor({ timeout: config[id].engine ? 30000 : 8000 })
     expect((await page.locator('[data-output]').textContent())?.length).toBeGreaterThan(0)
@@ -657,6 +662,43 @@ try {
       expect(manifest.icons.length).toBe(4)
       for (const icon of manifest.icons) expect(data[icon.src].length).toBeGreaterThan(0)
       expect(data['apple-touch-icon.png']).toBeDefined()
+      expect(await page.locator('[data-output] a[download]').count()).toBe(
+        Object.keys(data).length + 1
+      )
+      await button('None').click()
+      expect(await button('Generate ZIP').isDisabled()).toBe(true)
+      expect(await page.locator('[data-output]').count()).toBe(0)
+      await button('Lagoon Bolt design').click()
+      await page.getByRole('checkbox', { name: 'favicon.svg', exact: true }).check()
+      await page.getByRole('checkbox', { name: 'head.html', exact: true }).check()
+      await page.getByLabel('Extra PNG sizes').fill('72, 144, 72')
+      await page.getByText('Paths, theme and manifest settings').click()
+      await page.getByLabel('Icon folder').fill('/project/assets')
+      await button('Generate ZIP').click()
+      const [custom] = await Promise.all([
+        page.waitForEvent('download'),
+        page.locator('a[download="favicon-package.zip"]').click()
+      ])
+      const selection = unzipSync(new Uint8Array(await Bun.file(await custom.path()).arrayBuffer()))
+      expect(Object.keys(selection).sort()).toEqual([
+        'favicon-144x144.png',
+        'favicon-72x72.png',
+        'favicon.svg',
+        'head.html'
+      ])
+      for (const n of [72, 144]) {
+        const file = selection['favicon-' + n + 'x' + n + '.png']
+        const header = new DataView(file.buffer, file.byteOffset)
+        expect(header.getUint32(16)).toBe(n)
+        expect(header.getUint32(20)).toBe(n)
+      }
+      expect(new TextDecoder().decode(selection['favicon.svg'])).toContain('<path')
+      const tags = new TextDecoder().decode(selection['head.html'])
+      expect(tags).toContain('href="/project/assets/favicon.svg"')
+      expect(tags).not.toContain('site.webmanifest')
+      expect(tags).not.toContain('favicon.ico')
+      await button('Save engine offline').click()
+      await button('Remove offline engine').waitFor()
     }
     if (id === 'query-export') {
       const files = page.locator('input[type=file]')
@@ -738,7 +780,7 @@ try {
       await shot('tools')
     }
     await button('Clear').click()
-    expect(await page.locator('textarea').first().inputValue()).toBe('')
+    expect(await example.inputValue()).toBe('')
     expect(await page.locator('[data-output]').count()).toBe(0)
   }
   expect(
@@ -775,6 +817,13 @@ try {
   await button('Run').click()
   await page.locator('[data-output]').waitFor()
   expect(JSON.parse((await page.locator('[data-output]').textContent())!)[0].name).toBe('Go')
+  await page.getByRole('searchbox', { name: 'Filter local tools' }).fill('favicon')
+  await button('Favicon generator').click()
+  await button('Browser').click()
+  await button('Generate ZIP').click()
+  await page.locator('a[download="favicon.ico"]').waitFor()
+  await button('Remove offline engine').click()
+  await button('Save engine offline').waitFor()
   await page.getByRole('searchbox', { name: 'Filter local tools' }).fill('mermaid')
   await button('Mermaid presentation').click()
   await button('Use example').click()

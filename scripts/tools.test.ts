@@ -1,4 +1,6 @@
 import { inflateSync } from 'node:zlib'
+import { artwork, initial, initials } from '../web/app/tools/favicon-art'
+import { defaults as icons, presets, plan } from '../web/app/tools/favicon-package'
 import { defaults, embed, viewerURL, snapshot } from '../web/app/tools/mermaid-embed'
 import { run as generators } from '../web/kit/generators'
 import { tools, workerIds, toolIds } from '../web/app/tools/registry'
@@ -439,4 +441,57 @@ test('graph schedules and paths distinguish cycles and disconnected nodes', () =
   expect(analyze(graph, 'graph-order', '', '')).toContain('Cycle')
   expect(analyze(graph, 'graph-bipartite', '', '')).toContain('Conflict')
   expect(analyze(graph, 'graph-scc', '', '')).toBe('A, B, C\nD')
+})
+
+test('favicon templates escape text, retain graphemes and distinguish transparent and app icons', () => {
+  expect(initials('Ada Lovelace')).toBe('AL')
+  expect(initials('🧑‍💻 lab')).toBe('🧑‍💻L')
+  const symbol = { ...initial, fill: 'Transparent' as const, text: '<>&' }
+  const face = artwork(symbol, 'Test', 'web')
+  expect(face).toContain('&lt;&gt;&amp;')
+  expect(face).toContain('fill="none"')
+  expect(artwork(symbol, 'Test', 'app')).toContain('fill="' + initial.from + '"')
+  expect(artwork(symbol, 'Test', 'mask')).not.toContain('fill="none"')
+})
+test('favicon presets and install snippets link only files in the selected package', () => {
+  for (const [p, selected] of Object.entries(presets)) {
+    if (p === 'None') continue
+    const options = { ...icons, selected, path: '/blog/icons', start: '/blog/' }
+    const summary = plan(options, 'Notes & code', '#123456')
+    expect(summary.count).toBe(selected.length)
+    for (const text of [summary.html, summary.next]) {
+      const urls = [...text.matchAll(/"(\/[^"]*)"/g)].map((m) => m[1])
+      for (const url of urls) {
+        expect(url).toStartWith('/blog/icons/')
+        expect(selected).toContain(url.slice('/blog/icons/'.length))
+      }
+    }
+    if (!selected.includes('site.webmanifest')) continue
+    const manifest = JSON.parse(summary.installation['site.webmanifest'])
+    expect(manifest.name).toBe('Notes & code')
+    expect(manifest.start_url).toBe('/blog/')
+    for (const icon of manifest.icons) expect(selected).toContain(icon.src)
+  }
+  const custom = plan(
+    {
+      ...icons,
+      selected: ['favicon.ico', 'maskable-192x192.png', 'site.webmanifest'],
+      custom: '73, 144, 73'
+    },
+    'A',
+    '#123456'
+  )
+  expect(custom.count).toBe(5)
+  expect(JSON.parse(custom.installation['site.webmanifest']).icons).toEqual([
+    { src: 'maskable-192x192.png', sizes: '192x192', purpose: 'maskable', type: 'image/png' }
+  ])
+  expect(custom.html).not.toContain('/favicon-16x16.png')
+  for (const path of ['//remote.test/', 'wrong', '/<test>/', '/../', '/"x', '/./', '/%2e%2e/']) {
+    expect(() => plan({ ...icons, path }, 'Test', '#123456')).toThrow()
+    expect(() => plan({ ...icons, start: path }, 'Test', '#123456')).toThrow()
+  }
+  for (const custom of ['9.1', '7', '1025', '8,9,10,11,12,13,14,15,16', 'foo']) {
+    expect(() => plan({ ...icons, custom }, 'Test', '#123456')).toThrow()
+  }
+  expect(() => plan({ ...icons, selected: [] }, 'Test', '#123456')).toThrow()
 })

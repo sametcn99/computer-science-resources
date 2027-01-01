@@ -2388,11 +2388,7 @@ export const config: Record<Tool, Config> = {
     label: 'Application name',
     example: 'CSBuddy',
     button: 'Generate ZIP',
-    engine: 'favicon',
-    file: 'image',
-    other: 'Background color',
-    second: '#121825',
-    modes: ['Contain', 'Cover']
+    engine: 'favicon'
   },
   'file-sql': {
     label: 'Query for t1, t2, … in file order',

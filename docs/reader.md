@@ -83,7 +83,12 @@ Open [Developer Toolbox](/tools) under **Project** in the footer. Choose a categ
 
 Choose **Open in presentation mode** above the iframe preview to present the same diagram locally. Exported HTML includes a presentation control by default. A portable snapshot expands in the current page using a browser popover. A hosted embed opens Mermaid Viewer’s presentation route in a new tab. Uncheck **Include presentation button in exported HTML** for a bare iframe.
 
-**Advanced tools**. [Generate a favicon package](/tools/favicon-pack) from a PNG, JPEG or WebP or type an app name for initials. Choose a background and fit, then download the ZIP. Copy its images and manifest to the website root and paste the tags from `head.html` into the document head.
+**Favicon generator**. [Design a favicon](/tools/favicon-pack) from a quick design, initials, up to three characters or emoji, a symbol or a local image. PNG, JPEG and WebP use the usual image limits. Simple SVG uploads up to 256 kB are flattened to pixels. Text and symbols remain scalable in SVG output. System fonts and emoji can look different across devices.
+
+1. Adjust the colors, padding and corners. Compare the small tab previews against light and dark backgrounds. The dotted circle shows the safe area for maskable icons. Apple and Android icons keep an opaque background.
+2. Choose **Output files**. Start from **Recommended**, **Browser**, **Apple** or **PWA**, then check the individual files to include. **None** clears the selection. Add up to eight extra PNG sizes between 8 and 1024 px separated by commas. The ICO includes its own 16, 32 and 48 px frames.
+3. Under **Paths, theme and manifest settings**, set the public icon folder, such as `/blog/icons/`. The app start URL is independent, such as `/blog/`. Choose **Generate ZIP** and download the archive or any single file.
+4. Serve the selected icons and manifest together in the chosen folder. Copy **HTML** into the document head or merge the **Next.js** exports into an App Router root layout and put the assets under `public`. Check for existing icon links and file-based metadata. The snippets update when the selection changes.
 
 [Query CSV or Parquet](/tools/file-sql) with tables named `t1`, `t2` and so on in selection order. [Export results](/tools/query-export) as CSV, JSON or Parquet. [Explore a syntax tree](/tools/syntax-tree) by selecting a node to highlight its source. [Play a graph traversal](/tools/traversal) or [try PostgreSQL](/tools/postgres) on temporary examples. Each run starts fresh. Use **Stop** to cancel a job.
 
