@@ -1,4 +1,4 @@
-// The build prefixes this script with the asset list and its content version.
+// The build embeds the small shell so edge-injected HTML never enters the offline kit.
 const assets = Object.keys(integrity)
 const query = '?v=' + version
 const prefix = 'csbuddy-start-kit-'
@@ -22,7 +22,7 @@ self.addEventListener('install', (event) => {
           )
         } catch (error) {
           // Keep the last working version available when the new install fails.
-          if (!(await cache.match('/start-kit/offline.html' + query))) await caches.delete(name)
+          if (!(await cache.match('/start-kit/offline.js' + query))) await caches.delete(name)
           throw error
         }
       }
@@ -47,9 +47,18 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname === '/start' && request.mode === 'navigate') {
     event.respondWith(
       fetch(request).catch(
-        async () =>
-          (await caches.match('/start-kit/offline.html' + query, { cacheName: name })) ??
-          Response.error()
+        () =>
+          new Response(shell, {
+            headers: {
+              'Content-Type': 'text/html; charset=utf-8',
+              'Content-Security-Policy':
+                "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; frame-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; script-src-attr 'none'; connect-src 'self'; media-src 'self' blob:",
+              'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), usb=(), payment=()',
+              'Referrer-Policy': 'no-referrer',
+              'X-Content-Type-Options': 'nosniff',
+              'X-Frame-Options': 'DENY'
+            }
+          })
       )
     )
   } else if (url.pathname.startsWith('/start-engines/') && !url.search) {

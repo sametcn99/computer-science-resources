@@ -5,7 +5,7 @@ import { workerIds } from '../app/tools/registry'
 import { enabled } from '../app/discovery/features'
 const root = 'web/public/start-kit'
 const temp = mkdtempSync('web/.tailwind/start-')
-const files = ['offline.css', 'offline.html', 'offline.js']
+const files = ['offline.css', 'offline.js']
 const enabledTools = enabled('tools')
 async function build(input: string, file: string, definitions: Record<string, string> = {}) {
   const { success, outputs, logs } = await Bun.build({
@@ -51,6 +51,7 @@ try {
       files.push(id + '.js')
     }
   const active = enabled('offline-start') && enabled('workspace') && enabled('start')
+  const shell = active ? await Bun.file('web/kit/offline.html').text() : ''
   const assets = files.map((f) => '/start-kit/' + f)
   const source = await Bun.file('web/kit/worker.js').text()
   const hash = new Bun.CryptoHasher('sha256')
@@ -60,14 +61,16 @@ try {
     const bytes = await Bun.file('web/public' + path).arrayBuffer()
     integrity[path] = 'sha256-' + new Bun.CryptoHasher('sha256').update(bytes).digest('base64')
   }
-  hash.update(JSON.stringify([active, integrity]))
+  hash.update(JSON.stringify([shell, integrity]))
   const version = hash.digest('hex').slice(0, 20)
   await Bun.write('web/.tailwind/start-version', version)
   await Bun.write(
     'web/public/start-worker.js',
     'const version="' +
       version +
-      '",integrity=' +
+      '",shell=' +
+      JSON.stringify(shell) +
+      ',integrity=' +
       JSON.stringify(active ? integrity : {}) +
       ';\n' +
       source

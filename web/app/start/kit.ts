@@ -50,7 +50,6 @@ export async function installed() {
     const files = await (await caches.open(name)).keys()
     const found = new Set(files.map((r) => new URL(r.url).pathname))
     const needed = [
-      'offline.html',
       'offline.js',
       'offline.css',
       ...(enabled('tools') ? workerIds.map((id) => id + '.js') : [])

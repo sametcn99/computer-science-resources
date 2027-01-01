@@ -37,6 +37,11 @@ try {
     await ctx.setOffline(true)
     await page.goto('/start', { waitUntil: 'domcontentloaded' })
     await page.getByRole('heading', { name: 'CSBuddy · Offline Start' }).waitFor()
+    expect(
+      await page
+        .locator('script[src]')
+        .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('src')))
+    ).toEqual(['/start-kit/offline.js'])
   }
   await page.goto('/start')
   await button('Hide personal items').waitFor()
