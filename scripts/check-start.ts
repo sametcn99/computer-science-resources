@@ -1,3 +1,4 @@
+import { unzipSync } from 'fflate'
 import { chromium, type Page } from 'playwright'
 import { expect } from 'bun:test'
 import { localTestOrigin } from './webmcp-browser'
@@ -543,8 +544,64 @@ try {
     await page.locator('textarea').first().filter({ visible: true }).waitFor()
     await page.waitForFunction(() => document.querySelector('textarea')!.value.length > 0)
     await button(config[id].button).click()
-    await page.locator('[data-output]').waitFor()
+    await page.locator('[data-output]').waitFor({ timeout: config[id].engine ? 30000 : 8000 })
     expect((await page.locator('[data-output]').textContent())?.length).toBeGreaterThan(0)
+    if (id === 'favicon-pack') {
+      const [zip] = await Promise.all([
+        page.waitForEvent('download'),
+        page.locator('a[download="favicon-package.zip"]').click()
+      ])
+      const data = unzipSync(new Uint8Array(await Bun.file(await zip.path()).arrayBuffer()))
+      const ico = new DataView(data['favicon.ico'].buffer, data['favicon.ico'].byteOffset)
+      expect(ico.getUint16(4, true)).toBe(3)
+      for (const [i, n] of [16, 32, 48].entries()) {
+        const start = ico.getUint32(18 + i * 16, true)
+        expect(ico.getUint32(start + 16)).toBe(n)
+        expect(ico.getUint32(start + 20)).toBe(n)
+      }
+      const manifest = JSON.parse(new TextDecoder().decode(data['site.webmanifest']))
+      expect(manifest.icons.length).toBe(4)
+      for (const icon of manifest.icons) expect(data[icon.src].length).toBeGreaterThan(0)
+      expect(data['apple-touch-icon.png']).toBeDefined()
+    }
+    if (id === 'query-export') {
+      const files = page.locator('input[type=file]')
+      await files.setInputFiles({
+        name: 'input.csv',
+        mimeType: 'text/csv',
+        buffer: Buffer.from('id,name\n1,Ada\n2,Lin')
+      })
+      await page.locator('textarea').first().fill('SELECT * FROM t1')
+      await page.locator('select').selectOption('Parquet')
+      await button('Run').click()
+      const [parquet] = await Promise.all([
+        page.waitForEvent('download'),
+        page.locator('a[download="result.parquet"]').click({ timeout: 30000 })
+      ])
+      const buffer = Buffer.from(await Bun.file(await parquet.path()).arrayBuffer())
+      expect(buffer.subarray(0, 4).toString()).toBe('PAR1')
+      await files.setInputFiles({
+        name: 'test.parquet',
+        mimeType: 'application/octet-stream',
+        buffer
+      })
+      await page.locator('select').selectOption('JSON')
+      await button('Run').click()
+      await page.locator('[data-output]').filter({ hasText: 'Lin' }).waitFor({ timeout: 30000 })
+    }
+    if (id === 'syntax-tree') {
+      await page.locator('[data-output] button').filter({ hasText: 'identifier' }).first().click()
+      expect(
+        await page
+          .locator('textarea')
+          .first()
+          .evaluate((e) =>
+            e instanceof HTMLTextAreaElement ? e.value.slice(e.selectionStart, e.selectionEnd) : ''
+          )
+      ).toBe('square')
+      await button('Save engine offline').click()
+      await button('Remove offline engine').waitFor()
+    }
     if (id === 'qr')
       expect(await page.locator('img[alt="Generated QR code"]').getAttribute('src')).toStartWith(
         'data:image/gif;base64,'
@@ -624,6 +681,14 @@ try {
   await button('Run').click()
   await page.locator('[data-output]').waitFor()
   expect(JSON.parse((await page.locator('[data-output]').textContent())!)[0].name).toBe('Go')
+  await page.getByRole('searchbox', { name: 'Filter local tools' }).fill('syntax tree')
+  await button('Syntax tree explorer').click()
+  await button('Use example').click()
+  await button('Run').click()
+  await page.locator('[data-output]').filter({ hasText: 'function_declaration' }).waitFor()
+  await button('Remove offline engine').click()
+  await button('Save engine offline').waitFor()
+
   await ctx.setOffline(false)
   await page.getByRole('link', { name: 'Reconnect to Start' }).click()
   await button('Hide personal items').waitFor()

@@ -88,6 +88,7 @@ export default function Offline() {
       if (remove) {
         await (await registration())?.unregister()
         for (const key of await caches.keys()) if (key.startsWith(prefix)) await caches.delete(key)
+        await caches.delete('csbuddy-tool-engines')
         enable(false)
         set('Offline Start removed. Settings and library preserved.')
       } else {
@@ -106,8 +107,10 @@ export default function Offline() {
       <h3 className="font-semibold">Offline Start</h3>
       <p className={muted}>
         Keep a lightweight Start page{enabled('learning') ? ', original lessons' : ''}
-        {enabled('tools') ? ' and local tools' : ''} on this device. Saved links remain in browser
-        storage. Publisher pages, RSS and live trends still need a connection.
+        {enabled('tools') ? ' and local tools' : ''} on this device.{' '}
+        {enabled('tools') && 'Advanced tools have separate optional engine downloads. '}
+        Saved links remain in browser storage. Publisher pages, RSS and live trends still need a
+        connection.
       </p>
       <p role="status">{status}</p>
       <button type="button" className={chip} disabled={busy} onClick={() => change(active)}>

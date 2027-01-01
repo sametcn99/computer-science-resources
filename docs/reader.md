@@ -71,9 +71,15 @@ Challenges rotate through algorithms, SQL, data structures, system design, debug
 Open [Developer Toolbox](/tools) under **Project** in the footer. Browse by category or press `/` to search. Choose **Featured** or **A–Z**, switch between cards and a list, and press Enter in the search field to open the first match. Clear the query with Escape. Pin frequently used tools and enable **Developer toolbox** under **Customize → Layout** on Start. The global command palette also accepts `>epoch`, `>json`, `>qr` and other tool names.
 
 1. Choose **Use example**, type your own input or open a local UTF-8 text file with the folder button. Text files can be up to 1 MB. Inputs together can contain up to 250,000 UTF-16 units.
-2. Choose a mode where available. Run the tool with its action button, `Ctrl+Enter` or `⌘+Enter`. Processing stops after two seconds. Try a smaller sample if it times out.
+2. Choose a mode where available. Run the tool with its action button, `Ctrl+Enter` or `⌘+Enter`. Standard tools stop after two seconds. Advanced tools allow up to two minutes including the initial engine download. Try a smaller sample if it times out.
 3. Copy or download the output. The left arrow moves text output back into the first input and reverses the mode on supported converters. Text downloads use a `.txt` extension. The [QR generator](/tools/qr) saves a GIF or copies its data URL.
 4. Choose **Clear** or leave the page to discard the input and output. Downloads and clipboard copies remain on your device. The offline Start page has a searchable list of the same tools after you install the kit.
+
+**Advanced tools**. [Generate a favicon package](/tools/favicon-pack) from a PNG, JPEG or WebP or type an app name for initials. Choose a background and fit, then download the ZIP. Copy its images and manifest to the website root and paste the tags from `head.html` into the document head.
+
+[Query CSV or Parquet](/tools/file-sql) with tables named `t1`, `t2` and so on in selection order. [Export results](/tools/query-export) as CSV, JSON or Parquet. [Explore a syntax tree](/tools/syntax-tree) by selecting a node to highlight its source. [Play a graph traversal](/tools/traversal) or [try PostgreSQL](/tools/postgres) on temporary examples. Each run starts fresh. Use **Stop** to cancel a job.
+
+The first run downloads the selected engine from CSBuddy. Use **Save engine offline** for the engines you need, and enable offline Start under **Customize → Transfer**. Save engines again after an update if their versions change. **Remove offline files** removes the cached engines too. File limits appear beside the file picker. OCR results can contain errors. Media exports are silent and video tools are intended for short clips.
 
 **Images and files**. [Resize a picture](/tools/image-resize), [convert its format](/tools/image-convert) or [extract a palette](/tools/image-colors). Choose **Open file** for a local PNG, JPEG or WebP, or **Use example** for a generated landscape. Use a browser with worker canvas support. Images are limited to 8 MB, 12 megapixels and 8,192 pixels per side. Image exports re-encode one frame without the original metadata. Choose **Save file** to keep the result.
 

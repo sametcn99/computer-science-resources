@@ -1,3 +1,4 @@
+import { engines } from './build-engines'
 import { packageExtension } from './extension'
 import { mkdirSync, mkdtempSync, rmSync } from 'node:fs'
 import { workerIds } from '../app/tools/registry'
@@ -6,7 +7,7 @@ const root = 'web/public/start-kit'
 const temp = mkdtempSync('web/.tailwind/start-')
 const files = ['offline.css', 'offline.html', 'offline.js']
 const enabledTools = enabled('tools')
-async function build(input: string, file: string) {
+async function build(input: string, file: string, definitions: Record<string, string> = {}) {
   const { success, outputs, logs } = await Bun.build({
     entrypoints: [input],
     target: 'browser',
@@ -14,6 +15,7 @@ async function build(input: string, file: string) {
     minify: true,
     define: {
       'process.env.NODE_ENV': '"production"',
+      ...definitions,
       TOOLS: String(enabledTools),
       LEARNING: String(enabled('learning')),
       PERSONALIZATION: String(enabled('personalization'))
@@ -29,6 +31,11 @@ try {
   if (!enabledTools) for (const id of workerIds) rmSync(root + '/' + id + '.js', { force: true })
   if (enabledTools)
     for (const id of workerIds) {
+      if (id === 'lab') {
+        await build('web/kit/lab.ts', 'lab.js', { LAB_FILES: JSON.stringify(await engines()) })
+        files.push('lab.js')
+        continue
+      }
       const entry = temp + '/' + id + '.ts'
       await Bun.write(
         entry,

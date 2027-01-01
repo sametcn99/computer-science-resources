@@ -44,6 +44,10 @@ self.addEventListener('fetch', (event) => {
           (await caches.match('/start-kit/offline.html', { cacheName: name })) ?? Response.error()
       )
     )
+  } else if (url.pathname.startsWith('/start-engines/') && !url.search) {
+    event.respondWith(
+      caches.match(request, { cacheName: 'csbuddy-tool-engines' }).then((r) => r ?? fetch(request))
+    )
   } else if (assets.includes(url.pathname) && !url.search) {
     event.respondWith(
       caches.match(request, { cacheName: name }).then((res) => res ?? fetch(request))

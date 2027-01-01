@@ -91,6 +91,20 @@ export default {
           { key: 'Referrer-Policy', value: 'strict-origin' }
         ]
       },
+      ...['/start-kit/lab.js', '/start-engines/:path*'].map((source) => ({
+        source,
+        headers: [
+          {
+            key: 'Content-Security-Policy',
+            value:
+              "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'"
+          }
+        ]
+      })),
+      ...['/tools/:path*', '/start-kit/offline.html'].map((source) => ({
+        source,
+        headers: [{ key: 'Content-Security-Policy', value: csp + "; media-src 'self' blob:" }]
+      })),
       ...pages,
       {
         source: '/api/webmcp',

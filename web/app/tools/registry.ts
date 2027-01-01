@@ -1734,6 +1734,363 @@ export const tools = [
     'Convert named links to a list for a page or README',
     'Web',
     'webfiles'
+  ],
+  [
+    'favicon-pack',
+    'Favicon package',
+    'Build a multi-size ICO, Apple and Android icons, manifest and HTML in a ZIP',
+    'Images',
+    'lab',
+    'favicon'
+  ],
+  [
+    'file-sql',
+    'SQL on local files',
+    'Join CSV and Parquet tables in memory with DuckDB',
+    'Data',
+    'lab',
+    'duck'
+  ],
+  [
+    'column-profile',
+    'Column profiler',
+    'See nulls, types and distribution summaries across a file',
+    'Data',
+    'lab',
+    'duck'
+  ],
+  [
+    'query-export',
+    'Query export',
+    'Save a query result as CSV, JSON or Parquet',
+    'Data',
+    'lab',
+    'duck'
+  ],
+  [
+    'syntax-tree',
+    'Syntax tree explorer',
+    'Link source ranges to parsed JavaScript or Python nodes',
+    'Code',
+    'lab',
+    'syntax'
+  ],
+  [
+    'syntax-query',
+    'Structural code search',
+    'Select syntax nodes with a Tree-sitter query',
+    'Code',
+    'lab',
+    'syntax'
+  ],
+  [
+    'syntax-errors',
+    'Parse error map',
+    'Locate syntax errors and missing tokens in source',
+    'Code',
+    'lab',
+    'syntax'
+  ],
+  ['dot', 'DOT viewer', 'Render Graphviz DOT as a downloadable SVG', 'Code', 'lab', 'graph'],
+  [
+    'dependencies',
+    'Dependency graph',
+    'Visualize module relationships and detect cycles',
+    'Code',
+    'lab',
+    'graph'
+  ],
+  [
+    'traversal',
+    'Graph traversal',
+    'Play a breadth-first or depth-first search step by step',
+    'Code',
+    'lab',
+    'graph'
+  ],
+  [
+    'qr-read',
+    'QR reader',
+    'Decode a QR code in a screenshot without opening links',
+    'Images',
+    'lab',
+    'barcode'
+  ],
+  [
+    'data-matrix',
+    'Data Matrix reader',
+    'Extract Data Matrix text from a picture',
+    'Images',
+    'lab',
+    'barcode'
+  ],
+  [
+    'barcode',
+    'Barcode inspector',
+    'Identify symbology, data and position in local images',
+    'Images',
+    'lab',
+    'barcode'
+  ],
+  [
+    'avif',
+    'AVIF converter',
+    'Compress an image to AVIF and inspect the result',
+    'Images',
+    'lab',
+    'codecs'
+  ],
+  [
+    'png-optimize',
+    'Lossless PNG optimizer',
+    'Optimize PNG pixels with OxiPNG and compare bytes',
+    'Images',
+    'lab',
+    'codecs'
+  ],
+  [
+    'image-compare',
+    'Compare image codecs',
+    'Compare AVIF, WebP and MozJPEG previews at one quality',
+    'Images',
+    'lab',
+    'codecs'
+  ],
+  [
+    'sqlite',
+    'SQLite browser',
+    'Explore tables and preview rows in a temporary database copy',
+    'Data',
+    'lab',
+    'sqlite'
+  ],
+  [
+    'sqlite-schema',
+    'SQLite schema',
+    'Inspect table and index definitions in a local database',
+    'Data',
+    'lab',
+    'sqlite'
+  ],
+  [
+    'sqlite-plan',
+    'SQLite query plan',
+    'Review SQLite operations and index use for a query',
+    'Data',
+    'lab',
+    'sqlite'
+  ],
+  [
+    'ts-js',
+    'TypeScript to JavaScript',
+    'Strip type annotations and transform modern syntax with esbuild',
+    'Code',
+    'lab',
+    'transpile'
+  ],
+  [
+    'jsx',
+    'JSX transform',
+    'Compile JSX or TSX into JavaScript without running it',
+    'Code',
+    'lab',
+    'transpile'
+  ],
+  [
+    'minify',
+    'Minify JS and CSS',
+    'Reduce source size and measure the difference',
+    'Code',
+    'lab',
+    'transpile'
+  ],
+  ['wat-wasm', 'WAT to WASM', 'Compile WebAssembly text to a binary module', 'Code', 'lab', 'wat'],
+  ['wasm-wat', 'WASM to WAT', 'Disassemble a module into WebAssembly text', 'Code', 'lab', 'wat'],
+  [
+    'wasm-check',
+    'WASM validator',
+    'Validate a module and inspect imports and exports without execution',
+    'Code',
+    'lab',
+    'wat'
+  ],
+  [
+    'archive-tree',
+    'Archive explorer',
+    'List files and folders inside ZIP, TAR and 7z archives',
+    'Files',
+    'lab',
+    'archive'
+  ],
+  [
+    'archive-extract',
+    'Selective extraction',
+    'Download one entry from an archive by its path',
+    'Files',
+    'lab',
+    'archive'
+  ],
+  [
+    'archive-size',
+    'Archive size breakdown',
+    'Rank entries by size and show their share of the total',
+    'Files',
+    'lab',
+    'archive'
+  ],
+  [
+    'media-info',
+    'Media stream inspector',
+    'Inspect audio and video stream properties with MediaInfo',
+    'Files',
+    'lab',
+    'media'
+  ],
+  [
+    'media-codecs',
+    'Codec report',
+    'Export a compact JSON summary of formats and bitrates',
+    'Files',
+    'lab',
+    'media'
+  ],
+  [
+    'media-subs',
+    'Subtitle tracks',
+    'List embedded caption tracks, languages and formats',
+    'Files',
+    'lab',
+    'media'
+  ],
+  [
+    'zstd',
+    'Zstandard compression',
+    'Compress a file or UTF-8 text to a Zstandard frame',
+    'Files',
+    'lab',
+    'zstd'
+  ],
+  [
+    'unzstd',
+    'Zstandard decompression',
+    'Restore a bounded .zst file without sending it away',
+    'Files',
+    'lab',
+    'zstd'
+  ],
+  [
+    'gzip-compare',
+    'Gzip vs Zstandard',
+    'Compare size and download both compressed files',
+    'Files',
+    'lab',
+    'zstd'
+  ],
+  [
+    'postgres',
+    'PostgreSQL practice',
+    'Try SQL inside a temporary PGlite session',
+    'Data',
+    'lab',
+    'postgres'
+  ],
+  [
+    'jsonb',
+    'Postgres JSONB explorer',
+    'Query nested sample JSON with PostgreSQL operators',
+    'Data',
+    'lab',
+    'postgres'
+  ],
+  [
+    'window-sql',
+    'Window function lab',
+    'Explore rankings, partitions and running totals',
+    'Data',
+    'lab',
+    'postgres'
+  ],
+  [
+    'pdf-thumbnails',
+    'PDF thumbnails',
+    'Preview a range of document pages and download thumbnails',
+    'Files',
+    'lab',
+    'pdf'
+  ],
+  ['pdf-png', 'PDF page to PNG', 'Export a selected page at a chosen scale', 'Files', 'lab', 'pdf'],
+  [
+    'pdf-contact',
+    'PDF contact sheet',
+    'Arrange selected pages in one downloadable grid',
+    'Files',
+    'lab',
+    'pdf'
+  ],
+  [
+    'ocr',
+    'Screenshot OCR',
+    'Recognize English or Turkish text in a local picture',
+    'Images',
+    'lab',
+    'ocr'
+  ],
+  ['ocr-region', 'Region OCR', 'Recognize a rectangular area in an image', 'Images', 'lab', 'ocr'],
+  [
+    'pdf-ocr',
+    'Scanned PDF OCR',
+    'Render a selected PDF page and recognize its text',
+    'Files',
+    'lab',
+    'ocr'
+  ],
+  [
+    'formula',
+    'Formula typesetter',
+    'Preview a Typst expression and export a PDF',
+    'Code',
+    'lab',
+    'typst'
+  ],
+  [
+    'typst',
+    'Typst course notes',
+    'Typeset study notes with a live page preview',
+    'Code',
+    'lab',
+    'typst'
+  ],
+  [
+    'typst-check',
+    'Typst diagnostics',
+    'Find typesetting issues in a single-file document',
+    'Code',
+    'lab',
+    'typst'
+  ],
+  [
+    'video-frame',
+    'Video frame capture',
+    'Save a PNG at a specific time in a short video',
+    'Files',
+    'lab',
+    'video'
+  ],
+  [
+    'video-trim',
+    'Trim a video',
+    'Export a short silent WebM excerpt with FFmpeg',
+    'Files',
+    'lab',
+    'video'
+  ],
+  [
+    'video-gif',
+    'Video to GIF',
+    'Create a compact animated preview from a short video',
+    'Files',
+    'lab',
+    'video'
   ]
 ] as const
 export type Tool = (typeof tools)[number][0]

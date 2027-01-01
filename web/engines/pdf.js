@@ -1,0 +1,29 @@
+import { pages } from './pages'
+import { number, canvas, png, asset } from './helpers'
+export async function run({ base, id, text, other, file }) {
+  const { count, result } = await pages(
+    base,
+    file,
+    id === 'pdf-png' ? String(number(text, 1, 100000)) : text,
+    id === 'pdf-png' ? number(other, 0.25, 3, false) : 0
+  )
+  const downloads = []
+  if (id === 'pdf-contact') {
+    const cols = number(other, 1, 4),
+      c = canvas(cols * 320, 400 * Math.ceil(result.length / cols))
+    c.fillStyle = '#e6ebec'
+    c.fillRect(0, 0, c.canvas.width, c.canvas.height)
+    c.fillStyle = '#253242'
+    c.font = '14px sans-serif'
+    for (const [i, { n, c: page }] of result.entries()) {
+      const x = (i % cols) * 320,
+        y = Math.floor(i / cols) * 400
+      c.drawImage(page.canvas, x + 160 - page.canvas.width / 2, y + 10)
+      c.fillText('Page ' + n, x + 14, y + 389)
+    }
+    downloads.push(asset('contact-sheet.png', await png(c), 'image/png'))
+  } else
+    for (const { n, c } of result)
+      downloads.push(asset('page-' + n + '.png', await png(c), 'image/png'))
+  return { value: count + ' pages · rendered ' + result.map((x) => x.n).join(', '), downloads }
+}

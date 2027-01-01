@@ -43,7 +43,7 @@ function color(s: string) {
   check(/^#[0-9a-f]{6}$/i.test(s), 'Use a six-digit HEX color.')
   return s
 }
-function checkSize(bytes: ArrayBuffer) {
+export function checkSize(bytes: ArrayBuffer) {
   const view = new DataView(bytes)
   const get = (i: number) => view.getUint32(i)
   const byte = (i: number) => view.getUint8(i)

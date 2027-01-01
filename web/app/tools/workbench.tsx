@@ -17,9 +17,14 @@ import {
 import { box, heading, field, muted, small, chip, action } from '../start/ui'
 import { config } from './config'
 import { Preview } from './preview'
+import Laboratory from './laboratory'
 import { type Tool, workerFor } from './registry'
 
 export default function Workbench({ id, ready }: { id: Tool; ready?: () => void }) {
+  if (workerFor(id) === 'lab') return <Laboratory key={id} id={id} ready={ready} />
+  return <StandardWorkbench id={id} ready={ready} />
+}
+function StandardWorkbench({ id, ready }: { id: Tool; ready?: () => void }) {
   const args = config[id]
   const pictures = workerFor(id) === 'pictures'
   const binary = pictures || (workerFor(id) === 'files' && id !== 'file-recover')

@@ -1,5 +1,7 @@
 import type { Tool } from './registry'
 type Config = {
+  engine?: string
+  file?: string
   label: string
   example: string
   button: string
@@ -2357,5 +2359,398 @@ export const config: Record<Tool, Config> = {
     example: 'Docs https://example.com/docs\nAbout https://example.com/about',
     button: 'Run',
     modes: ['HTML', 'Markdown']
+  },
+  'favicon-pack': {
+    label: 'Application name',
+    example: 'CSBuddy',
+    button: 'Generate ZIP',
+    engine: 'favicon',
+    file: 'image',
+    other: 'Background color',
+    second: '#121825',
+    modes: ['Contain', 'Cover']
+  },
+  'file-sql': {
+    label: 'Query for t1, t2, … in file order',
+    example: 'SELECT t1.name, t2.score FROM t1 JOIN t2 USING (id)',
+    button: 'Run',
+    engine: 'duck',
+    file: 'data'
+  },
+  'column-profile': {
+    label: 'Table to profile',
+    example: 't1',
+    button: 'Run',
+    engine: 'duck',
+    file: 'data'
+  },
+  'query-export': {
+    label: 'Query for t1, t2, …',
+    example: 'SELECT * FROM t2 WHERE score >= 70',
+    button: 'Run',
+    engine: 'duck',
+    file: 'data',
+    other: '',
+    second: '',
+    modes: ['CSV', 'JSON', 'Parquet']
+  },
+  'syntax-tree': {
+    label: 'Source',
+    example: 'function square(n) { return n * n }',
+    button: 'Run',
+    engine: 'syntax',
+    file: '',
+    other: '',
+    second: '',
+    modes: ['JavaScript', 'Python']
+  },
+  'syntax-query': {
+    label: 'Source',
+    example: 'const total = sum([2, 4]); console.log(total)',
+    button: 'Run',
+    engine: 'syntax',
+    file: '',
+    other: 'Tree-sitter query',
+    second: '(call_expression) @call',
+    modes: ['JavaScript', 'Python']
+  },
+  'syntax-errors': {
+    label: 'Source',
+    example: 'const x = ;',
+    button: 'Run',
+    engine: 'syntax',
+    file: '',
+    other: '',
+    second: '',
+    modes: ['JavaScript', 'Python']
+  },
+  dot: {
+    label: 'Graphviz source',
+    example: 'digraph G { rankdir=LR; A -> B; A -> C; C -> D; }',
+    button: 'Run',
+    engine: 'graph',
+    file: ''
+  },
+  dependencies: {
+    label: 'One module and its dependencies per line',
+    example: 'app: data ui\nui: shared\ndata: shared\nshared: app',
+    button: 'Run',
+    engine: 'graph',
+    file: ''
+  },
+  traversal: {
+    label: 'One directed edge per line',
+    example: 'A B\nA C\nB D\nB E\nC F\nF A',
+    button: 'Run',
+    engine: 'graph',
+    file: '',
+    other: 'Starting vertex',
+    second: 'A',
+    modes: ['BFS', 'DFS']
+  },
+  'qr-read': {
+    label: 'Sample payload for the example',
+    example: 'https://csbuddy.dev/tools',
+    button: 'Run',
+    engine: 'barcode',
+    file: 'image'
+  },
+  'data-matrix': {
+    label: 'Sample payload for the example',
+    example: 'ORDER-2084',
+    button: 'Run',
+    engine: 'barcode',
+    file: 'image'
+  },
+  barcode: {
+    label: 'Sample payload for the example',
+    example: 'CSBUDDY123',
+    button: 'Run',
+    engine: 'barcode',
+    file: 'image'
+  },
+  avif: {
+    label: 'Quality from 1 to 100',
+    example: '72',
+    button: 'Run',
+    engine: 'codecs',
+    file: 'image'
+  },
+  'png-optimize': {
+    label: 'Optimization level from 1 to 4',
+    example: '2',
+    button: 'Run',
+    engine: 'codecs',
+    file: 'image'
+  },
+  'image-compare': {
+    label: 'Quality from 1 to 100',
+    example: '75',
+    button: 'Run',
+    engine: 'codecs',
+    file: 'image'
+  },
+  sqlite: {
+    label: 'Table name or blank to list tables',
+    example: 'courses',
+    button: 'Run',
+    engine: 'sqlite',
+    file: 'db'
+  },
+  'sqlite-schema': {
+    label: 'Name contains or blank for all',
+    example: 'course',
+    button: 'Run',
+    engine: 'sqlite',
+    file: 'db'
+  },
+  'sqlite-plan': {
+    label: 'SELECT query',
+    example: "SELECT * FROM courses WHERE topic = 'Data'",
+    button: 'Run',
+    engine: 'sqlite',
+    file: 'db'
+  },
+  'ts-js': {
+    label: 'TypeScript source',
+    example: 'const twice = (n: number): number => n * 2',
+    button: 'Run',
+    engine: 'transpile',
+    file: '',
+    other: '',
+    second: '',
+    modes: ['ES2020', 'ES2017', 'ESNext']
+  },
+  jsx: {
+    label: 'JSX or TSX',
+    example: 'const App = () => <strong>Hello</strong>',
+    button: 'Run',
+    engine: 'transpile',
+    file: '',
+    other: '',
+    second: '',
+    modes: ['JSX', 'TSX']
+  },
+  minify: {
+    label: 'JavaScript or CSS',
+    example: 'function double(value) { return value * 2; }',
+    button: 'Run',
+    engine: 'transpile',
+    file: '',
+    other: '',
+    second: '',
+    modes: ['JavaScript', 'CSS']
+  },
+  'wat-wasm': {
+    label: 'WebAssembly text',
+    example: '(module (func (export "answer") (result i32) i32.const 42))',
+    button: 'Run',
+    engine: 'wat',
+    file: ''
+  },
+  'wasm-wat': {
+    label: 'Base64 module or select a file',
+    example: 'AGFzbQEAAAA=',
+    button: 'Run',
+    engine: 'wat',
+    file: 'wasm'
+  },
+  'wasm-check': {
+    label: 'Base64 module or select a file',
+    example: 'AGFzbQEAAAA=',
+    button: 'Run',
+    engine: 'wat',
+    file: 'wasm'
+  },
+  'archive-tree': {
+    label: 'Filter by path or leave blank',
+    example: 'docs',
+    button: 'Run',
+    engine: 'archive',
+    file: 'archive'
+  },
+  'archive-extract': {
+    label: 'Path within the archive',
+    example: 'docs/hello.txt',
+    button: 'Run',
+    engine: 'archive',
+    file: 'archive'
+  },
+  'archive-size': {
+    label: 'Maximum rows',
+    example: '20',
+    button: 'Run',
+    engine: 'archive',
+    file: 'archive'
+  },
+  'media-info': {
+    label: 'Track filter',
+    example: 'All',
+    button: 'Run',
+    engine: 'media',
+    file: 'media',
+    other: '',
+    second: '',
+    modes: ['All', 'Video', 'Audio']
+  },
+  'media-codecs': {
+    label: 'Report title',
+    example: 'Stream summary',
+    button: 'Run',
+    engine: 'media',
+    file: 'media'
+  },
+  'media-subs': {
+    label: 'Language filter or all',
+    example: 'All',
+    button: 'Run',
+    engine: 'media',
+    file: 'media'
+  },
+  zstd: {
+    label: 'Text or choose a file',
+    example: 'CSBuddy local compression\nCSBuddy local compression',
+    button: 'Run',
+    engine: 'zstd',
+    file: 'any',
+    other: 'Compression level 1–15',
+    second: '6'
+  },
+  unzstd: {
+    label: 'Output name',
+    example: 'example.txt',
+    button: 'Run',
+    engine: 'zstd',
+    file: 'zst'
+  },
+  'gzip-compare': {
+    label: 'Text or choose a file',
+    example: 'Data and algorithms. Data and algorithms.',
+    button: 'Run',
+    engine: 'zstd',
+    file: 'any'
+  },
+  postgres: {
+    label: 'SQL against scores(student,topic,points,meta)',
+    example: 'SELECT topic, AVG(points) FROM scores GROUP BY topic',
+    button: 'Run',
+    engine: 'postgres',
+    file: ''
+  },
+  jsonb: {
+    label: 'SQL against scores',
+    example: "SELECT student, meta->>'city' AS city FROM scores",
+    button: 'Run',
+    engine: 'postgres',
+    file: ''
+  },
+  'window-sql': {
+    label: 'SQL against scores',
+    example:
+      'SELECT student, topic, points, rank() OVER (PARTITION BY topic ORDER BY points DESC) FROM scores',
+    button: 'Run',
+    engine: 'postgres',
+    file: ''
+  },
+  'pdf-thumbnails': {
+    label: 'Page numbers or range',
+    example: '1-2',
+    button: 'Run',
+    engine: 'pdf',
+    file: 'pdf'
+  },
+  'pdf-png': {
+    label: 'Page number',
+    example: '1',
+    button: 'Run',
+    engine: 'pdf',
+    file: 'pdf',
+    other: 'Scale 0.25–3',
+    second: '1.5'
+  },
+  'pdf-contact': {
+    label: 'Page numbers or range',
+    example: '1-2',
+    button: 'Run',
+    engine: 'pdf',
+    file: 'pdf',
+    other: 'Columns 1–4',
+    second: '2'
+  },
+  ocr: {
+    label: 'Example text',
+    example: 'HELLO WORLD',
+    button: 'Run',
+    engine: 'ocr',
+    file: 'image',
+    other: '',
+    second: '',
+    modes: ['English', 'Turkish']
+  },
+  'ocr-region': {
+    label: 'Rectangle in pixels, x y width height',
+    example: '0 0 600 160',
+    button: 'Run',
+    engine: 'ocr',
+    file: 'image',
+    other: '',
+    second: '',
+    modes: ['English', 'Turkish']
+  },
+  'pdf-ocr': {
+    label: 'Page number',
+    example: '1',
+    button: 'Run',
+    engine: 'ocr',
+    file: 'pdf',
+    other: '',
+    second: '',
+    modes: ['English', 'Turkish']
+  },
+  formula: {
+    label: 'Math expression',
+    example: 'sum_(i=1)^n i = (n(n+1))/2',
+    button: 'Run',
+    engine: 'typst',
+    file: ''
+  },
+  typst: {
+    label: 'Typst source',
+    example: '= Data structures\n\nA *stack* uses last-in, first-out order.\n\n$ T(n) = n log n $',
+    button: 'Run',
+    engine: 'typst',
+    file: ''
+  },
+  'typst-check': {
+    label: 'Typst source',
+    example: '= Example\n#unknown-function()',
+    button: 'Run',
+    engine: 'typst',
+    file: ''
+  },
+  'video-frame': {
+    label: 'Timestamp in seconds',
+    example: '0.1',
+    button: 'Run',
+    engine: 'video',
+    file: 'video'
+  },
+  'video-trim': {
+    label: 'Start time in seconds',
+    example: '0',
+    button: 'Run',
+    engine: 'video',
+    file: 'video',
+    other: 'Duration in seconds, up to 15',
+    second: '1'
+  },
+  'video-gif': {
+    label: 'Start time in seconds',
+    example: '0',
+    button: 'Run',
+    engine: 'video',
+    file: 'video',
+    other: 'Duration in seconds, up to 8',
+    second: '1'
   }
 }
