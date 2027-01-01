@@ -152,6 +152,42 @@
     }
   }
 
+  /* Three keys take turns. Each signal leaves as its key bottoms out. */
+  --animate-tool-press: tool-press 4.8s ease-in-out infinite;
+  --animate-tool-signal: tool-signal 4.8s linear infinite;
+  @keyframes tool-press {
+    0%,
+    18%,
+    100% {
+      transform: translateY(0);
+      filter: brightness(1);
+    }
+    6%,
+    9% {
+      transform: translateY(9px);
+      filter: brightness(1.5);
+    }
+    14% {
+      transform: translateY(-1px);
+    }
+  }
+  @keyframes tool-signal {
+    0%,
+    6% {
+      stroke-dashoffset: 18;
+      opacity: 0;
+    }
+    10%,
+    24% {
+      opacity: 1;
+    }
+    29%,
+    100% {
+      stroke-dashoffset: -100;
+      opacity: 0;
+    }
+  }
+
   /* The desk is drawn on a 242 × 90 grid. Move in whole SVG units. */
   --animate-studio-star: studio-star 4s ease-in-out infinite;
   --animate-studio-meteor: studio-meteor 12s linear infinite;

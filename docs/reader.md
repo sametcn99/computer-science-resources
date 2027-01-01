@@ -68,6 +68,8 @@ Challenges rotate through algorithms, SQL, data structures, system design, debug
 
 ### Use developer tools
 
+Below each editor, **Related tools** shows eight other tools in the same category. Each card describes what the tool does. Select a card to open it.
+
 Missing a tool? Choose [Suggest a tool](https://github.com/sametcn99/computer-science-resources/issues/new?template=tool.yml) below the search box, in empty search results, beside **Related tools** or in the Start toolbox widget. The GitHub form opens in a new tab. It can prefill a public category and the current tool’s public link. Your search, files and editor contents stay in the browser. Give a small fictional example and the result you expect. GitHub issues are public.
 
 Open [Developer Toolbox](/tools) under **Project** in the footer. Choose a category in the left sidebar or press `/` to search. Choose **WebAssembly** to see tools that use a Wasm engine, then narrow the results by name or task. On narrow screens, swipe through the categories below the search box. Choose **Featured** or **A–Z**, switch between cards and a list, and press Enter in the search field to open the first match. Clear the query with Escape. Pin frequently used tools and enable **Developer toolbox** under **Customize → Layout** on Start. The global command palette also accepts `>epoch`, `>json`, `>qr` and other tool names.

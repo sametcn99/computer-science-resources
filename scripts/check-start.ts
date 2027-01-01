@@ -541,6 +541,16 @@ try {
     expect(card.x).toBe(grid.x)
     expect(card.width).toBe(grid.width)
     if (width === 1360) {
+      const motion = () =>
+        hero.evaluate((el) => el.getAnimations({ subtree: true }).map((a) => a.playState))
+      expect(await motion()).toEqual([])
+      expect(await button('Pause keyboard animation').isVisible()).toBeFalse()
+      await page.emulateMedia({ reducedMotion: 'no-preference' })
+      await button('Pause keyboard animation').click()
+      expect(new Set(await motion())).toEqual(new Set(['paused']))
+      await button('Resume keyboard animation').click()
+      expect(new Set(await motion())).toEqual(new Set(['running']))
+      await page.emulateMedia({ reducedMotion: 'reduce' })
       expect(sidebar.x + sidebar.width).toBeLessThan(card.x)
       expect((await categories.locator('h2').boundingBox())!.y).toBe(card.y)
     } else {
@@ -849,6 +859,20 @@ try {
           '&category=Data&related=' +
           encodeURIComponent('https://csbuddy.dev/tools/json')
       )
+      const cards = page
+        .getByRole('region', { name: 'Related tools' })
+        .locator('a[href^="/tools/"]')
+      const links = await cards.evaluateAll((els) =>
+        els.map((el) => [el.getAttribute('href'), el.textContent])
+      )
+      expect(new Set(links.map(([href]) => href)).size).toBe(8)
+      for (const [href, text] of links) {
+        const other = tools.find(([key]) => href === '/tools/' + key)!
+        expect(other[0]).not.toBe(id)
+        expect(other[3]).toBe(category)
+        expect(text).toContain(other[1])
+        expect(text).toContain(other[2])
+      }
       await shot('tools')
     }
     await button('Clear').click()

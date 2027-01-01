@@ -9,6 +9,7 @@ On phones, the AI agent, RSS filters, saved views, connections and backup dialog
 | Task | Controls |
 | --- | --- |
 | Skip navigation | Press `Tab` at the start of the page and activate **Skip to resources**. |
+| Control the toolbox illustration | Use **Pause keyboard animation** or **Resume keyboard animation** in the banner. Reduced motion keeps the keys still and hides the button. Narrow layouts omit the illustration and button. |
 | Control the home illustration | Use the button above the computer to pause, resume or replay the sequence. Reduced motion displays the final laptop without playback controls. |
 | Explore Home | Use Tab and Enter or Space to select a topic, sample feed view, delivery recipe or AI agent task. Expand **Full prompt** to review the text before copying. The selected button stays focused and the preview announces its contents. Reduced motion skips the entrance and delivery animations. |
 | Browse topics | Press Enter or Space on a category’s disclosure to expand or collapse its topics. Reduced motion makes this transition instant. On mobile, choose **Open navigation** and press `Escape` to close the drawer. |

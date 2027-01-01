@@ -75,6 +75,8 @@ When platform packages change, run `bun web/scripts/refresh-notices.ts` with reg
 
 ### Start and local developer tools
 
+The [tool directory](app/tools/directory.tsx) displays [animated keys](app/tools/tool-keys.tsx) beside search. The animation uses [Tailwind keyframes](tailwind.css) and respects reduced motion. Each tool page shows eight other tools from its category with registry descriptions. Matching ID prefixes come first, with shared worker entries breaking ties.
+
 The [tool suggestion link](app/tools/suggest.tsx) opens the [GitHub issue form](../.github/ISSUE_TEMPLATE/tool.yml) from the toolbox and its Start widget. Keep category options in sync with the registry. Only public tool IDs and categories may supply context. Run `bun run check:forms` after changing the form or its links.
 
 The [additional tools](app/tools/extra-registry.ts) and [their configuration](app/tools/extra-config.ts) share the main registry, routing, search, pins and offline Start. Keep the WebAssembly filter in the [directory](app/tools/directory.tsx) aligned with engine choices. The [tool tests](../scripts/tools.test.ts) run the standard examples and check conversion results. The [browser suite](../scripts/check-start.ts) runs every route and checks file transfers, cancellation and the offline cache.

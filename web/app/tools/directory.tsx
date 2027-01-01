@@ -27,6 +27,7 @@ import { tools, type Tool, type Category } from './registry'
 import { ToolIcon, groups } from './catalog'
 import Workbench from './workbench'
 import { SuggestTool } from './suggest'
+import { ToolKeys } from './tool-keys'
 
 import { config } from './config'
 
@@ -239,11 +240,16 @@ export default function Directory({ id }: { id?: Tool }) {
       </button>
     )
   }
+  const family = id?.split('-')[0]
   const related = tool
     ? ordered
         .filter((row) => row[0] !== id && row[3] === tool[3])
-        .sort((a, b) => Number(b[4] === tool[4]) - Number(a[4] === tool[4]))
-        .slice(0, 4)
+        .sort(
+          (a, b) =>
+            Number(b[0].split('-')[0] === family) - Number(a[0].split('-')[0] === family) ||
+            Number(b[4] === tool[4]) - Number(a[4] === tool[4])
+        )
+        .slice(0, 8)
     : []
   return (
     <main className="min-h-dvh">
@@ -318,23 +324,32 @@ export default function Directory({ id }: { id?: Tool }) {
               </p>
               <span className="max-700:hidden">Ctrl / ⌘ + Enter to run</span>
             </div>
-            <div className="mt-10 mb-4 flex flex-wrap gap-2 items-center justify-between">
-              <h2 className="text-lg font-semibold">Related tools</h2>
-              <SuggestTool related={id} />
-            </div>
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,228px),1fr))] gap-3">
-              {related.map(([k, name, , category]) => (
-                <a
-                  key={k}
-                  className="p-4 gap-3 min-w-0 wrap-anywhere text-[15px] font-medium bg-(--slate-2) rounded-2xl border border-solid border-(--line) hover:border-(--mint-8)"
-                  href={'/tools/' + k}
-                >
-                  <ToolIcon id={k} category={category} />
-                  {name}
-                  <ArrowUpRight className="ml-auto text-(--soft)" />
-                </a>
-              ))}
-            </div>
+            <section aria-labelledby="related-tools" className="mt-10">
+              <div className="mb-4 flex flex-wrap gap-2 items-center justify-between">
+                <h2 id="related-tools" className="text-lg font-semibold">
+                  Related tools
+                </h2>
+                <SuggestTool related={id} />
+              </div>
+              <div className="grid grid-cols-4 max-1200:grid-cols-2 max-620:grid-cols-1 gap-3">
+                {related.map(([k, name, detail, category]) => (
+                  <a
+                    key={k}
+                    className="p-4 items-start! gap-3 min-w-0 wrap-anywhere bg-(--slate-2) rounded-2xl border border-solid border-(--line) hover:border-(--mint-8) hover:bg-(--slate-3) transition-colors"
+                    href={'/tools/' + k}
+                  >
+                    <ToolIcon id={k} category={category} />
+                    <span className="min-w-0">
+                      <span className="block text-[15px] font-semibold tracking-tight">{name}</span>
+                      <span className="block mt-1 text-sm leading-relaxed text-(--soft)">
+                        {detail}
+                      </span>
+                    </span>
+                    <ArrowUpRight aria-hidden="true" className="ml-auto mt-0.5 text-(--soft)" />
+                  </a>
+                ))}
+              </div>
+            </section>
           </>
         ) : (
           <div className="grid -ml-(--gap) grid-cols-[var(--side)_minmax(0,1fr)] grid-rows-[auto_1fr] gap-x-(--gap) gap-y-8 max-950:ml-0 max-950:grid-cols-1 max-950:grid-rows-none max-950:gap-y-4">
@@ -345,10 +360,6 @@ export default function Directory({ id }: { id?: Tool }) {
               }
             >
               <div className={featureDots} aria-hidden="true" />
-              <div
-                aria-hidden="true"
-                className="absolute -z-10 inset-y-0 right-[2%] w-[43%] bg-[url('/editorial/tool-keys.svg')] bg-center bg-contain bg-no-repeat @max-[620px]:hidden"
-              />
               <h1 className="text-[clamp(30px,5.5cqw,52px)]! tracking-[-.043em]! font-semibold!">
                 Developer <span className="text-[#85ebd4]">toolbox</span>
               </h1>
@@ -399,6 +410,7 @@ export default function Directory({ id }: { id?: Tool }) {
               <div className="mt-3 -ml-2">
                 <SuggestTool category={current} />
               </div>
+              <ToolKeys />
             </header>
             <aside className="col-start-1 row-start-1 row-span-2 min-w-0 [border-right:1px_solid_var(--line)] max-950:row-auto max-950:[border-right:none]">
               <div className="sticky top-0 max-h-dvh overflow-y-auto px-[13px] py-[34px] max-1200:px-[6px] max-950:static max-950:max-h-none max-950:overflow-visible max-950:p-0">
