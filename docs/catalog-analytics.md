@@ -11,12 +11,12 @@ Coverage reflects the SQLite data available when this report was generated. The 
 
 | External signal       | Unique URLs |
 | --------------------- | ----------: |
-| Both                  |       7,820 |
+| Both                  |       7,823 |
 | Tranco only           |           1 |
-| OpenPageScore only    |       3,686 |
+| OpenPageScore only    |       3,683 |
 | Catalog priority only |         684 |
 
-Snapshots are [Tranco WNVV9](https://tranco-list.eu/list/WNVV9) and [OpenPageScore](https://openpagescore.com/methodology) based on Common Crawl cc-main-2026-aug-sep-oct.
+Snapshots are [Tranco Q3JJ4](https://tranco-list.eu/list/Q3JJ4) and [OpenPageScore](https://openpagescore.com/methodology) based on Common Crawl cc-main-2026-aug-sep-oct.
 
 ## Categories
 
