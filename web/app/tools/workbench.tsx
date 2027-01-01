@@ -270,7 +270,7 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
             type="button"
             disabled={busy}
             title={binary ? 'Choose file' : 'Open UTF-8 text file'}
-            aria-label={binary ? 'Open local file' : 'Open UTF-8 text file'}
+            aria-label={binary ? 'Open file' : 'Open UTF-8 text file'}
             className={small + ' inline-flex items-center'}
             onClick={() => file.current?.click()}
           >
@@ -511,7 +511,7 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
             disabled={disabled}
             onClick={download}
             title="Download result"
-            aria-label={id === 'qr' ? 'Save GIF' : 'Download result'}
+            aria-label={id === 'qr' ? 'Save GIF' : binaryOutput ? 'Save file' : 'Download result'}
           >
             <Download />
             {id === 'qr' ? 'Save GIF' : binaryOutput ? 'Save file' : null}
