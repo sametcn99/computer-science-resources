@@ -1,3 +1,4 @@
+import { analyze } from './graph-analysis'
 import { instance } from '@viz-js/viz'
 import { asset, guard } from './helpers'
 export async function run({ text, id, mode, other }) {
@@ -39,7 +40,10 @@ export async function run({ text, id, mode, other }) {
     dot = 'digraph G { rankdir=LR; ' + lines.join('\n') + ' }'
     const seen = new Set(),
       active = new Set()
-    if (id === 'dependencies') {
+    if (id.startsWith('graph-')) {
+      summary = analyze(graph, id, other, dot)
+      if (id === 'graph-reverse') dot = dot.replace('rankdir=LR;', 'rankdir=RL; edge [dir=back];')
+    } else if (id === 'dependencies') {
       function cycle(a) {
         if (active.has(a)) return true
         if (seen.has(a)) return false

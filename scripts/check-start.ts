@@ -545,6 +545,13 @@ try {
   expect(await page.locator('[data-tool]').count()).toBe(tools.length)
   await page.keyboard.press('/')
   expect(await filter.evaluate((e) => e === document.activeElement)).toBe(true)
+  await page.getByRole('button', { name: /^WebAssembly/ }).click()
+  await page.locator('[data-tool="jq"]').waitFor()
+  expect(await page.locator('[data-tool="json"]').count()).toBe(0)
+  await filter.fill('brotli')
+  expect(await page.locator('[data-tool="brotli"]').count()).toBe(1)
+  await filter.fill('')
+  await page.getByRole('button', { name: /^All tools/ }).click()
   await filter.fill('qr')
   await page.locator('[data-tool=qr]').waitFor()
   await button('List view').click()
@@ -606,6 +613,31 @@ try {
         'https://mermaid.sametcc.me/presentation?diagram='
       )
       expect(requests.some((s) => s.includes('mermaid.sametcc.me'))).toBe(false)
+    }
+    if (id === 'jq') {
+      expect(JSON.parse((await page.locator('[data-output]').textContent())!)).toEqual([
+        'Ada',
+        'Deniz'
+      ])
+      await button('Save engine offline').click()
+      await button('Remove offline engine').waitFor()
+    }
+    if (id === 'pdf-merge') {
+      const [download] = await Promise.all([
+        page.waitForEvent('download'),
+        page.locator('a[download="pdf-merge.pdf"]').click()
+      ])
+      const bytes = new Uint8Array(await Bun.file(await download.path()).arrayBuffer())
+      expect(new TextDecoder().decode(bytes.slice(0, 5))).toBe('%PDF-')
+      await page.locator('input[type=file]').setInputFiles(
+        ['a.pdf', 'b.pdf'].map((name) => ({
+          name,
+          mimeType: 'application/pdf',
+          buffer: Buffer.from(bytes)
+        }))
+      )
+      await button(config[id].button).click()
+      await page.locator('[data-output]').filter({ hasText: '8 pages' }).waitFor()
     }
     if (id === 'favicon-pack') {
       const [zip] = await Promise.all([
@@ -751,6 +783,13 @@ try {
   await button('Use example').click()
   await button('Build iframe').click()
   await page.locator('[data-output]').waitFor({ timeout: 20000 })
+  await button('Remove offline engine').click()
+  await button('Save engine offline').waitFor()
+  await page.getByRole('searchbox', { name: 'Filter local tools' }).fill('jq')
+  await button('jq playground').click()
+  await button('Use example').click()
+  await button('Run jq').click()
+  await page.locator('[data-output]').filter({ hasText: 'Deniz' }).waitFor()
   await button('Remove offline engine').click()
   await button('Save engine offline').waitFor()
   await page.getByRole('searchbox', { name: 'Filter local tools' }).fill('syntax tree')

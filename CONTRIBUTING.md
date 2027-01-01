@@ -180,7 +180,7 @@ Use the [pull request template](.github/PULL_REQUEST_TEMPLATE.md) to explain the
 
 ## Check a change locally
 
-For the GitHub web editor, review the automated checks on the pull request. For local edits, use Bun `>=1.4.5 <2` from the repository root.
+For the GitHub web editor, review the automated checks on the pull request. For local edits, use Bun `>=1.5.0 <2` from the repository root.
 
 ```sh
 bun install --frozen-lockfile

@@ -32,7 +32,7 @@ Public catalog, RSS and project data are also available as JSON. The API referen
 | Search a topic | Press `Ctrl+K` or `⌘K`. Try `postgresql indexing type:benchmark`, `tech:k8s` or a URL. Choose **Library** for private notes and saved links. See [search operators and actions](docs/reader.md#search-across-everything). |
 | Resume reading | Open [Start](https://csbuddy.dev/start) for your queue and changes since the last visit. Press `Alt+J` for an unread suggestion. [Review queue controls](docs/reader.md#build-a-reading-queue). |
 | Set up a personal homepage | Choose a [Start layout](docs/reader.md#personalize-start), pin links, study a topic or check publisher coverage. Optional offline access and a new-tab package are available. |
-| Format or convert data | Open [Developer tools](https://csbuddy.dev/tools) or press `Ctrl+K` or `⌘K` and enter `>json`. Search 479 browser-local utilities, create a [favicon package](https://csbuddy.dev/tools/favicon-pack), query files with SQL or explore syntax trees. |
+| Format or convert data | Open [Developer tools](https://csbuddy.dev/tools) or press `Ctrl+K` or `⌘K` and enter `>json`. Search 892 browser-local utilities or filter for 178 WebAssembly tools. [Query JSON with jq](https://csbuddy.dev/tools/jq), [merge PDFs](https://csbuddy.dev/tools/pdf-merge), [render SVG to PNG](https://csbuddy.dev/tools/svg-png) or [create a favicon package](https://csbuddy.dev/tools/favicon-pack). |
 | Compare coverage | Open a publisher’s activity calendar or opt into [duplicate story grouping](docs/reader.md#compare-publishers-and-copies) under RSS **Display**. |
 | Explore a publisher | Open a card for the summary, source preview when available, similar resources and recent posts. Choose **View in RSS** to continue in the reader. |
 | See more CSBuddy in search | [Set your preferences in Google, Brave Search or Kagi](docs/reader.md#see-more-csbuddy-in-search). |
@@ -87,7 +87,7 @@ For the RSS reader, report [missing updates](https://github.com/sametcn99/comput
 
 ## Run locally
 
-Use Bun 1.4.5 (supported range `>=1.4.5 <2`), matching [CI](.github/workflows/ci.yml). Install dependencies and start the development app from the repository root.
+Use Bun 1.5.0 (supported range `>=1.5.0 <2`), matching [CI](.github/workflows/ci.yml). Install dependencies and start the development app from the repository root.
 
 ```sh
 bun install --frozen-lockfile

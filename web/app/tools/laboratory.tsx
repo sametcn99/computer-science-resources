@@ -36,6 +36,10 @@ const accepts: Record<string, string> = {
   archive: '.zip,.tar,.7z,.tar.gz,.tgz,.rar',
   media: 'audio/*,video/*,.mkv',
   video: 'video/*,.mkv',
+  gzip: '.gz',
+  br: '.br',
+  animation: 'image/gif',
+  audio: 'audio/*,video/*,.mkv',
   zst: '.zst,.zstd'
 }
 const size = (n: number) =>
@@ -45,6 +49,18 @@ const size = (n: number) =>
       ? (n / 1000).toFixed(1) + ' kB'
       : (n / 1000000).toFixed(1) + ' MB'
 const names: Record<string, string> = {
+  photon: 'Photon',
+  raster: 'resvg',
+  jxl: 'JPEG XL',
+  qoi: 'QOI',
+  brotli: 'Brotli',
+  checksums: 'Hash WASM',
+  documents: 'PDF-Lib',
+  jq: 'jq',
+  explorer: 'Data explorer',
+  colours: 'Culori',
+  metadata: 'exifr',
+  bundles: 'File utilities',
   duck: 'DuckDB',
   syntax: 'Tree-sitter',
   graph: 'Graphviz',
@@ -103,7 +119,11 @@ function Artifact({ item, step }: { item: DownloadFile; step?: string }) {
           src={url}
         />
       )}
-      {item.blob.type === 'video/webm' && (
+      {item.blob.type.startsWith('audio/') && (
+        /* biome-ignore lint/a11y/useMediaCaption: The audio preview is the user's own local export. */
+        <audio className="w-full mb-3" controls preload="metadata" src={url} />
+      )}
+      {item.blob.type.startsWith('video/') && (
         <video className="max-w-full max-h-72 mx-auto mb-3" src={url} muted controls playsInline />
       )}
       <a
@@ -217,7 +237,13 @@ export default function Laboratory({ id, ready }: { id: Tool; ready?: () => void
     timer = useRef<number | undefined>(undefined)
   const picker = useRef<HTMLInputElement>(null),
     source = useRef<HTMLTextAreaElement>(null)
-  const limit = args.file === 'image' ? 8 : args.file === 'video' || args.file === 'media' ? 48 : 16
+  const multiple = args.multiple || engine === 'duck'
+  const limit =
+    args.file === 'image'
+      ? 8
+      : args.file === 'video' || args.file === 'media' || args.file === 'audio'
+        ? 48
+        : 16
   const steps = result?.steps
   function stop() {
     clearTimeout(timer.current)
@@ -245,16 +271,10 @@ export default function Laboratory({ id, ready }: { id: Tool; ready?: () => void
     setFiles([])
     if (!list.length) return
     if (
-      list.length > (engine === 'duck' ? 8 : 1) ||
+      list.length > (multiple ? 8 : 1) ||
       list.reduce((s, f) => s + f.size, 0) > limit * 1000000
     ) {
-      say(
-        'Choose ' +
-          (engine === 'duck' ? 'up to eight files' : 'one file') +
-          ' within ' +
-          limit +
-          ' MB.'
-      )
+      say('Choose ' + (multiple ? 'up to eight files' : 'one file') + ' within ' + limit + ' MB.')
       return
     }
     setFiles(list)
@@ -277,6 +297,9 @@ export default function Laboratory({ id, ready }: { id: Tool; ready?: () => void
       id === 'archive-extract'
     )
       write('')
+    if (args.file === 'any') write('')
+    if (id === 'unbrotli') write(list[0].name.replace(/\.br$/i, '') || 'restored.bin')
+    if (id === 'gzip-open') write(list[0].name.replace(/\.gz$/i, '') || 'restored.bin')
     if (id === 'unzstd') write(list[0].name.replace(/\.(zstd|zst)$/i, '') || 'restored.bin')
   }
   function run() {
@@ -297,7 +320,7 @@ export default function Laboratory({ id, ready }: { id: Tool; ready?: () => void
     }
     timer.current = window.setTimeout(
       () => fail('Time limit reached. Try a smaller file or save the engine offline first.'),
-      120000
+      ['jq', 'explorer'].includes(engine) ? 10000 : 120000
     )
     w.onerror = () => fail('Engine unavailable. Reconnect or reinstall the offline engine.')
     w.onmessage = ({ data }) => {
@@ -346,7 +369,11 @@ export default function Laboratory({ id, ready }: { id: Tool; ready?: () => void
     return () => window.clearTimeout(t)
   }, [playing, steps, step])
   const inputStyle = field + ' text-[16px] font-mono p-3 mt-2 resize-y'
-  const short = args.file && args.file !== 'data' && args.file !== 'any' && id !== 'sqlite-plan'
+  const short =
+    args.file &&
+    args.file !== 'data' &&
+    args.file !== 'any' &&
+    !['sqlite-plan', 'sqlite-query', 'sqlite-explain'].includes(id)
   return (
     <div className="grid gap-4">
       {pack && <OfflinePack pack={pack} engine={engine} />}
@@ -375,7 +402,7 @@ export default function Laboratory({ id, ready }: { id: Tool; ready?: () => void
                 ref={picker}
                 type="file"
                 aria-label="Choose local files"
-                multiple={engine === 'duck'}
+                multiple={multiple}
                 accept={accepts[args.file]}
                 onChange={(e) => {
                   load(Array.from(e.target.files ?? []))
@@ -395,7 +422,7 @@ export default function Laboratory({ id, ready }: { id: Tool; ready?: () => void
               >
                 <FolderOpen className="shrink-0" />
                 <span className="grid gap-1 min-w-0">
-                  <span>Open {engine === 'duck' ? 'files' : 'file'} or drop here</span>
+                  <span>Open {multiple ? 'files' : 'file'} or drop here</span>
                   <span className="text-xs text-(--soft) wrap-anywhere">
                     {files.length
                       ? files
@@ -485,13 +512,14 @@ export default function Laboratory({ id, ready }: { id: Tool; ready?: () => void
               />
             </label>
           )}
+          {args.note && <p className={muted}>{args.note}</p>}
           {engine === 'postgres' && (
             <p className={muted}>
               Practice table · scores(student, topic, points, meta JSONB). Each query starts with
               fresh sample rows.
             </p>
           )}
-          {engine === 'video' && (
+          {engine === 'video' && args.file === 'video' && (
             <p className={muted}>
               Short clips only. Outputs are silent. A test animation is included.
             </p>

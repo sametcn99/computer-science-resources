@@ -184,7 +184,7 @@ Use the repository skill `$fix-accessibility` to research WCAG 2.2 AA barriers, 
 
 Use `bun run format` to apply the [Biome configuration](../biome.json). `bun run format:check` verifies formatting, and `bun run lint` runs Biome lint, TypeScript and Markdownlint.
 
-Use Bun `>=1.4.5 <2`. Stop any development server sharing the same build directory. Run the commands from the repository root so the launcher can resolve the shared data paths. Next.js builds under `web/.next` and the compiler writes under `web/.search`.
+Use Bun `>=1.5.0 <2`. Stop any development server sharing the same build directory. Run the commands from the repository root so the launcher can resolve the shared data paths. Next.js builds under `web/.next` and the compiler writes under `web/.search`.
 
 ```sh
 bun install --frozen-lockfile
@@ -372,7 +372,7 @@ Set `CSBUDDY_ORDER_INDEX=0` at runtime to bypass the root page cache. Set `CSBUD
 
 ## Search and pagination
 
-`bun run build:site` runs the [catalog compiler](../web/scripts/build-catalog.ts) before Next.js. It serializes the ordered catalog, shared entries, aliases, initial popular picks and page map into `web/.search/catalog.zst` and creates `web/.search/resources.sqlite` for FTS5. The compiler checks the decompressed catalog against the source. The Docker build compiles the catalog with Bun 1.4.5. The web runtime uses Bun 1.5.0 for HTTP diagnostics. The Compose smoke test checks the compiled catalog and response counters together. Rebuild both artifacts together after changes. The production app reads these files without scanning resource JSON. Development reads editable files and uses an in-memory search index. Static collection pages include up to 24 groups and 96 resource links, pagination and JSON-LD for crawlers and browsers without JavaScript.
+`bun run build:site` runs the [catalog compiler](../web/scripts/build-catalog.ts) before Next.js. It serializes the ordered catalog, shared entries, aliases, initial popular picks and page map into `web/.search/catalog.zst` and creates `web/.search/resources.sqlite` for FTS5. The compiler checks the decompressed catalog against the source. Docker builds, CI and runtime services use Bun 1.5.0, including the web HTTP diagnostics. The Compose smoke test checks the compiled catalog and response counters together. Rebuild both artifacts together after changes. The production app reads these files without scanning resource JSON. Development reads editable files and uses an in-memory search index. Static collection pages include up to 24 groups and 96 resource links, pagination and JSON-LD for crawlers and browsers without JavaScript.
 
 - `/collection-search.json?collection=/&q=python&price=free&sort=1&page=2` returns up to 24 rows, the matching count and the effective page. Collection paths scope the search to a category, topic or price. Sort values 0, 1 and 2 select relevance or catalog order, name ascending and name descending.
 - The catalog indexes names, categories, topics, search titles, descriptions, summaries and URLs. It boosts exact links and names, then ranks by weighted BM25. Language names such as C++ and C# retain punctuation. Search terms are quoted before FTS evaluation.

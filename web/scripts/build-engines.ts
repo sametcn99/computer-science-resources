@@ -4,6 +4,21 @@ import { basename } from 'node:path'
 const pdf = ['@hyzyla/pdfium/dist/pdfium.wasm']
 const assets: Record<string, string[]> = {
   mermaid: [],
+  photon: ['@silvia-odwyer/photon/photon_rs_bg.wasm'],
+  raster: [
+    '@resvg/resvg-wasm/index_bg.wasm',
+    '@typst-wasm/fonts/dist/files/LibertinusSerif-Regular.otf'
+  ],
+  brotli: ['brotli-wasm/pkg.web/brotli_wasm_bg.wasm'],
+  jxl: ['@jsquash/jxl/codec/enc/jxl_enc_simd.wasm'],
+  qoi: ['@jsquash/qoi/codec/enc/qoi_enc.wasm'],
+  jq: ['jq-wasm/dist/build/jq.wasm'],
+  checksums: [],
+  documents: [],
+  explorer: [],
+  colours: [],
+  bundles: [],
+  metadata: [],
   favicon: [],
   graph: [],
   wat: [],
@@ -14,9 +29,24 @@ const assets: Record<string, string[]> = {
   ],
   syntax: [
     'web-tree-sitter/web-tree-sitter.wasm',
-    ...['python', 'javascript'].map(
-      (lang) => '@vscode/tree-sitter-wasm/wasm/tree-sitter-' + lang + '.wasm'
-    )
+    ...[
+      'python',
+      'javascript',
+      'bash',
+      'c-sharp',
+      'cpp',
+      'css',
+      'go',
+      'ini',
+      'java',
+      'php',
+      'powershell',
+      'regex',
+      'ruby',
+      'rust',
+      'tsx',
+      'typescript'
+    ].map((lang) => '@vscode/tree-sitter-wasm/wasm/tree-sitter-' + lang + '.wasm')
   ],
   barcode: ['zxing-wasm/dist/full/zxing_full.wasm'],
   codecs: [
@@ -122,7 +152,15 @@ export async function engines() {
   }
   const notices: string[] = []
   const packages = await Bun.file('package.json').json()
-  for (const pkg of [...Object.keys(packages.dependencies), 'tesseract.js-core']) {
+  for (const pkg of [
+    ...Object.keys(packages.dependencies),
+    'tesseract.js-core',
+    '@pdf-lib/standard-fonts',
+    '@pdf-lib/upng',
+    'pako',
+    'tslib',
+    'ipaddr.js'
+  ]) {
     const dir = 'node_modules/' + pkg
     if (!(await Bun.file(dir + '/package.json').exists())) continue
     const { version, license } = await Bun.file(dir + '/package.json').json()

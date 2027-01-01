@@ -1,6 +1,7 @@
 import init from 'sql.js/dist/sql-wasm-browser.js'
-import { guard, tabular } from './helpers'
-export async function run({ file, base, text, id }) {
+import Papa from 'papaparse'
+import { guard, tabular, asset, number, json } from './helpers'
+export async function run({ file, base, text, id, mode }) {
   const SQL = await init({ locateFile: () => base + 'sql-wasm-browser.wasm' })
   const db = new SQL.Database(file ? new Uint8Array(await file.arrayBuffer()) : undefined)
   try {
@@ -11,7 +12,33 @@ export async function run({ file, base, text, id }) {
     db.run('PRAGMA trusted_schema=OFF; PRAGMA query_only=ON')
     let query = 'SELECT name, type FROM sqlite_schema ORDER BY name'
     const t = text.trim()
-    if (id === 'sqlite-plan') {
+    const table = '"' + t.replaceAll('"', '""') + '"'
+    const literal = "'" + t.replaceAll("'", "''") + "'"
+    if (id === 'sqlite-columns') query = 'SELECT * FROM pragma_table_info(' + literal + ')'
+    else if (id === 'sqlite-foreign')
+      query = 'SELECT * FROM pragma_foreign_key_list(' + literal + ')'
+    else if (id === 'sqlite-indexes')
+      query =
+        'SELECT l.name, l."unique", i.seqno, i.name AS column_name FROM pragma_index_list(' +
+        literal +
+        ') l JOIN pragma_index_info(l.name) i'
+    else if (id === 'sqlite-stats')
+      query =
+        'SELECT page_count, page_size, freelist_count, page_count * page_size AS bytes FROM pragma_page_count, pragma_page_size, pragma_freelist_count'
+    else if (id === 'sqlite-integrity') {
+      const n = number(t, 1, 200)
+      query =
+        mode === 'Foreign keys'
+          ? 'SELECT * FROM pragma_foreign_key_check LIMIT ' + n
+          : 'PRAGMA ' + (mode === 'Quick' ? 'quick_check' : 'integrity_check') + '(' + n + ')'
+    } else if (id === 'sqlite-query' || id === 'sqlite-explain') {
+      guard(
+        /^(SELECT|WITH)\b/i.test(t) && !t.replace(/;$/, '').includes(';'),
+        'Use one SELECT or WITH statement.'
+      )
+      query = (id === 'sqlite-explain' ? 'EXPLAIN ' : '') + t
+    } else if (id === 'sqlite-export') query = 'SELECT * FROM ' + table + ' LIMIT 10000'
+    else if (id === 'sqlite-plan') {
       guard(/^(SELECT|WITH)\b/i.test(t), 'Use a SELECT query.')
       query = 'EXPLAIN QUERY PLAN ' + t
     } else if (id === 'sqlite-schema')
@@ -22,8 +49,42 @@ export async function run({ file, base, text, id }) {
     else if (t) query = 'SELECT * FROM "' + t.replaceAll('"', '""') + '" LIMIT 200'
     const stmt = db.prepare(query),
       rows = []
-    while (stmt.step() && rows.length < 200) rows.push(stmt.getAsObject())
+    let size = 0
+    const exporting = id === 'sqlite-export'
+    const keys = stmt.getColumnNames()
+    guard(new Set(keys).size === keys.length, 'Select columns with distinct aliases.')
+    while (rows.length < (exporting ? 10000 : 200) && stmt.step()) {
+      const row = stmt.get(null, { useBigInt: true }).map((v) => {
+        if (v instanceof Uint8Array) {
+          guard(v.length <= 1000000, 'Use a smaller BLOB column.')
+          v = Array.from(v, (b) => b.toString(16).padStart(2, '0')).join('')
+        }
+        if (typeof v === 'bigint') v = Number.isSafeInteger(Number(v)) ? Number(v) : v.toString()
+        size += String(v).length
+        guard(size <= 8000000, 'Narrow the query or choose smaller rows.')
+        return v
+      })
+      rows.push(Object.fromEntries(row.map((v, i) => [keys[i], v])))
+    }
     stmt.free()
+    if (exporting) {
+      guard(
+        rows.length && keys.join('').length * rows.length < 4000000,
+        'Choose a nonempty table with fewer columns.'
+      )
+      const data = mode === 'CSV' ? Papa.unparse(rows, { escapeFormulae: true }) : json(rows)
+      return {
+        value: rows.length + ' rows exported (up to 10,000)',
+        downloads: [
+          asset(
+            'table.' + mode.toLowerCase(),
+            data,
+            mode === 'CSV' ? 'text/csv' : 'application/json'
+          )
+        ]
+      }
+    }
+    if (id === 'sqlite-stats') return { value: t + '\n' + tabular(rows) }
     return { value: tabular(rows), summary: 'Read-only copy · first 200 rows' }
   } finally {
     db.close()

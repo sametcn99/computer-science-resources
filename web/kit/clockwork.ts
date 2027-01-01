@@ -2,7 +2,7 @@ import { requireInput as check, type Operation } from './operation'
 const day = 86400000
 const iso = (ms: number) => new Date(ms).toISOString().split('T')[0]
 const weekday = (ms: number) => (new Date(ms).getUTCDay() + 6) % 7
-function date(s: string) {
+export function date(s: string) {
   const ms = Date.parse(s)
   check(
     /^[1-9]\d{3}-\d\d-\d\d$/.test(s) && Number.isFinite(ms) && iso(ms) === s,
@@ -10,7 +10,7 @@ function date(s: string) {
   )
   return ms
 }
-function instant(s: string) {
+export function instant(s: string) {
   date(s.slice(0, 10))
   const t = Date.parse(s)
   check(

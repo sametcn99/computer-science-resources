@@ -294,3 +294,149 @@ test('Portable iframe escapes both HTML layers and has no hosted dependency', ()
   expect(markup).not.toContain('<label>')
   expect(markup).not.toContain('mermaid.sametcc.me')
 })
+
+import { extraTools } from '../web/app/tools/extra-registry'
+import { run as wire } from '../web/kit/wire'
+import { run as grid } from '../web/kit/grid'
+import { run as models } from '../web/kit/models'
+import { run as requests } from '../web/kit/requests'
+import { run as editing } from '../web/kit/editing'
+import { run as metrics } from '../web/kit/metrics'
+import { run as planning } from '../web/kit/planning'
+import { run as devops } from '../web/kit/devops'
+import { run as fixtures } from '../web/kit/fixtures'
+import { run as addresses } from '../web/kit/addresses'
+import { analyze } from '../web/engines/graph-analysis'
+
+test('new standard tool examples execute, active engines have local entries', async () => {
+  const workers = {
+    wire,
+    grid,
+    models,
+    requests,
+    editing,
+    metrics,
+    planning,
+    devops,
+    fixtures,
+    addresses,
+    units
+  }
+  const engines = new Set<string>()
+  for (const [id, , , , worker] of extraTools) {
+    const { example, modes, second, engine } = config[id]
+    if (worker === 'lab') {
+      expect(engine).toBeTruthy()
+      engines.add(engine!)
+    } else {
+      expect(engine).toBeUndefined()
+      const value = await workers[worker](task(id, example, modes?.[0], second))
+      expect(value.length).toBeGreaterThan(0)
+      expect(value.length).toBeLessThanOrEqual(1000000)
+    }
+  }
+  for (const name of engines)
+    expect(await Bun.file('web/engines/' + name + '.js').exists()).toBe(true)
+})
+
+test('binary alphabets keep leading zeroes, exact integers and canonical vectors', () => {
+  const value = '\0\0İstanbul 👋'
+  for (const id of [
+    'base58',
+    'base36',
+    'base32hex',
+    'crockford',
+    'base45',
+    'ascii85',
+    'netstring',
+    'utf32',
+    'unicode-points',
+    'mime-word'
+  ]) {
+    expect(wire(task(id, wire(task(id, value, 'Encode')), 'Decode'))).toBe(value)
+  }
+  expect(wire(task('base45', 'AB', 'Encode'))).toBe('BB8')
+  expect(wire(task('ascii85', 'Hello, world!', 'Encode'))).toBe('87cURD_*#TDfTZ)+T')
+  expect(wire(task('z85', 'abcd', 'Encode'))).toBe('vpA.S')
+  expect(wire(task('varint', '300', 'Encode'))).toBe('ac02')
+  expect(wire(task('varint', 'ffffffffffffffffff01', 'Decode'))).toBe('18446744073709551615')
+  expect(() => wire(task('varint', '80', 'Decode'))).toThrow()
+  expect(() => wire(task('netstring', '2:abc,', 'Decode'))).toThrow()
+  expect(wire(task('zigzag', '-1', 'Encode'))).toBe('1')
+  expect(wire(task('base64-hex', 'AAH/', 'Base64 to hex'))).toBe('0001ff')
+  expect(wire(task('shell-quote', "a'b"))).toBe("'a'\\''b'")
+})
+
+test('table expansion, safe column selection and model syntax', () => {
+  expect(grid(task('csv-pivot', config['csv-pivot'].example, 'Sum', 'team,day,score'))).toBe(
+    'team,Mon,Tue\nA,14,5\nB,,9'
+  )
+  expect(grid(task('csv-fill', 'a,b\n1,\n,2', 'Backward'))).toBe('a,b\n1,2\n,2')
+  expect(grid(task('csv-stack', 'a,b\n1,2', '', 'c,b\n4,3'))).toBe('a,b,c\n1,2,\n,3,4')
+  expect(() => grid(task('csv-rename', 'a,b\nx,y', '', '{"a":"b"}'))).toThrow()
+  const geo = grid(task('csv-geo', 'city,lat,lon\nLondon,51.5,-0.12', '', 'lat,lon'))
+  expect(JSON.parse(geo).features[0].geometry.coordinates).toEqual([-0.12, 51.5])
+  expect(grid(task('geo-csv', geo))).toBe('lat,lon,city\n51.5,-0.12,London')
+  expect(grid(task('csv-stack', 'a\n=SUM(A2)', '', 'a\n-2+4'))).toContain("'-2+4")
+  expect(models(task('json-go', '{"id":1,"items":[{"sku":"X"}]}', '', 'Cart'))).toContain(
+    'Items []CartItems'
+  )
+  expect(models(task('json-zod', '{"name":"a"}', '', 'User'))).toContain('"name": z.string()')
+  expect(() => models(task('json-go', '{"id":2,"Id":1}', '', 'User'))).toThrow()
+  expect(() => models(task('json-go', '{}', '', '1!!'))).toThrow()
+})
+
+test('HTTP conversion respects literals and never reads local files or makes requests', () => {
+  const curl = "curl 'https://example.org/a?b=1' -H 'X-Sample: word pair' -d 'hello world'"
+  const doc = JSON.parse(requests(task('curl-json', curl)))
+  expect(doc.method).toBe('POST')
+  expect(doc.body).toBe('hello world')
+  expect(doc.headers[0]).toEqual(['X-Sample', 'word pair'])
+  expect(requests(task('http-curl', requests(task('curl-http', curl)), 'HTTPS'))).toContain(
+    "'hello world'"
+  )
+  expect(() => requests(task('curl-fetch', 'curl https://example.org -d @file'))).toThrow()
+  expect(() => requests(task('url-template', 'javascript:{x}', '', '{"x":1}'))).toThrow()
+  expect(requests(task('url-sort', 'https://example.org/?b=2&a=3&a=1'))).toEndWith('?a=3&a=1&b=2')
+  expect(devops(task('semver-compare', '1.2.0-beta.1', '', '1.2.0'))).toContain(' < ')
+  expect(devops(task('env-compare', 'NAME=a', '', 'NAME=b'))).not.toContain('NAME')
+  expect(devops(task('glob', 'a/b.ts\na/b/c.ts\na/b.tsx', 'Matches', 'a/**/*.ts'))).toBe(
+    'a/b.ts\na/b/c.ts'
+  )
+})
+test('dates, numerical edge cases, address families and test data', async () => {
+  expect(planning(task('week-date', '2020-W53-5'))).toBe('2021-01-01')
+  expect(() => planning(task('week-date', '2021-W53-1'))).toThrow()
+  expect(planning(task('month-shift', '2024-01-31', '', '1'))).toBe('2024-02-29')
+  expect(planning(task('epoch-precision', '-1', 'Nanoseconds'))).toContain('-0.000000001')
+  expect(metrics(task('correlation', '1 2 3', '', '4 3 2'))).toBe('-1')
+  expect(metrics(task('byte-align', '1025 64'))).toContain('1088')
+  expect(() => metrics(task('z-scores', '7 7 7'))).toThrow()
+  expect(addresses(task('ip-common', '192.0.2.1', '', '192.0.2.31'))).toBe('192.0.2.0/27')
+  expect(addresses(task('ipv6-block', '::/0'))).toContain(String(2n ** 128n))
+  expect(addresses(task('cidr-contains', '2001:db8::1', '', '2001:db8::/32'))).toBe('Inside')
+  expect(() => addresses(task('cidr-split', '::/0', '', '128'))).toThrow()
+  expect(await fixtures(task('uuid5', 'www.example.com', 'DNS'))).toBe(
+    '2ed6657d-e927-568b-95e1-2665a8aea6a2'
+  )
+  expect(await fixtures(task('luhn', '7992739871', 'Append digit'))).toBe('79927398713')
+  expect(await fixtures(task('gtin', '400638133393'))).toBe('4006381333931')
+  expect(editing(task('text-occurrences', 'aaaa', 'Exact', 'aa'))).toBe('3')
+  expect(editing(task('text-mirror', '(a👩‍💻)'))).toBe('(👩‍💻a)')
+  expect(units(task('throughput', '1', 'req/s'))).toMatch(/req\/day\s+86400/)
+})
+test('graph schedules and paths distinguish cycles and disconnected nodes', () => {
+  const graph = new Map([
+    ['A', new Set(['B'])],
+    ['B', new Set(['C'])],
+    ['C', new Set<string>()],
+    ['D', new Set<string>()]
+  ])
+  expect(analyze(graph, 'graph-path', 'A C', '')).toContain('A → B → C')
+  expect(analyze(graph, 'graph-path', 'A D', '')).toContain('No directed path')
+  expect(analyze(graph, 'graph-order', '', '')).toContain('A, D')
+  graph.get('C')!.add('A')
+  expect(analyze(graph, 'graph-order', '', '')).toContain('Cycle')
+  expect(analyze(graph, 'graph-bipartite', '', '')).toContain('Conflict')
+  expect(analyze(graph, 'graph-scc', '', '')).toBe('A, B, C\nD')
+})

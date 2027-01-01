@@ -1,5 +1,7 @@
 import type { Tool } from './registry'
-type Config = {
+import { extraConfig } from './extra-config'
+export type Config = {
+  multiple?: boolean
   engine?: string
   file?: string
   label: string
@@ -11,6 +13,7 @@ type Config = {
   note?: string
 }
 export const config: Record<Tool, Config> = {
+  ...extraConfig,
   mermaid: {
     engine: 'mermaid',
     label: 'Mermaid source',
@@ -2423,7 +2426,24 @@ export const config: Record<Tool, Config> = {
     file: '',
     other: '',
     second: '',
-    modes: ['JavaScript', 'Python']
+    modes: [
+      'JavaScript',
+      'Python',
+      'TypeScript',
+      'TSX',
+      'Go',
+      'Rust',
+      'Java',
+      'C++',
+      'C#',
+      'PHP',
+      'Ruby',
+      'Bash',
+      'PowerShell',
+      'CSS',
+      'INI',
+      'Regex'
+    ]
   },
   'syntax-query': {
     label: 'Source',
@@ -2433,7 +2453,24 @@ export const config: Record<Tool, Config> = {
     file: '',
     other: 'Tree-sitter query',
     second: '(call_expression) @call',
-    modes: ['JavaScript', 'Python']
+    modes: [
+      'JavaScript',
+      'Python',
+      'TypeScript',
+      'TSX',
+      'Go',
+      'Rust',
+      'Java',
+      'C++',
+      'C#',
+      'PHP',
+      'Ruby',
+      'Bash',
+      'PowerShell',
+      'CSS',
+      'INI',
+      'Regex'
+    ]
   },
   'syntax-errors': {
     label: 'Source',
@@ -2443,7 +2480,24 @@ export const config: Record<Tool, Config> = {
     file: '',
     other: '',
     second: '',
-    modes: ['JavaScript', 'Python']
+    modes: [
+      'JavaScript',
+      'Python',
+      'TypeScript',
+      'TSX',
+      'Go',
+      'Rust',
+      'Java',
+      'C++',
+      'C#',
+      'PHP',
+      'Ruby',
+      'Bash',
+      'PowerShell',
+      'CSS',
+      'INI',
+      'Regex'
+    ]
   },
   dot: {
     label: 'Graphviz source',

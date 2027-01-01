@@ -1,4 +1,4 @@
-FROM oven/bun:1.4.5 AS dependencies
+FROM oven/bun:1.5.0 AS dependencies
 WORKDIR /app
 ARG TARGETARCH
 COPY package.json bun.lock ./
@@ -15,7 +15,7 @@ RUN bun worker/catalog.ts --legacy-dates && \
     bun build worker/main.ts --target=bun --external sharp --outfile=worker.js --minify && \
     bun build worker/rss/remove.ts --target=bun --outfile=rss-remove.js --minify
 
-FROM oven/bun:1.4.5-slim AS worker
+FROM oven/bun:1.5.0-slim AS worker
 WORKDIR /app
 COPY --from=worker-build /app/data/rss ./data/rss
 COPY --from=worker-build /app/sites.input /app/revisions.input /app/ranking.input /app/worker.js /app/rss-remove.js ./
@@ -32,7 +32,7 @@ FROM catalog-inputs AS discord-build
 COPY discord ./discord
 RUN bun discord/inventory.ts && bun build discord/main.ts discord/check.ts --target=bun --outdir=dist --minify
 
-FROM oven/bun:1.4.5-slim AS discord
+FROM oven/bun:1.5.0-slim AS discord
 WORKDIR /app
 COPY --from=discord-build /app/dist ./dist
 COPY discord/emojis ./discord/emojis
@@ -45,7 +45,7 @@ FROM catalog-inputs AS telegram-build
 COPY telegram ./telegram
 RUN bun telegram/inventory.ts && bun build telegram/main.ts telegram/check.ts --target=bun --outdir=dist --minify
 
-FROM oven/bun:1.4.5-slim AS telegram
+FROM oven/bun:1.5.0-slim AS telegram
 WORKDIR /app
 COPY --from=telegram-build /app/dist ./dist
 RUN mkdir /data && chown bun:bun /data
@@ -59,7 +59,7 @@ COPY webhooks ./webhooks
 COPY vault-sync ./vault-sync
 RUN bun build webhooks/main.ts webhooks/delivery.ts webhooks/auth.ts security/bootstrap.ts security/rewrap.ts vault-sync/server.ts --target=bun --outdir=dist --minify
 
-FROM oven/bun:1.4.5-slim AS webhooks
+FROM oven/bun:1.5.0-slim AS webhooks
 WORKDIR /app
 COPY --from=webhooks-build /app/dist ./dist
 RUN mkdir -p /connections /keys /credentials /auth /vaults /srv/config /srv/auth /srv/credentials /srv/keys-engine /srv/keys-delivery /srv/keys-auth /srv/keys-rollback /srv/legacy && chown -R bun:bun /srv /connections /keys /credentials /auth /vaults

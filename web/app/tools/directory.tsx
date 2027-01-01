@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   Library,
   Layers3,
+  Cpu,
   House,
   Rss,
   ChevronRight
@@ -26,7 +27,38 @@ import { tools, type Tool, type Category } from './registry'
 import { ToolIcon, groups } from './catalog'
 import Workbench from './workbench'
 
-type Filter = Category | 'All tools' | 'Pinned'
+import { config } from './config'
+
+type Filter = Category | 'All tools' | 'Pinned' | 'WebAssembly'
+const wasmEngines = new Set([
+  'graph',
+  'wat',
+  'duck',
+  'syntax',
+  'barcode',
+  'codecs',
+  'sqlite',
+  'transpile',
+  'archive',
+  'media',
+  'zstd',
+  'postgres',
+  'pdf',
+  'ocr',
+  'typst',
+  'video',
+  'checksums',
+  'photon',
+  'raster',
+  'jq',
+  'brotli',
+  'jxl',
+  'qoi'
+])
+const wasm = new Set(
+  tools.filter(([id]) => wasmEngines.has(config[id].engine ?? '')).map(([id]) => id)
+)
+
 const categoryNames = Object.keys(groups) as Category[]
 const layoutButton =
   'size-10 rounded-lg text-(--soft) hover:text-white aria-pressed:bg-(--mint-3) aria-pressed:text-(--mint-9)'
@@ -38,6 +70,12 @@ const shortcuts: Tool[] = [
   'sql',
   'qr',
   'favicon-pack',
+  'jq',
+  'pdf-merge',
+  'svg-png',
+  'json-path',
+  'hash-multi',
+  'audio-convert',
   'mermaid',
   'mermaid-iframe',
   'mermaid-presentation',
@@ -97,13 +135,17 @@ export default function Directory({ id }: { id?: Tool }) {
     ? []
     : ordered.filter((row) => {
         if (!q) return true
-        const hay = normalize([...row.slice(0, 4), row[5]].join(' '))
+        const hay = normalize(
+          [...row.slice(0, 4), row[5], wasm.has(row[0]) ? 'wasm webassembly' : ''].join(' ')
+        )
         return q.split(' ').every((part) => hay.includes(part))
       })
-  const results = rows.filter(
-    (row) =>
-      current === 'All tools' || (current === 'Pinned' ? pins.includes(row[0]) : row[3] === current)
-  )
+  function matches(row: (typeof tools)[number], name: Filter) {
+    if (name === 'Pinned') return pins.includes(row[0])
+    if (name === 'WebAssembly') return wasm.has(row[0])
+    return name === 'All tools' || row[3] === name
+  }
+  const results = rows.filter((row) => matches(row, current))
   if (alpha || q)
     results.sort((a, b) => {
       const score = (r: (typeof tools)[number]) =>
@@ -161,11 +203,15 @@ export default function Directory({ id }: { id?: Tool }) {
     )
   }
   function option(name: Filter) {
-    const Icon = name === 'All tools' ? LayoutGrid : name === 'Pinned' ? Pin : groups[name].icon
-    const count =
+    const Icon =
       name === 'All tools'
-        ? rows.length
-        : rows.filter((r) => (name === 'Pinned' ? pins.includes(r[0]) : r[3] === name)).length
+        ? LayoutGrid
+        : name === 'Pinned'
+          ? Pin
+          : name === 'WebAssembly'
+            ? Cpu
+            : groups[name].icon
+    const count = name === 'All tools' ? rows.length : rows.filter((r) => matches(r, name)).length
     return (
       <button
         type="button"
@@ -181,7 +227,10 @@ export default function Directory({ id }: { id?: Tool }) {
         <Icon
           aria-hidden="true"
           style={{
-            color: name === 'All tools' || name === 'Pinned' ? undefined : groups[name].color
+            color:
+              name === 'All tools' || name === 'Pinned' || name === 'WebAssembly'
+                ? undefined
+                : groups[name].color
           }}
         />
         {name}
@@ -352,6 +401,7 @@ export default function Directory({ id }: { id?: Tool }) {
                 >
                   {option('All tools')}
                   {visible && option('Pinned')}
+                  {option('WebAssembly')}
                   <div className="bg-(--line) h-px my-2 max-950:hidden" />
                   {categoryNames.map(option)}
                 </fieldset>
@@ -456,6 +506,11 @@ export default function Directory({ id }: { id?: Tool }) {
                       >
                         <span className="block text-[16px] font-semibold tracking-tight group-hover:text-(--mint-10)">
                           {name}
+                          {wasm.has(key) && (
+                            <span className="ml-2 align-middle inline-block rounded-md bg-(--mint-3) px-1.5 py-0.5 text-[10px] text-(--mint-9) font-medium tracking-wide">
+                              WASM
+                            </span>
+                          )}
                         </span>
                         <span
                           className={

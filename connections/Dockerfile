@@ -1,4 +1,4 @@
-FROM oven/bun:1.4.5 AS build
+FROM oven/bun:1.5.0 AS build
 WORKDIR /app
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
@@ -11,7 +11,7 @@ COPY connections ./connections
 COPY webhooks ./webhooks
 COPY security ./security
 RUN bun connections/build.ts
-FROM oven/bun:1.4.5-slim
+FROM oven/bun:1.5.0-slim
 COPY --from=build /app/.cache/private/csbuddy-connections /usr/local/bin/
 RUN mkdir /data && chown bun:bun /data
 USER bun

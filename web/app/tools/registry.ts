@@ -1,5 +1,6 @@
 // Kept separate from examples and worker code for Start and command search.
 // ID, title, description, category, worker entry, optional search terms.
+import { extraTools } from './extra-registry'
 export const tools = [
   [
     'json',
@@ -2115,7 +2116,8 @@ export const tools = [
     'Code',
     'lab',
     'mermaid viewer iframe embed diagram html mmd'
-  ]
+  ],
+  ...extraTools
 ] as const
 export type Tool = (typeof tools)[number][0]
 export type Category = (typeof tools)[number][3]

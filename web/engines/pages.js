@@ -1,6 +1,6 @@
 import { PDFiumLibrary } from '../../node_modules/@hyzyla/pdfium/dist/index.esm.browser.js'
 import { canvas, guard, bytes, number } from './helpers'
-function demo() {
+export function demo() {
   const objects = [
     '<< /Type /Catalog /Pages 2 0 R >>',
     '<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>'
@@ -31,7 +31,7 @@ function demo() {
       '\n%%EOF'
   )
 }
-export async function pages(base, file, which, scale) {
+export async function pages(base, file, which, scale, inspect = false) {
   const lib = await PDFiumLibrary.init({ wasmUrl: base + 'pdfium.wasm' })
   const doc = await lib.loadDocument(file ? new Uint8Array(await file.arrayBuffer()) : demo())
   const count = doc.getPageCount(),
@@ -49,6 +49,17 @@ export async function pages(base, file, which, scale) {
   for (const n of list) {
     const page = doc.getPage(n - 1),
       { originalWidth: width, originalHeight: height } = page.getOriginalSize()
+    if (inspect) {
+      result.push({
+        n,
+        width,
+        height,
+        objects: page.getObjectCount(),
+        text: inspect === 'pdf-info' ? '' : page.getText()
+      })
+      page.close()
+      continue
+    }
     const factor = scale || Math.min(300 / width, 360 / height)
     total += width * height * factor * factor
     guard(

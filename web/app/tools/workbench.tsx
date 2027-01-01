@@ -181,7 +181,8 @@ function StandardWorkbench({ id, ready }: { id: Tool; ready?: () => void }) {
           : encoded
             ? output.slice(11, output.indexOf(';'))
             : 'txt'
-    a.download = 'csbuddy-' + id + '.' + ext
+    a.download =
+      'csbuddy-' + id + '.' + (id === 'calendar-ics' ? 'ics' : id === 'vcard' ? 'vcf' : ext)
     const payload = encoded
       ? Uint8Array.from(atob(output.slice(output.indexOf(',') + 1)), (c) => c.charCodeAt(0))
       : output
@@ -465,6 +466,25 @@ function StandardWorkbench({ id, ready }: { id: Tool; ready?: () => void }) {
                 if (
                   args.modes?.length === 2 &&
                   [
+                    'time-12',
+                    'timecode',
+                    'ip-number',
+                    'base58',
+                    'base36',
+                    'base32hex',
+                    'crockford',
+                    'base45',
+                    'ascii85',
+                    'z85',
+                    'base64-hex',
+                    'base32-64',
+                    'unicode-points',
+                    'utf32',
+                    'varint',
+                    'zigzag',
+                    'json-pointer-token',
+                    'mime-word',
+                    'netstring',
                     'json-array-lines',
                     'json-transpose',
                     'json-entries',
