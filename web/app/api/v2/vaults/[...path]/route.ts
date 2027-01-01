@@ -1,3 +1,4 @@
+import { backendReady } from '../../../../backend-ready'
 import { isIP } from 'node:net'
 async function proxy(req: Request) {
   const target = process.env.VAULT_SERVICE
@@ -14,6 +15,7 @@ async function proxy(req: Request) {
     headers.set('x-client', Bun.SHA256.hash(ip, 'hex'))
   }
   try {
+    await backendReady(target)
     const result = await fetch(target + path, {
       method: req.method,
       headers,

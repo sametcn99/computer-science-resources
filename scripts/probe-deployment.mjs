@@ -11,6 +11,8 @@ const paths = [
   '/rss/meta.json',
   '/resource/sqlbolt.com'
 ]
+const session = '/api/v1/rss/connections/session'
+let cookie = ''
 const totals = {}
 let failures = 0
 let stop = false
@@ -25,13 +27,23 @@ async function check(path) {
   let status = 'network'
   try {
     const r = await fetch(origin + path, {
-      headers: { DNT: '1', 'User-Agent': 'CSBuddy-Deployment-Check/1.0' },
+      headers: {
+        ...(path === session
+          ? { 'X-CSBuddy': 'connections', 'X-CSBuddy-Browser': '1', ...(cookie ? { cookie } : {}) }
+          : {}),
+        DNT: '1',
+        'User-Agent': 'CSBuddy-Deployment-Check/1.0'
+      },
       redirect: 'manual',
-      signal: AbortSignal.timeout(8000)
+      signal: AbortSignal.timeout(path === session ? 16000 : 8000)
     })
     status = String(r.status)
     if (r.status === 200) {
-      if (path.startsWith('/api/')) {
+      if (path === session) {
+        cookie = r.headers.get('set-cookie')?.split(';')[0] ?? cookie
+        const data = await r.json()
+        if (!data.csrf || !Array.isArray(data.ids)) status = 'invalid session'
+      } else if (path.startsWith('/api/')) {
         if (!(await r.json()).resources?.length) status = 'empty search'
       } else if (path === '/rss/meta.json') {
         if (!(await r.json()).count) status = 'empty RSS'
@@ -55,7 +67,9 @@ const end = Date.now() + duration * 1000
 let runs = 0
 while (!stop && Date.now() < end) {
   const start = Date.now()
-  await Promise.all(paths.map(check).concat(runs % 5 === 0 ? [check('/worker.json')] : []))
+  await Promise.all(
+    paths.map(check).concat(runs % 5 === 0 ? [check('/worker.json'), check(session)] : [])
+  )
   if (++runs % 30 === 0) console.log(new Date().toISOString(), runs, failures)
   await sleep(Math.max(0, interval * 1000 - (Date.now() - start)))
 }

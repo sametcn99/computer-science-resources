@@ -185,6 +185,14 @@ try {
   await $`${compose} up -d --no-build --wait --wait-timeout 120 worker`
   await ready(Math.max(initial.rss.heartbeat!, initial.metadata.heartbeat!))
   expect(await read()).toBe(version)
+  await $`${compose} stop -t 10 connections-auth`
+  const session = fetch('http://' + address + '/api/v1/rss/connections/session', {
+    headers: { 'X-CSBuddy': 'connections', 'X-CSBuddy-Browser': '1' },
+    signal: AbortSignal.timeout(15000)
+  })
+  await Bun.sleep(500)
+  await $`${compose} start connections-auth`
+  expect((await session).status).toBe(200)
   const services = ['webhooks', 'connections-auth', 'connections-delivery', 'vault-sync']
   const started = Date.now()
   await $`${compose} stop -t 10 ${services}`

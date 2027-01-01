@@ -101,8 +101,10 @@ COPY --from=build --chown=bun:bun /app/web/.next/static ./.next/static
 COPY --from=build --chown=bun:bun /app/web/.search ./.search
 COPY --from=build --chown=bun:bun /app/web/public ./public
 COPY --chown=bun:bun web/scripts/ready.js ./ready.js
+COPY --chown=bun:bun web/scripts/serve.js ./serve.js
+ENV BUN_CONFIG_DNS_TIME_TO_LIVE_SECONDS=1 CSBUDDY_BACKEND_WAIT=1
 RUN mkdir /storage /outbound /metrics && chown bun:bun /storage /outbound /metrics
 USER bun
 EXPOSE 3000
 HEALTHCHECK --interval=5s --timeout=4s --start-period=20s --retries=4 CMD ["bun","ready.js"]
-CMD ["bun", "server.js"]
+CMD ["bun", "serve.js"]

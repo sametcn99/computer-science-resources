@@ -1,3 +1,4 @@
+import { backendReady } from '../../../../../backend-ready'
 import { isIP } from 'node:net'
 async function proxy(request: Request) {
   const origin = process.env.CONNECTIONS_AUTH_SERVICE
@@ -26,6 +27,7 @@ async function proxy(request: Request) {
   if (clientHeader && (!client || !isIP(client)))
     return Response.json({ error: 'Missing trusted client address.' }, { status: 400 })
   try {
+    await backendReady(origin)
     const result = await fetch(origin + (path || '/'), {
       method: request.method,
       headers: {
