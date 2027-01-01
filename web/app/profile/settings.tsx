@@ -16,6 +16,7 @@ export function Preferences() {
     l = usePreferences(),
     { prefs: p } = useProfile()
   const counts = useDeviceOption('discovery-counts') === '1'
+  const shareTools = useDeviceOption('tool-counts', '1') === '1'
   const key = useDeviceOption('random-key', 'j')
   const hidden = useDeviceOption('hide-personal') === '1'
   const [phrase, setPhrase] = useState('')
@@ -52,6 +53,23 @@ export function Preferences() {
           count public result opens, random article opens and queue completions. These events
           exclude inputs, queries and item details.
         </p>
+        {enabled('tools') && (
+          <>
+            <label>
+              Share anonymous tool usage
+              <input
+                type="checkbox"
+                checked={shareTools}
+                onChange={(e) => setOption('tool-counts', e.target.checked ? '1' : '0')}
+              />
+            </label>
+            <p className="hint">
+              Count the first successful result on each online tool page to help identify popular
+              tools. Only the public tool ID and delivery metadata are sent. Do Not Track and Global
+              Privacy Control override this setting.
+            </p>
+          </>
+        )}
         {enabled('start') && (
           <label>
             Hide personal items on Start

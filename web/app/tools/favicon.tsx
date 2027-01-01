@@ -14,6 +14,7 @@ import {
 import { box, heading, muted, chip, action, small } from '../start/ui'
 import { OfflinePack, useEnginePack } from './laboratory'
 import { config } from './config'
+import type { ToolEvents } from './workbench'
 import { useEditor, Toolbar } from './editors/session'
 import { Designer, Outputs } from './favicon-editor'
 import {
@@ -228,7 +229,7 @@ function DownloadLink({ item, primary = false }: { item: FileItem; primary?: boo
   )
 }
 
-export default function Favicon({ ready }: { ready?: () => void }) {
+export default function Favicon({ ready, onSuccess }: ToolEvents) {
   const engine = useEnginePack('favicon', ready)
   const [art, design] = useState(initial),
     [name, rename] = useState(args.example)
@@ -418,6 +419,7 @@ export default function Favicon({ ready }: { ready?: () => void }) {
       }
       save(data.downloads)
       stop()
+      onSuccess?.()
     }
     const faces = new Set(pack.raster.map((r) => r.face))
     if (pack.ico) faces.add('web')

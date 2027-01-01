@@ -8,7 +8,7 @@ const visitKey = 'csbuddy-visit'
 const memory = new Map<string, string>()
 const eventName = 'csbuddy:device'
 const prefix = 'csbuddy-'
-type DeviceOption = 'stories' | 'hide-personal' | 'random-key' | 'discovery-counts'
+type DeviceOption = 'stories' | 'hide-personal' | 'random-key' | 'discovery-counts' | 'tool-counts'
 export function readOption(name: DeviceOption, fallback = '') {
   const key = prefix + name
   if (memory.has(key)) return memory.get(key)!

@@ -79,6 +79,8 @@ Open [Developer Toolbox](/tools) under **Project** in the footer. Choose a categ
 3. Copy or download the output. The left arrow moves text output back into the first input and reverses the mode on supported converters. Text downloads use the matching file extension when the format is known. [Calendar events](/tools/calendar-ics) use `.ics` and [contacts](/tools/vcard) use `.vcf`. The [QR generator](/tools/qr) saves a GIF or an SVG and can copy a data URL. Choose the module size and quiet zone. SVG also supports ink and paper colors.
 4. Choose **Clear** or leave the page to discard the input and output. Downloads and clipboard copies remain on your device. The offline Start page has a searchable list of the same tools after you install the kit.
 
+CSBuddy counts the first successful result per online tool page to learn which tools are useful. Repeated runs on the same page count once. Disable **Share anonymous tool usage** in [Profile settings](/profile#settings) to opt out. The counter excludes your input, output, filenames and settings. Offline Start sends no usage events.
+
 ### Adjust a tool and reuse its settings
 
 Use the panel under the input to inspect or adjust the current tool. Try the source tree in [JSON](/tools/json) to select repeated keys, the table in [CSV](/tools/csv) to review inferred types or the unit results in [Temperature](/tools/temperature) to choose a new input unit. **Live preview** runs small inputs locally on supported tools. Compare another mode without changing your input. Choose **Undo edit** to reverse a panel change where available.

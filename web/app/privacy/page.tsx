@@ -72,6 +72,17 @@ export default function Privacy() {
               delete saved entries. Project exports are unencrypted. Anything you copy may remain in
               your device’s clipboard.
             </p>
+            <p>
+              To learn which tools are popular, we count the first successful result on each online
+              tool page. This is separate from optional discovery counts for opening a tool. CSBuddy
+              receives the public tool ID, event name, format version and a random delivery ID.
+              Inputs, outputs, settings, filenames and errors stay out of these counts. We keep
+              hourly totals for up to 90 days and delivery IDs for up to 24 hours. This setting is
+              on by default. Turn off <strong>Share anonymous tool usage</strong> in{' '}
+              <a href="/profile#settings">Profile settings</a> to opt out on this device. Do Not
+              Track and Global Privacy Control also disable this measurement. Offline Start sends no
+              usage events.
+            </p>
           </div>
         ],
         [

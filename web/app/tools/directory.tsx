@@ -16,7 +16,8 @@ import {
   Rss,
   ChevronRight
 } from 'lucide-react'
-import { countAction, useDeviceOption } from '../discovery/device'
+import { countAction, readOption, useDeviceOption } from '../discovery/device'
+import { send } from '../metrics/client'
 import { enabled } from '../discovery/features'
 import { readStart, useStart, toggleChoice, updateStart } from '../start/preferences'
 import { small, muted, chip } from '../start/ui'
@@ -125,7 +126,8 @@ export default function Directory({ id }: { id?: Tool }) {
     enabled('start')
   const pins = visible ? value.tools : []
   const tool = tools.find((row) => row[0] === id)
-  const counted = useRef(false)
+  const opened = useRef<Tool | null>(null)
+  const used = useRef<Tool | null>(null)
   const input = useRef<HTMLInputElement>(null)
   const [query, setQuery] = useState('')
   const [filter, select] = useState<Filter>('All tools')
@@ -311,10 +313,16 @@ export default function Directory({ id }: { id?: Tool }) {
               key={id}
               id={id}
               ready={() => {
-                if (!counted.current) {
-                  countAction('start_tool_opened')
-                  counted.current = true
-                }
+                if (opened.current === id) return
+                opened.current = id
+                countAction('start_tool_opened')
+              }}
+              onSuccess={() => {
+                // A live preview can render on every edit. Count only the first result per page.
+                if (used.current === id) return
+                used.current = id
+                if (navigator.onLine && readOption('tool-counts', '1') === '1')
+                  send('tool_used', { tool: id })
               }}
             />
             <div className="flex flex-wrap gap-x-5 gap-y-2 items-center justify-between text-[13px] text-(--soft) my-5">

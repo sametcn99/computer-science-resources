@@ -29,19 +29,21 @@ import { Results } from './editors/results'
 import { useEditor } from './editors/session'
 const Favicon = lazy(() => import('./favicon'))
 
-export default function Workbench({ id, ready }: { id: Tool; ready?: () => void }) {
+export type ToolEvents = { ready?: () => void; onSuccess?: () => void }
+
+export default function Workbench({ id, ...events }: { id: Tool } & ToolEvents) {
   if (id === 'favicon-pack')
     return (
       <Suspense fallback={<p className={muted}>Loading the favicon editor…</p>}>
-        <Favicon ready={ready} />
+        <Favicon {...events} />
       </Suspense>
     )
   if (id === 'mermaid' || id === 'mermaid-iframe' || id === 'mermaid-presentation')
-    return <Mermaid key={id} id={id} ready={ready} />
-  if (workerFor(id) === 'lab') return <Laboratory key={id} id={id} ready={ready} />
-  return <StandardWorkbench key={id} id={id} ready={ready} />
+    return <Mermaid key={id} id={id} {...events} />
+  if (workerFor(id) === 'lab') return <Laboratory key={id} id={id} {...events} />
+  return <StandardWorkbench key={id} id={id} {...events} />
 }
-function StandardWorkbench({ id, ready }: { id: Tool; ready?: () => void }) {
+function StandardWorkbench({ id, ready, onSuccess }: { id: Tool } & ToolEvents) {
   const args = config[id]
   const pictures = workerFor(id) === 'pictures'
   const binary = pictures || (workerFor(id) === 'files' && id !== 'file-recover')
@@ -133,7 +135,10 @@ function StandardWorkbench({ id, ready }: { id: Tool; ready?: () => void }) {
         stop()
         setBusy(false)
         if (e.data.error) say(e.data.error)
-        else show(e.data.value)
+        else {
+          show(e.data.value)
+          onSuccess?.()
+        }
       }
       w.onerror = (e) => {
         e.preventDefault()

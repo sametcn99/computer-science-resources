@@ -4,6 +4,7 @@ import { clean, initialize, write, day, hour, excluded } from '../web/app/metric
 import { aggregate, period, iso } from '../web/app/metrics/summary'
 import { parse, byPath } from '../web/app/metrics/input'
 import { actions } from '../web/app/metrics/schema'
+import { toolUsage } from '../web/app/metrics/tools'
 
 test('Start action receipts allow fixed events only, without subject or input fields', () => {
   const headers = new Headers()
@@ -22,6 +23,55 @@ test('Start action receipts allow fixed events only, without subject or input fi
 
 const now = Date.now()
 const dates = period(new URLSearchParams(), now)!
+test('tool use accepts only registered IDs and never publishes per-tool counts', () => {
+  const db = initialize(new Database(':memory:'))
+  const headers = new Headers({ 'cf-ipcountry': 'TR', 'user-agent': 'Desktop' })
+  const payload = { v: '1', eventId: crypto.randomUUID(), event: 'tool_used', tool: 'json' }
+  for (const tool of [undefined, 'missing-tool', '/tools/json', 'json?input=private', 'JSON'])
+    expect(parse({ ...payload, tool }, headers)).toBeUndefined()
+  for (const field of [
+    'input',
+    'output',
+    'query',
+    'file',
+    'error',
+    'mode',
+    'url',
+    'path',
+    'source'
+  ])
+    expect(parse({ ...payload, [field]: 'private' }, headers)).toBeUndefined()
+  expect(parse({ ...payload, event: 'start_tool_opened' }, headers)).toBeUndefined()
+  const event = parse(payload, headers)!
+  expect(event.points).toEqual([['tool_used', 'json']])
+  for (let i = 0; i < 2; i++) write(db, event.id, event.points, undefined, now)
+  expect(toolUsage(db, 7, now)).toEqual([{ id: 'json', uses: 1 }])
+  const end = Math.floor(now / hour) + 1
+  for (const [age, tool, n] of [
+    [1, 'mermaid', 6],
+    [1, 'retired-tool', 200],
+    [0, 'json', 50],
+    [7 * 24, 'json', 5],
+    [7 * 24 + 1, 'jq', 10],
+    [30 * 24 + 1, 'qr', 15],
+    [90 * 24 + 1, 'uuid', 32]
+  ] as const)
+    db.run("INSERT INTO metric_hourly VALUES(?,'tool_used',?,?)", [end - age, tool, n])
+  expect(toolUsage(db, 7, now)).toEqual([
+    { id: 'json', uses: 6 },
+    { id: 'mermaid', uses: 6 }
+  ])
+  expect(toolUsage(db, 30, now)[0]).toEqual({ id: 'jq', uses: 10 })
+  expect(toolUsage(db, 90, now)[0]).toEqual({ id: 'qr', uses: 15 })
+  const report = aggregate(dates, now, [db])
+  expect(report.lists).toEqual({})
+  expect(report.views).toBe(0)
+  expect(report.delivery).toMatchObject({ accepted: 1, duplicate: 1 })
+  clean(db, now + 91 * day)
+  expect(toolUsage(db, 90, now)).toEqual([])
+  db.close()
+})
+
 test('one receipt per delivery, rollback on failure, isolated RSS detail counts', () => {
   const db = initialize(new Database(':memory:'))
   const rss = initialize(new Database(':memory:'))

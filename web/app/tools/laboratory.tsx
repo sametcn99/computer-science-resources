@@ -18,6 +18,7 @@ import {
 } from 'lucide-react'
 import { action, chip, box, heading, field, muted } from '../start/ui'
 import { config } from './config'
+import type { ToolEvents } from './workbench'
 import type { Tool } from './registry'
 import { Secret } from './editors/controls'
 import { Panel } from './editors/panel'
@@ -271,7 +272,7 @@ export function useEnginePack(engine: string, ready?: () => void) {
   return pack
 }
 
-export default function Laboratory({ id, ready }: { id: Tool; ready?: () => void }) {
+export default function Laboratory({ id, ready, onSuccess }: { id: Tool } & ToolEvents) {
   const args = config[id],
     engine = args.engine!
   const [text, write] = useState(''),
@@ -409,6 +410,7 @@ export default function Laboratory({ id, ready }: { id: Tool; ready?: () => void
       }
       show(data)
       stop()
+      onSuccess?.()
     }
     w.postMessage({ id, text, other, mode, engine, options: editor.options, files })
   }

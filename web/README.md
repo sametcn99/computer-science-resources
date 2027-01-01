@@ -75,6 +75,8 @@ When platform packages change, run `bun web/scripts/refresh-notices.ts` with reg
 
 ### Start and local developer tools
 
+The online [directory](app/tools/directory.tsx) supplies the success callback for all four workbench paths. New editors should call it only after producing a result. The offline shell omits the callback. The [metrics parser](app/metrics/input.ts) accepts only a registered tool ID alongside fixed delivery fields. Read the [internal usage query](app/metrics/tools.ts) and [operations notes](../docs/maintenance.md#tool-usage) before using the counts for recommendations.
+
 The [tool directory](app/tools/directory.tsx) displays [animated keys](app/tools/tool-keys.tsx) beside search. The animation uses [Tailwind keyframes](tailwind.css) and respects reduced motion. Each tool page shows eight other tools from its category with registry descriptions. Matching ID prefixes come first, with shared worker entries breaking ties.
 
 The [tool suggestion link](app/tools/suggest.tsx) opens the [GitHub issue form](../.github/ISSUE_TEMPLATE/tool.yml) from the toolbox and its Start widget. Keep category options in sync with the registry. Only public tool IDs and categories may supply context. Run `bun run check:forms` after changing the form or its links.

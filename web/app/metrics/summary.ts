@@ -100,7 +100,8 @@ export function aggregate(range: Window, now: number, dbs: Database[], compare =
       .get(Math.floor(now / 60000) - 4)!.n
     for (const row of db
       .query<{ bucket: number; n: number; metric: string; label: string }, [number, number]>(
-        'SELECT bucket,n,metric,label FROM metric_hourly WHERE bucket>=? AND bucket<?'
+        // Tool usage feeds internal recommendations only. Never publish per-tool totals.
+        "SELECT bucket,n,metric,label FROM metric_hourly WHERE bucket>=? AND bucket<? AND metric <> 'tool_used'"
       )
       .iterate(first / hour, end / hour)) {
       const { bucket, n } = row

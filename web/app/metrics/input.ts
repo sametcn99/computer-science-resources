@@ -2,6 +2,7 @@ import { type Rejection, actions, depths, times, placements, validId } from './s
 import { dimensions, type Point } from './store'
 import { all, pages, sections } from '../catalog'
 import { resourcePath } from '../shared'
+import { isTool } from '../tools/registry'
 
 export const byPath = new Map(all.map((r) => [resourcePath(r), r]))
 export const categoryNames = new Map(sections.map((s) => [s.id, s.name]))
@@ -64,6 +65,10 @@ export function validate(data: unknown, h: Headers): { id: string; points: Point
     fields = ['duration', 'depth']
     if (!times.includes(input.duration) || !depths.includes(input.depth)) return 'invalidPayload'
     points.push(['duration', input.duration], ['depth', input.depth])
+  } else if (event === 'tool_used') {
+    fields = ['tool']
+    if (!isTool(input.tool)) return 'unknownResource'
+    points.push(['tool_used', input.tool])
   } else if (actions.some((x) => x === event)) {
     if (event === 'resource_open' || event === 'source_visit') {
       fields = ['path', 'placement']

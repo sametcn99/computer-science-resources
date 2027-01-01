@@ -583,6 +583,11 @@ try {
   await button('Unpin Text diff').waitFor()
   await page.getByRole('button', { name: /^Pinned/ }).click()
   await page.locator('[data-tool=diff]').waitFor()
+  const usage: string[] = []
+  page.on('request', (r) => {
+    if (new URL(r.url()).pathname === '/api/metrics' && r.postData()?.includes('tool_used'))
+      usage.push(r.postData()!)
+  })
   const checked = new Map<string, number>()
   for (const [id, name, , category] of tools) {
     await page.goto('/tools/' + id)
@@ -882,6 +887,22 @@ try {
     expect(await page.locator('[data-output]').count()).toBe(0)
   }
   console.log('Verified examples by category', Object.fromEntries(checked))
+  // Includes repeated JSON runs and live Mermaid renders. A tool page contributes at most once.
+  expect(
+    usage.map((raw) => {
+      const event = JSON.parse(raw)
+      expect(Object.keys(event).sort()).toEqual(['event', 'eventId', 'tool', 'v'])
+      expect(event.event).toBe('tool_used')
+      return event.tool
+    })
+  ).toEqual(tools.map(([id]) => id))
+  await page.evaluate(() => localStorage.setItem('csbuddy-tool-counts', '0'))
+  await page.goto('/tools/json')
+  await button('Use example').click()
+  await button('Run').click()
+  await page.locator('[data-output]').waitFor()
+  await page.evaluate(() => localStorage.removeItem('csbuddy-tool-counts'))
+
   expect(
     requests.some((t) => t.includes('privatePayload') || t.includes('start_tool_opened'))
   ).toBe(false)
@@ -993,6 +1014,7 @@ try {
     'Verified offline install, publisher exclusions, cold navigation fallback, tools, reconnect and removal.'
   )
   expect(requests.some((t) => t.includes('/api/metrics') && t.includes('start_'))).toBe(false)
+  expect(usage).toHaveLength(tools.length)
   await checkRecovery()
   await checkConsent()
   expect(errors).toEqual([])

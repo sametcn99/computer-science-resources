@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 import { box, heading, chip, muted, action, field, small } from '../start/ui'
 import { config } from './config'
+import type { ToolEvents } from './workbench'
 import { OfflinePack, useEnginePack } from './laboratory'
 import { defaults, base64, snapshot, embed, viewerURL, type Settings } from './mermaid-embed'
 import Presentation from './mermaid-presentation'
@@ -49,7 +50,7 @@ import { Toolbar, useEditor } from './editors/session'
 const themes = ['default', 'dark', 'forest', 'neutral']
 const control = field + ' mt-1 text-sm!'
 const caption = 'block text-sm text-(--soft) min-w-0'
-export default function Mermaid({ id, ready }: { id: Tool; ready?: () => void }) {
+export default function Mermaid({ id, ready, onSuccess }: { id: Tool } & ToolEvents) {
   const framed = id === 'mermaid-iframe'
   const presenter = id === 'mermaid-presentation'
   const [presenting, present] = useState(false)
@@ -57,6 +58,7 @@ export default function Mermaid({ id, ready }: { id: Tool; ready?: () => void })
   const [popoverId] = useState(() =>
     typeof window === 'undefined' ? '' : 'mermaid-' + crypto.randomUUID()
   )
+  const rendered = useEffectEvent(() => onSuccess?.())
   const openAfterRender = useRef(false)
   const args = config[id]
   const pack = useEnginePack('mermaid', ready)
@@ -194,6 +196,7 @@ export default function Mermaid({ id, ready }: { id: Tool; ready?: () => void })
           const result = await renderDiagram(pack, source, theme, abort.signal, surface.current!)
           if (!abort.signal.aborted) {
             show(result)
+            rendered()
             if (openAfterRender.current) present(true)
           }
         } catch (e) {
