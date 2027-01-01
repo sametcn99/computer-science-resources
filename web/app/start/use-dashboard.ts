@@ -80,6 +80,10 @@ export function useDashboard() {
       shuffle
     ]
   )
+  const articleSources = useMemo(
+    () => new Map(data?.posts.map((post) => [post.url, post.source])),
+    [data]
+  )
   const savedCards = useMemo(
     () =>
       favorites.map((url) => {
@@ -143,6 +147,7 @@ export function useDashboard() {
     prefs: personal,
     saved: privateView ? saved : [],
     read: privateView ? read : [],
+    articleSources,
     savedCards: privateView ? savedCards : [],
     settings,
     store,

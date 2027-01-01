@@ -250,6 +250,18 @@ try {
   expect((await ctx.request.get('/discovery/trends.json?cursor=1')).status()).toBe(400)
   await start()
   await shot('balanced')
+  const source = await widget('reading')
+    .locator('li')
+    .filter({ hasText: 'Offline test article 0' })
+    .locator('img.brand')
+    .getAttribute('src')
+  expect(source).toStartWith('/site-icon/')
+  await widget('publishers').scrollIntoViewIfNeeded()
+  const logo = widget('publishers').locator('button[aria-expanded] img.brand').first()
+  await logo.waitFor()
+  expect(await logo.getAttribute('src')).toBe(source)
+  await widget('discovery').locator('.brand').first().waitFor()
+  await page.evaluate(() => window.scrollTo(0, 0))
   const size = () =>
     page.evaluate(() => {
       const start = document.querySelector('.start-shell')!.getBoundingClientRect()

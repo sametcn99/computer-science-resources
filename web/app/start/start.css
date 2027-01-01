@@ -509,11 +509,6 @@
   background: var(--mint-3);
   color: var(--mint-11);
 }
-.start-shell [data-widget='reading'] li .font-mono {
-  padding: 4px;
-  border-radius: 6px;
-  background: #68e6ce0e;
-}
 .start-shell [data-widget='discovery'] > div > p:first-of-type {
   margin: 13px 0 14px;
 }
@@ -685,8 +680,10 @@
   .start-shell [data-widget='reading'] li > button {
     padding-inline: 5px;
   }
-  .start-shell [data-widget='reading'] li .font-mono {
-    display: none;
+  .start-shell [data-widget] li :is(.brand, .initial) {
+    width: 23px;
+    height: 23px;
+    font-size: 14px;
   }
   .start-shell [data-widget='topic'] h2 {
     line-height: 1.4;

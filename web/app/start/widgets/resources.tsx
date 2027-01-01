@@ -78,7 +78,7 @@ export function Discover({ board }: { board: Board }) {
         {picks.map(({ card, reason, post }) => {
           const content = (
             <>
-              <Mark local row={card} />
+              <Mark row={post?.source ?? card} />
               <span className="min-w-0">
                 <span className={title}>{card.name}</span>
                 <span className={label}>
@@ -146,7 +146,7 @@ export function Recent({ board }: { board: Board }) {
         {rows.slice(current, current + 4).map((row) => (
           <div className="bg-(--slate-3) rounded-xl p-3 min-w-0 flex flex-col" key={row.url}>
             <a href={row.href} className="flex-col! items-start! gap-2 grow hover:text-(--mint-11)">
-              <Mark row={row} local />
+              <Mark row={row} />
               <strong className="font-medium wrap-anywhere text-sm">{row.name}</strong>
               <span className={muted}>{row.topic}</span>
             </a>

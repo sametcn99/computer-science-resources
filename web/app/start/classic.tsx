@@ -19,7 +19,8 @@ import { openFinder, prepareFinder } from '../discovery/launcher'
 
 import { box, small, heading, line, label, title, items } from './ui'
 import { useDashboard } from './use-dashboard'
-import { Activity, Setup } from './shared'
+import { Mark } from '../mark'
+import { Activity, ReadingMark, Setup } from './shared'
 function Time({ now }: { now?: number }) {
   const date = now === undefined ? null : new Date(now)
   const clock = date?.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) ?? '--:--'
@@ -177,10 +178,10 @@ export default function Classic() {
                   )}
                 </h2>
                 <ol className={items}>
-                  {today.map(({ item, publisher, reason }, i) => (
+                  {today.map(({ item, publisher, reason }) => (
                     <li key={item.url} className="flex items-center gap-2" data-command-target="">
                       <ReadingLink item={item} className={line}>
-                        <span className="font-mono text-xs text-(--mint-11)">0{i + 1}</span>
+                        <ReadingMark item={item} board={board} />
                         <span className="min-w-0">
                           <span className={title}>{item.title}</span>
                           <span className={label}>
@@ -229,6 +230,7 @@ export default function Classic() {
                   {picks.map(({ card, reason, post }) => {
                     const content = (
                       <>
+                        <Mark row={post?.source ?? card} />
                         <span className="min-w-0">
                           <span className={title}>{card.name}</span>
                           <span className={label}>

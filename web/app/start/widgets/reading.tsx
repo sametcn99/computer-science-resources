@@ -6,7 +6,7 @@ import { enabled } from '../../discovery/features'
 import { countAction } from '../../discovery/device'
 import { openFinder } from '../../discovery/launcher'
 import { forget, remember, useActivity } from '../activity'
-import { List } from '../shared'
+import { List, ReadingMark } from '../shared'
 import type { Board } from '../use-dashboard'
 import type { Edit } from '../header'
 import { heading, line, items, label, title, muted, small, dt } from '../ui'
@@ -169,16 +169,14 @@ export function Reading({
       {view === 'Continue' ? (
         <Continue board={board} edit={edit} topic={topic} />
       ) : view === 'Saved' ? (
-        <List posts={board.saved} cards={board.savedCards} />
+        <List savedSources={board.articleSources} posts={board.saved} cards={board.savedCards} />
       ) : (
         <>
           <ol className={items}>
-            {rows.map(({ item, reason, publisher }, i) => (
+            {rows.map(({ item, reason, publisher }) => (
               <li key={item.url} className="flex gap-2 items-center" data-command-target="">
                 <ReadingLink item={item} className={line}>
-                  <span className="text-xs font-mono text-(--mint-11)">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
+                  <ReadingMark item={item} board={board} />
                   <span className="min-w-0">
                     <span className={title}>{item.title}</span>
                     <span className={label}>

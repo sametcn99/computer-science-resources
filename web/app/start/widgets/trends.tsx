@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowDownRight, ArrowUpRight, Minus, TrendingUp } from 'lucide-react'
 import type { Report, TrendWindow } from '../../discovery/trend-data'
+import { Mark } from '../../mark'
 import { countAction } from '../../discovery/device'
 import { visibility } from '../../discovery/library'
 import { ReadingLink, QueueButton } from '../../profile/queue'
@@ -163,6 +164,7 @@ export default function Trends({ board }: { board: Board }) {
                           data-command-target=""
                         >
                           <ReadingLink item={row} className={line}>
+                            <Mark row={row.source} />
                             <span className="min-w-0">
                               <span className={title}>{row.title}</span>
                               <span className={label}>{row.source.name}</span>

@@ -3,6 +3,8 @@ import { useState } from 'react'
 import { Copy, Check, ArrowUpRight } from 'lucide-react'
 import { QueueButton, ReadingLink } from '../profile/queue'
 import type { StoryPost, Card } from '../discovery/brief'
+import { Mark } from '../mark'
+import type { Queued } from '../profile/local'
 import { enabled } from '../discovery/features'
 import { VisitSettings, countAction } from '../discovery/device'
 import type { Board } from './use-dashboard'
@@ -63,7 +65,22 @@ export function Setup() {
   )
 }
 
-export function List({ posts, cards }: { posts: StoryPost[]; cards: Card[] }) {
+export function ReadingMark({ item, board }: { item: StoryPost | Queued; board: Board }) {
+  if ('source' in item) return <Mark row={item.source} />
+  // Queue entries omit the source URL. Only look up icons for public matches.
+  const source = board.articleSources.get(item.url)
+  return <Mark row={source ?? { name: item.publisher, url: item.url }} local={!source} />
+}
+
+export function List({
+  posts,
+  cards,
+  savedSources
+}: {
+  posts: StoryPost[]
+  cards: Card[]
+  savedSources?: Board['articleSources']
+}) {
   const [limit, setLimit] = useState(24)
   return (
     <>
@@ -71,6 +88,10 @@ export function List({ posts, cards }: { posts: StoryPost[]; cards: Card[] }) {
         {posts.slice(0, limit).map((row) => (
           <li key={row.url} className="flex gap-2 items-center" data-command-target="">
             <ReadingLink item={row} className={line}>
+              <Mark
+                row={row.source}
+                local={!!savedSources && savedSources.get(row.url)?.url !== row.source.url}
+              />
               <span className="min-w-0">
                 <span className={title}>{row.title}</span>
                 <span className={label}>
@@ -86,6 +107,7 @@ export function List({ posts, cards }: { posts: StoryPost[]; cards: Card[] }) {
         {cards.slice(0, Math.max(0, limit - posts.length)).map((row) => (
           <li key={row.url}>
             <a className={line} href={row.href}>
+              <Mark row={row} local={!!savedSources} />
               <span className="min-w-0">
                 <span className={title}>{row.name}</span>
                 <span className={label}>
@@ -182,7 +204,12 @@ export function Activity({ board, classic = false }: { board: Board; classic?: b
               Close list
             </button>
           </div>
-          <List key={selected.id} posts={selected.posts} cards={selected.cards} />
+          <List
+            savedSources={selected.id === 'saved' ? board.articleSources : undefined}
+            key={selected.id}
+            posts={selected.posts}
+            cards={selected.cards}
+          />
           {selected.partial && selected.part && (
             <button
               type="button"

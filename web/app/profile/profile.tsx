@@ -25,6 +25,7 @@ import { filterParams } from '../rss/filters'
 import type { Post } from '../../../shared/rss/posts'
 import { Mark } from '../mark'
 import { notify } from '../notice'
+import { useList } from './use-list'
 import { useNews, feedNote, Snooze } from './subscriptions'
 import { change, useProfile } from './state'
 import { Follow } from './follow'
@@ -62,27 +63,6 @@ const titles = {
 const host = (s: string) => new URL(s).hostname.replace(/^www\./, '')
 const date = (s: string | number) =>
   new Date(s).toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric' })
-function useList<T>(url: string, enabled: boolean) {
-  const [rows, setRows] = useState<T[]>()
-  const [failed, setFailed] = useState(false)
-  useEffect(() => {
-    if (!enabled || rows) return
-    const c = new AbortController()
-    setFailed(false)
-    fetch(url, { signal: c.signal })
-      .then((r) => {
-        if (!r.ok) throw Error()
-        return r.json()
-      })
-      .then(setRows)
-      .catch(() => {
-        if (!c.signal.aborted) setFailed(true)
-      })
-    return () => c.abort()
-  }, [url, enabled, rows])
-  return { rows, failed }
-}
-
 function Empty({ text, href, label }: { text: string; href: string; label: string }) {
   return (
     <div className="empty-state">

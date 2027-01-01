@@ -1,3 +1,4 @@
+import { enabled } from './discovery/features'
 import { Invite } from './discord-preview'
 import { discordInvite } from '../../shared/discord-bot'
 import { policies, policyNames } from './editorial/policies'
@@ -38,6 +39,7 @@ const project = [
   ['Analytics', '/analytics'],
   ['About CSBuddy', '/about'],
   ['Sponsor', sponsorPath],
+  ...(enabled('tools') ? [['Developer Toolbox', '/tools']] : []),
   ['Documentation', '/docs'],
   ['API reference', '/api-reference'],
   ['AI agent guide', '/agents'],

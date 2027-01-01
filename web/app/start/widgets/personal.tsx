@@ -1,5 +1,7 @@
 import { ChartNoAxesColumn, Radio } from 'lucide-react'
-import { useState } from 'react'
+import type { Writer } from '../../profile/model'
+import { useList } from '../../profile/use-list'
+import { useState, useMemo } from 'react'
 import { Follow } from '../../profile/follow'
 import { preferred } from '../../discovery/brief'
 import { Mark } from '../../mark'
@@ -14,6 +16,16 @@ export function Publishers({ board }: { board: Board }) {
   const [active, toggle] = useState('')
   const [limit, show] = useState(4)
   const sources = new Map(eligible.map((p) => [p.source.url, p.source]))
+  // A followed publisher can be absent from the current article window.
+  // Match it against the public directory without sending the user's follow list.
+  const directory = useList<Writer>(
+    '/profile/index.json',
+    !!board.data && prefs.follows.some((url) => !sources.has(url))
+  )
+  const writers = useMemo(
+    () => new Map(directory.rows?.map((row) => [row.url, row])),
+    [directory.rows]
+  )
   const score = (url: string) => {
     const source = sources.get(url)
     return Number(
@@ -37,7 +49,8 @@ export function Publishers({ board }: { board: Board }) {
       </p>
       <ul className={items}>
         {urls.slice(0, limit).map((url) => {
-          const source = sources.get(url) ?? { url, name: new URL(url).hostname }
+          const publisher = sources.get(url) ?? writers.get(url)
+          const source = publisher ?? { url, name: new URL(url).hostname }
           return (
             <li key={url}>
               <div className="flex items-center gap-1">
@@ -47,7 +60,7 @@ export function Publishers({ board }: { board: Board }) {
                   aria-expanded={active === url}
                   onClick={() => toggle(active === url ? '' : url)}
                 >
-                  <Mark row={source} local />
+                  <Mark row={source} local={!publisher} />
                   <span className="min-w-0">
                     <span className={title}>{source.name}</span>
                     <span className={label}>

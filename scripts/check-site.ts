@@ -4,6 +4,7 @@ import { signed } from '../shared/rss/links'
 import { expect } from 'bun:test'
 import { validateSummaries } from './catalog-validation'
 import { readCatalog } from '../data/catalog'
+import { enabled } from '../web/app/discovery/features'
 import { repo } from '../web/app/shared'
 import { all as searchIndex } from '../web/app/catalog'
 import type { Post } from '../shared/rss/posts'
@@ -431,6 +432,7 @@ async function checkPicks(path: string, resources: Set<string>) {
 const home = await get('/')
 const footerLinks = new Set<string>()
 const sidebarLinks = new Set<string>()
+let hasToolbox = false
 let hasSuggestion = false
 let hasGitHubShortcut = false
 new HTMLRewriter()
@@ -447,6 +449,11 @@ new HTMLRewriter()
   .on('footer#archive-footer[tabindex="-1"] a[href]', {
     element(link) {
       footerLinks.add(link.getAttribute('href')!)
+    }
+  })
+  .on('footer nav[aria-labelledby="footer-project"] a[href="/tools"]', {
+    element() {
+      hasToolbox = true
     }
   })
   .on('aside a[href]', {
@@ -466,6 +473,7 @@ expect(
 for (const category of categories)
   expect(footerLinks.has('/resources/' + category.id), category.id).toBeTruthy()
 expect(footerLinks.has('/analytics')).toBeTrue()
+expect(hasToolbox).toBe(enabled('tools'))
 for (const href of [
   'https://www.google.com/preferences/favorites?q=csbuddy.dev',
   'https://search.brave.com/search?q=csbuddy.dev',
@@ -477,7 +485,10 @@ expect(paths.has('/analytics')).toBeTrue()
 for (const href of footerLinks) {
   if (!href.startsWith('/')) continue
   if (href === '/sitemap.xml' || href === '/llms.txt') await get(href)
-  else expect(sitemapUrls.has(new URL(href, urls[0]).href), href).toBeTruthy()
+  else if (href === '/tools') {
+    expect(await get(href)).toContain('Developer toolbox')
+    expect(sitemapUrls.has(new URL(href, urls[0]).href)).toBeFalse()
+  } else expect(sitemapUrls.has(new URL(href, urls[0]).href), href).toBeTruthy()
 }
 const expected = new Set<string>()
 await get('/resources/')
