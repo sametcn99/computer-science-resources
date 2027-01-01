@@ -94,6 +94,7 @@
     "check:result-windows": "bun scripts/check-result-windows.ts",
     "check:scrolling": "bun scripts/check-scrolling.ts",
     "check:site": "bun scripts/check-site.ts",
+    "check:notices": "bun scripts/check-notices.ts",
     "check:seo": "bun scripts/check-seo.ts",
     "seo:backfill": "bun scripts/backfill-revisions.ts",
     "seo:rss": "bun scripts/rss-search.ts",
@@ -136,6 +137,7 @@
     "playwright": "^1.66.0",
     "saxes": "^6.0.0",
     "sharp": "0.35.6",
+    "spdx-license-list": "6.12.0",
     "tailwindcss": "^4.3.5",
     "tldts": "^7.6.7",
     "typescript": "^7.0.2"

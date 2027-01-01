@@ -59,7 +59,9 @@ export function PolicyPage({
           </p>
           <p className="mt-4! text-sm text-(--soft)">
             Updated{' '}
-            {name === 'bot' || name === 'publishers' || name === 'privacy' ? (
+            {name === 'terms' ? (
+              <time dateTime="2027-01-01">1 January 2027</time>
+            ) : name === 'bot' || name === 'publishers' || name === 'privacy' ? (
               <time dateTime="2026-12-17">17 December 2026</time>
             ) : (
               <time dateTime="2026-12-13">13 December 2026</time>

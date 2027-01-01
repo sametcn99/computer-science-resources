@@ -22,6 +22,7 @@ export function EditorialPage({
     ...schemaPage(path, path, title, description, [
       { name: 'Home', path: '/' },
       ...(path.startsWith('/docs/') ? [{ name: 'Documentation', path: '/docs' }] : []),
+      ...(path.startsWith('/notices/') ? [{ name: 'Licenses and notices', path: '/notices' }] : []),
       { name: title, path }
     ]),
     '@type': path === '/about' ? 'AboutPage' : 'WebPage'

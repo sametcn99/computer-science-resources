@@ -184,6 +184,8 @@ Use the repository skill `$fix-accessibility` to research WCAG 2.2 AA barriers, 
 
 Use `bun run format` to apply the [Biome configuration](../biome.json). `bun run format:check` verifies formatting, and `bun run lint` runs Biome lint, TypeScript and Markdownlint.
 
+After changing Bun, dependency versions or bundled assets, follow the [notices build instructions](../web/README.md#licenses-and-notices). Verify the rendered license texts and package coverage with `bun run check:notices` after the site build. The build uses local inputs. Only the explicit platform declaration refresh contacts the npm registry.
+
 Use Bun `>=1.5.0 <2`. Stop any development server sharing the same build directory. Run the commands from the repository root so the launcher can resolve the shared data paths. Next.js builds under `web/.next` and the compiler writes under `web/.search`.
 
 ```sh

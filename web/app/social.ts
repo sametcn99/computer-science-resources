@@ -151,7 +151,13 @@ for (const row of all) {
 }
 
 export function socialImages(path: string, alt: string) {
-  const file = files.get(path) ?? (path.startsWith('/docs/') ? files.get('/docs') : undefined)
+  const file =
+    files.get(path) ??
+    (path.startsWith('/docs/')
+      ? files.get('/docs')
+      : path.startsWith('/notices/')
+        ? files.get('/notices')
+        : undefined)
   if (!file) throw new Error('No social image for ' + path)
   return [{ url: origin + '/og/' + file, width: 1200, height: 630, type: 'image/png', alt }]
 }

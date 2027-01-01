@@ -173,6 +173,8 @@ Choose **Organize** on a resource or RSS post to add a note and file the link in
 
 ## License and attribution
 
+Browse [Licenses and notices](https://csbuddy.dev/notices) by component, version or license. The index includes the project, runtime, artwork, fonts, browser engines, application packages, development tools and platform variants. Each entry links to the license texts and shows the original notice files available in the build.
+
 CSBuddy, including its application code and [curated resource catalog](data/resources), is distributed under the [GNU Affero General Public License v3.0 only](LICENSE). Brand artwork comes from [Simple Icons](https://simpleicons.org/) (CC0). External learning materials, previews, icons and trademarks remain subject to their owners’ terms.
 
 The software and original catalog license does not extend to third-party articles, titles, bylines, excerpts, publisher metadata or logos. Access through an API, agent tool, RSS feed or delivery service grants no additional rights to third-party content. Retain attribution and check the original terms before reuse.

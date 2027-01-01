@@ -615,6 +615,7 @@ try {
       expect(requests.some((s) => s.includes('mermaid.sametcc.me'))).toBe(false)
     }
     if (id === 'jq') {
+      await page.locator('main a[href="/notices"][target="_blank"]').waitFor()
       expect(JSON.parse((await page.locator('[data-output]').textContent())!)).toEqual([
         'Ada',
         'Deniz'

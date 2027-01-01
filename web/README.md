@@ -65,6 +65,14 @@ When the canonical origin is `https://csbuddy.dev`, the [footer](app/footer.tsx)
 
 [Start](app/start/page.tsx) uses a bounded [public response](app/discovery/brief.json/route.ts) and browser state. The [activity calendar](app/discovery/calendar.tsx) reads ungrouped counts by credited publisher. Both require worker schema 13 for live article data. Run `bun run check:discovery` and `bun run check:discovery-ui` with the [local fixture](../worker/tests/README.md#start-an-offline-reader-fixture).
 
+### Licenses and notices
+
+[The notices directory](app/notices/page.tsx) lists the project, Bun, artwork, fonts, tool engines and every version in the Bun dependency graph. The [reader](app/notices/%5Bid%5D/page.tsx) serves static HTML with the supplied texts. The former engine text URL redirects to `/notices`. Keep the [footer and policy definitions](app/editorial/policies.ts) and [tool link](app/tools/laboratory.tsx) aligned.
+
+[The notices build](scripts/build-notices.ts) runs from the repository root before Next.js starts or builds, even with the toolbox disabled. It collects text files from locked package directories and reads the checked-in [platform declarations](notices/platform.json) for architecture-specific variants. It writes to `web/.search/notices`. License text comes from the project, installed packages and the pinned SPDX data. Source files are displayed as escaped text. Never render upstream HTML or Markdown as trusted markup.
+
+When platform packages change, run `bun web/scripts/refresh-notices.ts` with registry access, review the version and integrity checks and commit the updated declarations. Keep the upstream Bun notice in `web/notices/` aligned with the package manager version. Check the fonts and sprite attribution after asset changes. Run `bun run build:site` and `bun run check:notices`. The check compares each rendered notice with its input and verifies the entire lockfile is covered.
+
 ### Start and local developer tools
 
 The [additional tools](app/tools/extra-registry.ts) and [their configuration](app/tools/extra-config.ts) share the main registry, routing, search, pins and offline Start. Keep the WebAssembly filter in the [directory](app/tools/directory.tsx) aligned with engine choices. The [tool tests](../scripts/tools.test.ts) run the standard examples and check conversion results. The [browser suite](../scripts/check-start.ts) runs every route and checks file transfers, cancellation and the offline cache.

@@ -24,7 +24,8 @@ export default function Terms() {
               The application and original editorial catalog are available under{' '}
               <a href={repo + '/blob/main/LICENSE'}>AGPL-3.0-only</a>. Article titles, excerpts,
               publisher metadata, linked materials, icons and trademarks remain subject to their
-              respective owners’ rights and licenses.
+              respective owners’ rights and licenses. See the{' '}
+              <a href="/notices">software licenses and notices</a> for individual components.
             </p>
             <p>
               Access through this site, an API, a feed or a webhook grants no additional permission

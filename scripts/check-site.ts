@@ -204,6 +204,13 @@ async function checkPage(url: URL) {
     expect(html).toContain('<article')
     return
   }
+  if (url.pathname === '/notices') {
+    expect(schema['@type']).toBe('WebPage')
+    expect(html).toContain('href="/notices/csbuddy"')
+    expect(html).toContain('href="/notices/license-mit"')
+    expect(html).toContain('aria-label="Search notices"')
+    return
+  }
   if (['/bot', '/copyright', '/publishers', '/privacy', '/terms'].includes(url.pathname)) {
     expect(schema['@type']).toBe('WebPage')
     expect(html).toContain('aria-label="Site policies"')
@@ -473,6 +480,11 @@ expect(
 for (const category of categories)
   expect(footerLinks.has('/resources/' + category.id), category.id).toBeTruthy()
 expect(footerLinks.has('/analytics')).toBeTrue()
+expect(footerLinks.has('/notices')).toBeTrue()
+const oldNotices = await fetch(new URL('/start-engines/notices.txt', base), { redirect: 'manual' })
+expect(oldNotices.status).toBe(308)
+expect(new URL(oldNotices.headers.get('location')!, base).pathname).toBe('/notices')
+expect(await get('/notices/csbuddy')).toContain('GNU AFFERO GENERAL PUBLIC LICENSE')
 expect(hasToolbox).toBe(enabled('tools'))
 for (const href of [
   'https://www.google.com/preferences/favorites?q=csbuddy.dev',

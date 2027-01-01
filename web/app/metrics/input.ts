@@ -22,6 +22,7 @@ const fixed = new Set([
   '/sponsor',
   '/stats',
   '/terms',
+  '/notices',
   '/accessibility',
   '/contact',
   '/changelog',

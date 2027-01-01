@@ -19,6 +19,11 @@ export const policies = {
     description:
       'Learn what stays in your browser, what CSBuddy processes for RSS and Connections, and how to manage or delete your data.'
   },
+  notices: {
+    title: 'Licenses and notices',
+    description:
+      'Find the license for CSBuddy, its dependencies, browser engines, fonts and artwork. Read the original notices and compare package versions.'
+  },
   terms: {
     title: 'Terms of use',
     description:

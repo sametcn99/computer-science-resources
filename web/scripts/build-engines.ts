@@ -2,7 +2,7 @@ import { mkdirSync, readdirSync, copyFileSync, rmSync } from 'node:fs'
 import { basename } from 'node:path'
 
 const pdf = ['@hyzyla/pdfium/dist/pdfium.wasm']
-const assets: Record<string, string[]> = {
+export const assets: Record<string, string[]> = {
   mermaid: [],
   photon: ['@silvia-odwyer/photon/photon_rs_bg.wasm'],
   raster: [
@@ -150,39 +150,5 @@ export async function engines() {
         'sha256-' +
         new Bun.CryptoHasher('sha256').update(await bundle.arrayBuffer()).digest('base64')
   }
-  const notices: string[] = []
-  const packages = await Bun.file('package.json').json()
-  for (const pkg of [
-    ...Object.keys(packages.dependencies),
-    'tesseract.js-core',
-    '@pdf-lib/standard-fonts',
-    '@pdf-lib/upng',
-    'pako',
-    'tslib',
-    'ipaddr.js'
-  ]) {
-    const dir = 'node_modules/' + pkg
-    if (!(await Bun.file(dir + '/package.json').exists())) continue
-    const { version, license } = await Bun.file(dir + '/package.json').json()
-    notices.push(
-      pkg +
-        ' ' +
-        version +
-        ' · ' +
-        (license ?? 'See package') +
-        '\nhttps://www.npmjs.com/package/' +
-        pkg +
-        '/v/' +
-        version
-    )
-    for (const f of readdirSync(dir).filter((f) =>
-      /^(license|licence|notice|copying)(\.(md|txt))?$/i.test(f)
-    )) {
-      const file = Bun.file(dir + '/' + f)
-      if (file.size > 0) notices.push(await file.text())
-    }
-  }
-  notices.push(await Bun.file('node_modules/@typst-wasm/fonts/dist/NOTICE').text())
-  await Bun.write(root + '/notices.txt', notices.join('\n\n'))
   return result
 }

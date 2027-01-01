@@ -76,7 +76,7 @@ COPY scripts/merge_resources.ts scripts/cli-options.ts ./scripts/
 RUN bun run validate && bun run build:catalog
 
 FROM catalog-inputs AS build
-COPY tsconfig.json ./
+COPY tsconfig.json LICENSE ./
 COPY web ./web
 COPY docs ./docs
 COPY --from=compiled-catalog /app/web/.search ./web/.search

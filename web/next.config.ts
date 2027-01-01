@@ -219,6 +219,7 @@ export default {
             })
           )
         : []),
+      { source: '/start-engines/notices.txt', destination: '/notices', permanent: true },
       ...moves.map(({ fromSlug, toSlug }) => ({
         source: '/resource/' + fromSlug,
         destination: '/resource/' + toSlug,

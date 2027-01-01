@@ -1,3 +1,4 @@
+import { catalog as notices } from '../../notices/catalog'
 import { startingArticles } from '../../../../shared/reading'
 import { resourcePosts, type PostLink } from '../../rss/resource-posts'
 import { resources, similarResources } from '../../recommendations'
@@ -29,6 +30,27 @@ function headlines(heading: string, posts: PostLink[]) {
 export async function GET(_request: Request, { params }: { params: Promise<{ path?: string[] }> }) {
   const path = '/' + ((await params).path ?? []).join('/')
   const headers = { Vary: 'Accept', 'Cache-Control': 'no-store' }
+  if (path === '/notices') {
+    const { rows } = await notices()
+    return markdown(
+      [
+        frontMatter(),
+        '# Licenses and notices',
+        ...rows.map(
+          (row) =>
+            '- [' +
+            plain(row.name + ' ' + row.version) +
+            '](' +
+            origin +
+            '/notices/' +
+            row.id +
+            ') · ' +
+            plain(row.license)
+        )
+      ].join('\n'),
+      headers
+    )
+  }
   const partsOfPath = path.split('/')
   if (partsOfPath.length === 3 && partsOfPath[1] === 'resource') {
     const resource = resources.get(partsOfPath[2])

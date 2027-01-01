@@ -19,6 +19,7 @@ case "${1:-}" in
     bun node_modules/.bin/tailwindcss --input web/tailwind.css --output web/.tailwind/csbuddy-tailwind.css
     mkdir -p web/public/start-kit
     bun node_modules/.bin/tailwindcss --input web/kit/offline.css --output web/public/start-kit/offline.css --minify
+    bun web/scripts/build-notices.ts
     bun web/scripts/build-start.ts
     ;;
 esac

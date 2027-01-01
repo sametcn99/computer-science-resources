@@ -122,6 +122,7 @@ export const config = {
     '/sponsor',
     '/stats',
     '/terms',
+    '/notices',
     '/rss',
     '/rss/post/:id',
     '/resources/:path*',

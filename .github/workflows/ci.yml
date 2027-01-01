@@ -78,6 +78,9 @@ jobs:
       - name: Compile the catalog and type-check the site offline
         run: bun run build:site
 
+      - name: Verify published component notices against the lockfile and original files
+        run: bun run check:notices
+
       - name: Install Chromium for result-window regression tests
         run: bun --bun x playwright install --with-deps chromium --only-shell
 

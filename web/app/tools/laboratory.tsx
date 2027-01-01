@@ -194,8 +194,8 @@ export function OfflinePack({ pack, engine }: { pack: Pack; engine: string }) {
         <HardDrive />
         {pending ? 'Updating…' : saved ? 'Remove offline engine' : 'Save engine offline'}
       </button>
-      <a className="underline" href="/start-engines/notices.txt" target="_blank" rel="noreferrer">
-        Licenses
+      <a className="underline" href="/notices" target="_blank" rel="noreferrer">
+        Licenses<span className="sr-only"> (opens in a new tab)</span>
       </a>
       {status && <span role="status">{status}</span>}
     </div>
