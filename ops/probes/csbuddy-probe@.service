@@ -1,0 +1,9 @@
+[Unit]
+Description=CSBuddy origin availability sample %i
+After=docker.service
+
+[Service]
+EnvironmentFile=/etc/csbuddy-probes.conf
+ExecStart=/bin/bash /opt/csbuddy-probes/run.sh %i
+ExecStop=-/usr/bin/docker stop -t 4 csbuddy-probe-%i
+RuntimeMaxSec=180

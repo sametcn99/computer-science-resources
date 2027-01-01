@@ -1,10 +1,11 @@
-// Node 22+ on GitHub-hosted runners. Avoid counting probes as production traffic.
+// Node 22+ for public checks or Bun inside the isolated origin probe.
 import { setTimeout as sleep } from 'node:timers/promises'
 const origin = 'https://csbuddy.dev'
 const duration = Number(process.argv[2] || 720)
 const interval = Number(process.argv[3] || 5)
 if (!(duration > 0 && interval >= 1)) throw Error('Expected duration and interval in seconds')
 const paths = [
+  '/health/ready',
   '/',
   '/api/v1/resources?query=python',
   '/rss',
@@ -39,7 +40,9 @@ async function check(path) {
     })
     status = String(r.status)
     if (r.status === 200) {
-      if (path === session) {
+      if (path === '/health/ready') {
+        if (!(await r.json()).ready) status = 'unready'
+      } else if (path === session) {
         cookie = r.headers.get('set-cookie')?.split(';')[0] ?? cookie
         const data = await r.json()
         if (!data.csrf || !Array.isArray(data.ids)) status = 'invalid session'

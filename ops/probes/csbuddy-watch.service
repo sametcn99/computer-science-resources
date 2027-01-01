@@ -1,0 +1,13 @@
+[Unit]
+Description=Watch CSBuddy container replacements
+After=docker.service
+Wants=docker.service
+
+[Service]
+EnvironmentFile=/etc/csbuddy-probes.conf
+ExecStart=/bin/bash /opt/csbuddy-probes/watch.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
