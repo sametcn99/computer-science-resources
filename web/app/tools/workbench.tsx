@@ -21,12 +21,17 @@ import { type Tool, workerFor } from './registry'
 
 export default function Workbench({ id, ready }: { id: Tool; ready?: () => void }) {
   const args = config[id]
+  const pictures = workerFor(id) === 'pictures'
+  const binary = pictures || (workerFor(id) === 'files' && id !== 'file-recover')
+  const [upload, setUpload] = useState<File>()
   const [text, setText] = useState(id === 'uuid' ? '1' : '')
   const [other, setOther] = useState('')
   const [flags, setFlags] = useState('g')
   const [mode, choose] = useState(args.modes?.[0] ?? '')
   const [message, say] = useState('')
   const [output, show] = useState<string>()
+  const encodedImage = pictures && output?.startsWith('data:image/')
+  const binaryOutput = encodedImage || id === 'file-compress' || id === 'file-recover'
   const [busy, setBusy] = useState(false)
   const [copy, copied] = useState(false)
   const worker = useRef<Worker | null>(null)
@@ -47,6 +52,7 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
   function clear() {
     sequence.current++
     stop()
+    setUpload(undefined)
     setText('')
     setOther('')
     setFlags('g')
@@ -153,22 +159,47 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
     if (!w) return
     setBusy(true)
     schedule(loaded.current)
-    w.postMessage({ id, text, other, flags, mode })
+    w.postMessage({ id, text, other, flags, mode, file: upload })
   }
   function download() {
     if (output === undefined) return
     const a = document.createElement('a')
-    const image = id === 'qr'
-    a.download = 'csbuddy-' + id + (image ? '.gif' : '.txt')
-    a.href = image
-      ? output
-      : URL.createObjectURL(new Blob([output], { type: 'text/plain;charset=utf-8' }))
+    const encoded = binaryOutput || id === 'qr'
+    const ext =
+      id === 'file-compress'
+        ? 'gz'
+        : id === 'file-recover'
+          ? 'bin'
+          : encoded
+            ? output.slice(11, output.indexOf(';'))
+            : 'txt'
+    a.download = 'csbuddy-' + id + '.' + ext
+    const payload = encoded
+      ? Uint8Array.from(atob(output.slice(output.indexOf(',') + 1)), (c) => c.charCodeAt(0))
+      : output
+    a.href = URL.createObjectURL(
+      new Blob([payload], {
+        type: encoded ? 'application/octet-stream' : 'text/plain;charset=utf-8'
+      })
+    )
     a.click()
-    if (!image) window.setTimeout(() => URL.revokeObjectURL(a.href), 5000)
+    window.setTimeout(() => URL.revokeObjectURL(a.href), 5000)
   }
   async function load(file: File) {
     reset()
     const version = sequence.current
+    if (binary) {
+      if (file.size > 8000000) {
+        setUpload(undefined)
+        setText('')
+        say('Use a file no larger than 8 MB.')
+        return
+      }
+      setUpload(file)
+      if (!other.trim() && args.second) setOther(args.second)
+      setText(file.name)
+      return
+    }
     if (file.size > 1000000) {
       say('Use a UTF-8 text file no larger than 1 MB.')
       return
@@ -225,7 +256,8 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
           </h2>
           <input
             ref={file}
-            aria-label="Open text file"
+            aria-label={binary ? 'Choose local file' : 'Open text file'}
+            accept={pictures ? 'image/png,image/jpeg,image/webp' : undefined}
             type="file"
             className="hidden"
             onChange={(e) => {
@@ -237,12 +269,13 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
           <button
             type="button"
             disabled={busy}
-            title="Open UTF-8 text file"
-            aria-label="Open UTF-8 text file"
+            title={binary ? 'Choose file' : 'Open UTF-8 text file'}
+            aria-label={binary ? 'Open local file' : 'Open UTF-8 text file'}
             className={small + ' inline-flex items-center'}
             onClick={() => file.current?.click()}
           >
             <FolderOpen />
+            {binary ? 'Open file' : null}
           </button>
           <button
             type="button"
@@ -250,6 +283,7 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
             className={chip}
             onClick={() => {
               reset()
+              setUpload(undefined)
               setText(args.example)
               setOther(args.second ?? '')
               setFlags('g')
@@ -314,11 +348,16 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
               ' font-mono text-[16px] grow resize-y p-4 leading-relaxed placeholder:text-(--soft)'
             }
             ref={input}
+            readOnly={busy || pictures}
+            onClick={() => {
+              if (pictures && !busy) file.current?.click()
+            }}
             placeholder={args.example}
-            rows={args.other ? 3 : short ? 4 : 9}
+            rows={binary ? 3 : args.other ? 3 : short ? 4 : 9}
             value={text}
             onChange={(e) => {
               reset()
+              setUpload(undefined)
               setText(e.target.value)
             }}
           />
@@ -387,7 +426,9 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
             Clear
           </button>
           <span className="text-xs tabular-nums ml-auto text-(--soft)">
-            {(text.length + other.length).toLocaleString('en-US')} chars
+            {upload
+              ? upload.size.toLocaleString('en-US') + ' bytes'
+              : (text.length + other.length).toLocaleString('en-US') + ' chars'}
           </span>
         </div>
       </form>
@@ -397,7 +438,7 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
             <FileOutput aria-hidden="true" className="text-(--violet-11)" />
             Output
           </h2>
-          {id !== 'qr' && (
+          {id !== 'qr' && !pictures && !binaryOutput && (
             <button
               type="button"
               className={small + ' inline-flex items-center'}
@@ -410,11 +451,30 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
                   say('Result exceeds the input size limit.')
                   return
                 }
+                setUpload(undefined)
                 setText(output)
                 reset()
                 if (
                   args.modes?.length === 2 &&
                   [
+                    'json-array-lines',
+                    'json-transpose',
+                    'json-entries',
+                    'excel-date',
+                    'julian-date',
+                    'decimal-hours',
+                    'octal',
+                    'utf16',
+                    'quoted-printable',
+                    'uri',
+                    'gzip-text',
+                    'percent-bytes',
+                    'gray-code',
+                    'rle',
+                    'hsv',
+                    'cmyk',
+                    'signed-bits',
+                    'xml-escape',
                     'base64',
                     'url',
                     'base64url',
@@ -454,7 +514,7 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
             aria-label={id === 'qr' ? 'Save GIF' : 'Download result'}
           >
             <Download />
-            {id === 'qr' ? 'Save GIF' : null}
+            {id === 'qr' ? 'Save GIF' : binaryOutput ? 'Save file' : null}
           </button>
           <button
             type="button"
@@ -470,7 +530,7 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
             }}
           >
             {copy ? <Check /> : <Copy />}
-            {copy ? 'Copied' : id === 'qr' ? 'Copy data URL' : 'Copy output'}
+            {copy ? 'Copied' : id === 'qr' || binaryOutput ? 'Copy data URL' : 'Copy output'}
           </button>
         </div>
         <div
@@ -496,7 +556,17 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
           {output !== undefined && (
             <>
               <Preview id={id} output={output} />
-              {id !== 'qr' && (
+              {binaryOutput && (
+                <p data-output="" className={muted + ' mt-3'}>
+                  {output.slice(5, output.indexOf(';'))} ·{' '}
+                  {(
+                    Math.floor((output.length - output.indexOf(',') - 1) * 0.75) -
+                    (output.endsWith('==') ? 2 : output.endsWith('=') ? 1 : 0)
+                  ).toLocaleString('en-US')}{' '}
+                  bytes
+                </p>
+              )}
+              {id !== 'qr' && !binaryOutput && (
                 <pre
                   className="whitespace-pre-wrap wrap-anywhere text-sm leading-relaxed font-mono max-h-[58dvh] overflow-auto m-0 text-(--slate-12) not-first:mt-4"
                   data-output=""

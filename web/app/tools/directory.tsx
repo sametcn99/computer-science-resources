@@ -37,6 +37,12 @@ const shortcuts: Tool[] = [
   'base64',
   'sql',
   'qr',
+  'image-resize',
+  'file-inspect',
+  'json-repair',
+  'javascript',
+  'world-clock',
+  'csv-join',
   'regex',
   'color',
   'diff',
@@ -82,7 +88,8 @@ export default function Directory({ id }: { id?: Tool }) {
   const rows = tool
     ? []
     : ordered.filter((row) => {
-        const hay = normalize(row.join(' '))
+        if (!q) return true
+        const hay = normalize([...row.slice(0, 4), row[5]].join(' '))
         return q.split(' ').every((part) => hay.includes(part))
       })
   const results = rows.filter(
@@ -175,7 +182,10 @@ export default function Directory({ id }: { id?: Tool }) {
     )
   }
   const related = tool
-    ? ordered.filter((row) => row[0] !== id && row[3] === tool[3]).slice(0, 4)
+    ? ordered
+        .filter((row) => row[0] !== id && row[3] === tool[3])
+        .sort((a, b) => Number(b[4] === tool[4]) - Number(a[4] === tool[4]))
+        .slice(0, 4)
     : []
   return (
     <main className="min-h-dvh">

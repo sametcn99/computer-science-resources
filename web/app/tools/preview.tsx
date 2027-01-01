@@ -14,7 +14,16 @@ export function Preview({ id, output }: { id: Tool; output: string }) {
         </figcaption>
       </figure>
     )
-  if (id === 'gradient')
+  if (id.startsWith('image-') && /^data:image\/(png|jpeg|webp);base64,/.test(output))
+    return (
+      /* biome-ignore lint/performance/noImgElement: The worker produced this in-memory image. */
+      <img
+        src={output}
+        alt="Processed result"
+        className="block max-w-full mx-auto max-h-[45dvh] object-contain rounded-md"
+      />
+    )
+  if (id === 'gradient' || id === 'css-stripes')
     return <div className="h-32 rounded-lg" style={{ backgroundImage: output }} />
   if (id === 'border' || id === 'shadow') {
     const css = output.split(': ')[1]?.slice(0, -1)
@@ -30,8 +39,30 @@ export function Preview({ id, output }: { id: Tool; output: string }) {
       </div>
     )
   }
-  if (!['palette', 'contrast', 'shades', 'mix', 'variables', 'color'].includes(id)) return null
-  const colors = output.match(/#[a-f\d]{6}(?:[a-f\d]{2})?/gi) ?? []
+  if (
+    ![
+      'color-gray',
+      'hsv',
+      'cmyk',
+      'color-opacity',
+      'color-random',
+      'color-extract',
+      'color-invert',
+      'color-ramp',
+      'composite',
+      'readable',
+      'image-colors',
+      'palette',
+      'contrast',
+      'shades',
+      'mix',
+      'variables',
+      'color'
+    ].includes(id)
+  )
+    return null
+  const colors = output.match(/#[a-f\d]{6}(?:[a-f\d]{2})?/gi)?.slice(0, 64) ?? []
+  if (!colors.length) return null
   if (id === 'contrast')
     return (
       <div

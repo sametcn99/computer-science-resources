@@ -1,7 +1,7 @@
 import Papa from 'papaparse'
 import { parse } from './records'
 import { dispatch, requireInput as check } from './operation'
-function table(text: string, delimiter = ',') {
+export function table(text: string, delimiter = ',') {
   const { data, errors } = Papa.parse<string[]>(text, { delimiter, skipEmptyLines: true })
   check(
     !errors.length &&
@@ -12,7 +12,7 @@ function table(text: string, delimiter = ',') {
   )
   return data
 }
-function column(head: string[], key: string) {
+export function column(head: string[], key: string) {
   const i = head.indexOf(key)
   check(i >= 0 && head.lastIndexOf(key) === i, 'Use a unique column name from the first row.')
   return i

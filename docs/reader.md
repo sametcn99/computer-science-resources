@@ -70,12 +70,16 @@ Challenges rotate through algorithms, SQL, data structures, system design, debug
 
 Open [Developer Toolbox](/tools) under **Project** in the footer. Browse by category or press `/` to search. Choose **Featured** or **A–Z**, switch between cards and a list, and press Enter in the search field to open the first match. Clear the query with Escape. Pin frequently used tools and enable **Developer toolbox** under **Customize → Layout** on Start. The global command palette also accepts `>epoch`, `>json`, `>qr` and other tool names.
 
-1. Choose **Use example**, type your own input or open a local UTF-8 text file with the folder button. Files can be up to 1 MB. Inputs together can contain up to 250,000 UTF-16 units.
+1. Choose **Use example**, type your own input or open a local UTF-8 text file with the folder button. Text files can be up to 1 MB. Inputs together can contain up to 250,000 UTF-16 units.
 2. Choose a mode where available. Run the tool with its action button, `Ctrl+Enter` or `⌘+Enter`. Processing stops after two seconds. Try a smaller sample if it times out.
 3. Copy or download the output. The left arrow moves text output back into the first input and reverses the mode on supported converters. Text downloads use a `.txt` extension. The [QR generator](/tools/qr) saves a GIF or copies its data URL.
 4. Choose **Clear** or leave the page to discard the input and output. Downloads and clipboard copies remain on your device. The offline Start page has a searchable list of the same tools after you install the kit.
 
-Try [CSV ↔ JSON](/tools/csv), [YAML ↔ TOML](/tools/yaml-toml), [SQL formatting](/tools/sql), [Unicode normalization](/tools/normalize), [time zones](/tools/zone), [palette generation](/tools/palette) and [data sizes](/tools/bytes). Structured conversions can normalize whitespace, comments, dates and numeric representation. Preserve the original file. Use the JSON formatter to preserve duplicate keys and exact numeric literals.
+**Images and files**. [Resize a picture](/tools/image-resize), [convert its format](/tools/image-convert) or [extract a palette](/tools/image-colors). Choose **Open file** for a local PNG, JPEG or WebP, or **Use example** for a generated landscape. Use a browser with worker canvas support. Images are limited to 8 MB, 12 megapixels and 8,192 pixels per side. Image exports re-encode one frame without the original metadata. Choose **Save file** to keep the result.
+
+[Inspect a file](/tools/file-inspect), [calculate its checksum](/tools/file-hash) or [compress it with gzip](/tools/file-compress). These operations accept files up to 8 MB. Base64 export accepts 740 kB and hex dumps accept 160 kB. [Restore Base64](/tools/file-recover) saves a binary file. Keep the original and check its type before opening a download.
+
+Try [JavaScript formatting](/tools/javascript), [JSON repair](/tools/json-repair), [CSV joins](/tools/csv-join), [XML inspection](/tools/xml-stats), [binary search](/tools/binary-search), [meeting planning](/tools/world-clock), [CSV ↔ JSON](/tools/csv), [YAML ↔ TOML](/tools/yaml-toml), [SQL formatting](/tools/sql), [Unicode normalization](/tools/normalize), [time zones](/tools/zone), [palette generation](/tools/palette) and [data sizes](/tools/bytes). Structured conversions can normalize whitespace, comments, dates and numeric representation. Preserve the original file. Use the JSON formatter to preserve duplicate keys and exact numeric literals.
 
 Inputs stay in this tab and its local workers. Avoid entering live credentials. A JWT preview does not verify a signature. Treat generated markup and spreadsheet cells as untrusted text. Check them before opening in another application.
 

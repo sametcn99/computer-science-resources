@@ -1,5 +1,7 @@
 import {
   Code2,
+  Images,
+  FolderOpen,
   CaseSensitive,
   Database,
   Globe,
@@ -43,6 +45,8 @@ export const groups: Record<Category, { icon: LucideIcon; color: string }> = {
   Create: { icon: Dices, color: '#80e5ce' },
   Time: { icon: Clock, color: '#ffb378' },
   Numbers: { icon: Sigma, color: '#c1a5ff' },
+  Images: { icon: Images, color: '#c1a5ff' },
+  Files: { icon: FolderOpen, color: '#80ecd1' },
   Units: { icon: Ruler, color: '#80e5ce' }
 }
 const icons: Partial<Record<Tool, LucideIcon>> = {

@@ -93,7 +93,12 @@ function Shell() {
           />
           <div className="mt-3 flex flex-wrap gap-2 max-h-52 overflow-y-auto p-1">
             {tools
-              .filter((row) => row.join(' ').toLowerCase().includes(query.trim().toLowerCase()))
+              .filter((row) =>
+                [...row.slice(0, 4), row[5]]
+                  .join(' ')
+                  .toLowerCase()
+                  .includes(query.trim().toLowerCase())
+              )
               .map(([id, name]) => (
                 <button
                   type="button"

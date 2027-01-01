@@ -750,5 +750,1612 @@ export const config: Record<Tool, Config> = {
     button: 'Convert',
     modes: ['W', 'mW', 'kW', 'MW', 'hp']
   },
-  temperature: { label: 'Value', example: '20', button: 'Convert', modes: ['°C', '°F', 'K'] }
+  temperature: { label: 'Value', example: '20', button: 'Convert', modes: ['°C', '°F', 'K'] },
+  javascript: {
+    label: 'JavaScript or JSX',
+    example: 'const labels=items.map(i=>i.name);',
+    button: 'Format',
+    modes: ['2 spaces', '4 spaces', 'Tabs'],
+    note: 'Uses Prettier locally. Embedded code is left alone.'
+  },
+  typescript: {
+    label: 'TypeScript or TSX',
+    example: 'type User={id:number,name:string};',
+    button: 'Format',
+    modes: ['2 spaces', '4 spaces', 'Tabs'],
+    note: 'Uses Prettier locally. Embedded code is left alone.'
+  },
+  'html-format': {
+    label: 'HTML',
+    example: '<main><h1>Hello</h1><p>CSBuddy</p></main>',
+    button: 'Format',
+    modes: ['2 spaces', '4 spaces', 'Tabs'],
+    note: 'Uses Prettier locally. Embedded code is left alone.'
+  },
+  'css-format': {
+    label: 'CSS',
+    example: '.card{color:teal;display:grid;gap:1rem}',
+    button: 'Format',
+    modes: ['2 spaces', '4 spaces', 'Tabs'],
+    note: 'Uses Prettier locally. Embedded code is left alone.'
+  },
+  scss: {
+    label: 'SCSS',
+    example: '$gap:1rem;.box{padding:$gap;&:hover{opacity:.7}}',
+    button: 'Format',
+    modes: ['2 spaces', '4 spaces', 'Tabs'],
+    note: 'Uses Prettier locally. Embedded code is left alone.'
+  },
+  less: {
+    label: 'Less',
+    example: '@color:teal;.demo{color:@color}',
+    button: 'Format',
+    modes: ['2 spaces', '4 spaces', 'Tabs'],
+    note: 'Uses Prettier locally. Embedded code is left alone.'
+  },
+  graphql: {
+    label: 'GraphQL',
+    example: 'query Users{users{id name}}',
+    button: 'Format',
+    modes: ['2 spaces', '4 spaces', 'Tabs'],
+    note: 'Uses Prettier locally. Embedded code is left alone.'
+  },
+  'markdown-format': {
+    label: 'Markdown',
+    example: '# Demo\n\n|a|b|\n|---|---|\n|hello|world|',
+    button: 'Format',
+    modes: ['2 spaces', '4 spaces', 'Tabs'],
+    note: 'Uses Prettier locally. Embedded code is left alone.'
+  },
+  vue: {
+    label: 'Vue source',
+    example: '<template><div>{{message}}</div></template>',
+    button: 'Format',
+    modes: ['2 spaces', '4 spaces', 'Tabs'],
+    note: 'Uses Prettier locally. Embedded code is left alone.'
+  },
+  angular: {
+    label: 'Angular template',
+    example: '<section><p>{{ user.name }}</p></section>',
+    button: 'Format',
+    modes: ['2 spaces', '4 spaces', 'Tabs'],
+    note: 'Uses Prettier locally. Embedded code is left alone.'
+  },
+  jsonc: {
+    label: 'JSONC',
+    example: '{// package\n"version":1,}',
+    button: 'Format',
+    modes: ['2 spaces', '4 spaces', 'Tabs'],
+    note: 'Uses Prettier locally. Embedded code is left alone.'
+  },
+  json5: {
+    label: 'JSON5',
+    example: "{name:'Ada', age:36,}",
+    button: 'Format',
+    modes: ['2 spaces', '4 spaces', 'Tabs'],
+    note: 'Uses Prettier locally. Embedded code is left alone.'
+  },
+  glimmer: {
+    label: 'Glimmer template',
+    example: '<p>{{@title}}</p>',
+    button: 'Format',
+    modes: ['2 spaces', '4 spaces', 'Tabs'],
+    note: 'Uses Prettier locally. Embedded code is left alone.'
+  },
+  flow: {
+    label: 'Flow source',
+    example: 'function inc(n:number):number{return n+1}',
+    button: 'Format',
+    modes: ['2 spaces', '4 spaces', 'Tabs'],
+    note: 'Uses Prettier locally. Embedded code is left alone.'
+  },
+  'json-repair': {
+    label: 'Broken JSON',
+    example: "{name:'Ada',tags:[1,2,]}",
+    button: 'Run',
+    note: 'Review repairs before using the output.'
+  },
+  'json-diff': {
+    label: 'Original JSON',
+    example: '{"ok":false,"x":0}',
+    button: 'Run',
+    other: 'Target JSON',
+    second: '{"ok":true,"age":3}',
+    note: 'Arrays are replaced as a whole. Paths use JSON Pointer.'
+  },
+  'json-key-case': {
+    label: 'JSON',
+    example: '{"user_id":12,"displayName":"Ada"}',
+    button: 'Run',
+    modes: ['camelCase', 'snake_case', 'kebab-case', 'PascalCase']
+  },
+  'json-paths': { label: 'JSON', example: '{"tags":["Go","JS"],"age":42}', button: 'Run' },
+  'json-clean': {
+    label: 'JSON',
+    example: '{"x":null,"y":[],"z":0,"a":false}',
+    button: 'Run',
+    modes: ['Drop nulls', 'Drop empty values']
+  },
+  'json-invert': {
+    label: 'Object with string values',
+    example: '{"en":"English","tr":"Turkish"}',
+    button: 'Run'
+  },
+  'json-group': {
+    label: 'JSON array',
+    example: '[{"lang":"Go","id":2},{"lang":"JS","id":1}]',
+    button: 'Run',
+    other: 'Group by',
+    second: 'lang'
+  },
+  'json-filter': {
+    label: 'JSON array',
+    example: '[{"ok":true},{"ok":false}]',
+    button: 'Run',
+    other: 'Field and JSON value',
+    second: 'ok=true'
+  },
+  'json-order': {
+    label: 'JSON array',
+    example: '[{"score":10},{"score":3}]',
+    button: 'Run',
+    other: 'Sort field',
+    second: 'score',
+    modes: ['Ascending', 'Descending']
+  },
+  'json-unique': {
+    label: 'JSON array',
+    example: '[1,1,{"a":1,"b":2},{"b":2,"a":1}]',
+    button: 'Run'
+  },
+  'json-index': {
+    label: 'JSON array',
+    example: '[{"id":2,"n":"Ada"},{"id":4,"n":"Sam"}]',
+    button: 'Run',
+    other: 'Index field',
+    second: 'id'
+  },
+  'json-transpose': {
+    label: 'JSON',
+    example: '[{"a":1,"b":2},{"a":3,"b":4}]',
+    button: 'Run',
+    modes: ['Rows to columns', 'Columns to rows']
+  },
+  'json-fields': { label: 'JSON array', example: '[{"a":1,"b":false},{"a":"1"}]', button: 'Run' },
+  'json-chunks': {
+    label: 'JSON array',
+    example: '[1,2,3,4,5]',
+    button: 'Run',
+    other: 'Elements per batch',
+    second: '2'
+  },
+  'json-array-lines': {
+    label: 'JSON array or lines',
+    example: '["one","two","three"]',
+    button: 'Run',
+    modes: ['JSON to lines', 'Lines to JSON']
+  },
+  'json-rename': {
+    label: 'JSON',
+    example: '{"name":"Ada","id":5}',
+    button: 'Run',
+    other: 'Rename map',
+    second: '{"name":"displayName"}'
+  },
+  'json-reverse': {
+    label: 'JSON array',
+    example: '[1,[2,3],4]',
+    button: 'Run',
+    modes: ['Top level', 'Every array']
+  },
+  'json-pluck': {
+    label: 'JSON',
+    example: '{"id":1,"users":[{"id":2}]}',
+    button: 'Run',
+    other: 'Key to find',
+    second: 'id'
+  },
+  'json-enum': { label: 'JSON array', example: '["a","b","a",false]', button: 'Run' },
+  'json-entries': {
+    label: 'JSON',
+    example: '{"red":2,"blue":1}',
+    button: 'Run',
+    modes: ['Object to pairs', 'Pairs to object']
+  },
+  'csv-filter': {
+    label: 'CSV',
+    example: 'name,team,score\nLin,blue,3\nSam,red,9\nAda,blue,5',
+    button: 'Run',
+    other: 'Column=value',
+    second: 'team=blue',
+    modes: ['Keep', 'Exclude']
+  },
+  'csv-select': {
+    label: 'CSV',
+    example: 'name,team,score\nLin,blue,3\nSam,red,9\nAda,blue,5',
+    button: 'Run',
+    other: 'Column names, one per line',
+    second: 'score\nname',
+    modes: ['Keep', 'Drop']
+  },
+  'csv-dedupe': {
+    label: 'CSV',
+    example: 'name,team,score\nLin,blue,3\nSam,red,9\nAda,blue,5',
+    button: 'Run',
+    other: 'Column name or leave blank for whole rows',
+    second: 'team'
+  },
+  'csv-frequency': {
+    label: 'CSV',
+    example: 'name,team,score\nLin,blue,3\nSam,red,9\nAda,blue,5',
+    button: 'Run',
+    other: 'Column',
+    second: 'team'
+  },
+  'csv-aggregate': {
+    label: 'CSV',
+    example: 'name,team,score\nLin,blue,3\nSam,red,9\nAda,blue,5',
+    button: 'Run',
+    other: 'Group and value columns on separate lines',
+    second: 'team\nscore'
+  },
+  'csv-number': {
+    label: 'CSV',
+    example: 'name,team,score\nLin,blue,3\nSam,red,9\nAda,blue,5',
+    button: 'Run',
+    other: 'First row number',
+    second: '1'
+  },
+  'csv-slice': {
+    label: 'CSV',
+    example: 'name,team,score\nLin,blue,3\nSam,red,9\nAda,blue,5',
+    button: 'Run',
+    other: 'First and last row',
+    second: '1 2'
+  },
+  'csv-merge': {
+    label: 'CSV',
+    example: 'name,team,score\nLin,blue,3\nSam,red,9\nAda,blue,5',
+    button: 'Run',
+    other: 'Second CSV',
+    second: 'team,name,score\nred,Emre,9'
+  },
+  'csv-join': {
+    label: 'Left CSV',
+    example: 'name,team,score\nLin,blue,3\nSam,red,9\nAda,blue,5',
+    button: 'Run',
+    other: 'Right CSV with key in its first column',
+    second: 'team,lead\nblue,Mae\nred,Tao',
+    modes: ['Left join', 'Inner join']
+  },
+  'csv-trim': { label: 'CSV', example: 'a,b\n"  hi  ",  ok', button: 'Run' },
+  'csv-quotes': {
+    label: 'CSV',
+    example: 'name,team,score\nLin,blue,3\nSam,red,9\nAda,blue,5',
+    button: 'Run',
+    modes: ['Quote all', 'Minimal']
+  },
+  'csv-check': {
+    label: 'CSV',
+    example: 'name,team,score\nLin,blue,3\nSam,red,9\nAda,blue,5',
+    button: 'Run'
+  },
+  'csv-html': {
+    label: 'CSV',
+    example: 'name,team,score\nLin,blue,3\nSam,red,9\nAda,blue,5',
+    button: 'Run'
+  },
+  'csv-xml': {
+    label: 'CSV',
+    example: 'name,team,score\nLin,blue,3\nSam,red,9\nAda,blue,5',
+    button: 'Run'
+  },
+  'csv-sql': {
+    label: 'CSV',
+    example: 'name,team,score\nLin,blue,3\nSam,red,9\nAda,blue,5',
+    button: 'Run',
+    other: 'Simple table name',
+    second: 'scores'
+  },
+  'csv-ndjson': {
+    label: 'CSV',
+    example: 'name,team,score\nLin,blue,3\nSam,red,9\nAda,blue,5',
+    button: 'Run'
+  },
+  'csv-text': {
+    label: 'CSV',
+    example: 'name,team,score\nLin,blue,3\nSam,red,9\nAda,blue,5',
+    button: 'Run'
+  },
+  'csv-formula': {
+    label: 'CSV',
+    example: 'name,value\nAda,=1+2',
+    button: 'Run',
+    note: 'Review output in the destination spreadsheet. Quoting alone does not disable formulas.'
+  },
+  'csv-redact': {
+    label: 'CSV',
+    example: 'name,team,score\nLin,blue,3\nSam,red,9\nAda,blue,5',
+    button: 'Run',
+    other: 'Column names, one per line',
+    second: 'name'
+  },
+  'csv-clean': { label: 'CSV', example: 'id,skip,value\n1,,3\n2,,4', button: 'Run' },
+  'csv-grid': {
+    label: 'CSV',
+    example: 'name,team,score\nLin,blue,3\nSam,red,9\nAda,blue,5',
+    button: 'Run'
+  },
+  'csv-melt': {
+    label: 'CSV',
+    example: 'name,team,score\nLin,blue,3\nSam,red,9\nAda,blue,5',
+    button: 'Run',
+    other: 'Identifier column',
+    second: 'name'
+  },
+  'char-frequency': { label: 'Text', example: 'banana 🍇🍇', button: 'Run' },
+  ngrams: {
+    label: 'Text',
+    example: 'go to work and go to school',
+    button: 'Run',
+    other: 'Words per phrase',
+    second: '2'
+  },
+  'reading-time': {
+    label: 'Text',
+    example: 'Small functions are easier to test.',
+    button: 'Run',
+    other: 'Words per minute',
+    second: '220'
+  },
+  'sentence-list': {
+    label: 'Text',
+    example: 'Start here. What comes next? Let’s see!',
+    button: 'Run'
+  },
+  'word-list': { label: 'Text', example: 'Hello, İstanbul! One-two.', button: 'Run' },
+  longest: {
+    label: 'Text',
+    example: 'API browser compiler cache',
+    button: 'Run',
+    modes: ['Longest first', 'Shortest first']
+  },
+  'text-chunks': {
+    label: 'Text',
+    example: 'A🇹🇷BCD🧑‍💻E',
+    button: 'Run',
+    other: 'Characters per chunk',
+    second: '2'
+  },
+  pad: {
+    label: 'Lines',
+    example: 'cat\ndog\notter',
+    button: 'Run',
+    other: 'Target width',
+    second: '8',
+    modes: ['Pad left', 'Pad right', 'Center']
+  },
+  align: {
+    label: 'Text',
+    example: 'id name items\n30 Lin 8\n5 Ada 42',
+    button: 'Run',
+    modes: ['Whitespace', 'Tabs']
+  },
+  'text-border': {
+    label: 'Lines',
+    example: 'CSBuddy\nDeveloper tools',
+    button: 'Run',
+    modes: ['Single', 'Double', 'ASCII']
+  },
+  numeronym: {
+    label: 'Text',
+    example: 'internationalization localization accessibility',
+    button: 'Run'
+  },
+  initials: { label: 'Text', example: 'Ada Lovelace\nHyper Text Markup Language', button: 'Run' },
+  diacritics: { label: 'Text', example: 'café déjà vu niño', button: 'Run' },
+  'zalgo-clean': {
+    label: 'Text',
+    example: 'hé́́llō̄',
+    button: 'Run',
+    modes: ['Keep one', 'Remove repeated marks']
+  },
+  'line-endings': { label: 'Text', example: 'A\nB\nC', button: 'Run', modes: ['LF', 'CRLF', 'CR'] },
+  'line-stats': { label: 'Text', example: 'hi\n你好\n👋', button: 'Run' },
+  paragraphs: { label: 'Text', example: 'A long\nsentence.\n\nNext paragraph.', button: 'Run' },
+  'line-range': {
+    label: 'Lines',
+    example: 'one\ntwo\nthree\nfour',
+    button: 'Run',
+    other: 'First and last line',
+    second: '2 3',
+    modes: ['Keep', 'Remove']
+  },
+  'line-sample': {
+    label: 'Lines',
+    example: 'one\ntwo\nthree\nfour',
+    button: 'Run',
+    other: 'Start and stride',
+    second: '1 2'
+  },
+  'line-zip': {
+    label: 'First list',
+    example: 'Ada\nSam',
+    button: 'Run',
+    other: 'Second list',
+    second: '1\n2',
+    modes: ['Alternate', 'Side by side']
+  },
+  'line-counts': { label: 'Text', example: 'blue\ngreen\ngreen\nred', button: 'Run' },
+  'line-move': {
+    label: 'Lines',
+    example: 'first\nsecond\nthird',
+    button: 'Run',
+    other: 'Steps up, negative for down',
+    second: '1'
+  },
+  prefix: {
+    label: 'Lines',
+    example: 'src/app.ts\nsrc/index.ts',
+    button: 'Run',
+    modes: ['Prefix', 'Suffix']
+  },
+  cartesian: {
+    label: 'Sizes or terms',
+    example: 'small\nlarge',
+    button: 'Run',
+    other: 'Second list',
+    second: 'tea\ncoffee'
+  },
+  'text-mask': {
+    label: 'Lines',
+    example: 'example-user',
+    button: 'Run',
+    other: 'Visible characters',
+    second: '3',
+    modes: ['Show last', 'Show first']
+  },
+  tabs: {
+    label: 'Lines',
+    example: '    let value = 4',
+    button: 'Run',
+    other: 'Spaces per tab',
+    second: '4',
+    modes: ['Spaces to tabs', 'Tabs to spaces']
+  },
+  'natural-sort': {
+    label: 'Lines',
+    example: 'img20.png\nimg2.png\nimg10.png',
+    button: 'Run',
+    modes: ['Ascending', 'Descending']
+  },
+  emoji: { label: 'Text', example: 'Ready 👩🏽‍💻 set 🚀 go 🇹🇷', button: 'Run' },
+  'string-distance': {
+    label: 'First text',
+    example: 'kitten',
+    button: 'Run',
+    other: 'Second text',
+    second: 'sitting'
+  },
+  palindrome: { label: 'Text', example: 'Never odd or even', button: 'Run' },
+  anagram: {
+    label: 'First phrase',
+    example: 'silent',
+    button: 'Run',
+    other: 'Second phrase',
+    second: 'listen'
+  },
+  'text-histogram': { label: 'Text', example: 'react bun go react go react', button: 'Run' },
+  'word-sort': { label: 'Text', example: 'pear apple orange\ntwo three one', button: 'Run' },
+  'text-grep': {
+    label: 'Lines',
+    example: 'info start\nerror timeout\ninfo retry',
+    button: 'Run',
+    other: 'Literal query',
+    second: 'error',
+    modes: ['Exact case', 'Ignore case']
+  },
+  'text-strip': {
+    label: 'Text',
+    example: 'A-123 🐝 B4',
+    button: 'Run',
+    modes: ['Letters', 'Digits', 'Alphanumeric', 'ASCII', 'Non-ASCII']
+  },
+  'image-convert': {
+    label: 'Select a local picture or use the demo',
+    example: 'Demo landscape',
+    button: 'Run',
+    note: 'PNG, JPEG or WebP up to 8 MB and 12 MP. Only the first frame is processed. Re-encoding removes original metadata.',
+    modes: ['WebP', 'JPEG', 'PNG']
+  },
+  'image-resize': {
+    label: 'Select a local picture or use the demo',
+    example: 'Demo landscape',
+    button: 'Run',
+    note: 'PNG, JPEG or WebP up to 8 MB and 12 MP. Only the first frame is processed. Re-encoding removes original metadata.',
+    other: 'Target width in pixels',
+    second: '320'
+  },
+  'image-crop': {
+    label: 'Select a local picture or use the demo',
+    example: 'Demo landscape',
+    button: 'Run',
+    note: 'PNG, JPEG or WebP up to 8 MB and 12 MP. Only the first frame is processed. Re-encoding removes original metadata.',
+    modes: ['1:1', '4:3', '16:9', '9:16', '3:2']
+  },
+  'image-rotate': {
+    label: 'Select a local picture or use the demo',
+    example: 'Demo landscape',
+    button: 'Run',
+    note: 'PNG, JPEG or WebP up to 8 MB and 12 MP. Only the first frame is processed. Re-encoding removes original metadata.',
+    modes: ['90°', '180°', '270°']
+  },
+  'image-flip': {
+    label: 'Select a local picture or use the demo',
+    example: 'Demo landscape',
+    button: 'Run',
+    note: 'PNG, JPEG or WebP up to 8 MB and 12 MP. Only the first frame is processed. Re-encoding removes original metadata.',
+    modes: ['Horizontal', 'Vertical']
+  },
+  'image-grayscale': {
+    label: 'Select a local picture or use the demo',
+    example: 'Demo landscape',
+    button: 'Run',
+    note: 'PNG, JPEG or WebP up to 8 MB and 12 MP. Only the first frame is processed. Re-encoding removes original metadata.'
+  },
+  'image-invert': {
+    label: 'Select a local picture or use the demo',
+    example: 'Demo landscape',
+    button: 'Run',
+    note: 'PNG, JPEG or WebP up to 8 MB and 12 MP. Only the first frame is processed. Re-encoding removes original metadata.'
+  },
+  'image-compress': {
+    label: 'Select a local picture or use the demo',
+    example: 'Demo landscape',
+    button: 'Run',
+    note: 'PNG, JPEG or WebP up to 8 MB and 12 MP. Only the first frame is processed. Re-encoding removes original metadata.',
+    other: 'Quality from 1 to 100',
+    second: '72',
+    modes: ['JPEG', 'WebP']
+  },
+  'image-colors': {
+    label: 'Select a local picture or use the demo',
+    example: 'Demo landscape',
+    button: 'Run',
+    note: 'PNG, JPEG or WebP up to 8 MB and 12 MP. Only the first frame is processed. Re-encoding removes original metadata.'
+  },
+  'image-data': {
+    label: 'Select a local picture or use the demo',
+    example: 'Demo landscape',
+    button: 'Run',
+    note: 'PNG, JPEG or WebP up to 8 MB and 12 MP. Only the first frame is processed. Re-encoding removes original metadata.'
+  },
+  'image-opacity': {
+    label: 'Select a local picture or use the demo',
+    example: 'Demo landscape',
+    button: 'Run',
+    note: 'PNG, JPEG or WebP up to 8 MB and 12 MP. Only the first frame is processed. Re-encoding removes original metadata.',
+    other: 'Opacity percentage',
+    second: '60'
+  },
+  'image-pixelate': {
+    label: 'Select a local picture or use the demo',
+    example: 'Demo landscape',
+    button: 'Run',
+    note: 'PNG, JPEG or WebP up to 8 MB and 12 MP. Only the first frame is processed. Re-encoding removes original metadata.',
+    other: 'Block size in pixels',
+    second: '10'
+  },
+  'image-tint': {
+    label: 'Select a local picture or use the demo',
+    example: 'Demo landscape',
+    button: 'Run',
+    note: 'PNG, JPEG or WebP up to 8 MB and 12 MP. Only the first frame is processed. Re-encoding removes original metadata.',
+    other: 'Shadow and highlight HEX colors',
+    second: '#182334 #80eed1'
+  },
+  'image-threshold': {
+    label: 'Select a local picture or use the demo',
+    example: 'Demo landscape',
+    button: 'Run',
+    note: 'PNG, JPEG or WebP up to 8 MB and 12 MP. Only the first frame is processed. Re-encoding removes original metadata.',
+    other: 'Threshold from 0 to 255',
+    second: '120'
+  },
+  'image-background': {
+    label: 'Select a local picture or use the demo',
+    example: 'Demo landscape',
+    button: 'Run',
+    note: 'PNG, JPEG or WebP up to 8 MB and 12 MP. Only the first frame is processed. Re-encoding removes original metadata.',
+    other: 'Background color',
+    second: '#ffe6a3'
+  },
+  'image-avatar': {
+    label: 'Select a local picture or use the demo',
+    example: 'Demo landscape',
+    button: 'Run',
+    note: 'PNG, JPEG or WebP up to 8 MB and 12 MP. Only the first frame is processed. Re-encoding removes original metadata.'
+  },
+  'image-favicon': {
+    label: 'Select a local picture or use the demo',
+    example: 'Demo landscape',
+    button: 'Run',
+    note: 'PNG, JPEG or WebP up to 8 MB and 12 MP. Only the first frame is processed. Re-encoding removes original metadata.',
+    modes: ['32', '16', '48', '64', '128', '180', '192', '512']
+  },
+  'image-ascii': {
+    label: 'Select a local picture or use the demo',
+    example: 'Demo landscape',
+    button: 'Run',
+    note: 'PNG, JPEG or WebP up to 8 MB and 12 MP. Only the first frame is processed. Re-encoding removes original metadata.',
+    other: 'Columns from 10 to 160',
+    second: '48'
+  },
+  'image-border': {
+    label: 'Select a local picture or use the demo',
+    example: 'Demo landscape',
+    button: 'Run',
+    note: 'PNG, JPEG or WebP up to 8 MB and 12 MP. Only the first frame is processed. Re-encoding removes original metadata.',
+    other: 'Thickness and HEX color',
+    second: '12 #80eed1'
+  },
+  'image-histogram': {
+    label: 'Select a local picture or use the demo',
+    example: 'Demo landscape',
+    button: 'Run',
+    note: 'PNG, JPEG or WebP up to 8 MB and 12 MP. Only the first frame is processed. Re-encoding removes original metadata.'
+  },
+  'image-sepia': {
+    label: 'Select a local picture or use the demo',
+    example: 'Demo landscape',
+    button: 'Run',
+    note: 'PNG, JPEG or WebP up to 8 MB and 12 MP. Only the first frame is processed. Re-encoding removes original metadata.'
+  },
+  'file-hash': {
+    label: 'Text or local file',
+    example: 'CSBuddy',
+    button: 'Run',
+    note: 'Type a sample or select a local file up to 8 MB. Processing stays in this tab.',
+    modes: ['SHA-256', 'SHA-384', 'SHA-512']
+  },
+  'file-inspect': {
+    label: 'Text or local file',
+    example: 'File sample',
+    button: 'Run',
+    note: 'Type a sample or select a local file up to 8 MB. Processing stays in this tab.'
+  },
+  'file-base64': {
+    label: 'Text or local file',
+    example: 'CSBuddy',
+    button: 'Run',
+    note: 'Type a sample or select a local file up to 8 MB. Processing stays in this tab.'
+  },
+  'file-dump': {
+    label: 'Text or local file',
+    example: 'Example text \nSecond line',
+    button: 'Run',
+    note: 'Type a sample or select a local file up to 8 MB. Processing stays in this tab.'
+  },
+  'file-strings': {
+    label: 'Text or local file',
+    example: 'example.bin\nSample string',
+    button: 'Run',
+    note: 'Type a sample or select a local file up to 8 MB. Processing stays in this tab.',
+    other: 'Minimum length',
+    second: '5'
+  },
+  'file-histogram': {
+    label: 'Text or local file',
+    example: 'banana',
+    button: 'Run',
+    note: 'Type a sample or select a local file up to 8 MB. Processing stays in this tab.'
+  },
+  'file-utf8': {
+    label: 'Text or local file',
+    example: 'Hello 世界',
+    button: 'Run',
+    note: 'Type a sample or select a local file up to 8 MB. Processing stays in this tab.'
+  },
+  'file-crc': {
+    label: 'Text or local file',
+    example: '123456789',
+    button: 'Run',
+    note: 'Type a sample or select a local file up to 8 MB. Processing stays in this tab.'
+  },
+  'file-adler': {
+    label: 'Text or local file',
+    example: 'Wikipedia',
+    button: 'Run',
+    note: 'Type a sample or select a local file up to 8 MB. Processing stays in this tab.'
+  },
+  'file-lines': {
+    label: 'Text or local file',
+    example: 'A\nB\n',
+    button: 'Run',
+    note: 'Type a sample or select a local file up to 8 MB. Processing stays in this tab.'
+  },
+  'file-data-url': {
+    label: 'Text or local file',
+    example: 'CSBuddy',
+    button: 'Run',
+    note: 'Type a sample or select a local file up to 8 MB. Processing stays in this tab.'
+  },
+  'file-compress': {
+    label: 'Text or local file',
+    example: 'Hello CSBuddy',
+    button: 'Run',
+    note: 'Type a sample or select a local file up to 8 MB. Processing stays in this tab.'
+  },
+  'file-recover': {
+    label: 'Text or local file',
+    example: 'Q1NCdWRkeQ==',
+    button: 'Run',
+    note: 'Only decode data you trust. Downloaded files use the .bin extension.'
+  },
+  xml: {
+    label: 'XML',
+    example:
+      '<books><book id="1"><title>Go</title><year>2024</year></book><book id="2"><title>Rust</title><year>2026</year></book></books>',
+    button: 'Run',
+    note: 'Data XML only. DTDs are disabled. Formatting normalizes whitespace and omits comments and processing instructions.',
+    modes: ['Format', 'Validate']
+  },
+  'xml-json': {
+    label: 'XML',
+    example:
+      '<books><book id="1"><title>Go</title><year>2024</year></book><book id="2"><title>Rust</title><year>2026</year></book></books>',
+    button: 'Run',
+    note: 'Data XML only. DTDs are disabled. Formatting normalizes whitespace and omits comments and processing instructions.'
+  },
+  'xml-flat': {
+    label: 'XML',
+    example:
+      '<books><book id="1"><title>Go</title><year>2024</year></book><book id="2"><title>Rust</title><year>2026</year></book></books>',
+    button: 'Run',
+    note: 'Data XML only. DTDs are disabled. Formatting normalizes whitespace and omits comments and processing instructions.'
+  },
+  'xml-values': {
+    label: 'XML',
+    example:
+      '<books><book id="1"><title>Go</title><year>2024</year></book><book id="2"><title>Rust</title><year>2026</year></book></books>',
+    button: 'Run',
+    note: 'Data XML only. DTDs are disabled. Formatting normalizes whitespace and omits comments and processing instructions.',
+    other: 'Element name',
+    second: 'title'
+  },
+  'xml-csv': {
+    label: 'XML',
+    example:
+      '<books><book id="1"><title>Go</title><year>2024</year></book><book id="2"><title>Rust</title><year>2026</year></book></books>',
+    button: 'Run',
+    note: 'Data XML only. DTDs are disabled. Formatting normalizes whitespace and omits comments and processing instructions.'
+  },
+  'json-xml': {
+    label: 'JSON',
+    example: '{"user":"Ada","tags":["go","js"]}',
+    button: 'Run',
+    note: 'Data XML only. DTDs are disabled. Formatting normalizes whitespace and omits comments and processing instructions.'
+  },
+  'xml-escape': {
+    label: 'Text',
+    example: 'A & B <test>',
+    button: 'Run',
+    note: 'Data XML only. DTDs are disabled. Formatting normalizes whitespace and omits comments and processing instructions.',
+    modes: ['Escape', 'Unescape']
+  },
+  'xml-attributes': {
+    label: 'XML',
+    example:
+      '<books><book id="1"><title>Go</title><year>2024</year></book><book id="2"><title>Rust</title><year>2026</year></book></books>',
+    button: 'Run',
+    note: 'Data XML only. DTDs are disabled. Formatting normalizes whitespace and omits comments and processing instructions.',
+    other: 'Attribute name',
+    second: 'id'
+  },
+  'xml-stats': {
+    label: 'XML',
+    example:
+      '<books><book id="1"><title>Go</title><year>2024</year></book><book id="2"><title>Rust</title><year>2026</year></book></books>',
+    button: 'Run',
+    note: 'Data XML only. DTDs are disabled. Formatting normalizes whitespace and omits comments and processing instructions.'
+  },
+  voltage: {
+    label: 'Value',
+    example: '12',
+    button: 'Convert',
+    modes: ['V', 'nV', 'µV', 'mV', 'kV', 'MV']
+  },
+  current: {
+    label: 'Value',
+    example: '12',
+    button: 'Convert',
+    modes: ['A', 'nA', 'µA', 'mA', 'kA', 'MA']
+  },
+  resistance: {
+    label: 'Value',
+    example: '12',
+    button: 'Convert',
+    modes: ['Ω', 'nΩ', 'µΩ', 'mΩ', 'kΩ', 'MΩ']
+  },
+  capacitance: {
+    label: 'Value',
+    example: '12',
+    button: 'Convert',
+    modes: ['µF', 'nF', 'pF', 'mF', 'F']
+  },
+  inductance: {
+    label: 'Value',
+    example: '12',
+    button: 'Convert',
+    modes: ['mH', 'H', 'µH', 'nH', 'pH']
+  },
+  conductance: {
+    label: 'Value',
+    example: '12',
+    button: 'Convert',
+    modes: ['S', 'nS', 'µS', 'mS', 'kS', 'MS']
+  },
+  charge: {
+    label: 'Value',
+    example: '12',
+    button: 'Convert',
+    modes: ['C', 'mC', 'µC', 'Ah', 'mAh', 'kAh']
+  },
+  magnetic: {
+    label: 'Value',
+    example: '12',
+    button: 'Convert',
+    modes: ['T', 'mT', 'µT', 'nT', 'G', 'mG']
+  },
+  flux: {
+    label: 'Value',
+    example: '12',
+    button: 'Convert',
+    modes: ['Wb', 'mWb', 'µWb', 'Mx', 'V·s']
+  },
+  force: {
+    label: 'Value',
+    example: '12',
+    button: 'Convert',
+    modes: ['N', 'mN', 'kN', 'dyn', 'kgf', 'lbf', 'ozf']
+  },
+  torque: {
+    label: 'Value',
+    example: '12',
+    button: 'Convert',
+    modes: ['N·m', 'N·cm', 'N·mm', 'kN·m', 'lbf·ft', 'lbf·in', 'kgf·m']
+  },
+  acceleration: {
+    label: 'Value',
+    example: '12',
+    button: 'Convert',
+    modes: ['m/s²', 'ft/s²', 'cm/s²', 'km/h/s', 'g₀']
+  },
+  density: {
+    label: 'Value',
+    example: '12',
+    button: 'Convert',
+    modes: ['kg/m³', 'g/L', 'g/cm³', 'kg/L', 'lb/ft³']
+  },
+  'volume-flow': {
+    label: 'Value',
+    example: '12',
+    button: 'Convert',
+    modes: ['L/min', 'm³/s', 'L/s', 'm³/h', 'US gal/min', 'ft³/min']
+  },
+  'mass-flow': {
+    label: 'Value',
+    example: '12',
+    button: 'Convert',
+    modes: ['kg/s', 'g/s', 'kg/h', 't/h', 'lb/min']
+  },
+  viscosity: {
+    label: 'Value',
+    example: '12',
+    button: 'Convert',
+    modes: ['Pa·s', 'mPa·s', 'P', 'cP']
+  },
+  'kinematic-viscosity': {
+    label: 'Value',
+    example: '12',
+    button: 'Convert',
+    modes: ['m²/s', 'mm²/s', 'St', 'cSt']
+  },
+  illumination: {
+    label: 'Value',
+    example: '12',
+    button: 'Convert',
+    modes: ['lx', 'klx', 'ph', 'fc']
+  },
+  typography: {
+    label: 'Value',
+    example: '12',
+    button: 'Convert',
+    modes: ['px', 'pt', 'pc', 'in', 'cm', 'mm', 'Q']
+  },
+  'pixel-density': {
+    label: 'Value',
+    example: '12',
+    button: 'Convert',
+    modes: ['ppi', 'px/cm', 'px/mm', 'px/m', 'dppx (CSS)']
+  },
+  concentration: {
+    label: 'Value',
+    example: '12',
+    button: 'Convert',
+    modes: ['ppm', 'ppb', 'ppt', '%', '‰', 'ratio']
+  },
+  'angular-speed': {
+    label: 'Value',
+    example: '12',
+    button: 'Convert',
+    modes: ['rad/s', 'deg/s', 'rev/s', 'rpm', 'rev/h']
+  },
+  'energy-density': {
+    label: 'Value',
+    example: '12',
+    button: 'Convert',
+    modes: ['J/m³', 'kJ/m³', 'Wh/L', 'kWh/m³', 'MJ/L']
+  },
+  'heat-capacity': {
+    label: 'Value',
+    example: '12',
+    button: 'Convert',
+    modes: ['J/(kg·K)', 'kJ/(kg·K)', 'J/(g·K)', 'cal/(g·K)']
+  },
+  'temperature-step': {
+    label: 'Value',
+    example: '12',
+    button: 'Convert',
+    modes: ['Δ°C', 'Δ°F', 'ΔK', 'Δ°R']
+  },
+  momentum: {
+    label: 'Value',
+    example: '12',
+    button: 'Convert',
+    modes: ['kg·m/s', 'g·cm/s', 'N·s', 'lb·ft/s']
+  },
+  'fuel-rate': {
+    label: 'Value',
+    example: '12',
+    button: 'Convert',
+    modes: ['L/100 km', 'L/km', 'US gal/100 mi', 'UK gal/100 mi']
+  },
+  'html-text': {
+    label: 'HTML',
+    example:
+      '<title>Tools</title><h1 id="intro">Guide</h1><a class="nav" href="#intro">Start</a><img src="a.png" alt="Sample"><table><tr><td>1</td><td>One</td></tr></table>',
+    button: 'Run'
+  },
+  'html-links': {
+    label: 'HTML',
+    example:
+      '<title>Tools</title><h1 id="intro">Guide</h1><a class="nav" href="#intro">Start</a><img src="a.png" alt="Sample"><table><tr><td>1</td><td>One</td></tr></table>',
+    button: 'Run'
+  },
+  'html-images': {
+    label: 'HTML',
+    example:
+      '<title>Tools</title><h1 id="intro">Guide</h1><a class="nav" href="#intro">Start</a><img src="a.png" alt="Sample"><table><tr><td>1</td><td>One</td></tr></table>',
+    button: 'Run'
+  },
+  'html-outline': {
+    label: 'HTML',
+    example:
+      '<title>Tools</title><h1 id="intro">Guide</h1><a class="nav" href="#intro">Start</a><img src="a.png" alt="Sample"><table><tr><td>1</td><td>One</td></tr></table>',
+    button: 'Run'
+  },
+  'html-meta': {
+    label: 'HTML',
+    example:
+      '<title>Tools</title><h1 id="intro">Guide</h1><a class="nav" href="#intro">Start</a><img src="a.png" alt="Sample"><table><tr><td>1</td><td>One</td></tr></table>',
+    button: 'Run'
+  },
+  'html-ids': {
+    label: 'HTML',
+    example:
+      '<title>Tools</title><h1 id="intro">Guide</h1><a class="nav" href="#intro">Start</a><img src="a.png" alt="Sample"><table><tr><td>1</td><td>One</td></tr></table>',
+    button: 'Run'
+  },
+  'html-css': {
+    label: 'HTML',
+    example:
+      '<title>Tools</title><h1 id="intro">Guide</h1><a class="nav" href="#intro">Start</a><img src="a.png" alt="Sample"><table><tr><td>1</td><td>One</td></tr></table>',
+    button: 'Run'
+  },
+  'html-table': {
+    label: 'HTML',
+    example:
+      '<title>Tools</title><h1 id="intro">Guide</h1><a class="nav" href="#intro">Start</a><img src="a.png" alt="Sample"><table><tr><td>1</td><td>One</td></tr></table>',
+    button: 'Run'
+  },
+  'html-data': {
+    label: 'HTML',
+    example: '<script type="application/ld+json">{"@type":"Article","name":"Demo"}</script>',
+    button: 'Run'
+  },
+  'html-comments': { label: 'HTML', example: '<!-- release 1 --><p>News</p>', button: 'Run' },
+  'html-toc': {
+    label: 'HTML',
+    example:
+      '<title>Tools</title><h1 id="intro">Guide</h1><a class="nav" href="#intro">Start</a><img src="a.png" alt="Sample"><table><tr><td>1</td><td>One</td></tr></table>',
+    button: 'Run'
+  },
+  'html-list': {
+    label: 'Lines',
+    example: 'One\nTwo\nThree',
+    button: 'Run',
+    modes: ['Unordered', 'Ordered']
+  },
+  'html-paragraphs': {
+    label: 'Plain text',
+    example: 'Go & Rust\n\nWorking together',
+    button: 'Run'
+  },
+  'md-links': { label: 'Markdown', example: '[Docs](/docs)\n![Logo](/logo.svg)', button: 'Run' },
+  'md-toc': {
+    label: 'Markdown',
+    example: '# Setup\n## Install packages\n## Run tests',
+    button: 'Run'
+  },
+  'md-checklist': { label: 'Markdown', example: '- [x] Build\n- [ ] Test', button: 'Run' },
+  'md-table': { label: 'Markdown', example: '|key|value|\n|---|---|\n|one|1|', button: 'Run' },
+  'binary-search': {
+    label: 'Sorted numbers',
+    example: '1 4 9 12 15 21 34 55',
+    button: 'Run',
+    other: 'Target',
+    second: '21'
+  },
+  'sort-trace': {
+    label: 'Numbers',
+    example: '9 4 6 1 8',
+    button: 'Run',
+    modes: ['Insertion', 'Selection', 'Bubble']
+  },
+  stack: { label: 'Operations', example: 'push A\npush B\npop\npeek', button: 'Run' },
+  fifo: { label: 'Operations', example: 'enqueue A\nenqueue B\ndequeue\npeek', button: 'Run' },
+  postfix: {
+    label: 'Space-separated numbers and operators',
+    example: '2 3 + 4 * 5 /',
+    button: 'Run'
+  },
+  'base-bytes': {
+    label: 'HEX bytes',
+    example: '12345678 abcdef00',
+    button: 'Run',
+    modes: ['32 bits', '16 bits', '64 bits']
+  },
+  bits: { label: 'Two unsigned decimal integers', example: '42 19', button: 'Run' },
+  'signed-bits': {
+    label: 'Integer or bits',
+    example: '-42',
+    button: 'Run',
+    other: 'Bit width',
+    second: '8',
+    modes: ['To bits', 'From bits']
+  },
+  popcount: { label: 'Unsigned decimal integer', example: '255', button: 'Run' },
+  'gray-code': {
+    label: 'Bit string',
+    example: '11010',
+    button: 'Run',
+    modes: ['Encode', 'Decode']
+  },
+  hamming: {
+    label: 'First sequence',
+    example: '1011101',
+    button: 'Run',
+    other: 'Second sequence',
+    second: '1001001'
+  },
+  logic: {
+    label: 'Two input bits',
+    example: '1 0',
+    button: 'Run',
+    modes: ['All input pairs', 'One pair']
+  },
+  rle: {
+    label: 'Text or run pairs',
+    example: 'aaabccccc',
+    button: 'Run',
+    modes: ['Encode', 'Decode']
+  },
+  fibonacci: { label: 'Number of terms', example: '20', button: 'Run' },
+  factorial: { label: 'Nonnegative integer', example: '25', button: 'Run' },
+  combinations: { label: 'n and k', example: '10 3', button: 'Run' },
+  pascal: { label: 'Rows', example: '8', button: 'Run' },
+  fraction: {
+    label: 'First fraction',
+    example: '3/4',
+    button: 'Run',
+    other: 'Second fraction',
+    second: '2/3',
+    modes: ['Add', 'Subtract', 'Multiply', 'Divide']
+  },
+  quadratic: { label: 'Coefficients a b c', example: '1 -5 6', button: 'Run' },
+  interpolation: {
+    label: 'Start and end for both ranges',
+    example: '0 100 32 212',
+    button: 'Run',
+    other: 'Input value',
+    second: '20'
+  },
+  vectors: {
+    label: 'First vector',
+    example: '1 2 3',
+    button: 'Run',
+    other: 'Second vector',
+    second: '4 5 6'
+  },
+  'linear-regression': {
+    label: 'One x y pair per line',
+    example: '1 3\n2 4\n3 6\n4 8',
+    button: 'Run'
+  },
+  percentiles: {
+    label: 'Numbers',
+    example: '2 5 6 9 10 12',
+    button: 'Run',
+    other: 'Percentiles from 0 to 100',
+    second: '25 50 75 90 95 99'
+  },
+  'moving-average': {
+    label: 'Numbers',
+    example: '2 3 9 4 7 5',
+    button: 'Run',
+    other: 'Window size',
+    second: '3'
+  },
+  'weighted-mean': {
+    label: 'Values',
+    example: '70 80 95',
+    button: 'Run',
+    other: 'Weights',
+    second: '2 3 5'
+  },
+  cumulative: {
+    label: 'Numbers',
+    example: '8 15 12 21',
+    button: 'Run',
+    modes: ['Cumulative sum', 'Successive differences']
+  },
+  scientific: { label: 'Number', example: '1234567.89', button: 'Run' },
+  'transfer-time': {
+    label: 'Size in decimal MB',
+    example: '250',
+    button: 'Run',
+    other: 'Megabits per second',
+    second: '80'
+  },
+  'frame-time': {
+    label: 'Value',
+    example: '60',
+    button: 'Run',
+    modes: ['Frames per second', 'Milliseconds']
+  },
+  'storage-estimate': {
+    label: 'Total kbps',
+    example: '8000',
+    button: 'Run',
+    other: 'Duration in seconds',
+    second: '120'
+  },
+  'pixel-size': {
+    label: 'Width and height in pixels',
+    example: '3840 2160',
+    button: 'Run',
+    other: 'Bits per pixel',
+    second: '32'
+  },
+  ohm: {
+    label: 'Voltage in volts',
+    example: '12',
+    button: 'Run',
+    other: 'Resistance in ohms',
+    second: '220'
+  },
+  'rate-limit': {
+    label: 'Requests per window',
+    example: '1000',
+    button: 'Run',
+    other: 'Seconds per window',
+    second: '60'
+  },
+  amdahl: {
+    label: 'Parallelizable share in percent',
+    example: '90',
+    button: 'Run',
+    other: 'Workers',
+    second: '8'
+  },
+  'cache-math': {
+    label: 'Hit time and extra miss penalty in ns',
+    example: '2 120',
+    button: 'Run',
+    other: 'Hit rate in percent',
+    second: '96'
+  },
+  availability: {
+    label: 'Availability percentage',
+    example: '99.95',
+    button: 'Run',
+    other: 'Period in days',
+    second: '30'
+  },
+  hsv: {
+    label: 'HEX or HSV values',
+    example: '#38bfa4',
+    button: 'Run',
+    modes: ['HEX to HSV', 'HSV to HEX']
+  },
+  cmyk: {
+    label: 'HEX or four percentages',
+    example: '#4781ef',
+    button: 'Run',
+    modes: ['HEX to CMYK', 'CMYK to HEX'],
+    note: 'Uses an ideal subtractive model. Print profiles can differ.'
+  },
+  'color-invert': { label: 'HEX color', example: '#57dbce', button: 'Run' },
+  'color-gray': { label: 'HEX color', example: '#5cc9ae', button: 'Run' },
+  'color-opacity': { label: 'HEX color', example: '#5cc9ae', button: 'Run' },
+  'color-ramp': {
+    label: 'Two HEX colors',
+    example: '#65e5ca #825aff',
+    button: 'Run',
+    other: 'Number of swatches',
+    second: '8'
+  },
+  'color-extract': {
+    label: 'CSS or text',
+    example: 'body{color:#fff;background:#18191b}',
+    button: 'Run'
+  },
+  readable: { label: 'Background HEX colors', example: '#66edcf #1f2430', button: 'Run' },
+  luminance: { label: 'HEX color', example: '#64e0b9', button: 'Run' },
+  composite: {
+    label: 'Foreground and background HEX colors',
+    example: '#2266cc #ffffff',
+    button: 'Run',
+    other: 'Opacity percent',
+    second: '40'
+  },
+  'color-random': { label: 'Number of colors', example: '6', button: 'Run' },
+  'fluid-type': {
+    label: 'Minimum and maximum size in px',
+    example: '16 32',
+    button: 'Run',
+    other: 'Viewport bounds in px',
+    second: '375 1440'
+  },
+  'type-scale': {
+    label: 'Base size in px',
+    example: '16',
+    button: 'Run',
+    other: 'Scale ratio',
+    second: '1.25'
+  },
+  'css-grid': {
+    label: 'Card minimum in px',
+    example: '240',
+    button: 'Run',
+    other: 'Gap in px',
+    second: '16'
+  },
+  'css-flex': {
+    label: 'Gap in px',
+    example: '16',
+    button: 'Run',
+    modes: ['Row', 'Column', 'Space between', 'Center']
+  },
+  'css-columns': {
+    label: 'Column count',
+    example: '3',
+    button: 'Run',
+    other: 'Column gap in px',
+    second: '24'
+  },
+  'css-bezier': { label: 'x1 y1 x2 y2', example: '0.2 0.8 0.3 1', button: 'Run' },
+  'css-triangle': {
+    label: 'Size in px',
+    example: '24',
+    button: 'Run',
+    other: 'HEX color',
+    second: '#78e8cb',
+    modes: ['Up', 'Right', 'Down', 'Left']
+  },
+  'css-polygon': { label: 'Number of sides', example: '6', button: 'Run' },
+  'css-stripes': {
+    label: 'Two HEX colors',
+    example: '#16483e #29685a',
+    button: 'Run',
+    other: 'Stripe width in px',
+    second: '14',
+    modes: ['Diagonal', 'Horizontal', 'Vertical']
+  },
+  'css-text-shadow': {
+    label: 'HEX color',
+    example: '#0f172a',
+    button: 'Run',
+    modes: ['Soft', 'Hard', 'Glow']
+  },
+  'css-focus': {
+    label: 'HEX color',
+    example: '#5de9ce',
+    button: 'Run',
+    other: 'Width in px',
+    second: '3'
+  },
+  'css-button': {
+    label: 'Background HEX color',
+    example: '#5de9ce',
+    button: 'Run',
+    other: 'Radius in px',
+    second: '10'
+  },
+  'css-spinner': {
+    label: 'HEX color',
+    example: '#5de9ce',
+    button: 'Run',
+    other: 'Diameter in px',
+    second: '36'
+  },
+  'css-sprite': {
+    label: 'Cell width and height in px',
+    example: '32 32',
+    button: 'Run',
+    other: 'Columns and zero-based index',
+    second: '8 19'
+  },
+  'css-media': {
+    label: 'Widths in px',
+    example: '480 768 1024',
+    button: 'Run',
+    modes: ['Minimum', 'Maximum']
+  },
+  'svg-placeholder': {
+    label: 'Width and height',
+    example: '800 420',
+    button: 'Run',
+    other: 'Background HEX',
+    second: '#17463d'
+  },
+  'business-days': {
+    label: 'Start date',
+    example: '2027-01-01',
+    button: 'Run',
+    other: 'End date',
+    second: '2027-01-18',
+    note: 'Dates use UTC. Public holidays are included as weekdays.'
+  },
+  workday: { label: 'Date', example: '2027-01-01', button: 'Run', other: 'Weekdays', second: '5' },
+  'month-grid': { label: 'Date', example: '2027-01-01', button: 'Run' },
+  'leap-year': { label: 'Year', example: '2028', button: 'Run' },
+  'ordinal-date': { label: 'Year and day (YYYY-DDD)', example: '2028-060', button: 'Run' },
+  'date-range': {
+    label: 'From',
+    example: '2027-01-01',
+    button: 'Run',
+    other: 'Through',
+    second: '2027-01-14',
+    modes: ['Daily', 'Weekdays', 'Weekly']
+  },
+  period: {
+    label: 'Date',
+    example: '2027-05-19',
+    button: 'Run',
+    modes: ['Quarter', 'Month', 'Week', 'Year']
+  },
+  'epoch-list': {
+    label: 'One integer per line',
+    example: '1782518400\n1782604800',
+    button: 'Run',
+    modes: ['Seconds', 'Milliseconds']
+  },
+  'excel-date': {
+    label: 'Serial day or date',
+    example: '45292',
+    button: 'Run',
+    modes: ['To date', 'To serial'],
+    note: 'Whole days from 1900 only. Serial 60 is a fictitious day.'
+  },
+  'julian-date': {
+    label: 'UTC instant or Julian date',
+    example: '2000-01-01T12:00:00Z',
+    button: 'Run',
+    modes: ['To Julian', 'To UTC']
+  },
+  'decimal-hours': {
+    label: 'Duration or hours',
+    example: '01:45:30',
+    button: 'Run',
+    modes: ['To decimal', 'To clock']
+  },
+  'sum-time': { label: 'HH:MM or HH:MM:SS per line', example: '01:30\n00:45:30', button: 'Run' },
+  'world-clock': {
+    label: 'UTC instant',
+    example: '2027-05-01T15:00:00Z',
+    button: 'Run',
+    other: 'Time zones, one per line',
+    second: 'Europe/Istanbul\nAmerica/New_York\nAsia/Tokyo'
+  },
+  'locale-date': {
+    label: 'UTC instant',
+    example: '2027-04-23T08:10:00Z',
+    button: 'Run',
+    other: 'Locale',
+    second: 'tr-TR',
+    modes: ['Full', 'Long', 'Medium', 'Short']
+  },
+  'chat-time': {
+    label: 'UTC instant',
+    example: '2027-01-01T00:00:00Z',
+    button: 'Run',
+    modes: ['Discord', 'Slack']
+  },
+  octal: { label: 'Text', example: 'Çay ☕', button: 'Run', modes: ['Encode', 'Decode'] },
+  utf16: { label: 'Text', example: 'Hi 👋', button: 'Run', modes: ['Encode', 'Decode'] },
+  'ascii-table': { label: 'First and last code (0–127)', example: '32 126', button: 'Run' },
+  'byte-swap': {
+    label: 'Hexadecimal bytes',
+    example: '78 56 34 12',
+    button: 'Run',
+    other: 'Group size in bytes',
+    second: '4'
+  },
+  'quoted-printable': {
+    label: 'Text',
+    example: 'Merhaba İstanbul!',
+    button: 'Run',
+    modes: ['Encode', 'Decode']
+  },
+  uri: {
+    label: 'Text',
+    example: 'https://example.com/Örnek sayfa?q=1',
+    button: 'Run',
+    modes: ['Encode', 'Decode']
+  },
+  'gzip-text': {
+    label: 'Text',
+    example: 'Hello again, hello again!',
+    button: 'Run',
+    modes: ['Compress', 'Decompress'],
+    note: 'Restored text is limited to one million bytes.'
+  },
+  'utf8-info': { label: 'Text', example: 'café 🚀', button: 'Run' },
+  'percent-bytes': {
+    label: 'Hex bytes or escapes',
+    example: '00 2f 80 ff',
+    button: 'Run',
+    modes: ['Encode', 'Decode']
+  },
+  'data-uri-info': { label: 'Data URL', example: 'data:text/plain;base64,SGVsbG8=', button: 'Run' },
+  'base64-clean': {
+    label: 'Base64',
+    example: 'SGVsbG8gd29ybGQ=',
+    button: 'Run',
+    other: 'Line length',
+    second: '76'
+  },
+  'decimal-entities': {
+    label: 'Text',
+    example: '<strong>Çay</strong>',
+    button: 'Run',
+    modes: ['Decimal', 'Hexadecimal']
+  },
+  uuid7: {
+    label: 'How many?',
+    example: '5',
+    button: 'Run',
+    note: 'Uses a random suffix. IDs in the same millisecond can sort in any order.'
+  },
+  'mac-address': { label: 'How many?', example: '6', button: 'Run', modes: ['Colon', 'Hyphen'] },
+  'sample-emails': { label: 'How many?', example: '20', button: 'Run' },
+  'sample-ip': { label: 'How many?', example: '10', button: 'Run' },
+  'sample-csv': { label: 'Rows', example: '20', button: 'Run' },
+  'sample-ndjson': { label: 'Records', example: '10', button: 'Run' },
+  dice: { label: 'Dice notation', example: '3d6', button: 'Run' },
+  'random-pick': {
+    label: 'One choice per line',
+    example: 'Mango\nApple\nPear\nCherry',
+    button: 'Run',
+    other: 'Number of picks',
+    second: '2'
+  },
+  teams: {
+    label: 'Names',
+    example: 'Ada\nLin\nGrace\nNikola\nJoe',
+    button: 'Run',
+    other: 'Number of groups',
+    second: '2'
+  },
+  'git-branch': {
+    label: 'Issue title',
+    example: '123 Add an offline search box',
+    button: 'Run',
+    modes: ['feature', 'fix', 'docs', 'chore', 'refactor']
+  },
+  'git-commit': {
+    label: 'Subject',
+    example: 'add keyboard shortcuts',
+    button: 'Run',
+    other: 'Scope',
+    second: 'tools',
+    modes: ['feat', 'fix', 'docs', 'test', 'refactor', 'chore']
+  },
+  changelog: {
+    label: 'Subjects, one per line',
+    example: 'feat(ui): add a toolbar\nfix: retain focus\ndocs: update guide',
+    button: 'Run'
+  },
+  sitemap: {
+    label: 'One HTTP(S) URL per line',
+    example: 'https://example.com/\nhttps://example.com/docs',
+    button: 'Run'
+  },
+  robots: {
+    label: 'Disallowed paths',
+    example: '/drafts/\n/preview/',
+    button: 'Run',
+    other: 'Sitemap URL',
+    second: 'https://example.com/sitemap.xml'
+  },
+  'web-manifest': {
+    label: 'Application name',
+    example: 'Example Notebook',
+    button: 'Run',
+    other: 'Start URL',
+    second: '/notes/',
+    modes: ['standalone', 'fullscreen', 'minimal-ui', 'browser']
+  },
+  'open-graph': {
+    label: 'Title, description, page and image on separate lines',
+    example:
+      'Example Notebook\nAn offline notebook\nhttps://example.com/\nhttps://example.com/cover.png',
+    button: 'Run'
+  },
+  canonical: { label: 'One URL per line', example: 'https://example.com/docs', button: 'Run' },
+  hreflang: {
+    label: 'Language and URL per line',
+    example: 'en https://example.com/en\ntr https://example.com/tr',
+    button: 'Run'
+  },
+  utm: {
+    label: 'Destination',
+    example: 'https://example.com/new',
+    button: 'Run',
+    other: 'Source, medium, campaign on separate lines',
+    second: 'weekly\nnewsletter\nlaunch'
+  },
+  srcset: {
+    label: 'URL with {w}',
+    example: 'https://example.com/cover-{w}.jpg',
+    button: 'Run',
+    other: 'Pixel widths',
+    second: '320 640 1280'
+  },
+  preload: {
+    label: 'One resource URL per line',
+    example: 'https://example.com/fonts/inter.woff2',
+    button: 'Run',
+    modes: ['font', 'style', 'script', 'image', 'fetch']
+  },
+  'url-list': {
+    label: 'URLs per line',
+    example: 'https://example.com\nhttps://EXAMPLE.com/\nhttps://example.com/about',
+    button: 'Run',
+    modes: ['Preserve fragments', 'Drop fragments']
+  },
+  ipv6: {
+    label: 'One IPv6 address per line',
+    example: '2001:0db8::2:1',
+    button: 'Run',
+    modes: ['Compressed', 'Expanded']
+  },
+  'link-list': {
+    label: 'Title and URL per line',
+    example: 'Docs https://example.com/docs\nAbout https://example.com/about',
+    button: 'Run',
+    modes: ['HTML', 'Markdown']
+  }
 }

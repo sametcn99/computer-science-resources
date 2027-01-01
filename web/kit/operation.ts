@@ -1,4 +1,11 @@
-export type Input = { text: string; other: string; mode: string; flags: string; id?: string }
+export type Input = {
+  text: string
+  other: string
+  mode: string
+  flags: string
+  id?: string
+  file?: File
+}
 export type Operation = (input: Input) => string
 export class Invalid extends Error {}
 export function requireInput(test: unknown, message: string): asserts test {
@@ -16,7 +23,11 @@ export function listen(run: Task) {
     try {
       requireInput(data.text.length + data.other.length <= 250000, 'Use a smaller input.')
       const value = await run(data)
-      requireInput(value.length <= 1_000_000, 'Output is too large. Use a smaller sample.')
+      const binary = data.id?.startsWith('image-') || data.id === 'file-compress'
+      requireInput(
+        value.length <= (binary ? 11_000_000 : 1_000_000),
+        'Output is too large. Use a smaller sample.'
+      )
       self.postMessage({ value })
     } catch (e) {
       self.postMessage({

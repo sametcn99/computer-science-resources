@@ -158,3 +158,100 @@ test('calendar, subnet, color thresholds and generated samples', async () => {
   expect(units(task('bytes', '1', 'MiB'))).toContain('B         1048576')
   expect(() => units(task('temperature', '-1', 'K'))).toThrow()
 })
+import { run as docs } from '../web/kit/documents'
+import { run as sheet } from '../web/kit/sheet'
+import { run as prettyCode } from '../web/kit/pretty'
+import { run as xml } from '../web/kit/xml'
+import { run as files } from '../web/kit/files'
+import { run as bytestrings } from '../web/kit/bytestrings'
+import { run as clockwork } from '../web/kit/clockwork'
+import { run as webfiles } from '../web/kit/webfiles'
+import { run as samples } from '../web/kit/samples'
+import { run as algorithms } from '../web/kit/algorithms'
+import { run as styles } from '../web/kit/styles'
+import { run as words } from '../web/kit/words'
+
+test('JSON repair, pointer escaping and key collisions', async () => {
+  expect(JSON.parse(await docs(task('json-repair', "{a:'hello',}")))).toEqual({ a: 'hello' })
+  expect(JSON.parse(await docs(task('json-diff', '{"a/b~":1}', '', '{"a/b~":2}')))).toEqual([
+    { op: 'replace', path: '/a~1b~0', value: 2 }
+  ])
+  expect(await docs(task('json-rename', '{"v":1}', '', '{"v":"__proto__"}'))).toContain(
+    '"__proto__": 1'
+  )
+  expect(() => docs(task('json-rename', '{"a":1,"b":2}', '', '{"a":"b"}'))).toThrow()
+})
+test('CSV keeps quoted newlines, left-joins missing rows and guards ambiguous keys', () => {
+  const s = 'id,name\n1,"Ana,\nLee"\n2,Bo'
+  expect(sheet(task('csv-join', s, 'Left join', 'id,n\n1,12'))).toBe(
+    'id,name,n\n1,"Ana,\nLee",12\n2,Bo,'
+  )
+  expect(() => sheet(task('csv-join', s, 'Inner join', 'id,n\n1,1\n1,2'))).toThrow()
+  expect(sheet(task('csv-formula', 'a,b\n1, =1+2'))).toContain("' =1+2")
+  expect(sheet(task('csv-html', 'a,b\n1,<b>'))).toContain('&lt;b&gt;')
+})
+test('XML escapes and rejects DTDs, code formatting parses without executing', async () => {
+  const s = '<x a="&">é</x>'
+  expect(xml(task('xml-escape', xml(task('xml-escape', s, 'Escape')), 'Unescape'))).toBe(s)
+  expect(() => xml(task('xml', '<!DOCTYPE demo><demo/>'))).toThrow()
+  expect(() => xml(task('xml', '<a></b>'))).toThrow()
+  expect(await prettyCode(task('javascript', 'const x={foo:1}'))).toBe('const x = { foo: 1 };\n')
+})
+test('file workers distinguish raw bytes, UTF-8 and local text', async () => {
+  expect(await files(task('file-crc', '123456789'))).toBe('cbf43926')
+  expect(await files(task('file-adler', 'Wikipedia'))).toBe('11e60398')
+  const file = new File([new Uint8Array([255, 0, 1])], 'example.bin')
+  expect(await files({ ...task('file-base64', 'ignored'), file })).toBe('/wAB')
+  expect(await files({ ...task('file-utf8', 'ignored'), file })).toBe('Invalid UTF-8')
+  expect(await files(task('file-recover', '/wAB'))).toBe(
+    'data:application/octet-stream;base64,/wAB'
+  )
+})
+test('text codecs preserve whitespace, BOM, supplementary characters and Unicode', async () => {
+  const value = '\uFEFF  Grüße 🌿 İstanbul\t\n'.repeat(12)
+  for (const id of ['quoted-printable', 'octal', 'utf16', 'gzip-text']) {
+    const out = await bytestrings(task(id, value, 'Encode'))
+    if (id === 'quoted-printable')
+      expect(out.split('\r\n').every((line) => line.length <= 76)).toBe(true)
+    expect(await bytestrings(task(id, out, id === 'gzip-text' ? 'Decompress' : 'Decode'))).toBe(
+      value
+    )
+  }
+  expect(await bytestrings(task('byte-swap', 'AA BB CC DD', '', '2'))).toBe('BB AA DD CC')
+  expect(words(task('string-distance', 'kitten', '', 'sitting'))).toBe('3')
+})
+test('day boundaries, leap years, serial dates and night shifts', () => {
+  expect(clockwork(task('business-days', '2027-01-01', '', '2027-01-04'))).toBe('1')
+  expect(clockwork(task('workday', '2027-01-04', '', '-1'))).toBe('2027-01-01')
+  expect(clockwork(task('excel-date', '61', 'To date'))).toBe('1900-03-01')
+  expect(clockwork(task('excel-date', '1900-02-28', 'To serial'))).toBe('59')
+  expect(() => clockwork(task('excel-date', '60', 'To date'))).toThrow()
+  expect(() => clockwork(task('workday', '2027-02-29', '', '2'))).toThrow()
+  expect(clockwork(task('ordinal-date', '2000-060'))).toBe('2000-02-29')
+  expect(clockwork(task('julian-date', '2000-01-01T12:00:00Z', 'To Julian'))).toBe('2451545')
+  expect(clockwork(task('sum-time', '23:01:59\n01:02:02'))).toBe('24:04:01')
+})
+test('web generators escape links, validate schemes and format IPv6 and UUIDs', () => {
+  expect(webfiles(task('sitemap', 'https://example.com/?a=1&b=2'))).toContain('?a=1&amp;b=2')
+  expect(() => webfiles(task('canonical', 'javascript:alert(0)'))).toThrow()
+  expect(webfiles(task('ipv6', '::1', 'Expanded'))).toBe('0000:0000:0000:0000:0000:0000:0000:0001')
+  expect(samples(task('uuid7', '1'))).toMatch(
+    /^[\da-f]{8}-[\da-f]{4}-7[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/
+  )
+})
+test('algorithm traces, signed boundaries, color and unit conversions', () => {
+  expect(algorithms(task('binary-search', '1 3 5', '', '4'))).toContain('Insert at index 2')
+  expect(() => algorithms(task('binary-search', '3 2', '', '2'))).toThrow()
+  for (let n = -128; n <= 127; n++) {
+    const bits = algorithms(task('signed-bits', String(n), 'To bits', '8'))
+    expect(algorithms(task('signed-bits', bits, 'From bits', '8'))).toBe(String(n))
+  }
+  expect(() => algorithms(task('signed-bits', '128', 'To bits', '8'))).toThrow()
+  for (const color of ['#000000', '#ffffff', '#38bfa4', '#f00abb']) {
+    for (const k of ['hsv', 'cmyk']) {
+      const value = styles(task(k, color, 'HEX to ' + k.toUpperCase()))
+      expect(styles(task(k, value, k.toUpperCase() + ' to HEX'))).toBe(color)
+    }
+  }
+  expect(units(task('voltage', '1', 'V'))).toMatch(/mV\s+1000\b/)
+})

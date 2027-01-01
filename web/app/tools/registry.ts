@@ -390,7 +390,1351 @@ export const tools = [
   ['pressure', 'Pressure', 'Convert pressure units', 'Units', 'units'],
   ['energy', 'Energy', 'Convert joules, watt-hours and calories', 'Units', 'units'],
   ['power', 'Power', 'Convert watts and mechanical horsepower', 'Units', 'units'],
-  ['temperature', 'Temperature', 'Switch Celsius, Fahrenheit and Kelvin', 'Units', 'units']
+  ['temperature', 'Temperature', 'Switch Celsius, Fahrenheit and Kelvin', 'Units', 'units'],
+  [
+    'javascript',
+    'JavaScript formatter',
+    'Format JavaScript and JSX without executing code',
+    'Code',
+    'pretty'
+  ],
+  [
+    'typescript',
+    'TypeScript formatter',
+    'Format TypeScript and TSX with Prettier',
+    'Code',
+    'pretty'
+  ],
+  ['html-format', 'HTML formatter', 'Reindent HTML elements and attributes', 'Code', 'pretty'],
+  ['css-format', 'CSS formatter', 'Organize CSS rules and declarations', 'Code', 'pretty'],
+  ['scss', 'SCSS formatter', 'Format nested SCSS and variables', 'Code', 'pretty'],
+  ['less', 'Less formatter', 'Format Less variables and selectors', 'Code', 'pretty'],
+  ['graphql', 'GraphQL formatter', 'Format queries and schema definitions', 'Code', 'pretty'],
+  [
+    'markdown-format',
+    'Markdown formatter',
+    'Align tables and clean up Markdown layout',
+    'Code',
+    'pretty'
+  ],
+  ['vue', 'Vue formatter', 'Format Vue templates and component files', 'Code', 'pretty'],
+  ['angular', 'Angular formatter', 'Format Angular HTML templates', 'Code', 'pretty'],
+  ['jsonc', 'JSON with comments', 'Reformat JSONC while keeping comments', 'Code', 'pretty'],
+  ['json5', 'JSON5 formatter', 'Format relaxed object notation', 'Code', 'pretty'],
+  ['glimmer', 'Glimmer formatter', 'Format Handlebars and Ember templates', 'Code', 'pretty'],
+  ['flow', 'Flow formatter', 'Format JavaScript with Flow annotations', 'Code', 'pretty'],
+  [
+    'json-repair',
+    'JSON repair',
+    'Repair common syntax mistakes and show proposed JSON',
+    'Data',
+    'documents'
+  ],
+  [
+    'json-diff',
+    'JSON diff',
+    'Build JSON Patch operations to transform A into B',
+    'Data',
+    'documents'
+  ],
+  [
+    'json-key-case',
+    'JSON key case',
+    'Rename keys recursively and detect collisions',
+    'Data',
+    'documents'
+  ],
+  ['json-paths', 'JSON path finder', 'List leaf paths with types and values', 'Data', 'documents'],
+  [
+    'json-clean',
+    'JSON cleaner',
+    'Remove nulls or empty values from nested records',
+    'Data',
+    'documents'
+  ],
+  [
+    'json-invert',
+    'Invert JSON object',
+    'Swap unique string values with their keys',
+    'Data',
+    'documents'
+  ],
+  ['json-group', 'Group JSON records', 'Bucket array elements by a field', 'Data', 'documents'],
+  [
+    'json-filter',
+    'Filter JSON records',
+    'Keep records matching a JSON field value',
+    'Data',
+    'documents'
+  ],
+  [
+    'json-order',
+    'Sort JSON records',
+    'Compare rows by one numeric or string field',
+    'Data',
+    'documents'
+  ],
+  [
+    'json-unique',
+    'Unique JSON entries',
+    'Remove structurally equal array elements',
+    'Data',
+    'documents'
+  ],
+  ['json-index', 'Index JSON records', 'Key objects by a unique identifier', 'Data', 'documents'],
+  [
+    'json-transpose',
+    'JSON rows ↔ columns',
+    'Transpose same-shape objects into column arrays',
+    'Data',
+    'documents'
+  ],
+  [
+    'json-fields',
+    'JSON field report',
+    'Profile fields, missing values and types in records',
+    'Data',
+    'documents'
+  ],
+  ['json-chunks', 'Chunk JSON arrays', 'Split arrays into fixed-size batches', 'Data', 'documents'],
+  [
+    'json-array-lines',
+    'JSON strings ↔ lines',
+    'Convert a string array to plain lines and back',
+    'Data',
+    'documents'
+  ],
+  [
+    'json-rename',
+    'Rename JSON fields',
+    'Rename keys from a map without overwriting siblings',
+    'Data',
+    'documents'
+  ],
+  [
+    'json-reverse',
+    'Reverse JSON arrays',
+    'Reverse a top-level array or every nested array',
+    'Data',
+    'documents'
+  ],
+  [
+    'json-pluck',
+    'Extract JSON values',
+    'Collect every value under a matching nested key',
+    'Data',
+    'documents'
+  ],
+  [
+    'json-enum',
+    'JSON value counts',
+    'Count occurrences of distinct array values',
+    'Data',
+    'documents'
+  ],
+  [
+    'json-entries',
+    'JSON object ↔ entries',
+    'Switch between an object and key-value pairs',
+    'Data',
+    'documents'
+  ],
+  ['csv-filter', 'CSV filter', 'Keep or exclude rows matching one column', 'Data', 'sheet'],
+  ['csv-select', 'CSV column picker', 'Keep, reorder or drop named columns', 'Data', 'sheet'],
+  [
+    'csv-dedupe',
+    'CSV duplicate remover',
+    'Keep the first row for each distinct field or record',
+    'Data',
+    'sheet'
+  ],
+  ['csv-frequency', 'CSV value counts', 'Count occurrences by column', 'Data', 'sheet'],
+  [
+    'csv-aggregate',
+    'CSV group totals',
+    'Count records and aggregate a numeric field',
+    'Data',
+    'sheet'
+  ],
+  ['csv-number', 'CSV row numbers', 'Insert a sequential record ID', 'Data', 'sheet'],
+  ['csv-slice', 'CSV row range', 'Select rows with inclusive one-based positions', 'Data', 'sheet'],
+  ['csv-merge', 'Stack CSV tables', 'Append rows and align reordered headers', 'Data', 'sheet'],
+  [
+    'csv-join',
+    'Join CSV files',
+    'Join on a named key with unique right-side values',
+    'Data',
+    'sheet'
+  ],
+  ['csv-trim', 'Trim CSV cells', 'Remove outer whitespace inside quoted fields', 'Data', 'sheet'],
+  ['csv-quotes', 'CSV quoting', 'Apply consistent quoting and line endings', 'Data', 'sheet'],
+  [
+    'csv-check',
+    'CSV validator',
+    'Verify row widths, quotes and unique column names',
+    'Data',
+    'sheet'
+  ],
+  ['csv-html', 'CSV to HTML table', 'Build escaped HTML table markup', 'Data', 'sheet'],
+  ['csv-xml', 'CSV to XML', 'Export rows as named XML fields', 'Data', 'sheet'],
+  ['csv-sql', 'CSV to SQL', 'Build SQLite INSERT statements with quoted text', 'Data', 'sheet'],
+  ['csv-ndjson', 'CSV to NDJSON', 'Make a JSON object per record', 'Data', 'sheet'],
+  ['csv-text', 'CSV to aligned text', 'Print a padded plain-text table', 'Data', 'sheet'],
+  [
+    'csv-formula',
+    'Spreadsheet formula guard',
+    'Prefix likely formula cells before spreadsheet import',
+    'Data',
+    'sheet'
+  ],
+  [
+    'csv-redact',
+    'Mask CSV columns',
+    'Replace sensitive fields with a fixed placeholder',
+    'Data',
+    'sheet'
+  ],
+  ['csv-clean', 'Empty CSV columns', 'Remove columns empty across every record', 'Data', 'sheet'],
+  [
+    'csv-grid',
+    'CSV to JSON matrix',
+    'Export every cell as a string including headers',
+    'Data',
+    'sheet'
+  ],
+  [
+    'csv-melt',
+    'CSV wide to long',
+    'Turn measurement columns into name and value pairs',
+    'Data',
+    'sheet'
+  ],
+  [
+    'char-frequency',
+    'Character frequency',
+    'Count visible characters and emoji as graphemes',
+    'Text',
+    'words'
+  ],
+  ['ngrams', 'N-gram counter', 'Count repeated word phrases', 'Text', 'words'],
+  ['reading-time', 'Reading time', 'Estimate duration for a chosen word rate', 'Text', 'words'],
+  [
+    'sentence-list',
+    'Sentence splitter',
+    'Separate sentences using Unicode segmentation',
+    'Text',
+    'words'
+  ],
+  ['word-list', 'Word tokenizer', 'Extract word boundaries across scripts', 'Text', 'words'],
+  ['longest', 'Word length sorter', 'Rank terms by grapheme count', 'Text', 'words'],
+  [
+    'text-chunks',
+    'Text chunks',
+    'Split at grapheme boundaries without cutting emoji',
+    'Text',
+    'words'
+  ],
+  ['pad', 'Text padding', 'Align each line to a fixed character width', 'Text', 'words'],
+  ['align', 'Column aligner', 'Line up tab or space separated fields', 'Text', 'words'],
+  ['text-border', 'Text box', 'Draw a border around a multiline block', 'Text', 'words'],
+  [
+    'numeronym',
+    'Numeronym maker',
+    'Shorten words like internationalization to i18n',
+    'Text',
+    'words'
+  ],
+  ['initials', 'Initials and acronyms', 'Form initials from names or phrases', 'Text', 'words'],
+  ['diacritics', 'Remove accents', 'Strip combining marks from decomposed text', 'Text', 'words'],
+  [
+    'zalgo-clean',
+    'Repeated mark cleaner',
+    'Remove excessive combining characters',
+    'Text',
+    'words'
+  ],
+  [
+    'line-endings',
+    'Line ending converter',
+    'Normalize line breaks for different platforms',
+    'Text',
+    'words'
+  ],
+  [
+    'line-stats',
+    'Line length report',
+    'Measure each line by characters and UTF-8 bytes',
+    'Text',
+    'words'
+  ],
+  [
+    'paragraphs',
+    'Paragraph unwrapper',
+    'Join soft line breaks while preserving paragraphs',
+    'Text',
+    'words'
+  ],
+  [
+    'line-range',
+    'Line range picker',
+    'Keep or exclude an inclusive range of lines',
+    'Text',
+    'words'
+  ],
+  [
+    'line-sample',
+    'Every nth line',
+    'Select lines at a fixed step from a starting row',
+    'Text',
+    'words'
+  ],
+  ['line-zip', 'Interleave lists', 'Alternate rows or pair matching lines', 'Text', 'words'],
+  [
+    'line-counts',
+    'Count duplicate lines',
+    'Count matching lines and rank by frequency',
+    'Text',
+    'words'
+  ],
+  ['line-move', 'Rotate lines', 'Move lines cyclically up or down', 'Text', 'words'],
+  ['prefix', 'Common text finder', 'Find the shared prefix or suffix of lines', 'Text', 'words'],
+  [
+    'cartesian',
+    'List combinations',
+    'Match each first-list item with every second-list item',
+    'Text',
+    'words'
+  ],
+  ['text-mask', 'Text masking', 'Hide all but the first or last few graphemes', 'Text', 'words'],
+  [
+    'tabs',
+    'Tabs and spaces',
+    'Convert leading indentation between tabs and spaces',
+    'Text',
+    'words'
+  ],
+  ['natural-sort', 'Natural version sort', 'Order filenames by embedded numbers', 'Text', 'words'],
+  [
+    'emoji',
+    'Emoji extractor',
+    'Collect emoji including combined flags and skin tones',
+    'Text',
+    'words'
+  ],
+  [
+    'string-distance',
+    'Edit distance',
+    'Count insertions, deletions and substitutions',
+    'Text',
+    'words'
+  ],
+  [
+    'palindrome',
+    'Palindrome checker',
+    'Compare normalized letters and numbers in either direction',
+    'Text',
+    'words'
+  ],
+  ['anagram', 'Anagram checker', 'Compare letter and digit frequencies', 'Text', 'words'],
+  ['text-histogram', 'Word histogram', 'Draw a text chart of common terms', 'Text', 'words'],
+  ['word-sort', 'Alphabetize words', 'Sort tokens by locale within each line', 'Text', 'words'],
+  ['text-grep', 'Find line numbers', 'Print line numbers and matching text', 'Text', 'words'],
+  [
+    'text-strip',
+    'Character filter',
+    'Keep only letters, numbers or ASCII characters',
+    'Text',
+    'words'
+  ],
+  ['image-convert', 'Image converter', 'Convert between PNG, JPEG and WebP', 'Images', 'pictures'],
+  [
+    'image-resize',
+    'Resize image',
+    'Scale to an exact width while preserving proportions',
+    'Images',
+    'pictures'
+  ],
+  [
+    'image-crop',
+    'Center crop',
+    'Crop to a square, portrait or widescreen ratio',
+    'Images',
+    'pictures'
+  ],
+  [
+    'image-rotate',
+    'Rotate image',
+    'Rotate a picture by a quarter or half turn',
+    'Images',
+    'pictures'
+  ],
+  ['image-flip', 'Flip image', 'Mirror vertically or horizontally', 'Images', 'pictures'],
+  ['image-grayscale', 'Grayscale image', 'Convert colors to shades of gray', 'Images', 'pictures'],
+  [
+    'image-invert',
+    'Invert image',
+    'Make a color negative without changing alpha',
+    'Images',
+    'pictures'
+  ],
+  [
+    'image-compress',
+    'Image compression',
+    'Adjust quality and compare output sizes',
+    'Images',
+    'pictures'
+  ],
+  [
+    'image-colors',
+    'Image palette',
+    'Find frequent colors in a downscaled sample',
+    'Images',
+    'pictures'
+  ],
+  [
+    'image-data',
+    'Image dimensions',
+    'Inspect pixel dimensions, type and aspect ratio',
+    'Images',
+    'pictures'
+  ],
+  ['image-opacity', 'Image opacity', 'Adjust transparency and export a PNG', 'Images', 'pictures'],
+  [
+    'image-pixelate',
+    'Pixel art effect',
+    'Resample with blocky nearest-neighbor scaling',
+    'Images',
+    'pictures'
+  ],
+  ['image-tint', 'Duotone image', 'Map luminance to a custom color pair', 'Images', 'pictures'],
+  [
+    'image-threshold',
+    'Image threshold',
+    'Create a black and white mask from luminance',
+    'Images',
+    'pictures'
+  ],
+  [
+    'image-background',
+    'Flatten transparency',
+    'Composite onto a solid background',
+    'Images',
+    'pictures'
+  ],
+  [
+    'image-avatar',
+    'Circular avatar',
+    'Make a centered circular PNG with transparent corners',
+    'Images',
+    'pictures'
+  ],
+  [
+    'image-favicon',
+    'App icon resizer',
+    'Fit artwork inside a square PNG favicon or app icon',
+    'Images',
+    'pictures'
+  ],
+  [
+    'image-ascii',
+    'Image to ASCII',
+    'Render a luminance map as monospaced text',
+    'Images',
+    'pictures'
+  ],
+  ['image-border', 'Add image border', 'Frame a picture with a solid color', 'Images', 'pictures'],
+  [
+    'image-histogram',
+    'Luminance histogram',
+    'Measure pixel distribution across 16 brightness bins',
+    'Images',
+    'pictures'
+  ],
+  [
+    'image-sepia',
+    'Sepia filter',
+    'Apply warm sepia tones while retaining transparency',
+    'Images',
+    'pictures'
+  ],
+  ['file-hash', 'File checksum', 'Calculate a file digest using Web Crypto', 'Files', 'files'],
+  [
+    'file-inspect',
+    'File inspector',
+    'Read byte size, signature and reported type',
+    'Files',
+    'files'
+  ],
+  ['file-base64', 'File to Base64', 'Encode raw bytes as standard Base64', 'Files', 'files'],
+  [
+    'file-dump',
+    'Hex dump',
+    'Examine file bytes with offsets and an ASCII column',
+    'Files',
+    'files'
+  ],
+  [
+    'file-strings',
+    'Extract file strings',
+    'Find printable ASCII runs inside binary data',
+    'Files',
+    'files'
+  ],
+  [
+    'file-histogram',
+    'Byte histogram',
+    'Count every byte value in a file or string',
+    'Files',
+    'files'
+  ],
+  [
+    'file-utf8',
+    'UTF-8 validator',
+    'Check binary text encoding and byte order marks',
+    'Files',
+    'files'
+  ],
+  ['file-crc', 'CRC-32', 'Compute the ZIP compatible CRC-32 checksum', 'Files', 'files'],
+  ['file-adler', 'Adler-32', 'Calculate a zlib style data checksum', 'Files', 'files'],
+  [
+    'file-lines',
+    'Newline inspector',
+    'Count CR, LF and CRLF endings in file bytes',
+    'Files',
+    'files'
+  ],
+  [
+    'file-data-url',
+    'File to data URL',
+    'Make a Base64 data URL using the local MIME type',
+    'Files',
+    'files'
+  ],
+  ['file-compress', 'Gzip file', 'Compress bytes for a local .gz download', 'Files', 'files'],
+  [
+    'file-recover',
+    'Base64 to file',
+    'Decode Base64 or a data URL to a binary download',
+    'Files',
+    'files'
+  ],
+  [
+    'xml',
+    'XML formatter',
+    'Indent element-only content or validate an XML document',
+    'Data',
+    'xml'
+  ],
+  ['xml-json', 'XML to JSON', 'Preserve names, attributes and ordered text nodes', 'Data', 'xml'],
+  ['xml-flat', 'XML path report', 'List element and attribute paths and counts', 'Data', 'xml'],
+  ['xml-values', 'XML text values', 'Read the text of matching elements', 'Data', 'xml'],
+  ['xml-csv', 'XML rows to CSV', 'Flatten sibling records with simple child fields', 'Data', 'xml'],
+  ['json-xml', 'JSON to XML', 'Represent JSON types, keys and array items as XML', 'Data', 'xml'],
+  ['xml-escape', 'XML escape', 'Escape text or restore predefined XML entities', 'Data', 'xml'],
+  [
+    'xml-attributes',
+    'XML attributes',
+    'Extract named attributes with element names',
+    'Data',
+    'xml'
+  ],
+  ['xml-stats', 'XML statistics', 'Count elements, attributes and maximum depth', 'Data', 'xml'],
+  ['voltage', 'Voltage', 'Convert V, nV, µV, mV, kV, MV', 'Units', 'units'],
+  ['current', 'Electric current', 'Convert A, nA, µA, mA, kA, MA', 'Units', 'units'],
+  ['resistance', 'Resistance', 'Convert Ω, nΩ, µΩ, mΩ, kΩ, MΩ', 'Units', 'units'],
+  ['capacitance', 'Capacitance', 'Convert µF, nF, pF, mF, F', 'Units', 'units'],
+  ['inductance', 'Inductance', 'Convert mH, H, µH, nH, pH', 'Units', 'units'],
+  ['conductance', 'Electrical conductance', 'Convert S, nS, µS, mS, kS, MS', 'Units', 'units'],
+  ['charge', 'Electric charge', 'Convert C, mC, µC, Ah, mAh, kAh', 'Units', 'units'],
+  ['magnetic', 'Magnetic flux density', 'Convert T, mT, µT, nT, G, mG', 'Units', 'units'],
+  ['flux', 'Magnetic flux', 'Convert Wb, mWb, µWb, Mx, V·s', 'Units', 'units'],
+  ['force', 'Force', 'Convert N, mN, kN, dyn, kgf, lbf, ozf', 'Units', 'units'],
+  ['torque', 'Torque', 'Convert N·m, N·cm, N·mm, kN·m, lbf·ft, lbf·in, kgf·m', 'Units', 'units'],
+  ['acceleration', 'Acceleration', 'Convert m/s², ft/s², cm/s², km/h/s, g₀', 'Units', 'units'],
+  ['density', 'Density', 'Convert kg/m³, g/L, g/cm³, kg/L, lb/ft³', 'Units', 'units'],
+  [
+    'volume-flow',
+    'Volume flow',
+    'Convert L/min, m³/s, L/s, m³/h, US gal/min, ft³/min',
+    'Units',
+    'units'
+  ],
+  ['mass-flow', 'Mass flow', 'Convert kg/s, g/s, kg/h, t/h, lb/min', 'Units', 'units'],
+  ['viscosity', 'Dynamic viscosity', 'Convert Pa·s, mPa·s, P, cP', 'Units', 'units'],
+  ['kinematic-viscosity', 'Kinematic viscosity', 'Convert m²/s, mm²/s, St, cSt', 'Units', 'units'],
+  ['illumination', 'Illuminance', 'Convert lx, klx, ph, fc', 'Units', 'units'],
+  ['typography', 'CSS print dimensions', 'Convert px, pt, pc, in, cm, mm, Q', 'Units', 'units'],
+  [
+    'pixel-density',
+    'Pixel density',
+    'Convert ppi, px/cm, px/mm, px/m, dppx (CSS)',
+    'Units',
+    'units'
+  ],
+  ['concentration', 'Parts per million', 'Convert ppm, ppb, ppt, %, ‰, ratio', 'Units', 'units'],
+  [
+    'angular-speed',
+    'Angular velocity',
+    'Convert rad/s, deg/s, rev/s, rpm, rev/h',
+    'Units',
+    'units'
+  ],
+  ['energy-density', 'Energy density', 'Convert J/m³, kJ/m³, Wh/L, kWh/m³, MJ/L', 'Units', 'units'],
+  [
+    'heat-capacity',
+    'Specific heat',
+    'Convert J/(kg·K), kJ/(kg·K), J/(g·K), cal/(g·K)',
+    'Units',
+    'units'
+  ],
+  ['temperature-step', 'Temperature differences', 'Convert Δ°C, Δ°F, ΔK, Δ°R', 'Units', 'units'],
+  ['momentum', 'Linear momentum', 'Convert kg·m/s, g·cm/s, N·s, lb·ft/s', 'Units', 'units'],
+  [
+    'fuel-rate',
+    'Fuel consumption',
+    'Convert L/100 km, L/km, US gal/100 mi, UK gal/100 mi',
+    'Units',
+    'units'
+  ],
+  [
+    'html-text',
+    'HTML to text',
+    'Extract readable lines without scripts or styles',
+    'Web',
+    'webpage'
+  ],
+  ['html-links', 'HTML link extractor', 'Collect anchor labels and destinations', 'Web', 'webpage'],
+  [
+    'html-images',
+    'Image alt audit',
+    'List image sources and missing alt attributes',
+    'Web',
+    'webpage'
+  ],
+  [
+    'html-outline',
+    'Heading outline',
+    'Inspect document headings and skipped levels',
+    'Web',
+    'webpage'
+  ],
+  ['html-meta', 'Metadata inspector', 'Read title, meta and canonical elements', 'Web', 'webpage'],
+  [
+    'html-ids',
+    'Duplicate ID checker',
+    'Find repeated HTML IDs and missing fragment targets',
+    'Web',
+    'webpage'
+  ],
+  ['html-css', 'HTML class inventory', 'Count CSS classes in a fragment', 'Web', 'webpage'],
+  ['html-table', 'HTML table to CSV', 'Read the first table with simple cells', 'Web', 'webpage'],
+  [
+    'html-data',
+    'Structured data extractor',
+    'Read embedded JSON-LD blocks without running scripts',
+    'Web',
+    'webpage'
+  ],
+  ['html-comments', 'Comment extractor', 'Read comments from HTML source', 'Web', 'webpage'],
+  [
+    'html-toc',
+    'HTML contents list',
+    'Build a list of anchors for headings with IDs',
+    'Web',
+    'webpage'
+  ],
+  [
+    'html-list',
+    'Text to HTML list',
+    'Convert lines into an ordered or unordered list',
+    'Web',
+    'webpage'
+  ],
+  [
+    'html-paragraphs',
+    'Text to HTML paragraphs',
+    'Convert paragraph breaks with escaped text',
+    'Web',
+    'webpage'
+  ],
+  [
+    'md-links',
+    'Markdown link index',
+    'List links and image references from Markdown',
+    'Web',
+    'webpage'
+  ],
+  ['md-toc', 'Markdown contents list', 'Link headings with unique slug anchors', 'Web', 'webpage'],
+  [
+    'md-checklist',
+    'Checklist progress',
+    'Count completed tasks and list unfinished items',
+    'Web',
+    'webpage'
+  ],
+  [
+    'md-table',
+    'Markdown table to CSV',
+    'Convert a Markdown table to comma-separated records',
+    'Web',
+    'webpage'
+  ],
+  [
+    'binary-search',
+    'Binary search trace',
+    'Trace comparisons on a sorted numeric list',
+    'Numbers',
+    'algorithms'
+  ],
+  [
+    'sort-trace',
+    'Sorting visualizer',
+    'Show each step of a sorting algorithm',
+    'Numbers',
+    'algorithms'
+  ],
+  [
+    'stack',
+    'Stack simulator',
+    'Trace push, pop and peek with a LIFO stack',
+    'Numbers',
+    'algorithms'
+  ],
+  ['fifo', 'Queue simulator', 'Follow enqueue, dequeue and peek in order', 'Numbers', 'algorithms'],
+  [
+    'postfix',
+    'Postfix calculator',
+    'Evaluate a reverse Polish arithmetic expression',
+    'Numbers',
+    'algorithms'
+  ],
+  [
+    'base-bytes',
+    'Byte order swap',
+    'Reverse byte order in fixed-width words',
+    'Numbers',
+    'algorithms'
+  ],
+  [
+    'bits',
+    'Bitwise calculator',
+    'Compare unsigned integers using AND, OR and XOR',
+    'Numbers',
+    'algorithms'
+  ],
+  [
+    'signed-bits',
+    'Two’s complement',
+    'Convert signed integers to fixed-width bit strings',
+    'Numbers',
+    'algorithms'
+  ],
+  [
+    'popcount',
+    'Bit counter',
+    'Count set bits, bit length and trailing zeros',
+    'Numbers',
+    'algorithms'
+  ],
+  [
+    'gray-code',
+    'Gray code',
+    'Convert a binary string to reflected Gray code',
+    'Numbers',
+    'algorithms'
+  ],
+  [
+    'hamming',
+    'Hamming distance',
+    'Count differing positions in equal-length strings',
+    'Numbers',
+    'algorithms'
+  ],
+  [
+    'logic',
+    'Truth table',
+    'Compare two-input logic gates or evaluate one pair',
+    'Numbers',
+    'algorithms'
+  ],
+  [
+    'rle',
+    'Run-length encoding',
+    'Compress repeated characters into JSON runs',
+    'Numbers',
+    'algorithms'
+  ],
+  [
+    'fibonacci',
+    'Fibonacci sequence',
+    'Generate the first N terms with exact integers',
+    'Numbers',
+    'algorithms'
+  ],
+  ['factorial', 'Factorial', 'Calculate exact factorials up to 5,000', 'Numbers', 'algorithms'],
+  [
+    'combinations',
+    'Combinations and permutations',
+    'Calculate n choose k and ordered selections',
+    'Numbers',
+    'algorithms'
+  ],
+  [
+    'pascal',
+    'Pascal’s triangle',
+    'Print exact binomial coefficients by row',
+    'Numbers',
+    'algorithms'
+  ],
+  [
+    'fraction',
+    'Fraction calculator',
+    'Add, subtract, multiply and divide rational numbers',
+    'Numbers',
+    'algorithms'
+  ],
+  [
+    'quadratic',
+    'Quadratic roots',
+    'Find real or complex roots of ax² + bx + c',
+    'Numbers',
+    'algorithms'
+  ],
+  [
+    'interpolation',
+    'Linear interpolation',
+    'Map a point between two numeric ranges',
+    'Numbers',
+    'algorithms'
+  ],
+  [
+    'vectors',
+    'Vector calculator',
+    'Calculate dot product, distance, norms and angle',
+    'Numbers',
+    'algorithms'
+  ],
+  [
+    'linear-regression',
+    'Linear regression',
+    'Fit a least-squares line and report R squared',
+    'Numbers',
+    'algorithms'
+  ],
+  [
+    'percentiles',
+    'Percentiles',
+    'Find interpolated quantiles of a sample',
+    'Numbers',
+    'algorithms'
+  ],
+  [
+    'moving-average',
+    'Moving average',
+    'Smooth a numeric series with a sliding window',
+    'Numbers',
+    'algorithms'
+  ],
+  [
+    'weighted-mean',
+    'Weighted mean',
+    'Combine values with nonnegative weights',
+    'Numbers',
+    'algorithms'
+  ],
+  [
+    'cumulative',
+    'Running totals',
+    'Calculate cumulative sums and differences',
+    'Numbers',
+    'algorithms'
+  ],
+  [
+    'scientific',
+    'Scientific notation',
+    'Display engineering and exponential notation',
+    'Numbers',
+    'algorithms'
+  ],
+  [
+    'transfer-time',
+    'Download time',
+    'Estimate ideal transfer time from data size and speed',
+    'Numbers',
+    'algorithms'
+  ],
+  [
+    'frame-time',
+    'Frame rate and time',
+    'Convert FPS to milliseconds per frame',
+    'Numbers',
+    'algorithms'
+  ],
+  [
+    'storage-estimate',
+    'Media size estimate',
+    'Estimate file size from bitrate and duration',
+    'Numbers',
+    'algorithms'
+  ],
+  [
+    'pixel-size',
+    'Raw image size',
+    'Estimate memory for uncompressed pixels',
+    'Numbers',
+    'algorithms'
+  ],
+  ['ohm', 'Ohm’s law', 'Find current and power for an ideal resistor', 'Numbers', 'algorithms'],
+  [
+    'rate-limit',
+    'Throughput budget',
+    'Convert a quota into average rates and spacing',
+    'Numbers',
+    'algorithms'
+  ],
+  ['amdahl', 'Amdahl’s law', 'Estimate speedup for a parallel workload', 'Numbers', 'algorithms'],
+  [
+    'cache-math',
+    'Cache access time',
+    'Compute average access time and miss rate',
+    'Numbers',
+    'algorithms'
+  ],
+  [
+    'availability',
+    'Uptime calculator',
+    'Convert availability targets to downtime budgets',
+    'Numbers',
+    'algorithms'
+  ],
+  [
+    'hsv',
+    'HSV color converter',
+    'Convert HEX colors to hue, saturation and value',
+    'Design',
+    'styles'
+  ],
+  [
+    'cmyk',
+    'CMYK color converter',
+    'Approximate CMYK using device-independent arithmetic',
+    'Design',
+    'styles'
+  ],
+  ['color-invert', 'Invert color', 'Find the inverse of an sRGB HEX color', 'Design', 'styles'],
+  ['color-gray', 'Color to grayscale', 'Convert a color to a perceptual gray', 'Design', 'styles'],
+  ['color-opacity', 'Alpha color scale', 'Build a 0–100% opacity ramp', 'Design', 'styles'],
+  ['color-ramp', 'Color steps', 'Interpolate between two HEX colors', 'Design', 'styles'],
+  [
+    'color-extract',
+    'Extract HEX colors',
+    'Find distinct HEX colors in stylesheets',
+    'Design',
+    'styles'
+  ],
+  [
+    'readable',
+    'Black or white text',
+    'Pick a high-contrast foreground for each color',
+    'Design',
+    'styles'
+  ],
+  [
+    'luminance',
+    'Relative luminance',
+    'Calculate linearized sRGB relative brightness',
+    'Design',
+    'styles'
+  ],
+  [
+    'composite',
+    'Alpha compositing',
+    'Flatten a translucent foreground onto a solid color',
+    'Design',
+    'styles'
+  ],
+  ['color-random', 'Random colors', 'Create random sRGB HEX swatches', 'Design', 'styles'],
+  [
+    'fluid-type',
+    'Fluid type scale',
+    'Generate a CSS clamp across viewport widths',
+    'Design',
+    'styles'
+  ],
+  [
+    'type-scale',
+    'Modular type scale',
+    'Generate named CSS font sizes from a ratio',
+    'Design',
+    'styles'
+  ],
+  [
+    'css-grid',
+    'Responsive CSS grid',
+    'Build an auto-fitting grid from a minimum width',
+    'Design',
+    'styles'
+  ],
+  [
+    'css-flex',
+    'Flex layout',
+    'Generate a wrapping flex container with alignment',
+    'Design',
+    'styles'
+  ],
+  [
+    'css-columns',
+    'Multi-column layout',
+    'Generate CSS for columns with a divider',
+    'Design',
+    'styles'
+  ],
+  ['css-bezier', 'Cubic Bézier', 'Validate and format a CSS easing curve', 'Design', 'styles'],
+  ['css-triangle', 'CSS triangle', 'Build a directional border triangle', 'Design', 'styles'],
+  [
+    'css-polygon',
+    'Polygon clip path',
+    'Create a regular polygon in CSS percentages',
+    'Design',
+    'styles'
+  ],
+  [
+    'css-stripes',
+    'Striped background',
+    'Generate alternating CSS background bands',
+    'Design',
+    'styles'
+  ],
+  ['css-text-shadow', 'Text shadow', 'Generate a hard or soft CSS text shadow', 'Design', 'styles'],
+  ['css-focus', 'Focus ring', 'Generate a keyboard focus-visible outline', 'Design', 'styles'],
+  [
+    'css-button',
+    'Button styles',
+    'Generate contrasting button and hover styles',
+    'Design',
+    'styles'
+  ],
+  [
+    'css-spinner',
+    'Loading spinner CSS',
+    'Generate a spinner with reduced-motion support',
+    'Design',
+    'styles'
+  ],
+  [
+    'css-sprite',
+    'Sprite sheet position',
+    'Find background coordinates for an icon index',
+    'Design',
+    'styles'
+  ],
+  [
+    'css-media',
+    'Media query builder',
+    'Create min-width and max-width breakpoints',
+    'Design',
+    'styles'
+  ],
+  [
+    'svg-placeholder',
+    'SVG placeholder',
+    'Generate editable placeholder markup with dimensions',
+    'Design',
+    'styles'
+  ],
+  [
+    'business-days',
+    'Business days',
+    'Count weekdays between dates, excluding the end',
+    'Time',
+    'clockwork'
+  ],
+  [
+    'workday',
+    'Shift by workdays',
+    'Move forwards or backwards, skipping weekends',
+    'Time',
+    'clockwork'
+  ],
+  ['month-grid', 'Month calendar', 'Print a Monday-first calendar for a date', 'Time', 'clockwork'],
+  [
+    'leap-year',
+    'Leap year',
+    'Check a Gregorian year and the length of February',
+    'Time',
+    'clockwork'
+  ],
+  [
+    'ordinal-date',
+    'Ordinal date decoder',
+    'Find a date from a year and day number',
+    'Time',
+    'clockwork'
+  ],
+  [
+    'date-range',
+    'Date sequence',
+    'Generate inclusive daily or weekly date lists',
+    'Time',
+    'clockwork'
+  ],
+  [
+    'period',
+    'Period boundaries',
+    'Find the first and last date of a calendar period',
+    'Time',
+    'clockwork'
+  ],
+  [
+    'epoch-list',
+    'Batch timestamps',
+    'Convert a list of Unix timestamps to UTC',
+    'Time',
+    'clockwork'
+  ],
+  [
+    'excel-date',
+    'Spreadsheet dates',
+    'Convert Excel 1900 serial days and ISO dates',
+    'Time',
+    'clockwork'
+  ],
+  [
+    'julian-date',
+    'Julian date',
+    'Convert UTC instants to astronomical day numbers',
+    'Time',
+    'clockwork'
+  ],
+  [
+    'decimal-hours',
+    'Decimal hours',
+    'Convert hours, minutes and seconds to decimal hours',
+    'Time',
+    'clockwork'
+  ],
+  ['sum-time', 'Sum durations', 'Total a list of clock durations', 'Time', 'clockwork'],
+  [
+    'world-clock',
+    'Meeting planner',
+    'See a UTC meeting time in several time zones',
+    'Time',
+    'clockwork'
+  ],
+  [
+    'locale-date',
+    'Localized date',
+    'Preview an instant using a locale and UTC',
+    'Time',
+    'clockwork'
+  ],
+  ['chat-time', 'Chat timestamps', 'Generate Discord and Slack time markup', 'Time', 'clockwork'],
+  [
+    'octal',
+    'Octal bytes',
+    'Encode UTF-8 in groups of three octal digits',
+    'Encoding',
+    'bytestrings'
+  ],
+  [
+    'utf16',
+    'UTF-16 code units',
+    'Inspect surrogate pairs in hexadecimal',
+    'Encoding',
+    'bytestrings'
+  ],
+  [
+    'ascii-table',
+    'ASCII reference',
+    'Look up character codes across four bases',
+    'Encoding',
+    'bytestrings'
+  ],
+  [
+    'byte-swap',
+    'Byte order',
+    'Reverse bytes in groups of a chosen size',
+    'Encoding',
+    'bytestrings',
+    'endian'
+  ],
+  [
+    'quoted-printable',
+    'Quoted-printable',
+    'Wrap or decode UTF-8 as MIME transfer text',
+    'Encoding',
+    'bytestrings'
+  ],
+  [
+    'uri',
+    'Whole URI encoding',
+    'Escape Unicode while preserving URL separators',
+    'Encoding',
+    'bytestrings'
+  ],
+  ['gzip-text', 'Gzip text', 'Compress UTF-8 to Base64 or restore text', 'Encoding', 'bytestrings'],
+  [
+    'utf8-info',
+    'UTF-8 inspector',
+    'Show each character’s bytes and code point',
+    'Encoding',
+    'bytestrings'
+  ],
+  [
+    'percent-bytes',
+    'Percent bytes',
+    'Convert arbitrary hex bytes to percent escapes',
+    'Encoding',
+    'bytestrings'
+  ],
+  [
+    'data-uri-info',
+    'Data URL inspector',
+    'Read the type, encoding and size without rendering',
+    'Encoding',
+    'bytestrings'
+  ],
+  [
+    'base64-clean',
+    'Base64 rewrap',
+    'Normalize padding and split lines to fit MIME',
+    'Encoding',
+    'bytestrings'
+  ],
+  [
+    'decimal-entities',
+    'Numeric HTML entities',
+    'Encode every character as an HTML character reference',
+    'Encoding',
+    'bytestrings'
+  ],
+  [
+    'uuid7',
+    'UUID v7',
+    'Generate identifiers with a millisecond timestamp',
+    'Create',
+    'samples',
+    'uuidv7'
+  ],
+  [
+    'mac-address',
+    'MAC addresses',
+    'Generate locally administered unicast addresses',
+    'Create',
+    'samples'
+  ],
+  [
+    'sample-emails',
+    'Test email addresses',
+    'Create unique mailboxes under example.test',
+    'Create',
+    'samples'
+  ],
+  [
+    'sample-ip',
+    'Documentation IPs',
+    'Generate IPv4 examples in the TEST-NET ranges',
+    'Create',
+    'samples'
+  ],
+  [
+    'sample-csv',
+    'CSV fixture',
+    'Make a sample table with IDs, emails and flags',
+    'Create',
+    'samples'
+  ],
+  [
+    'sample-ndjson',
+    'NDJSON fixture',
+    'Create an event stream for local parser tests',
+    'Create',
+    'samples'
+  ],
+  ['dice', 'Dice roller', 'Roll a set of dice and total the results', 'Create', 'samples'],
+  [
+    'random-pick',
+    'Pick without replacement',
+    'Draw entries from a list without repeating rows',
+    'Create',
+    'samples'
+  ],
+  [
+    'teams',
+    'Team generator',
+    'Distribute a shuffled roster into balanced groups',
+    'Create',
+    'samples'
+  ],
+  [
+    'git-branch',
+    'Branch name',
+    'Create a Git branch slug from an issue title',
+    'Create',
+    'samples'
+  ],
+  [
+    'git-commit',
+    'Conventional commit',
+    'Format a commit subject with an optional scope',
+    'Create',
+    'samples'
+  ],
+  ['changelog', 'Release notes', 'Group conventional commit subjects by type', 'Create', 'samples'],
+  ['sitemap', 'XML sitemap', 'Make a sitemap for URLs on the same host', 'Web', 'webfiles'],
+  [
+    'robots',
+    'Robots.txt builder',
+    'Set crawl exclusions and an optional sitemap',
+    'Web',
+    'webfiles'
+  ],
+  [
+    'web-manifest',
+    'Web app manifest',
+    'Build a JSON manifest with a launch path',
+    'Web',
+    'webfiles'
+  ],
+  ['open-graph', 'Open Graph tags', 'Generate social link tags for a webpage', 'Web', 'webfiles'],
+  [
+    'canonical',
+    'Canonical link',
+    'Create canonical link tags for a list of pages',
+    'Web',
+    'webfiles'
+  ],
+  [
+    'hreflang',
+    'Language link tags',
+    'Create alternate links for translated pages',
+    'Web',
+    'webfiles'
+  ],
+  ['utm', 'Campaign URL', 'Add UTM parameters to a link', 'Web', 'webfiles'],
+  [
+    'srcset',
+    'Responsive images',
+    'Create a width-based srcset from a URL template',
+    'Web',
+    'webfiles'
+  ],
+  [
+    'preload',
+    'Preload markup',
+    'Prepare resource hints for important page assets',
+    'Web',
+    'webfiles'
+  ],
+  ['url-list', 'URL deduplicator', 'Normalize and group HTTP links by hostname', 'Web', 'webfiles'],
+  ['ipv6', 'IPv6 formatter', 'Validate, expand and compress IPv6 addresses', 'Web', 'webfiles'],
+  [
+    'link-list',
+    'Bookmark list',
+    'Convert named links to a list for a page or README',
+    'Web',
+    'webfiles'
+  ]
 ] as const
 export type Tool = (typeof tools)[number][0]
 export type Category = (typeof tools)[number][3]

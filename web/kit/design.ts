@@ -1,5 +1,5 @@
 import { dispatch, requireInput as check } from './operation'
-function parse(s: string) {
+export function parse(s: string) {
   const value = s.trim().replace(/^#/, '')
   check(
     /^(?:[\da-f]{3}|[\da-f]{6})$/i.test(value),
@@ -8,7 +8,7 @@ function parse(s: string) {
   const full = value.length === 3 ? [...value].map((c) => c + c).join('') : value
   return [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16))
 }
-function hex(rgb: number[]) {
+export function hex(rgb: number[]) {
   return '#' + rgb.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')
 }
 function shade(a: number[], b: number[], t: number) {
@@ -39,7 +39,7 @@ function colors(s: string) {
   check(list.length >= 2 && list.length <= 64, 'Enter 2 to 64 HEX colors.')
   return list.map((v) => hex(parse(v)))
 }
-function light(s: string) {
+export function light(s: string) {
   const [r, g, b] = parse(s)
     .map((n) => n / 255)
     .map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4))
