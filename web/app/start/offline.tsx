@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { chip, muted } from './ui'
-import { toolIds } from '../tools/registry'
+import { workerIds } from '../tools/registry'
 import { enabled } from '../discovery/features'
 const scope = '/start'
 const prefix = 'csbuddy-start-kit-'
@@ -53,7 +53,7 @@ async function installed() {
       'offline.html',
       'offline.js',
       'offline.css',
-      ...(enabled('tools') ? toolIds.map((id) => id + '.js') : [])
+      ...(enabled('tools') ? workerIds.map((id) => id + '.js') : [])
     ]
     if (needed.every((f) => found.has('/start-kit/' + f))) return true
   }

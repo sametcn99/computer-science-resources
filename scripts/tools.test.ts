@@ -1,3 +1,15 @@
+import { run as generators } from '../web/kit/generators'
+import { tools, workerIds, toolIds } from '../web/app/tools/registry'
+import { run as records } from '../web/kit/records'
+import { run as codec } from '../web/kit/codec'
+import { run as tables } from '../web/kit/tables'
+import { run as calendar } from '../web/kit/calendar'
+import { run as design } from '../web/kit/design'
+import { run as lines } from '../web/kit/lines'
+import { run as web } from '../web/kit/browser-tools'
+import { run as numbers } from '../web/kit/maths'
+import { run as units } from '../web/kit/units'
+import { run as formats } from '../web/kit/formats'
 import { expect, test } from 'bun:test'
 import { run as json } from '../web/kit/json'
 import { run as timestamp } from '../web/kit/timestamp'
@@ -77,4 +89,72 @@ test('CSS color conversions preserve alpha and grayscale', () => {
   expect(color(255, 0, 0, 128)).toContain('#ff000080')
   expect(color(0, 255, 0, 255)).toContain('hsl(120 100% 50%)')
   expect(color(0, 0, 0, 0)).toContain('hsl(0 0% 0% / 0)')
+})
+function task(id: string, text: string, mode = '', other = '') {
+  return { id, ...input(text, mode, other) }
+}
+test('every toolbox page has a unique id, a sample and an existing worker bundle', async () => {
+  expect(new Set(toolIds).size).toBe(tools.length)
+  for (const [id] of tools) expect(config[id].example).toBeTruthy()
+  for (const worker of workerIds)
+    expect(await Bun.file('web/kit/' + worker + '.ts').exists()).toBe(true)
+})
+test('Unicode text, codecs and padding round trips', async () => {
+  for (const id of [
+    'base32',
+    'base64url',
+    'hex',
+    'binary',
+    'decimal',
+    'unicode',
+    'unicode-escape',
+    'data-uri'
+  ]) {
+    const raw = 'İstanbul ✨ 你好'
+    const value = await codec(task(id, raw, 'Encode'))
+    expect(await codec(task(id, value, 'Decode'))).toBe(raw)
+  }
+  expect(codec(task('base32', 'foobar', 'Encode'))).toBe('MZXW6YTBOI======')
+  expect(() => codec(task('base32', 'AB', 'Decode'))).toThrow()
+  expect(() => codec(task('binary', '011', 'Decode'))).toThrow()
+  expect(lines(task('reverse', 'A👩‍💻', 'Graphemes'))).toBe('👩‍💻A')
+  expect(lines(task('replace', '123123', '', '123\n$&'))).toBe('$&$&')
+  expect(() => lines(task('repeat', 'a'.repeat(10000), 'Lines', '10000'))).toThrow()
+})
+test('JSON pointer tokens, merge patch, unknown properties and structured formats', async () => {
+  expect(records(task('json-pointer', '{"a/b":{"~key":[1]}}', '', '/a~1b/~0key/0'))).toBe('1')
+  expect(() => records(task('json-pointer', '{}', '', '/toString'))).toThrow()
+  expect(() => records(task('json-pointer', '[1]', '', '/01'))).toThrow()
+  expect(() => records(task('json-sort', '{"n":9007199254740993}'))).toThrow()
+  expect(
+    JSON.parse(await records(task('json-merge', '{"one":1,"v":[1]}', '', '{"one":null,"v":[2]}')))
+  ).toEqual({ v: [2] })
+  expect(records(task('json-sort', '{"1":1,"2":2}', 'Descending'))).toStartWith('{\n  "2"')
+  expect(() => formats(task('yaml', 'a: 1\na: 2', 'YAML to JSON'))).toThrow()
+  expect(JSON.parse(await formats(task('toml', '[a]\nb = 5', 'TOML to JSON')))).toEqual({
+    a: { b: 5 }
+  })
+  const csv = 'a,b\r\n"x,y","quote ""here"""\r\nsecond,"line\nbreak"'
+  const data = await tables(task('csv', csv, 'CSV to JSON'))
+  expect(JSON.parse(data)[1].b).toBe('line\nbreak')
+  expect(tables(task('csv', data, 'JSON to CSV'))).toBe(csv)
+  expect(() => tables(task('csv', 'a,a\n1,2', 'CSV to JSON'))).toThrow()
+  expect(() => tables(task('csv', 'a,b\n1', 'CSV to JSON'))).toThrow()
+})
+test('calendar, subnet, color thresholds and generated samples', async () => {
+  expect(calendar(task('week', '2027-01-01'))).toStartWith('2026-W53')
+  expect(calendar(task('date-diff', '2024-02-28', '', '2024-03-01'))).toStartWith('2 days')
+  expect(() => calendar(task('ordinal', '2026-02-29'))).toThrow()
+  expect(web(task('cidr', '192.0.2.13/27'))).toContain('192.0.2.31')
+  expect(web(task('ipv4', '4294967295'))).toContain('255.255.255.255')
+  expect(web(task('chmod', '755'))).toBe('rwxr-xr-x')
+  expect(JSON.parse(await web(task('params', 'a=b&a=c')))).toEqual({ a: ['b', 'c'] })
+  expect(design(task('contrast', '#000', '', '#fff'))).toContain('21.000:1')
+  expect(design(task('contrast', '#777', '', '#fff'))).toContain('Below AA')
+  expect(generators(task('ulid', '2'))).toMatch(/^[0-7][A-Z0-9]{25}\n[0-7][A-Z0-9]{25}$/)
+  expect(numbers(task('roman', 'MCMXCIX'))).toBe('1999')
+  expect(numbers(task('matrix', '1 2\n3 4', 'Multiply', '2 0\n0 2'))).toBe('2 4\n6 8')
+  expect(units(task('temperature', '32', '°F'))).toContain('°C        0')
+  expect(units(task('bytes', '1', 'MiB'))).toContain('B         1048576')
+  expect(() => units(task('temperature', '-1', 'K'))).toThrow()
 })

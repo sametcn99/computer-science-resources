@@ -1,7 +1,7 @@
 import { chromium, type Page } from 'playwright'
 import { expect } from 'bun:test'
 import { localTestOrigin } from './webmcp-browser'
-import { tools } from '../web/app/tools/registry'
+import { tools, workerIds } from '../web/app/tools/registry'
 import { config } from '../web/app/tools/config'
 import { defaults, startKey } from '../web/app/start/preferences'
 import { exportStart } from '../web/app/start/transfer'
@@ -433,7 +433,7 @@ try {
     .waitFor()
   await page.keyboard.press('Control+k')
   await page.getByRole('searchbox', { name: 'Search or enter a command' }).fill('>json')
-  await page.getByRole('link', { name: /Tool · JSON/ }).waitFor()
+  await page.getByRole('link', { name: 'Tool · JSON formatter', exact: true }).waitFor()
   await close()
   console.log(
     'Verified preferences, privacy, cross-tab updates, sorting, saving, learning and local activity.'
@@ -484,9 +484,21 @@ try {
   expect((await settings()).layout).toEqual(defaults.layout)
   await close()
   await page.goto('/tools')
-  await page.getByRole('heading', { name: 'Tools that run in your browser' }).waitFor()
+  await page.getByRole('heading', { name: 'Developer toolbox', exact: true }).waitFor()
+  const filter = page.getByRole('searchbox', { name: 'Search tools' })
+  expect(await page.locator('[data-tool]').count()).toBe(tools.length)
+  await page.keyboard.press('/')
+  expect(await filter.evaluate((e) => e === document.activeElement)).toBe(true)
+  await filter.fill('qr')
+  await page.locator('[data-tool=qr]').waitFor()
+  await button('List view').click()
+  await filter.fill('no-such-result-at-all')
+  await button('Show all tools').click()
+  await button('Card view').click()
   await button('Pin Text diff').click()
   await button('Unpin Text diff').waitFor()
+  await page.getByRole('button', { name: /^Pinned/ }).click()
+  await page.locator('[data-tool=diff]').waitFor()
   for (const [id, name] of tools) {
     await page.goto('/tools/' + id)
     await page.getByRole('heading', { name, exact: true }).waitFor()
@@ -496,6 +508,16 @@ try {
     await button(config[id].button).click()
     await page.locator('[data-output]').waitFor()
     expect((await page.locator('[data-output]').textContent())?.length).toBeGreaterThan(0)
+    if (id === 'qr')
+      expect(await page.locator('img[alt="Generated QR code"]').getAttribute('src')).toStartWith(
+        'data:image/gif;base64,'
+      )
+    if (id === 'base32') {
+      await button('Move output to input').click()
+      await page.keyboard.press('Control+Enter')
+      await page.locator('[data-output]').waitFor()
+      expect(await page.locator('[data-output]').textContent()).toBe(config.base32.example)
+    }
     if (id === 'jwt')
       expect(await page.locator('[data-output]').textContent()).toContain('Signature unverified')
     if (id === 'color')
@@ -535,7 +557,9 @@ try {
     requests.some((t) => t.includes('privatePayload') || t.includes('start_tool_opened'))
   ).toBe(false)
   console.log(
-    'Verified 11 utility workers, input isolation, cancellation, pinning, configuration import and viewport widths.'
+    'Verified ' +
+      tools.length +
+      ' tools, input isolation, cancellation, pinning, configuration import and viewport widths.'
   )
   await start()
   await customize()
@@ -547,7 +571,7 @@ try {
     const cache = await caches.open(names[0])
     return (await cache.keys()).map((r) => new URL(r.url).pathname)
   })
-  expect(cached.length).toBe(14)
+  expect(cached.length).toBe(workerIds.length + 3)
   expect(cached.every((s) => s.startsWith('/start-kit/'))).toBe(true)
   await ctx.setOffline(true)
   await page.reload({ waitUntil: 'domcontentloaded' })
@@ -557,6 +581,12 @@ try {
   await button('Run').click()
   await page.locator('[data-output]').waitFor()
   await shot('offline')
+  await page.getByRole('searchbox', { name: 'Filter local tools' }).fill('csv')
+  await button('CSV ↔ JSON').click()
+  await button('Use example').click()
+  await button('Run').click()
+  await page.locator('[data-output]').waitFor()
+  expect(JSON.parse((await page.locator('[data-output]').textContent())!)[0].name).toBe('Go')
   await ctx.setOffline(false)
   await page.getByRole('link', { name: 'Reconnect to Start' }).click()
   await button('Hide personal items').waitFor()

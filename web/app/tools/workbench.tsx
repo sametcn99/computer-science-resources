@@ -1,9 +1,23 @@
 'use client'
 import { useState, useRef, useEffect, useEffectEvent } from 'react'
-import { Check, Copy, Eraser, Play, Square } from 'lucide-react'
+import {
+  ArrowLeftToLine,
+  Braces,
+  FileOutput,
+  FolderOpen,
+  FlaskConical,
+  SquareTerminal,
+  Download,
+  Check,
+  Copy,
+  Eraser,
+  Play,
+  Square
+} from 'lucide-react'
 import { box, heading, field, muted, small, chip, action } from '../start/ui'
 import { config } from './config'
-import type { Tool } from './registry'
+import { Preview } from './preview'
+import { type Tool, workerFor } from './registry'
 
 export default function Workbench({ id, ready }: { id: Tool; ready?: () => void }) {
   const args = config[id]
@@ -16,15 +30,22 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
   const [busy, setBusy] = useState(false)
   const [copy, copied] = useState(false)
   const worker = useRef<Worker | null>(null)
+  const panel = useRef<HTMLElement>(null)
+  const loaded = useRef(false)
   const timer = useRef<number | undefined>(undefined)
   const initialized = useRef(false)
   const input = useRef<HTMLTextAreaElement | null>(null)
+  const file = useRef<HTMLInputElement>(null)
+  const sequence = useRef(0)
   function stop() {
     clearTimeout(timer.current)
+    timer.current = undefined
     worker.current?.terminate()
     worker.current = null
+    loaded.current = false
   }
   function clear() {
+    sequence.current++
     stop()
     setText('')
     setOther('')
@@ -35,12 +56,29 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
     copied(false)
     setBusy(false)
   }
+  function schedule(ready: boolean) {
+    clearTimeout(timer.current)
+    timer.current = window.setTimeout(
+      () => {
+        stop()
+        setBusy(false)
+        say(
+          ready
+            ? 'Stopped after two seconds. Try a smaller input or simpler expression.'
+            : 'Tool download timed out. Check your connection and try again.'
+        )
+      },
+      ready ? 2000 : 15000
+    )
+  }
   function connect() {
     try {
-      const w = new Worker('/start-kit/' + id + '.js')
+      const w = new Worker('/start-kit/' + workerFor(id) + '.js')
       w.onmessage = (e) => {
         if (worker.current !== w) return
         if (e.data.ready) {
+          loaded.current = true
+          if (timer.current !== undefined) schedule(true)
           if (!initialized.current) ready?.()
           initialized.current = true
           return
@@ -65,16 +103,42 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
       return null
     }
   }
+  const onKey = useEffectEvent((e: KeyboardEvent) => {
+    if (
+      e.key === 'Enter' &&
+      (e.ctrlKey || e.metaKey) &&
+      !e.isComposing &&
+      !e.repeat &&
+      !busy &&
+      !document.querySelector('[role=dialog]')
+    ) {
+      e.preventDefault()
+      run()
+    }
+  })
   const initialize = useEffectEvent(() => {
     connect()
+    const listener = (e: KeyboardEvent) => onKey(e)
+    document.addEventListener('keydown', listener)
     window.addEventListener('pagehide', clear)
     return () => {
+      document.removeEventListener('keydown', listener)
       window.removeEventListener('pagehide', clear)
       stop()
     }
   })
   useEffect(() => initialize(), [])
+  useEffect(() => {
+    if (
+      (output !== undefined || message) &&
+      matchMedia('(max-width: 700px)').matches &&
+      panel.current &&
+      panel.current.getBoundingClientRect().top > window.innerHeight * 0.55
+    )
+      panel.current.scrollIntoView({ block: 'center' })
+  }, [output, message])
   function reset() {
+    sequence.current++
     say('')
     show(undefined)
     copied(false)
@@ -88,29 +152,102 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
     const w = worker.current ?? connect()
     if (!w) return
     setBusy(true)
-    timer.current = window.setTimeout(() => {
-      stop()
-      setBusy(false)
-      say('Stopped after two seconds. Try a smaller input or simpler expression.')
-    }, 2000)
-    w.postMessage({ text, other, flags, mode })
+    schedule(loaded.current)
+    w.postMessage({ id, text, other, flags, mode })
   }
+  function download() {
+    if (output === undefined) return
+    const a = document.createElement('a')
+    const image = id === 'qr'
+    a.download = 'csbuddy-' + id + (image ? '.gif' : '.txt')
+    a.href = image
+      ? output
+      : URL.createObjectURL(new Blob([output], { type: 'text/plain;charset=utf-8' }))
+    a.click()
+    if (!image) window.setTimeout(() => URL.revokeObjectURL(a.href), 5000)
+  }
+  async function load(file: File) {
+    reset()
+    const version = sequence.current
+    if (file.size > 1000000) {
+      say('Use a UTF-8 text file no larger than 1 MB.')
+      return
+    }
+    try {
+      const content = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer())
+      if (sequence.current !== version) return
+      if (content.length + other.length > 250000 || content.includes('\0')) {
+        say('Use a text file with at most 250,000 characters including the other field.')
+        return
+      }
+      setText(content)
+      input.current?.focus()
+    } catch {
+      if (version === sequence.current) say('Could not read this file as UTF-8 text.')
+    }
+  }
+  const props = {
+    spellCheck: false,
+    autoComplete: 'off',
+    autoCorrect: 'off',
+    autoCapitalize: 'none',
+    readOnly: busy
+  }
+  const disabled = output === undefined
+  const short = [
+    'qr-image',
+    'uuid',
+    'timestamp',
+    'cron',
+    'base',
+    'color',
+    'regex',
+    'units',
+    'calendar',
+    'maths',
+    'design',
+    'generators'
+  ].includes(workerFor(id))
   return (
-    <div className="grid grid-cols-2 max-700:grid-cols-1 gap-4 items-start">
+    <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,370px),1fr))] gap-5">
       <form
-        className={box + ' space-y-4'}
+        className={box + ' flex flex-col gap-4'}
         autoComplete="off"
         onSubmit={(e) => {
           e.preventDefault()
           if (!busy) run()
         }}
       >
-        <div className="flex items-center justify-between gap-2 flex-wrap">
-          <h2 className={heading}>Input</h2>
+        <div className="flex gap-2 items-center flex-wrap">
+          <h2 className={heading + ' mr-auto'}>
+            <SquareTerminal aria-hidden="true" className="text-[#88ebce]" />
+            Input
+          </h2>
+          <input
+            ref={file}
+            aria-label="Open text file"
+            type="file"
+            className="hidden"
+            onChange={(e) => {
+              const f = e.target.files?.[0]
+              e.target.value = ''
+              if (f) void load(f)
+            }}
+          />
           <button
             type="button"
             disabled={busy}
-            className={small}
+            title="Open UTF-8 text file"
+            aria-label="Open UTF-8 text file"
+            className={small + ' inline-flex items-center'}
+            onClick={() => file.current?.click()}
+          >
+            <FolderOpen />
+          </button>
+          <button
+            type="button"
+            disabled={busy}
+            className={chip}
             onClick={() => {
               reset()
               setText(args.example)
@@ -120,17 +257,27 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
               input.current?.focus()
             }}
           >
+            <FlaskConical />
             Use example
           </button>
         </div>
-        {args.note && <p className={muted}>{args.note}</p>}
         {args.modes && (
-          <label className="block">
-            {id === 'base' ? 'Input base' : id === 'cron' ? 'Time zone' : 'Mode'}
+          <label className="flex items-center justify-between gap-3 text-sm text-(--soft)">
+            <span className="shrink-0">
+              {id === 'base'
+                ? 'Input base'
+                : id === 'cron'
+                  ? 'Time zone'
+                  : workerFor(id) === 'units'
+                    ? 'From'
+                    : id === 'qr'
+                      ? 'Correction'
+                      : 'Mode'}
+            </span>
             <select
-              disabled={busy}
-              className={field + ' mt-1'}
               value={mode}
+              disabled={busy}
+              className={field + ' max-w-72 text-sm'}
               onChange={(e) => {
                 reset()
                 choose(e.target.value)
@@ -143,13 +290,14 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
           </label>
         )}
         {id === 'regex' && (
-          <label className="block">
+          <label className="flex items-center gap-3 text-sm text-(--soft)">
             Flags
             <input
-              className={field + ' mt-1 font-mono'}
+              className={field + ' font-mono'}
               disabled={busy}
               value={flags}
               maxLength={10}
+              autoComplete="off"
               onChange={(e) => {
                 reset()
                 setFlags(e.target.value)
@@ -157,17 +305,17 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
             />
           </label>
         )}
-        <label className="block">
+        <label className="flex flex-col grow gap-2 text-sm text-(--soft)">
           {args.label}
           <textarea
-            className={field + ' mt-1 font-mono resize-y'}
+            {...props}
+            className={
+              field +
+              ' font-mono text-[16px] grow resize-y p-4 leading-relaxed placeholder:text-[#8193a9]'
+            }
             ref={input}
-            spellCheck={false}
-            autoCorrect="off"
-            autoComplete="off"
-            autoCapitalize="none"
-            rows={['json', 'base64', 'jwt', 'diff', 'url'].includes(id) ? 8 : 2}
-            readOnly={busy}
+            placeholder={args.example}
+            rows={args.other ? 3 : short ? 4 : 9}
             value={text}
             onChange={(e) => {
               reset()
@@ -176,16 +324,15 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
           />
         </label>
         {args.other && (
-          <label className="block">
+          <label className="block text-sm text-(--soft)">
             {args.other}
             <textarea
-              className={field + ' mt-1 font-mono resize-y'}
-              rows={7}
-              readOnly={busy}
-              spellCheck={false}
-              autoCorrect="off"
-              autoCapitalize="none"
-              autoComplete="off"
+              {...props}
+              className={
+                field + ' font-mono text-[16px] mt-2 p-4 resize-y placeholder:text-[#8193a9]'
+              }
+              rows={['diff', 'regex', 'sets', 'json-merge', 'matrix', 'zone'].includes(id) ? 4 : 2}
+              placeholder={args.second}
               value={other}
               onChange={(e) => {
                 reset()
@@ -194,11 +341,12 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
             />
           </label>
         )}
+        {args.note && <p className={muted}>{args.note}</p>}
         {id === 'timestamp' && (
           <button
             type="button"
             disabled={busy}
-            className={chip}
+            className={chip + ' self-start'}
             onClick={() => {
               reset()
               choose('Milliseconds')
@@ -208,8 +356,8 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
             Use current time
           </button>
         )}
-        <div className="flex gap-3 flex-wrap">
-          <button type="submit" className={action} disabled={busy}>
+        <div className="flex gap-2 items-center flex-wrap">
+          <button type="submit" disabled={busy} className={action + ' min-h-11'}>
             <Play />
             {args.button}
           </button>
@@ -229,7 +377,7 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
           )}
           <button
             type="button"
-            className={small}
+            className={small + ' inline-flex items-center'}
             onClick={() => {
               clear()
               input.current?.focus()
@@ -238,56 +386,138 @@ export default function Workbench({ id, ready }: { id: Tool; ready?: () => void 
             <Eraser />
             Clear
           </button>
+          <span className="text-xs tabular-nums ml-auto text-(--soft)">
+            {(text.length + other.length).toLocaleString('en-US')} chars
+          </span>
         </div>
       </form>
-      <section className={box + ' min-h-52'}>
-        <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
-          <h2 className={heading}>Output</h2>
+      <section ref={panel} className={box + ' flex flex-col min-h-72 gap-4'}>
+        <div className="flex gap-2 items-center flex-wrap">
+          <h2 className={heading + ' mr-auto'}>
+            <FileOutput aria-hidden="true" className="text-[#b3a3fc]" />
+            Output
+          </h2>
+          {id !== 'qr' && (
+            <button
+              type="button"
+              className={small + ' inline-flex items-center'}
+              disabled={disabled}
+              title="Move output to input"
+              aria-label="Move output to input"
+              onClick={() => {
+                if (output === undefined) return
+                if (output.length + other.length > 250000) {
+                  say('Result exceeds the input size limit.')
+                  return
+                }
+                setText(output)
+                reset()
+                if (
+                  args.modes?.length === 2 &&
+                  [
+                    'base64',
+                    'url',
+                    'base64url',
+                    'binary',
+                    'decimal',
+                    'hex',
+                    'unicode',
+                    'unicode-escape',
+                    'base32',
+                    'entities',
+                    'data-uri',
+                    'morse',
+                    'yaml',
+                    'toml',
+                    'yaml-toml',
+                    'csv',
+                    'tsv',
+                    'json-lines',
+                    'json-string',
+                    'http-date',
+                    'duration'
+                  ].includes(id)
+                )
+                  choose(args.modes[mode === args.modes[0] ? 1 : 0])
+                input.current?.focus()
+              }}
+            >
+              <ArrowLeftToLine />
+            </button>
+          )}
           <button
             type="button"
-            disabled={output === undefined}
+            className={id === 'qr' ? chip : small + ' inline-flex items-center'}
+            disabled={disabled}
+            onClick={download}
+            title="Download result"
+            aria-label={id === 'qr' ? 'Save GIF' : 'Download result'}
+          >
+            <Download />
+            {id === 'qr' ? 'Save GIF' : null}
+          </button>
+          <button
+            type="button"
+            disabled={disabled}
             className={chip}
             onClick={async () => {
               try {
                 await navigator.clipboard.writeText(output ?? '')
                 copied(true)
               } catch {
-                say('Select and copy the result manually.')
+                say('Clipboard access unavailable. Select and copy the result manually.')
               }
             }}
           >
             {copy ? <Check /> : <Copy />}
-            {copy ? 'Copied' : 'Copy output'}
+            {copy ? 'Copied' : id === 'qr' ? 'Copy data URL' : 'Copy output'}
           </button>
+        </div>
+        <div
+          className={
+            'grow rounded-xl border border-solid border-(--slate-6) bg-(--slate-1) p-4 min-w-0 ' +
+            (disabled ? 'grid place-items-center text-center min-h-44' : '')
+          }
+        >
+          {message && (
+            <p role="alert" className="text-(--amber-11) leading-relaxed wrap-anywhere">
+              {message}
+            </p>
+          )}
+          {disabled && !message && (
+            <div className="flex flex-col items-center gap-4 text-(--soft) px-4">
+              <span className="text-[#9b98d1] bg-[#252842] rounded-2xl size-14 grid place-items-center">
+                <Braces className="size-7!" />
+              </span>
+              <p>{busy ? 'Running…' : 'Results appear here'}</p>
+              {!busy && <p className={muted}>Try the example or enter your own input.</p>}
+            </div>
+          )}
+          {output !== undefined && (
+            <>
+              <Preview id={id} output={output} />
+              {id !== 'qr' && (
+                <pre
+                  className="whitespace-pre-wrap wrap-anywhere text-sm leading-relaxed font-mono max-h-[58dvh] overflow-auto m-0 text-[#baf0df] not-first:mt-4"
+                  data-output=""
+                >
+                  {output}
+                </pre>
+              )}
+            </>
+          )}
         </div>
         <p role="status" className={muted}>
           {busy
             ? 'Running…'
-            : output === undefined && !message
-              ? 'Use the example or enter your own input.'
-              : output !== undefined
-                ? 'Output ready.'
+            : output !== undefined
+              ? output === ''
+                ? 'Output ready. Empty result.'
+                : 'Output ready.'
+              : !message
+                ? 'Waiting for input.'
                 : ''}
         </p>
-        {message && (
-          <p role="alert" className="text-(--amber-11)">
-            {message}
-          </p>
-        )}
-        {id === 'color' && output && (
-          <div
-            className="mt-4 h-20 rounded-xl"
-            style={{ backgroundColor: output.split('\n')[0] }}
-          />
-        )}
-        {output !== undefined && (
-          <pre
-            className="whitespace-pre-wrap wrap-anywhere text-sm leading-relaxed font-mono max-h-[58dvh] overflow-auto"
-            data-output=""
-          >
-            {output}
-          </pre>
-        )}
       </section>
     </div>
   )

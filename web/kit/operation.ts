@@ -1,13 +1,21 @@
-export type Input = { text: string; other: string; mode: string; flags: string }
+export type Input = { text: string; other: string; mode: string; flags: string; id?: string }
 export type Operation = (input: Input) => string
 export class Invalid extends Error {}
 export function requireInput(test: unknown, message: string): asserts test {
   if (!test) throw new Invalid(message)
 }
-export function listen(run: Operation) {
-  self.onmessage = ({ data }: { data: Input }) => {
+type Task = (input: Input) => string | Promise<string>
+export function dispatch(operations: Record<string, Task>): Task {
+  return (input) => {
+    requireInput(input.id && Object.hasOwn(operations, input.id), 'Unknown tool. Refresh the page.')
+    return operations[input.id](input)
+  }
+}
+export function listen(run: Task) {
+  self.onmessage = async ({ data }: { data: Input }) => {
     try {
-      const value = run(data)
+      requireInput(data.text.length + data.other.length <= 250000, 'Use a smaller input.')
+      const value = await run(data)
       requireInput(value.length <= 1_000_000, 'Output is too large. Use a smaller sample.')
       self.postMessage({ value })
     } catch (e) {

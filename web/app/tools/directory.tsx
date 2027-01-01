@@ -1,13 +1,66 @@
 'use client'
-import { useRef } from 'react'
-import { ArrowLeft, ArrowUpRight, Pin, PinOff } from 'lucide-react'
+import { useState, useRef, useEffect } from 'react'
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Pin,
+  Search,
+  List,
+  LayoutGrid,
+  X,
+  ShieldCheck,
+  Library,
+  Layers3,
+  House,
+  Rss,
+  ChevronRight
+} from 'lucide-react'
 import { countAction, useDeviceOption } from '../discovery/device'
 import { enabled } from '../discovery/features'
 import { readStart, useStart, toggleChoice, updateStart } from '../start/preferences'
-import { box, muted, chip, small } from '../start/ui'
-import { tools, type Tool } from './registry'
+import { small, muted, chip } from '../start/ui'
+import { Wordmark } from '../wordmark'
+import { siteLogoPath } from '../shared'
+import { tools, type Tool, type Category } from './registry'
+import { ToolIcon, groups } from './catalog'
 import Workbench from './workbench'
 
+type Filter = Category | 'All tools' | 'Pinned'
+const categoryNames = Object.keys(groups) as Category[]
+const layoutButton =
+  'size-10 rounded-lg text-[#91a3b9] hover:text-white aria-pressed:bg-[#25364a] aria-pressed:text-[#85f3d6]'
+const shortcuts: Tool[] = [
+  'json',
+  'timestamp',
+  'uuid',
+  'base64',
+  'sql',
+  'qr',
+  'regex',
+  'color',
+  'diff',
+  'markdown',
+  'csv',
+  'yaml',
+  'digest',
+  'contrast',
+  'case',
+  'count',
+  'url-parts',
+  'cron'
+]
+const ordered = [
+  ...shortcuts.map((id) => tools.find((row) => row[0] === id)!),
+  ...tools
+    .filter((row) => !shortcuts.includes(row[0]))
+    .sort((a, b) => a[1].localeCompare(b[1], 'en'))
+]
+function normalize(text: string) {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+}
 export default function Directory({ id }: { id?: Tool }) {
   const { value, temporary, invalid } = useStart()
   const visible =
@@ -15,95 +68,397 @@ export default function Directory({ id }: { id?: Tool }) {
     enabled('workspace') &&
     enabled('personalization') &&
     enabled('start')
+  const pins = visible ? value.tools : []
   const tool = tools.find((row) => row[0] === id)
   const counted = useRef(false)
+  const input = useRef<HTMLInputElement>(null)
+  const [query, setQuery] = useState('')
+  const [filter, select] = useState<Filter>('All tools')
+  const [list, compact] = useState(false)
+  const [alpha, alphabetical] = useState(false)
+  const current = filter === 'Pinned' && !visible ? 'All tools' : filter
+  const q = normalize(query)
+  const rows = tool
+    ? []
+    : ordered.filter((row) => {
+        const hay = normalize(row.join(' '))
+        return q.split(' ').every((part) => hay.includes(part))
+      })
+  const results = rows.filter(
+    (row) =>
+      current === 'All tools' || (current === 'Pinned' ? pins.includes(row[0]) : row[3] === current)
+  )
+  if (alpha || q)
+    results.sort((a, b) => {
+      const score = (r: (typeof tools)[number]) =>
+        alpha || !q
+          ? 0
+          : r[0] === q || normalize(r[1]) === q
+            ? 3
+            : normalize(r[1]).startsWith(q)
+              ? 2
+              : normalize(r[1]).includes(q)
+                ? 1
+                : 0
+      return score(b) - score(a) || a[1].localeCompare(b[1], 'en')
+    })
+  useEffect(() => {
+    if (id) return
+    function key(e: KeyboardEvent) {
+      if (
+        e.key === '/' &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        !(
+          e.target instanceof Element &&
+          e.target.closest('input, textarea, select, [role=dialog], [contenteditable]')
+        )
+      ) {
+        e.preventDefault()
+        input.current?.focus()
+      }
+    }
+    document.addEventListener('keydown', key)
+    return () => document.removeEventListener('keydown', key)
+  }, [id])
   function pin(key: Tool, label: string) {
-    const active = value.tools.includes(key)
+    const active = pins.includes(key)
     return (
       visible && (
         <button
           type="button"
           disabled={invalid}
-          className={small + ' aria-pressed:text-(--mint-11)'}
+          className="size-10 shrink-0 rounded-xl text-[#8495ab] hover:text-white hover:bg-[#23364b] aria-pressed:text-[#86ebd0]"
           aria-pressed={active}
           aria-label={(active ? 'Unpin ' : 'Pin ') + label}
-          title={active ? 'Remove from toolbox' : 'Pin to toolbox'}
+          title={active ? 'Unpin ' + label : 'Pin ' + label}
           onClick={() => updateStart({ tools: toggleChoice(readStart().value.tools, key) })}
         >
-          {active ? <PinOff /> : <Pin />}
+          {active ? (
+            <Pin className="size-[17px]! fill-current" />
+          ) : (
+            <Pin className="size-[17px]!" />
+          )}
         </button>
       )
     )
   }
-  return (
-    <main className="min-h-dvh w-[min(1040px,92%)] mx-auto pb-16">
-      <nav className="flex items-center gap-3 py-5 mb-5">
-        <a href="/start" className="font-bold text-lg tracking-tight mr-auto">
-          CSBuddy
-        </a>
-        {tool && (
-          <a className={small} href="/tools">
-            <ArrowLeft />
-            All tools
-          </a>
-        )}
-        <a className={chip} href="/start">
-          Start
-        </a>
-      </nav>
-      <p className="uppercase text-xs tracking-widest font-medium text-(--mint-11) mb-3">
-        Developer toolbox
-      </p>
-      <div className="flex gap-2 items-center">
-        <h1>{tool?.[1] ?? 'Tools that run in your browser'}</h1>
-        {tool && pin(tool[0], tool[1])}
-      </div>
-      <p className="text-(--soft) max-w-2xl mt-3 mb-7 leading-relaxed">
-        {tool ? tool[2] + '. ' : ''}Inputs stay in this tab. Clear or leave the page to discard
-        them.
-      </p>
-      {(temporary || invalid) && (
-        <p role="status" className={muted}>
-          Tool preferences are unavailable or temporary.
-        </p>
-      )}
-      {id ? (
-        <Workbench
-          key={id}
-          id={id}
-          ready={() => {
-            if (!counted.current) {
-              countAction('start_tool_opened')
-              counted.current = true
-            }
+  function option(name: Filter) {
+    const Icon = name === 'All tools' ? LayoutGrid : name === 'Pinned' ? Pin : groups[name].icon
+    const count =
+      name === 'All tools'
+        ? rows.length
+        : rows.filter((r) => (name === 'Pinned' ? pins.includes(r[0]) : r[3] === name)).length
+    return (
+      <button
+        type="button"
+        key={name}
+        className="px-3.5 min-h-11 gap-3 rounded-xl text-[15px] max-950:text-sm whitespace-nowrap justify-start! text-[#cad4df] aria-pressed:text-[#8cebd3] aria-pressed:bg-[#193631] hover:bg-[#1c2836]"
+        aria-pressed={current === name}
+        onClick={() => {
+          select(name)
+          if (input.current && input.current.getBoundingClientRect().bottom < 0)
+            input.current.scrollIntoView({ block: 'center' })
+        }}
+      >
+        <Icon
+          aria-hidden="true"
+          style={{
+            color: name === 'All tools' || name === 'Pinned' ? undefined : groups[name].color
           }}
         />
-      ) : (
-        <>
-          {visible && (
-            <p className={muted + ' mb-4'}>
-              Pin your favorites, then enable Developer toolbox in Customize on Start. You can also
-              press Ctrl / ⌘ K and type &gt; followed by a tool name.
-            </p>
-          )}
-          <div className="grid grid-cols-3 max-950:grid-cols-2 max-620:grid-cols-1 gap-3">
-            {tools.map(([key, name, detail]) => (
-              <div className={box + ' flex gap-2 items-start'} key={key}>
-                <a
-                  className="flex-col! items-start! gap-2 grow hover:text-(--mint-11)"
-                  href={'/tools/' + key}
-                >
-                  <span className="font-semibold text-base">
-                    {name} <ArrowUpRight className="inline size-4!" />
-                  </span>
-                  <span className={muted}>{detail}</span>
-                </a>
-                {pin(key, name)}
+        {name}
+        <span className="ml-auto text-xs tabular-nums">{count}</span>
+      </button>
+    )
+  }
+  const related = tool
+    ? ordered.filter((row) => row[0] !== id && row[3] === tool[3]).slice(0, 4)
+    : []
+  return (
+    <main className="min-h-dvh bg-[#0a101a] text-[#edf4fb] [--soft:#afbed0] [--slate-1:#0b1320] [--slate-2:#111c2a] [--slate-6:#29394b] [--slate-7:#394d65]">
+      <div className="max-w-[1640px] p-[0_var(--gap)] mx-auto pb-16">
+        <nav
+          aria-label="Toolbox"
+          className="flex items-center gap-2 max-480:gap-0 min-h-[70px] py-3"
+        >
+          <a href="/" className="mr-auto gap-2 font-bold text-xl max-440:text-base">
+            {/* biome-ignore lint/performance/noImgElement: The brand mark is a small local SVG. */}
+            <img width="26" height="30" src={siteLogoPath} alt="" />
+            <Wordmark />
+          </a>
+          <a href="/resources" aria-label="Resources" title="Resources" className={small}>
+            <Layers3 />
+            <span className="max-700:hidden">Resources</span>
+          </a>
+          <a href="/rss" aria-label="RSS" title="RSS" className={small}>
+            <Rss />
+            <span className="max-700:hidden">RSS</span>
+          </a>
+          <a href="/profile" aria-label="Library" title="Library" className={small}>
+            <Library />
+            <span className="max-700:hidden">Library</span>
+          </a>
+          <a href="/start" aria-label="Start" title="Start" className={chip + ' max-440:px-2'}>
+            <House />
+            <span className="max-440:hidden">Start</span>
+          </a>
+        </nav>
+        {(temporary || invalid) && (
+          <p role="status" className={muted}>
+            Tool preferences are unavailable or temporary.
+          </p>
+        )}
+        {tool && id ? (
+          <>
+            <div className="flex flex-wrap gap-2 items-center text-sm text-(--soft) py-3">
+              <a href="/tools" className="gap-2 hover:text-(--mint-11)">
+                <ArrowLeft />
+                All tools
+              </a>
+              <ChevronRight className="size-4!" />
+              {tool[3]}
+              <span className="ml-auto flex gap-2 text-xs items-center text-[#91d9c7]">
+                <ShieldCheck />
+                Runs locally
+              </span>
+            </div>
+            <div className="flex gap-4 max-480:gap-2 items-center mt-5 mb-7">
+              <ToolIcon id={id} category={tool[3]} large />
+              <div className="min-w-0">
+                <h1 className="text-[clamp(24px,3vw,38px)]! leading-tight!">{tool[1]}</h1>
+                <p className="mt-1.5 text-(--soft)">{tool[2]}</p>
               </div>
-            ))}
-          </div>
-        </>
-      )}
+              {pin(id, tool[1])}
+            </div>
+            <Workbench
+              key={id}
+              id={id}
+              ready={() => {
+                if (!counted.current) {
+                  countAction('start_tool_opened')
+                  counted.current = true
+                }
+              }}
+            />
+            <div className="flex flex-wrap gap-x-5 gap-y-2 items-center justify-between text-[13px] text-(--soft) my-5">
+              <p>Inputs stay in this tab. Clear or leave the page to discard them.</p>
+              <span className="max-700:hidden">Ctrl / ⌘ + Enter to run</span>
+            </div>
+            <h2 className="text-lg font-semibold mt-10 mb-4">Related tools</h2>
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,228px),1fr))] gap-3">
+              {related.map(([k, name, , category]) => (
+                <a
+                  key={k}
+                  className="p-4 gap-3 min-w-0 wrap-anywhere text-[15px] font-medium bg-[#111c2a] rounded-2xl border border-solid border-[#26374b] hover:border-[#549e90]"
+                  href={'/tools/' + k}
+                >
+                  <ToolIcon id={k} category={category} />
+                  {name}
+                  <ArrowUpRight className="ml-auto text-(--soft)" />
+                </a>
+              ))}
+            </div>
+          </>
+        ) : (
+          <>
+            <header className="relative isolate overflow-hidden rounded-3xl px-[clamp(20px,3vw,52px)] py-9 max-620:py-6 mb-8 border border-solid border-[#2a4058] bg-[linear-gradient(115deg,#142838,#111c30_55%,#15213a)]">
+              <div
+                aria-hidden="true"
+                className="absolute -z-10 inset-y-0 right-[2%] w-[43%] bg-[url('/editorial/tool-keys.svg')] bg-center bg-contain bg-no-repeat max-800:hidden"
+              />
+              <h1 className="text-[clamp(30px,4vw,52px)]! tracking-[-.043em]! font-semibold!">
+                Developer <span className="text-[#87ecd1]">toolbox</span>
+              </h1>
+              <p className="text-[#c0d2e5] text-base max-620:text-sm mt-2 mb-6 flex gap-2 items-center">
+                <ShieldCheck className="text-[#89e7cf]" />
+                {tools.length} tools. Your inputs stay in this tab.
+              </p>
+              <div className="flex items-center w-[55%] max-800:w-full max-w-[680px] h-14 gap-3 px-4 rounded-2xl border border-solid border-[#3c5671] bg-[#0b1525] focus-within:border-[#7dddbc] focus-within:ring-2 focus-within:ring-[#265e57]">
+                <Search className="text-[#93ebd4] size-5!" />
+                <input
+                  type="search"
+                  aria-label="Search tools"
+                  ref={input}
+                  className="min-w-0 grow h-full text-[16px] outline-none! placeholder:text-[#95a7bd] [&::-webkit-search-cancel-button]:hidden"
+                  value={query}
+                  placeholder="Search tools, e.g. JSON, QR…"
+                  autoComplete="off"
+                  spellCheck={false}
+                  onChange={(e) => setQuery(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.nativeEvent.isComposing) return
+                    if (e.key === 'Escape') {
+                      setQuery('')
+                      input.current?.blur()
+                    }
+                    if (e.key === 'Enter' && results[0])
+                      window.location.assign('/tools/' + results[0][0])
+                  }}
+                />
+                {query ? (
+                  <button
+                    type="button"
+                    aria-label="Clear search"
+                    className="size-9"
+                    onClick={() => {
+                      setQuery('')
+                      input.current?.focus()
+                    }}
+                  >
+                    <X />
+                  </button>
+                ) : (
+                  <kbd className="max-620:hidden font-mono text-xs text-[#afbed2] py-1 px-2 border border-solid border-[#374960] rounded-md">
+                    /
+                  </kbd>
+                )}
+              </div>
+            </header>
+            <div className="grid grid-cols-[218px_minmax(0,1fr)] gap-8 max-950:grid-cols-1 max-950:gap-4">
+              <aside className="min-w-0 self-start sticky top-4 max-h-[calc(100dvh-32px)] overflow-y-auto max-950:static">
+                <h2 className="uppercase font-semibold tracking-[.14em] text-xs leading-10 text-[#90a3bc] pl-3 max-950:hidden">
+                  Categories
+                </h2>
+                <fieldset
+                  aria-label="Filter by category"
+                  className="m-0 border-0 min-w-0 flex flex-col gap-1 max-950:flex-row max-950:overflow-x-auto p-1 max-950:pb-3"
+                >
+                  {option('All tools')}
+                  {visible && option('Pinned')}
+                  <div className="bg-[#263549] h-px my-2 max-950:hidden" />
+                  {categoryNames.map(option)}
+                </fieldset>
+                {visible && (
+                  <p className={muted + ' px-4 mt-4 max-950:hidden'}>
+                    Pin tools here to use them on Start with the Developer layout.
+                  </p>
+                )}
+              </aside>
+              <section className="min-w-0">
+                <div className="flex items-center gap-2 mb-4 flex-wrap">
+                  <h2
+                    aria-live="polite"
+                    className="flex gap-2 items-center text-lg font-semibold tracking-tight mr-auto"
+                  >
+                    {q ? 'Results' : current}
+                    <span className="text-sm text-[#9aafc5] font-normal tabular-nums">
+                      {results.length}
+                    </span>
+                  </h2>
+                  <select
+                    aria-label="Sort tools"
+                    className="bg-[#111c2a] border border-solid border-[#2a3a4f] text-[#cad8e8] px-3 h-10 rounded-xl text-sm max-480:px-1"
+                    value={alpha ? 'az' : 'default'}
+                    onChange={(e) => alphabetical(e.target.value === 'az')}
+                  >
+                    <option value="default">{q ? 'Best match' : 'Featured'}</option>
+                    <option value="az">A–Z</option>
+                  </select>
+                  <button
+                    type="button"
+                    className={layoutButton}
+                    title="Card view"
+                    aria-label="Card view"
+                    aria-pressed={!list}
+                    onClick={() => compact(false)}
+                  >
+                    <LayoutGrid />
+                  </button>
+                  <button
+                    type="button"
+                    className={layoutButton}
+                    title="List view"
+                    aria-label="List view"
+                    aria-pressed={list}
+                    onClick={() => compact(true)}
+                  >
+                    <List />
+                  </button>
+                </div>
+                {!results.length && (
+                  <div className="text-center py-14 rounded-2xl border border-solid border-[#29394b]">
+                    <p className="mb-4">
+                      {current === 'Pinned' && !pins.length
+                        ? 'Pin a tool to see it here.'
+                        : 'No matching tools. Try a shorter search or another category.'}
+                    </p>
+                    <button
+                      type="button"
+                      className={chip}
+                      onClick={() => {
+                        select('All tools')
+                        setQuery('')
+                        input.current?.focus()
+                      }}
+                    >
+                      Show all tools
+                    </button>
+                  </div>
+                )}
+                <div
+                  className={
+                    list
+                      ? 'grid gap-2'
+                      : 'grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-4 max-620:gap-3'
+                  }
+                >
+                  {results.map(([key, name, detail, category]) => (
+                    <div
+                      data-tool={key}
+                      key={key}
+                      className={
+                        'relative group rounded-2xl bg-[#111c2a] border border-solid border-[#26364b] hover:border-[#49756f] focus-within:border-[#81ceb8] hover:bg-[#142333] transition-colors ' +
+                        (list ? '' : 'min-h-40 max-620:min-h-0')
+                      }
+                    >
+                      <a
+                        href={'/tools/' + key}
+                        className={
+                          'h-full rounded-2xl gap-4 ' +
+                          (list
+                            ? 'pl-4 pr-14 py-3'
+                            : 'p-5 flex-col items-start! max-620:flex-row max-620:pr-14! max-620:p-4')
+                        }
+                      >
+                        <ToolIcon id={key} category={category} />
+                        <span
+                          className={
+                            'min-w-0 ' + (list ? 'flex flex-wrap items-center gap-x-5 gap-y-1' : '')
+                          }
+                        >
+                          <span className="block text-[16px] font-semibold tracking-tight group-hover:text-[#9df3dc]">
+                            {name}
+                          </span>
+                          <span
+                            className={
+                              'block leading-relaxed text-[#abbbce] ' +
+                              (list ? 'text-sm' : 'mt-1.5 text-[14px]')
+                            }
+                          >
+                            {detail}
+                          </span>
+                        </span>
+                      </a>
+                      <div
+                        className={
+                          'absolute ' +
+                          (list
+                            ? 'top-1/2 -translate-y-1/2 right-2'
+                            : 'top-4 right-3 max-620:top-3 max-620:right-2')
+                        }
+                      >
+                        {pin(key, name)}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            </div>
+          </>
+        )}
+      </div>
     </main>
   )
 }

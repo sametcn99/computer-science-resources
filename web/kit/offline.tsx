@@ -47,6 +47,7 @@ function local() {
 }
 function Shell() {
   const [tool, choose] = useState<Tool>()
+  const [query, search] = useState('')
   const [links, set] = useState(local)
   const [limit, show] = useState(12)
   const [online, update] = useState(navigator.onLine)
@@ -81,22 +82,38 @@ function Shell() {
       {TOOLS && (
         <section className={box}>
           <h2 className={heading}>Local tools</h2>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {tools.map(([id, name]) => (
-              <button
-                type="button"
-                key={id}
-                aria-pressed={tool === id}
-                className={chip}
-                onClick={() => choose(tool === id ? undefined : id)}
-              >
-                {name}
-              </button>
-            ))}
+          <input
+            type="search"
+            autoComplete="off"
+            value={query}
+            onChange={(e) => search(e.target.value)}
+            aria-label="Filter local tools"
+            placeholder="Filter local tools"
+            className="mt-3 px-3 h-11 rounded-md border border-(--slate-6) w-full"
+          />
+          <div className="mt-3 flex flex-wrap gap-2 max-h-52 overflow-y-auto p-1">
+            {tools
+              .filter((row) => row.join(' ').toLowerCase().includes(query.trim().toLowerCase()))
+              .map(([id, name]) => (
+                <button
+                  type="button"
+                  key={id}
+                  aria-pressed={tool === id}
+                  className={chip}
+                  onClick={() => choose(tool === id ? undefined : id)}
+                >
+                  {name}
+                </button>
+              ))}
           </div>
         </section>
       )}
-      {TOOLS && tool && <Workbench key={tool} id={tool} />}
+      {TOOLS && tool && (
+        <>
+          <h2 className={heading}>{tools.find((row) => row[0] === tool)?.[1]}</h2>
+          <Workbench key={tool} id={tool} />
+        </>
+      )}
       {lesson && (
         <section className={box + ' space-y-3'}>
           <h2 className={heading}>{lesson.title}</h2>

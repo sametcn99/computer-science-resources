@@ -1,6 +1,6 @@
 import { packageExtension } from './extension'
 import { mkdirSync, mkdtempSync, rmSync } from 'node:fs'
-import { toolIds } from '../app/tools/registry'
+import { workerIds } from '../app/tools/registry'
 import { enabled } from '../app/discovery/features'
 const root = 'web/public/start-kit'
 const temp = mkdtempSync('web/.tailwind/start-')
@@ -26,9 +26,9 @@ try {
   mkdirSync(root, { recursive: true })
   await Bun.write(root + '/offline.html', Bun.file('web/kit/offline.html'))
   await build('web/kit/offline.tsx', 'offline.js')
-  if (!enabledTools) for (const id of toolIds) rmSync(root + '/' + id + '.js', { force: true })
+  if (!enabledTools) for (const id of workerIds) rmSync(root + '/' + id + '.js', { force: true })
   if (enabledTools)
-    for (const id of toolIds) {
+    for (const id of workerIds) {
       const entry = temp + '/' + id + '.ts'
       await Bun.write(
         entry,
