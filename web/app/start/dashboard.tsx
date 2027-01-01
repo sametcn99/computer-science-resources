@@ -10,6 +10,7 @@ import { Discover, Recent } from './widgets/resources'
 import { available, widgets, type Widget } from './widget-registry'
 import { Boundary, Collapse, box, heading, muted, small } from './ui'
 import type { Drawer } from './customize'
+import './start.css'
 const Customize = lazy(() => import('./customize'))
 const TopicFeature = lazy(() => import('./learning/topic'))
 const Learning = lazy(() => import('./learning/cards'))
@@ -17,11 +18,6 @@ const Trends = lazy(() => import('./widgets/trends'))
 const Publishers = lazy(() => import('./widgets/personal').then((m) => ({ default: m.Publishers })))
 const Insights = lazy(() => import('./widgets/personal').then((m) => ({ default: m.Insights })))
 const Toolbox = lazy(() => import('./widgets/toolbox').then((m) => ({ default: m.Toolbox })))
-const colors = {
-  Glow: '[background:radial-gradient(ellipse_86%_560px_at_top,rgba(48,198,155,0.095),transparent_80%)]',
-  Plain: 'bg-(--slate-1)',
-  Dusk: '[background:radial-gradient(ellipse_80%_620px_at_top,rgba(125,102,247,0.17),transparent_80%)]'
-}
 function Tile({
   id,
   wide,
@@ -170,6 +166,20 @@ function Content({ board, edit }: { board: Board; edit: Edit }) {
 }
 export default function Dashboard() {
   const board = useDashboard()
+  const [quiet, setQuiet] = useState(false)
+  useEffect(() => {
+    if (!quiet) return
+    function leave(e: KeyboardEvent) {
+      if (
+        e.key === 'Escape' &&
+        !e.defaultPrevented &&
+        !document.querySelector('[role=dialog],[role=alertdialog]')
+      )
+        setQuiet(false)
+    }
+    document.addEventListener('keydown', leave, true)
+    return () => document.removeEventListener('keydown', leave, true)
+  }, [quiet])
   const [drawer, set] = useState<Drawer>()
   const focus = useRef<HTMLElement | null>(null)
   function edit(tab: Drawer) {
@@ -180,16 +190,22 @@ export default function Dashboard() {
     if (!board.privateView) set(undefined)
   }, [board.privateView])
   return (
-    <main className={'min-h-dvh pb-10 ' + colors[board.settings.layout.background]}>
-      <div className="w-[min(1040px,92%)] mx-auto">
-        <Header board={board} edit={edit} />
+    <main
+      className="start-workspace min-h-dvh pb-10"
+      data-scene={board.settings.layout.background}
+      data-compact={board.settings.layout.compact}
+      data-focus={quiet}
+    >
+      <div className="start-horizon" aria-hidden="true" />
+      <div className="start-shell max-w-[1640px] p-[0_var(--gap)] m-auto">
+        <Header board={board} edit={edit} quiet={quiet} toggleQuiet={() => setQuiet(!quiet)} />
         {board.active && (
           <>
             <Controls board={board} edit={edit} />
             <Content key={board.hidden ? 'public' : 'personal'} board={board} edit={edit} />
           </>
         )}
-        <div className="flex gap-3 flex-wrap items-baseline justify-between mt-4">
+        <div className="start-setup flex gap-3 flex-wrap items-baseline justify-between mt-4">
           <Setup />
           {enabled('tools') && (
             <a href="/tools" className={small + ' min-[621px]:hidden!'}>

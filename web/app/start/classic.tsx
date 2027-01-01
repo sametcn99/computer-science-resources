@@ -66,7 +66,7 @@ export default function Classic() {
   } = board
   return (
     <main className="min-h-dvh pb-8 [background:radial-gradient(ellipse_at_top,rgba(50,190,155,0.075),transparent_56%)]">
-      <div className="w-[min(960px,92%)] mx-auto">
+      <div className="max-w-[1640px] p-[0_var(--gap)] m-auto">
         <nav aria-label="Start" className="flex items-center flex-wrap gap-1 min-h-[70px] py-3">
           <a href="/" className="mr-auto font-bold tracking-tight text-xl gap-2">
             {/* biome-ignore lint/performance/noImgElement: The shared logo is a local SVG. */}

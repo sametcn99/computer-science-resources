@@ -5,13 +5,37 @@ import { type Shortcut, updateStart } from '../preferences'
 import { move } from '../widget-registry'
 import { small } from '../ui'
 import { Mark } from '../../mark'
+function Brand({ url, name }: Shortcut) {
+  const host = new URL(url).hostname
+  if (host === 'developer.mozilla.org')
+    return (
+      <b className="start-mdn">
+        M<span>_</span>
+      </b>
+    )
+  if (host === 'www.npmjs.com') return <b className="start-npm">n</b>
+  if (host === 'stackoverflow.com')
+    return (
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" strokeWidth="2.35" stroke="#ff994f">
+        <path d="M3 15v6h17v-6" stroke="#aeb3c4" />
+        <path d="M6 17h11M6 13l11 1.5M7 9l11 3M9 5l10 5M12 1l8 7" />
+      </svg>
+    )
+  if (host === 'hub.docker.com')
+    return (
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="#54b6ff" stroke="none">
+        <path d="M1 12h17c.7 0 1.4-.2 1.9-.6C18 9 19 7 19 7s2 1 2 3c1.9-.5 3 .1 3 .1s-.6 2.4-4 2.7C17 23 1 23 1 12ZM3 8h3v3H3zm4 0h3v3H7zm4 0h3v3h-3zm4 0h3v3h-3zM7 4h3v3H7zm4 0h3v3h-3zm0-4h3v3h-3z" />
+      </svg>
+    )
+  return <Mark row={{ name, url }} local />
+}
 export function Links({ links, edit }: { links: Shortcut[]; edit?: () => void }) {
   const [expanded, expand] = useState(false)
   const [drag, setDrag] = useState(-1)
   return (
     <nav
       aria-label="Quick links"
-      className="flex flex-wrap justify-center gap-1.5 sm:gap-2 min-h-10"
+      className="start-links flex flex-wrap justify-center gap-1.5 sm:gap-2 min-h-10"
     >
       {(expanded ? links : links.slice(0, 6)).map(({ url, name, icon }, i) => (
         <a
@@ -36,10 +60,10 @@ export function Links({ links, edit }: { links: Shortcut[]; edit?: () => void })
           }}
         >
           <span
-            className="grid place-items-center text-xs font-bold font-mono rounded-full bg-(--slate-1) text-(--mint-11) size-6 shrink-0 overflow-hidden [&_.brand]:size-[17px]! [&_.initial]:size-6! [&_.initial]:text-[13px]!"
+            className="grid place-items-center text-xs font-bold font-mono rounded-full bg-(--slate-1) text-(--mint-11) size-6 shrink-0 overflow-hidden"
             aria-hidden
           >
-            {icon || <Mark row={{ name, url }} local />}
+            {icon || <Brand name={name} url={url} />}
           </span>
           <span className="truncate">{name}</span>
         </a>
@@ -62,7 +86,7 @@ export function Links({ links, edit }: { links: Shortcut[]; edit?: () => void })
           className={small + ' rounded-full! bg-(--slate-3)'}
           onClick={edit}
         >
-          <Plus /> {links.length === 0 ? 'Add shortcut' : null}
+          <Plus /> <span>Edit</span>
         </button>
       )}
     </nav>

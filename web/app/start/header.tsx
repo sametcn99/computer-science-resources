@@ -5,14 +5,23 @@ import {
   Search,
   Shuffle,
   SlidersHorizontal,
-  SquareTerminal
+  SquareTerminal,
+  Maximize2,
+  Minimize2,
+  Image as Scene,
+  Rss,
+  Layers3,
+  Heart
 } from 'lucide-react'
 import { lazy, Suspense, useState } from 'react'
+import { readStart, updateStart } from './preferences'
+import { countAction, setOption } from '../discovery/device'
+import { notify } from '../notice'
 import { Wordmark } from '../wordmark'
 import { siteLogoPath } from '../shared'
 import { enabled } from '../discovery/features'
 import { openFinder, prepareFinder } from '../discovery/launcher'
-import { setOption } from '../discovery/device'
+
 import type { Board } from './use-dashboard'
 import { Boundary, box, small } from './ui'
 import { activityTemporary } from './activity'
@@ -25,7 +34,7 @@ function Time({ now, settings }: { now?: number; settings: Board['settings'] }) 
 
   const { layout } = settings
   return (
-    <div className={layout.compact ? 'text-center mb-3' : 'text-center mt-3 mb-6'}>
+    <div className="start-clock">
       {layout.greeting && (
         <p className="text-sm text-(--mint-11) mb-2">
           Good{' '}
@@ -58,11 +67,33 @@ function Time({ now, settings }: { now?: number; settings: Board['settings'] }) 
     </div>
   )
 }
-export function Header({ board, edit }: { board: Board; edit: Edit }) {
+export function Header({
+  board,
+  edit,
+  quiet,
+  toggleQuiet
+}: {
+  board: Board
+  edit: Edit
+  quiet: boolean
+  toggleQuiet: () => void
+}) {
   const { settings, now, ready, privateView } = board
+  function changeScene() {
+    const { layout } = readStart().value
+    const background =
+      layout.background === 'Glow' ? 'Dusk' : layout.background === 'Dusk' ? 'Plain' : 'Glow'
+    if (updateStart({ layout: { ...layout, background } })) {
+      countAction('start_widget_customized')
+      notify(background + ' background', 'info', 'start-scene')
+    } else notify('Unable to change scene', 'error')
+  }
   return (
     <>
-      <nav aria-label="Start" className="flex items-center flex-wrap gap-1 min-h-[70px] py-3">
+      <nav
+        aria-label="Start"
+        className="start-nav flex items-center flex-wrap gap-1 min-h-[70px] py-3"
+      >
         <a
           href="/"
           className="mr-auto font-bold tracking-tight text-xl gap-2 max-440:text-[16px] max-440:gap-1"
@@ -71,13 +102,15 @@ export function Header({ board, edit }: { board: Board; edit: Edit }) {
           <img width="26" height="30" src={siteLogoPath} alt="" />
           <Wordmark />
         </a>
-        <a href="/resources" className={small + ' max-440:px-1!'}>
-          Resources
+        <a href="/resources" aria-label="Resources" title="Resources" className={small}>
+          <Layers3 />
+          <span>Resources</span>
         </a>
-        <a href="/rss" className={small + ' max-440:px-1!'}>
-          RSS
+        <a href="/rss" aria-label="RSS" title="RSS" className={small}>
+          <Rss />
+          <span>RSS</span>
         </a>
-        <a href="/profile" className={small} aria-label="Library">
+        <a href="/profile" className={small} aria-label="Library" title="Library">
           <Library />
           <span className="max-620:hidden">Library</span>
         </a>
@@ -88,13 +121,36 @@ export function Header({ board, edit }: { board: Board; edit: Edit }) {
             Tools
           </a>
         )}
+        <button
+          type="button"
+          className={small + ' start-quiet'}
+          aria-label={quiet ? 'Exit focus mode' : 'Focus mode'}
+          aria-pressed={quiet}
+          title={quiet ? 'Exit focus mode (Esc)' : 'Focus mode'}
+          onClick={toggleQuiet}
+        >
+          {quiet ? <Minimize2 /> : <Maximize2 />}
+          <span>{quiet ? 'Exit focus' : 'Focus'}</span>
+        </button>
+        {enabled('personalization') && (
+          <button
+            type="button"
+            className={small + ' start-switch'}
+            aria-label="Change scene"
+            title={'Change scene · ' + settings.layout.background}
+            disabled={!ready || !privateView}
+            onClick={changeScene}
+          >
+            <Scene />
+          </button>
+        )}
         {enabled('personalization') && (
           <button
             type="button"
             disabled={!privateView || !ready}
             aria-label="Customize Start"
             title={privateView ? 'Customize Start' : 'Show personal items first'}
-            className={small + ' bg-(--slate-3) disabled:opacity-40'}
+            className={small + ' start-customize disabled:opacity-40'}
             onClick={() => edit('Layout')}
           >
             <SlidersHorizontal />
@@ -105,7 +161,7 @@ export function Header({ board, edit }: { board: Board; edit: Edit }) {
       <h1 className="sr-only">CSBuddy Start</h1>
 
       <Time now={now} settings={settings} />
-      <div className="relative mx-auto max-w-[680px] mb-4">
+      <div className="start-search relative mx-auto max-w-[740px]">
         {enabled('search') ? (
           <>
             <button
@@ -158,7 +214,7 @@ export function Controls({ board, edit }: { board: Board; edit: Edit }) {
   } = board
   return (
     <>
-      <div className="flex justify-between items-center flex-wrap gap-1 my-1">
+      <div className="start-actions flex justify-center items-center flex-wrap gap-1">
         <div className="flex items-center gap-1">
           {enabled('random') && (
             <button
@@ -178,7 +234,7 @@ export function Controls({ board, edit }: { board: Board; edit: Edit }) {
               aria-expanded={choose}
               onClick={() => show(!choose)}
             >
-              Choose interests
+              <Heart /> Choose interests
             </button>
           )}
         </div>
@@ -195,7 +251,7 @@ export function Controls({ board, edit }: { board: Board; edit: Edit }) {
           }}
         >
           {hidden ? <Eye /> : <EyeOff />}
-          <span className={settings.welcome && privateView ? 'max-480:sr-only' : ''}>
+          <span className="max-620:sr-only">
             {hidden ? 'Show personal items' : 'Hide personal items'}
           </span>
         </button>

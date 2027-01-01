@@ -1,3 +1,4 @@
+import { Bookmark, Inbox, Newspaper, Layers3, ChevronDown } from 'lucide-react'
 import { useState } from 'react'
 import { Copy, Check, ArrowUpRight } from 'lucide-react'
 import { QueueButton, ReadingLink } from '../profile/queue'
@@ -112,7 +113,7 @@ export function List({ posts, cards }: { posts: StoryPost[]; cards: Card[] }) {
 export function Activity({ board, classic = false }: { board: Board; classic?: boolean }) {
   const { tabs, selection, select, hasHistory, visit, off, data, selected, loading, more } = board
   return (
-    <section className={classic ? 'mt-5' : ''} aria-label="Reading activity">
+    <section className={classic ? 'mt-5' : 'start-activity'} aria-label="Reading activity">
       <div className="flex flex-wrap gap-2">
         {tabs.map((t) => (
           <button
@@ -122,11 +123,22 @@ export function Activity({ board, classic = false }: { board: Board; classic?: b
             aria-expanded={t.id === selection}
             onClick={() => select(t.id === selection ? undefined : t.id)}
           >
+            {!classic &&
+              (t.id === 'saved' ? (
+                <Bookmark />
+              ) : t.id === 'unread' ? (
+                <Inbox />
+              ) : t.id === 'published' ? (
+                <Newspaper />
+              ) : (
+                <Layers3 />
+              ))}
             <strong className="font-semibold text-(--mint-11) tabular-nums">
               {t.cards.length + t.posts.length}
               {t.partial ? '+' : ''}
             </strong>
             {t.name}
+            {!classic && <ChevronDown />}
           </button>
         ))}
       </div>

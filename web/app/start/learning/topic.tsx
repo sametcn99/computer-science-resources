@@ -43,57 +43,60 @@ function TopicCard({
   }
   return (
     <>
-      <div className="flex flex-wrap justify-between items-center gap-2">
-        <h2 className="inline-flex! items-center gap-2 uppercase text-xs tracking-[0.12em] font-semibold text-(--mint-11)">
-          <Sparkles />
-          {chosen ? 'Study a topic' : 'Topic of the day'}
-        </h2>
-        <button
-          className={small + ' max-700:mr-7'}
-          type="button"
-          onClick={() => show(!all)}
-          aria-expanded={all}
-        >
-          {all ? 'Close topics' : 'Explore all topics'} <ChevronRight />
-        </button>
-      </div>
-      <h3 className="text-[clamp(22px,3vw,32px)] leading-tight tracking-tight font-semibold mt-2">
-        {topic.title}
-      </h3>
-      <p className="text-(--soft) mt-1 leading-relaxed">{topic.question}</p>
-      <div className="flex gap-2 flex-wrap mt-4">
-        <button
-          className={action}
-          type="button"
-          aria-expanded={detail}
-          onClick={() => {
-            open(!detail)
-          }}
-        >
-          {detail ? 'Close lesson' : 'Explore topic'}
-          <BookOpenCheck />
-        </button>
-        <Save board={board} kind="topics" id={topic.id} />
-        <button
-          className={small}
-          type="button"
-          onClick={() => choose(topics[(topics.indexOf(topic) + 1) % topics.length])}
-        >
-          <RotateCw />
-          Another topic
-        </button>
-        {chosen && (
+      <div className="start-topic-intro">
+        <div className="flex flex-wrap justify-between items-center gap-2">
+          <h2 className="inline-flex! items-center gap-2 uppercase text-xs tracking-[0.12em] font-semibold text-(--mint-11)">
+            <Sparkles />
+            {chosen ? 'Study a topic' : 'Topic of the day'}
+          </h2>
+          <button
+            className={small + ' max-700:mr-7'}
+            type="button"
+            onClick={() => show(!all)}
+            aria-expanded={all}
+          >
+            {all ? 'Close topics' : 'Explore all topics'} <ChevronRight />
+          </button>
+        </div>
+        <h3 className="text-[clamp(22px,3vw,32px)] leading-tight tracking-tight font-semibold mt-2">
+          {topic.title}
+        </h3>
+        <p className="text-(--soft) mt-1 leading-relaxed">{topic.question}</p>
+        <div className="flex gap-2 flex-wrap mt-4">
+          <button
+            className={action}
+            type="button"
+            aria-expanded={detail}
+            onClick={() => {
+              open(!detail)
+            }}
+          >
+            {detail ? 'Close lesson' : 'Explore topic'}
+            <BookOpenCheck />
+          </button>
+          <Save board={board} kind="topics" id={topic.id} />
           <button
             className={small}
             type="button"
-            onClick={() => {
-              select('')
-              open(false)
-            }}
+            onClick={() => choose(topics[(topics.indexOf(topic) + 1) % topics.length])}
           >
-            Today’s topic
+            <RotateCw />
+            Another topic
           </button>
-        )}
+          {chosen && (
+            <button
+              className={small}
+              type="button"
+              onClick={() => {
+                select('')
+                open(false)
+              }}
+            >
+              Today’s topic
+            </button>
+          )}
+        </div>
+        <div className="start-topic-sky" aria-hidden="true" />
       </div>
       {detail && (
         <Suspense fallback={<p role="status">Loading lesson…</p>}>

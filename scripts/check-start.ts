@@ -250,6 +250,31 @@ try {
   expect((await ctx.request.get('/discovery/trends.json?cursor=1')).status()).toBe(400)
   await start()
   await shot('balanced')
+  const size = () =>
+    page.evaluate(() => {
+      const start = document.querySelector('.start-shell')!.getBoundingClientRect()
+      const footer = document.querySelector('.footer-inner')!.getBoundingClientRect()
+      return start.width === footer.width && start.x === footer.x
+    })
+  expect(await size()).toBeTrue()
+  await button('Focus mode').click()
+  expect(await widget('reading').isVisible()).toBeFalse()
+  expect(await widget('links').isVisible()).toBeTrue()
+  await page.keyboard.press('Control+k')
+  await page.getByRole('dialog', { name: 'Search & commands' }).waitFor()
+  await page.keyboard.press('Escape')
+  await page.getByRole('dialog').waitFor({ state: 'hidden' })
+  await button('Exit focus mode').waitFor()
+  await page.keyboard.press('Escape')
+  await widget('reading').waitFor()
+  await button('Change scene').click()
+  expect((await settings()).layout.background).toBe('Dusk')
+  await page.reload()
+  await page.locator('main[data-scene="Dusk"]').waitFor()
+  await button('Change scene').click()
+  expect((await settings()).layout.background).toBe('Plain')
+  await button('Change scene').click()
+  expect((await settings()).layout.background).toBe('Glow')
   await button('Edit quick links').click()
   await dialog.getByLabel('Name', { exact: true }).fill(marker)
   await dialog.getByLabel('URL', { exact: true }).fill('https://' + marker + '.test/')
@@ -373,7 +398,7 @@ try {
   await firstLink.evaluate((a) =>
     a.addEventListener('click', (e) => e.preventDefault(), { once: true })
   )
-  const title = await firstLink.locator('span > span').first().innerText()
+  const title = (await firstLink.locator('span > span').first().textContent())!
   const marked = () =>
     page.evaluate(
       () => (JSON.parse(localStorage.getItem('cs-resources-rss') ?? '{}').state?.read ?? []).length
@@ -416,6 +441,7 @@ try {
   for (const width of [320, 360, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 850 })
     await shot('width-' + width)
+    expect(await size()).toBeTrue()
   }
   await page.setViewportSize({ width: 390, height: 844 })
   await customize()
