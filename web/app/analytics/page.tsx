@@ -16,17 +16,20 @@ const schema = {
 }
 export default function AnalyticsPage() {
   return (
-    <main id="main" className="max-w-[1180px] mx-auto px-[var(--gap)] pt-6 pb-12">
+    <main id="main" className="max-w-[1180px] mx-auto px-[var(--gap)] pt-2 md:pt-4 pb-12">
       <script
         type="application/ld+json"
         // biome-ignore lint/security/noDangerouslySetInnerHtml: Escaped JSON-LD.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
       />
-      <nav aria-label="Analytics" className="flex justify-between items-center mb-10 text-sm">
-        <a href="/" className="gap-2">
+      <nav
+        aria-label="Analytics"
+        className="flex justify-between items-center min-h-[44px] mb-3 md:mb-6 text-sm"
+      >
+        <a href="/" className="gap-2 min-h-[44px]">
           ← <Wordmark />
         </a>
-        <a href="/privacy" className="text-(--soft) hover:text-(--accent)">
+        <a href="/privacy" className="min-h-[44px] text-(--soft) hover:text-(--accent)">
           Privacy policy ↗
         </a>
       </nav>

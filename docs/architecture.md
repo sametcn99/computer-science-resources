@@ -157,7 +157,7 @@ React components use Tailwind utility classes. Both `bun run dev` and the web pr
 | `/api-reference` | Standalone Scalar page with its own navigation and a self-hosted renderer. The route adds metadata in the document head. Loads the published OpenAPI document and sends requests to the current deployment. |
 | `/about` | Project background, expandable category index and a filterable price table covering topics and subtopics with its [JSON export](../web/app/about/coverage.json/route.ts). |
 | `/sponsor` | Static page with the same Resources spotlight and RSS cards used in the archive and reader, GitHub Sponsors and placement inquiries. |
-| `/analytics` | Public dashboard. Local summaries supply charts, rankings, activity, response status groups and delivery reasons. Coverage compares browser document requests with JavaScript loads. |
+| `/analytics` | Public dashboard with shareable date ranges, chart metrics, rankings and breakdowns. Local summaries supply activity, response status groups and delivery reasons. Coverage compares browser document requests with JavaScript loads. |
 | `/api/analytics/summary` | Aggregated UTC date ranges, inclusive `from` and `to` in YYYY-MM-DD format. No external reports. |
 | `/api/metrics` | Same-origin POST for bounded native events. RSS detail views use the existing RSS event route instead. |
 | `/stats` | Worker status, queue information, counts and timings. The browser refreshes status every 30 seconds. |

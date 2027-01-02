@@ -1,3 +1,4 @@
+import { readFilters, query, dateIssue, lastWeek } from '../web/app/analytics/format'
 import { expect, test } from 'bun:test'
 import { Database } from 'bun:sqlite'
 import { clean, initialize, write, day, hour, excluded } from '../web/app/metrics/store'
@@ -478,4 +479,25 @@ test('detail counters retain earlier delivery totals, count SPA views separately
   expect(aggregate(dates, now, [db, rss]).details.serverError).toBe(0)
   db.close()
   rss.close()
+})
+
+test('analytics URLs round-trip allowed filters and only send valid UTC ranges', () => {
+  const today = '2027-01-02'
+  const read = (s: string) => readFilters(new URLSearchParams(s), today)
+  const selection = read('from=2026-12-31&to=2027-01-01&tab=publishers&rank=posts&metric=redirects')
+  expect(selection).toEqual({
+    range: { from: '2026-12-31', to: '2027-01-01' },
+    tab: 'Publishers',
+    rank: 'posts',
+    metric: 'redirects'
+  })
+  expect(read(query(selection))).toEqual(selection)
+  expect(query(read('days=27&rank=constructor&metric=__proto__&tab=wrong&secret=ignored'))).toBe('')
+  expect(read('days=90&tab=coverage').range).toEqual({ days: 90 })
+  expect(read('from=2026-12-32&to=2027-01-01').range).toEqual({ days: 7 })
+  expect(dateIssue('2026-10-05', today, today)).toBe('')
+  expect(dateIssue('2026-10-05', today, '2027-01-03')).toContain('90 UTC')
+  expect(dateIssue('2027-01-02', '2027-01-01', today)).toContain('end date')
+  expect(lastWeek('2027-01-04')).toEqual({ from: '2026-12-28', to: '2027-01-03' })
+  expect(lastWeek('2027-01-03')).toEqual({ from: '2026-12-21', to: '2026-12-27' })
 })

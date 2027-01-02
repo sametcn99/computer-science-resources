@@ -8,6 +8,7 @@ On phones, the AI agent, RSS filters, saved views, connections and backup dialog
 
 | Task | Controls |
 | --- | --- |
+| Explore public analytics | Choose **Custom** and **Apply** to set dates. Focus **Inspect activity** or **Inspect coverage** and press arrow keys, Home or End to read an interval. Open **Daily figures** or **Hourly figures** for a table. The chart names partial and missing intervals. |
 | Skip navigation | Press `Tab` at the start of the page and activate **Skip to resources**. |
 | Control the toolbox illustration | Use **Pause keyboard animation** or **Resume keyboard animation** in the banner. Reduced motion keeps the keys still and hides the button. Narrow layouts omit the illustration and button. |
 | Control the home illustration | Use the button above the computer to pause, resume or replay the sequence. Reduced motion displays the final laptop without playback controls. |
